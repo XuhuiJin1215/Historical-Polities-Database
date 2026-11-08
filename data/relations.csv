@@ -1,1 +1,614 @@
 from_id,to_id,type,start,end,certainty,source,note_en,note_zh
+P00001,P00002,succeeded_by,-2686,,,enwiki,,
+P00002,P00005,succeeded_by,-2181,,,enwiki,,
+P00005,P00006,succeeded_by,-2160,,,enwiki,,
+P00006,P00010,succeeded_by,-2050,,,enwiki,,
+P00009,P00019,succeeded_by,,,,enwiki,,
+P00016,P00022,succeeded_by,-1550,,,enwiki,,
+P00019,P00043,succeeded_by,,,,enwiki,,
+P00022,P00040,succeeded_by,-1077,,,enwiki,,
+P00040,P00055,succeeded_by,-943,,,enwiki,,
+P00043,P00067,succeeded_by,,,,enwiki,,
+P00060,P00121,succeeded_by,,,,enwiki,,
+P00068,P00089,succeeded_by,-509,,,enwiki,Monarchy abolished (R1),废除王政（R1）
+P00078,P00085,vassal_of,-512,-479,,enwiki,Persian vassal under Amyntas I and Alexander I,阿敏塔斯一世与亚历山大一世时为波斯藩属
+P00089,P00142,succeeded_by,-27,,,enwiki,Principate of Augustus (R1),奥古斯都元首制（R1）
+P00093,P00100,succeeded_by,-398,,,enwiki,,
+P00094,P00050,split_from,-403,,,enwiki,,
+P00095,P00050,split_from,-403,,,enwiki,,
+P00096,P00050,split_from,-403,,,enwiki,,
+P00100,P00101,succeeded_by,-380,,,enwiki,,
+P00101,P00108,succeeded_by,,,,enwiki,,
+P00102,P00105,succeeded_by,,,,enwiki,,
+P00121,P00124,succeeded_by,,,,enwiki,,
+P00124,P00144,succeeded_by,,,,enwiki,,
+P00135,P01399,succeeded_by,,,,enwiki,after a decade of Aksumite viceroys (525–535),其间十年为阿克苏姆总督（525—535年）
+P00144,P00147,succeeded_by,,,,enwiki,,
+P00147,P00154,succeeded_by,,,,enwiki,,
+P00150,P00245,succeeded_by,,,,enwiki,,
+P00154,P00161,succeeded_by,,,,enwiki,,
+P00156,P00147,claims_succession_of,,,,enwiki,,
+P00160,P00303,succeeded_by,,,,enwiki,,
+P00161,P00171,succeeded_by,,,,enwiki,,
+P00166,P00554,succeeded_by,1203,,probable,enwiki,Sosso conquest of Koumbi Saleh,索索攻取昆比萨利赫
+P00167,P00124,claims_succession_of,,,,enwiki,,
+P00171,P00208,succeeded_by,,,,enwiki,,
+P00176,P00142,split_from,395,,,enwiki,Eastern court after the death of Theodosius I,狄奥多西一世死后之东部朝廷
+P00183,P00289,succeeded_by,,,,enwiki,,
+P00185,P00177,restoration_of,,,,enwiki,,
+P00186,P00177,restoration_of,,,,enwiki,,
+P00186,P00203,succeeded_by,,,,enwiki,,
+P00190,P00169,restoration_of,,,,enwiki,"Tuoba Gui, grandson of the last Dai ruler, restored the state in 386 and renamed it Wei",代王什翼犍之孙拓跋珪于386年复国，改国号为魏
+P00191,P00142,split_from,395,,,enwiki,Western court after the death of Theodosius I,狄奥多西一世死后之西部朝廷
+P00191,P00221,succeeded_by,476,,,enwiki,Odoacer deposed Romulus Augustulus,奥多亚克废罗慕路斯·奥古斯都路斯
+P00193,P00186,split_from,398,,,enwiki,,
+P00205,P00341,merged_into,1018,,,enwiki,Absorbed by Alba,并入阿尔巴
+P00206,P00225,merged_into,534,,,enwiki,Conquered by the Franks,为法兰克人征服
+P00208,P00224,succeeded_by,,,,enwiki,,
+P00212,P00283,merged_into,,,,enwiki,annexed by Makuria in the 7th century,7世纪为马库里亚兼并
+P00215,P00487,merged_into,1283,,,enwiki,Edward I's conquest,爱德华一世征服
+P00217,P00235,merged_into,785,,,enwiki,Offa's direct rule; Wessex from 825,奥法直接统治；825年起属威塞克斯
+P00218,P00225,merged_into,486,,,enwiki,Conquered by Clovis I,为克洛维一世征服
+P00221,P00229,succeeded_by,493,,,enwiki,Theodoric's conquest of Italy,狄奥多里克征服意大利
+P00222,P00261,succeeded_by,578,,,enwiki,rump state at Altava,阿尔塔瓦之残余国家
+P00223,P00235,merged_into,791,,,enwiki,Mercian rule; annexed by Wessex by 827,麦西亚统治；827年前并入威塞克斯
+P00224,P00233,succeeded_by,,,,enwiki,,
+P00230,P00341,succeeded_by,843,,,enwiki,"Kenneth MacAlpin, king of the Picts",肯尼思·麦卡尔宾为皮克特国王
+P00233,P00254,succeeded_by,,,,enwiki,,
+P00235,P01428,succeeded_by,1016,,,enwiki,,
+P00236,P00235,merged_into,825,,,enwiki,Annexed by Wessex,并入威塞克斯
+P00237,P00235,merged_into,918,,,enwiki,Ælfwynn deposed by Edward the Elder,埃尔夫温为长者爱德华所废
+P00238,P00190,split_from,534,,,enwiki,,
+P00238,P00243,succeeded_by,,,,enwiki,,
+P00239,P00190,split_from,535,,,enwiki,,
+P00239,P00253,succeeded_by,,,,enwiki,,
+P00242,P01426,succeeded_by,,,,enwiki,Halfdan's settlement after the fall of York (867),约克陷落（867年）后哈夫丹定居
+P00245,P00327,succeeded_by,,,,enwiki,,
+P00259,P01427,succeeded_by,,,,enwiki,Danish conquest (869); Guthrum's settlement (880),丹麦征服（869年）；古斯鲁姆定居（880年）
+P00262,P00266,succeeded_by,,,,enwiki,,
+P00266,P00379,succeeded_by,,,,enwiki,,
+P00266,P01363,succeeded_by,,,,enwiki,,
+P00274,P00293,succeeded_by,,,,enwiki,Asparukh's Bulgars on the Danube (681),阿斯帕鲁赫的保加尔人移居多瑙河（681年）
+P00277,P00655,merged_into,1351,,,enwiki,,
+P00278,P00225,merged_into,734,,,enwiki,Battle of the Boarn,博恩河之战
+P00285,P00225,merged_into,828,,,enwiki,Princes replaced by Frankish counts,诸侯为法兰克伯爵所代
+P00285,P00225,vassal_of,788,828,,enwiki,,
+P00289,P00800,succeeded_by,,,,enwiki,,
+P00295,P01374,succeeded_by,,,,enwiki,,
+P00303,P00544,succeeded_by,,,,enwiki,,
+P00304,P00207,claims_succession_of,,,,enwiki,Asturian kings claimed the Visigothic inheritance (Neo-Gothic ideology),阿斯图里亚斯诸王自称承袭西哥特王国（新哥特意识）
+P00304,P00579,merged_into,1230,,,enwiki,Definitive union with Castile,与卡斯蒂利亚永久合并
+P00306,P00457,succeeded_by,,,,enwiki,,
+P00307,P00377,succeeded_by,,,,enwiki,,
+P00316,P00286,claims_succession_of,,,,enwiki,Founded by an Umayyad prince who escaped the Abbasid revolution,由逃脱阿拔斯革命之倭马亚王子所建
+P00317,P00870,merged_into,1870,,,enwiki,Capture of Rome,攻占罗马
+P00322,P00176,vassal_of,927,960,,enwiki,Časlav ruled as a Byzantine vassal,恰斯拉夫为拜占庭藩属
+P00325,P00385,succeeded_by,909,,,enwiki,,
+P00326,P00539,merged_into,1162,,,enwiki,Union with Aragon under Alfonso II,阿方索二世时与阿拉贡合并
+P00337,P00225,split_from,843,,,enwiki,Treaty of Verdun,凡尔登条约
+P00338,P00225,split_from,843,,,enwiki,Treaty of Verdun,凡尔登条约
+P00339,P00225,split_from,843,,,enwiki,Treaty of Verdun,凡尔登条约
+P00339,P00904,succeeded_by,1792,,,enwiki,,
+P00340,P00515,vassal_of,1132,1209,,enwiki,,
+P00341,P00859,merged_into,1707,,,enwiki,Acts of Union 1707,1707年联合法令
+P00343,P00341,merged_into,1265,,,enwiki,Treaty of Perth (1266),珀斯条约（1266年）
+P00343,P00356,vassal_of,1103,1265,,enwiki,,
+P00344,P00619,succeeded_by,,,,enwiki,,
+P00348,P00337,split_from,855,,,enwiki,Division among Lothair I's sons,洛泰尔一世诸子分国
+P00348,P00338,merged_into,869,,,enwiki,Treaty of Meerssen (870),墨尔森条约（870年）
+P00348,P00339,merged_into,869,,,enwiki,Treaty of Meerssen (870),墨尔森条约（870年）
+P00349,P01376,succeeded_by,,,,enwiki,,
+P00352,P01420,succeeded_by,1058,,,enwiki,Norman conquest (R2),诺曼征服（R2）
+P00354,P00407,succeeded_by,,,,enwiki,,
+P00355,P00335,vassal_of,883,895,,enwiki,,
+P00355,P00338,member_of,1002,1749,,enwiki,Imperial State from Vladivoj's enfeoffment (1002); elector (Golden Bull 1356),自弗拉迪沃伊受封（1002年）为帝国等级；选帝侯（1356年金玺诏书）
+P00355,P00726,merged_into,1749,,,enwiki,Bohemian and Austrian chancelleries merged (Haugwitz reforms),波希米亚与奥地利宫廷总理府合并（豪格维茨改革）
+P00356,P00409,merged_into,1537,,,enwiki,Norway declared a Danish province (1536),挪威被宣布为丹麦行省（1536年）
+P00358,P00523,succeeded_by,1132,,,enwiki,disintegration of Kievan Rus',基辅罗斯解体
+P00368,P00395,succeeded_by,,,,enwiki,,
+P00373,P00715,merged_into,1470,,,enwiki,"conquered by Topa Inca, c. 1470",约1470年为图帕克·印加征服
+P00375,P00392,succeeded_by,,,,enwiki,,
+P00377,P00399,succeeded_by,,,,enwiki,,
+P00378,P00410,succeeded_by,,,,enwiki,,
+P00379,P00395,succeeded_by,,,,enwiki,,
+P00395,P00408,succeeded_by,,,,enwiki,,
+P00399,P00411,succeeded_by,,,,enwiki,,
+P00401,P00356,merged_into,1262,,,enwiki,Old Covenant (1262–1264),旧约（1262—1264年）
+P00404,P00338,merged_into,1032,,,enwiki,Rudolph III's kingdom passed to Conrad II,鲁道夫三世之王国归康拉德二世
+P00408,P00414,succeeded_by,,,,enwiki,,
+P00411,P01365,succeeded_by,,,,enwiki,,
+P00412,P00431,succeeded_by,,,,enwiki,,
+P00413,P00584,merged_into,1307,,,enwiki,,
+P00414,P00422,succeeded_by,,,,enwiki,,
+P00421,P01435,succeeded_by,1845,,,enwiki,George Tupou I proclaimed King of Tonga,乔治·图普一世称汤加国王
+P00422,P00426,succeeded_by,,,,enwiki,,
+P00423,P00414,claims_succession_of,,,,enwiki,,
+P00426,P00519,succeeded_by,,,,enwiki,,
+P00430,P00804,merged_into,1569,,,enwiki,Union of Lublin,卢布林联合
+P00431,P00435,succeeded_by,,,,enwiki,,
+P00435,P00447,succeeded_by,,,,enwiki,,
+P00437,P00358,split_from,,,,enwiki,,
+P00437,P00553,succeeded_by,1199,,,enwiki,Roman the Great united Volhynia and Galicia,大罗曼合并沃伦与加利西亚
+P00440,P00922,succeeded_by,1805,,,enwiki,Fulani jihad,富拉尼圣战
+P00447,P00572,succeeded_by,,,,enwiki,,
+P00451,P00922,succeeded_by,1808,,,enwiki,Fulani jihad,富拉尼圣战
+P00457,P00473,succeeded_by,,,,enwiki,,
+P00457,P00475,succeeded_by,,,,enwiki,,
+P00463,P00358,split_from,1097,,,enwiki,,
+P00463,P00573,vassal_of,1260,1362,,enwiki,tribute and the khan's patent (yarlyk),纳贡与可汗敕书（札儿里黑）
+P00463,P00584,merged_into,1362,,,enwiki,,
+P00470,P00539,merged_into,1162,,,enwiki,Union with Barcelona under Alfonso II,阿方索二世时与巴塞罗那合并
+P00473,P00570,succeeded_by,,,,enwiki,,
+P00475,P00473,merged_into,1136,,,enwiki,,
+P00478,P00513,succeeded_by,1147,,,enwiki,,
+P00482,P00358,split_from,1125,,,enwiki,,
+P00482,P00584,merged_into,1404,,,enwiki,,
+P00486,P00579,merged_into,1230,,,enwiki,Definitive union with León,与莱昂永久合并
+P00487,P00859,merged_into,1707,,,enwiki,Acts of Union 1707,1707年联合法令
+P00487,P01429,succeeded_by,1649,,,enwiki,,
+P00489,P00521,succeeded_by,1130,,,enwiki,Union with Apulia and Capua; royal title (R1),与阿普利亚及卡普阿联合并称王（R1）
+P00497,P00668,succeeded_by,1371,,,enwiki,Breakup of the empire after Uroš V's death,乌罗什五世死后帝国瓦解
+P00497,P00669,succeeded_by,1371,,,enwiki,Breakup of the empire after Uroš V's death,乌罗什五世死后帝国瓦解
+P00497,P00670,succeeded_by,1371,,,enwiki,Breakup of the empire after Uroš V's death,乌罗什五世死后帝国瓦解
+P00509,P00788,succeeded_by,1532,,,enwiki,Alessandro de' Medici made hereditary duke (R1),亚历山德罗·德·美第奇受封世袭公爵（R1）
+P00510,P00198,split_from,1118,,,enwiki,Treaty of Glanmire,格兰迈尔条约
+P00511,P00198,split_from,1118,,,enwiki,Treaty of Glanmire,格兰迈尔条约
+P00513,P00587,succeeded_by,1269,,,enwiki,,
+P00514,P00358,split_from,1124,,,enwiki,,
+P00514,P00553,merged_into,1199,,,enwiki,,
+P00516,P00358,split_from,1125,,,enwiki,,
+P00516,P00573,vassal_of,1260,1331,,enwiki,tribute and the khan's patent (yarlyk),纳贡与可汗敕书（札儿里黑）
+P00516,P00600,merged_into,1331,,,enwiki,grand-princely title held by Moscow's princes,大公称号归莫斯科诸公
+P00520,P00463,split_from,1129,,,enwiki,Murom-Ryazan under the Sviatoslavichi,斯维亚托斯拉夫系的穆罗姆—梁赞
+P00520,P00573,vassal_of,1260,1480,,enwiki,tribute and the khan's patent (yarlyk),纳贡与可汗敕书（札儿里黑）
+P00520,P00600,merged_into,1521,,,enwiki,,
+P00521,P00609,succeeded_by,1266,,,enwiki,Charles of Anjou's conquest (R2),安茹之查理征服（R2）
+P00521,P00867,succeeded_by,1713,,,enwiki,Treaty of Utrecht,乌得勒支和约
+P00522,P00561,succeeded_by,,,,enwiki,,
+P00525,P00523,split_from,1136,,,enwiki,the veche expelled the prince appointed from Kiev,市民大会驱逐基辅所派王公
+P00525,P00573,vassal_of,1260,1478,,enwiki,tribute and the khan's patent (yarlyk),纳贡与可汗敕书（札儿里黑）
+P00525,P00600,merged_into,1478,,,enwiki,,
+P00527,P00602,succeeded_by,1270,,,enwiki,,
+P00528,P01059,succeeded_by,1910,,,enwiki,Revolution of 5 October 1910,1910年10月5日革命
+P00532,P01220,succeeded_by,1968,,,enwiki,,
+P00536,P00209,split_from,1160,,,enwiki,Division of Powys,波伊斯分裂
+P00536,P00487,merged_into,1277,,,enwiki,,
+P00537,P00209,split_from,1160,,,enwiki,Division of Powys,波伊斯分裂
+P00537,P00487,merged_into,1283,,,enwiki,Parliament of Shrewsbury; marcher lordship of Powis,什鲁斯伯里议会；波伊斯边区领地
+P00539,P00579,merged_into,1716,,,enwiki,Nueva Planta decrees,新基本法令
+P00544,P00634,succeeded_by,,,,enwiki,,
+P00545,P00293,restoration_of,,,,enwiki,Bulgarian state re-founded after 167 years of Byzantine rule,历167年拜占庭统治后重建保加利亚国家
+P00553,P00573,vassal_of,1260,1349,,enwiki,tribute and the khan's patent (yarlyk),纳贡与可汗敕书（札儿里黑）
+P00554,P00582,succeeded_by,1235,,,enwiki,Battle of Kirina,基里纳之战
+P00561,P00603,succeeded_by,,,,enwiki,,
+P00563,P00390,claims_succession_of,,,,enwiki,,
+P00568,P00593,succeeded_by,1300,,probable,enwiki,,
+P00570,P00616,succeeded_by,,,,enwiki,,
+P00572,P00691,succeeded_by,,,,enwiki,,
+P00573,P00561,split_from,1260,,,enwiki,,
+P00575,P00430,vassal_of,1466,1525,,enwiki,Second Peace of Thorn,第二次托伦和约
+P00575,P00780,succeeded_by,1525,,,enwiki,Treaty of Kraków; secularisation,克拉科夫条约；世俗化
+P00579,P01036,succeeded_by,1873,,,enwiki,Abdication of Amadeo I,阿马德奥一世退位
+P00584,P00804,merged_into,1569,,,enwiki,Union of Lublin,卢布林联合
+P00585,P00655,merged_into,1438,,,enwiki,,
+P00587,P00740,succeeded_by,,,,enwiki,,
+P00588,P00367,vassal_of,1247,1279,,enwiki,Hungarian suzerainty,匈牙利宗主权
+P00589,P00516,split_from,1247,,,enwiki,,
+P00589,P00573,vassal_of,1260,1480,,enwiki,tribute and the khan's patent (yarlyk),纳贡与可汗敕书（札儿里黑）
+P00589,P00600,merged_into,1485,,,enwiki,,
+P00593,P00705,succeeded_by,1450,,probable,enwiki,,
+P00593,P00711,succeeded_by,1450,,probable,enwiki,,
+P00600,P00516,split_from,1263,,,enwiki,,
+P00600,P00573,vassal_of,1263,1480,,enwiki,tribute and the khan's patent (yarlyk),纳贡与可汗敕书（札儿里黑）
+P00600,P01068,succeeded_by,1917,,,enwiki,February and October Revolutions; Provisional Government in between (I3),二月革命与十月革命；其间为临时政府（I3）
+P00602,P01244,succeeded_by,1974,,,enwiki,,
+P00603,P00663,succeeded_by,,,,enwiki,,
+P00603,P00664,succeeded_by,,,,enwiki,,
+P00605,P00539,vassal_of,1279,1344,,enwiki,Treaty of Perpignan,佩皮尼昂条约
+P00608,P00367,vassal_of,1282,1325,,enwiki,Held from the Hungarian crown,受封于匈牙利王室
+P00609,P00729,succeeded_by,1442,,,enwiki,Alfonso V's conquest (R2),阿方索五世征服（R2）
+P00610,P00661,vassal_of,1350,1549,probable,enwiki,Own Brak succession and government; tribute until 1549 (symbolic until 1715),自有布拉克继承与政府；纳贡至1549年（象征性至1715年）
+P00611,P00746,succeeded_by,,,,enwiki,,
+P00616,P00741,succeeded_by,,,,enwiki,,
+P00619,P00628,succeeded_by,,,,enwiki,,
+P00619,P00630,succeeded_by,,,,enwiki,,
+P00620,P00697,succeeded_by,,,,enwiki,,
+P00621,P01415,succeeded_by,1922,,,enwiki,the Assembly abolished the sultanate (1922),议会废除苏丹制（1922年）
+P00626,P00703,succeeded_by,1417,,,enwiki,,
+P00628,P00662,succeeded_by,,,,enwiki,,
+P00630,P00662,succeeded_by,,,,enwiki,,
+P00633,P00621,vassal_of,1417,1716,,enwiki,"tributary, princes confirmed by the Porte",纳贡，君主经奥斯曼确认
+P00634,P00639,succeeded_by,,,,enwiki,,
+P00637,P01409,succeeded_by,1381,,,enwiki,internal takeover by the vizier; treated as a distinct state (R2),维齐尔内部夺权；史学视为独立国家（R2）
+P00639,P00807,succeeded_by,,,,enwiki,,
+P00643,P00573,vassal_of,1341,1392,,enwiki,tribute and the khan's patent (yarlyk),纳贡与可汗敕书（札儿里黑）
+P00643,P00600,merged_into,1392,,,enwiki,,
+P00646,P00621,vassal_of,1456,1711,,enwiki,"tributary from 1456, vassal from 1538",1456年起纳贡，1538年起为藩属
+P00647,P00748,succeeded_by,,,,enwiki,,
+P00651,P00525,split_from,1348,,,enwiki,Treaty of Bolotovo,博洛托沃条约
+P00651,P00600,merged_into,1510,,,enwiki,,
+P00655,P00891,succeeded_by,,,,enwiki,,
+P00659,P00338,member_of,1356,1806,,enwiki,Elector,选帝侯
+P00659,P01035,merged_into,1867,,,enwiki,Member state of the North German Confederation (constitution of 1 July 1867),北德意志邦联成员邦（1867年7月1日宪法）
+P00660,P00367,vassal_of,1358,1526,,enwiki,Treaty of Zadar; protection until 1526,扎达尔条约；1526年前受保护
+P00660,P00621,vassal_of,1458,1808,,enwiki,Annual tribute; own government kept (I5),岁贡；保有自己政府（I5）
+P00661,P00796,succeeded_by,1549,,,enwiki,After the battle of Danki the empire was reduced to the Kingdom of Jolof,丹基之战后帝国缩为沃洛夫王国
+P00662,P00746,succeeded_by,,,,enwiki,,
+P00663,P00677,succeeded_by,,,,enwiki,,
+P00664,P00837,succeeded_by,,,,enwiki,,
+P00664,P00839,succeeded_by,,,,enwiki,,
+P00668,P00621,vassal_of,1371,1395,,enwiki,Vassal of Bayezid I,巴耶塞特一世之封臣
+P00669,P00367,vassal_of,1403,1459,,enwiki,"Stefan Lazarević became a vassal of Sigismund (Tata, 1403)",斯特凡·拉扎列维奇成为西吉斯蒙德之封臣（塔塔，1403年）
+P00669,P00621,vassal_of,1389,1402,,enwiki,Vassal after Kosovo (until 1402),科索沃战后为封臣（至1402年）
+P00672,P00674,succeeded_by,1468,,,enwiki,,
+P00685,P01423,succeeded_by,1447,,,enwiki,Republic proclaimed at the death of Filippo Maria Visconti,菲利波·马里亚·维斯孔蒂死后宣告共和
+P00689,P00828,succeeded_by,,,,enwiki,,
+P00697,P00785,succeeded_by,,,,enwiki,,
+P00701,P00604,restoration_of,,,,enwiki,"the Walashma house after 12 years; a new sultanate at Dakkar, counted separately by historiography (§3.3 criterion 4)",瓦拉什马王室12年后复起；于达卡尔另立新苏丹国，史学分计（§3.3第4项）
+P00701,P00808,succeeded_by,1577,,,enwiki,,
+P00702,P00338,member_of,1416,1796,,enwiki,"Seat in the Council of Princes; Savoy ceded to France (Treaty of Paris, 1796)",诸侯院有席位；萨伏依割让法国（1796年巴黎条约）
+P00705,P00844,succeeded_by,1683,,,enwiki,Conquest by Changamire Dombo,昌加米雷·东博征服
+P00708,P00783,succeeded_by,,,,enwiki,,
+P00708,P00898,succeeded_by,,,,enwiki,,
+P00714,P00803,succeeded_by,,,,enwiki,,
+P00716,P00573,split_from,1438,,,enwiki,,
+P00716,P00600,merged_into,1552,,,enwiki,,
+P00718,P00573,split_from,1441,,,enwiki,,
+P00718,P00600,merged_into,1777,,,enwiki,"Russian protectorate, annexed 1783",俄国保护国，1783年被吞并
+P00718,P00621,vassal_of,1475,1774,,enwiki,Ottoman suzerainty until the Treaty of Küçük Kaynarca,奥斯曼宗主权至库楚克开纳吉和约
+P00721,P00881,succeeded_by,1744,,,enwiki,,
+P00725,P00870,merged_into,1859,,,enwiki,Annexed by Sardinia after the plebiscites of March 1860,1860年3月公投后并入撒丁
+P00726,P00338,member_of,1453,1806,,enwiki,Austrian Circle; the Habsburg crowns of Hungary and (to 1749) Bohemia are recorded separately,奥地利行政区；哈布斯堡家族之匈牙利与（至1749年）波希米亚王冠另行记录
+P00726,P01028,succeeded_by,1867,,,enwiki,Austro-Hungarian Compromise,奥匈折衷方案
+P00729,P01424,succeeded_by,1501,,,enwiki,"Franco-Spanish partition (1501); Spanish conquest completed 1503, Treaty of Lyon 1504 (R2)",法西瓜分（1501年）；1503年西班牙完成征服，1504年里昂条约（R2）
+P00734,P00573,split_from,1466,,,enwiki,,
+P00734,P00600,merged_into,1554,,,enwiki,,
+P00738,P00785,merged_into,1623,,,enwiki,,
+P00740,P00766,succeeded_by,1554,,,enwiki,,
+P00742,P00890,merged_into,1762,,,enwiki,Heraclius II of Kakheti inherited Kartli,卡赫季之伊拉克利二世继承卡尔特利
+P00744,P00573,split_from,,,,enwiki,,
+P00745,P00746,succeeded_by,,,,enwiki,,
+P00746,P00887,succeeded_by,,,,enwiki,,
+P00754,P00661,vassal_of,1494,1549,probable,enwiki,,
+P00761,P00879,succeeded_by,1736,,,enwiki,,
+P00766,P00845,succeeded_by,1659,,,enwiki,,
+P00769,P00894,succeeded_by,1776,,,enwiki,Torodbe revolution,托罗德革命
+P00780,P00338,member_of,1701,1806,,enwiki,"Through the Electorate of Brandenburg, treated as part of the kingdom from 1701; ducal/royal Prussia itself lay outside the Empire",经勃兰登堡选侯国（1701年起视为王国一部分）；普鲁士本土在帝国之外
+P00780,P00430,vassal_of,1525,1569,,enwiki,Treaty of Kraków; Prussian Homage,克拉科夫条约；普鲁士臣服礼
+P00780,P00804,vassal_of,1569,1657,,enwiki,Treaty of Wehlau (1657) ended the Polish suzerainty,韦劳条约（1657年）终止波兰宗主权
+P00780,P01035,merged_into,1867,,,enwiki,Member state of the North German Confederation (constitution of 1 July 1867),北德意志邦联成员邦（1867年7月1日宪法）
+P00784,P00741,split_from,1549,,,enwiki,,
+P00788,P00870,merged_into,1860,,,enwiki,Annexed by Sardinia after the plebiscites of March 1860,1860年3月公投后并入撒丁
+P00795,P00661,split_from,1549,,,enwiki,Battle of Danki,丹基之战
+P00807,P00816,succeeded_by,,,,enwiki,,
+P00808,P00876,succeeded_by,1734,,,enwiki,,
+P00812,P00338,member_of,1581,1648,,enwiki,Burgundian Circle; independence recognised at Münster (1648),勃艮第行政区；明斯特和约（1648年）承认独立
+P00812,P00905,succeeded_by,1795,,,enwiki,Batavian Revolution,巴达维亚革命
+P00815,P00806,vassal_of,1730,1823,,enwiki,Tribute to Oyo,向奥约纳贡
+P00816,P01032,succeeded_by,,,,enwiki,,
+P00822,P00857,succeeded_by,1701,,,enwiki,Battle of Feyiase,费亚瑟之战
+P00823,P00338,member_of,1623,1704,,enwiki,Elector,选帝侯
+P00823,P00338,member_of,1714,1806,,enwiki,Restored after the imperial ban (1714),1714年解除帝国禁令后恢复
+P00823,P01035,merged_into,1871,,,enwiki,Member state of the German Empire,德意志帝国成员邦
+P00824,P00882,succeeded_by,,,,enwiki,,
+P00826,P00839,claims_succession_of,,,,enwiki,,
+P00827,P00600,merged_into,1724,,,enwiki,Russian-appointed viceroys from 1724; khanate abolished 1771,1724年起由俄国任命代理汗；1771年废除
+P00827,P00600,vassal_of,1655,1724,,enwiki,nominal allegiance by sworn treaties (shert'),以誓约（舍尔特）名义效忠
+P00829,P01009,succeeded_by,1854,,,enwiki,Conquest by Umar Tall,乌马尔·塔勒征服
+P00831,P01062,succeeded_by,,,,enwiki,,
+P00852,P00338,member_of,1692,1803,,enwiki,Elector (ninth electorate),选帝侯（第九选侯国）
+P00852,P00780,merged_into,1866,,,enwiki,Annexed by Prussia after the Austro-Prussian War,普奥战争后并入普鲁士
+P00854,P01011,succeeded_by,1852,,,enwiki,Secularisation under Danilo I,达尼洛一世世俗化
+P00860,P00657,split_from,1707,,,enwiki,,
+P00861,P00657,split_from,1707,,,enwiki,,
+P00866,P01009,succeeded_by,1861,,,enwiki,Conquest by Umar Tall,乌马尔·塔勒征服
+P00868,P00657,split_from,1713,,,enwiki,,
+P00870,P01120,succeeded_by,1946,,,enwiki,Institutional referendum,政体公投
+P00877,P00956,merged_into,1816,,,enwiki,Union as the Two Sicilies,合为两西西里
+P00878,P00956,merged_into,1816,,,enwiki,Union as the Two Sicilies,合为两西西里
+P00882,P01015,succeeded_by,1856,,,enwiki,,
+P00883,P00965,succeeded_by,,,,enwiki,,
+P00886,P00903,succeeded_by,1794,,,enwiki,,
+P00891,P00899,succeeded_by,,,,enwiki,,
+P00893,P00885,split_from,1769,,,enwiki,,
+P00895,P00859,split_from,1776,,,enwiki,"Declaration of Independence, 4 July 1776",1776年7月4日独立宣言
+P00896,P00895,merged_into,1791,,,enwiki,admitted as the fourteenth state,作为第十四州加入
+P00898,P00917,succeeded_by,,,,enwiki,,
+P00899,P01102,succeeded_by,,,,enwiki,,
+P00903,P01094,succeeded_by,1925,,,enwiki,,
+P00904,P00920,succeeded_by,1804,,,enwiki,,
+P00905,P00950,succeeded_by,,,,enwiki,across the French period (1798–1813),跨法国统治时期（1798—1813年）
+P00906,P01047,succeeded_by,1893,,,enwiki,"overthrow of the monarchy, 17 January 1893",1893年1月17日君主制被推翻
+P00907,P00923,succeeded_by,1805,,,enwiki,Napoleon took the crown of Italy,拿破仑取意大利王冠
+P00909,P00878,vassal_of,1798,1801,,enwiki,Governed in the name of Ferdinand III of Sicily,以西西里国王斐迪南三世之名治理
+P00918,P00338,member_of,1803,1806,,enwiki,Elector (1803),选帝侯（1803年）
+P00918,P00780,merged_into,1866,,,enwiki,Annexed by Prussia after the Austro-Prussian War,普奥战争后并入普鲁士
+P00919,P00904,split_from,1804,,,enwiki,"Declaration of Independence at Gonaïves, 1 January 1804",1804年1月1日戈纳伊夫独立宣言
+P00919,P00927,succeeded_by,1806,,,enwiki,assassination of Dessalines; republican constitution of 27 December 1806,德萨林遇刺；1806年12月27日共和宪法
+P00920,P00949,succeeded_by,1814,,,enwiki,First abdication of Napoleon (6 April 1814),拿破仑首次退位（1814年4月6日）
+P00926,P00919,split_from,1806,,,enwiki,Christophe rejected the republican constitution and held the north,克里斯托夫拒绝共和宪法，据有北方
+P00926,P00939,succeeded_by,1811,,,enwiki,"Christophe proclaimed king, 26 March 1811",1811年3月26日克里斯托夫称王
+P00927,P01004,succeeded_by,1849,,,enwiki,"Soulouque proclaimed emperor, 26 August 1849",1849年8月26日苏鲁克称帝
+P00928,P00780,merged_into,1866,,,enwiki,Annexed by Prussia after the Austro-Prussian War,普奥战争后并入普鲁士
+P00929,P00338,member_of,1803,1806,,enwiki,Elector (1803),选帝侯（1803年）
+P00929,P01035,merged_into,1871,,,enwiki,Member state of the German Empire,德意志帝国成员邦
+P00930,P01035,merged_into,1871,,,enwiki,Member state of the German Empire,德意志帝国成员邦
+P00933,P00338,member_of,1803,1806,,enwiki,Elector (1803),选帝侯（1803年）
+P00933,P01035,merged_into,1871,,,enwiki,Member state of the German Empire,德意志帝国成员邦
+P00937,P00579,split_from,1811,,,enwiki,"Act of Federation, 27 November 1811",1811年11月27日《联邦法案》
+P00937,P00960,succeeded_by,,,,enwiki,after the Spanish reconquest (1816–1819) and Boyacá,西班牙再征服（1816—1819年）及博亚卡之战之后
+P00938,P00579,split_from,1811,,,enwiki,"Declaration of Independence, 5 July 1811",1811年7月5日独立宣言
+P00939,P00927,merged_into,1820,,,enwiki,annexed by Boyer after Henri I's death,亨利一世死后为布瓦耶兼并
+P00940,P00579,split_from,1813,,,enwiki,"Republic proclaimed, 12 October 1813",1813年10月12日宣布共和国
+P00943,P00793,restoration_of,,,,enwiki,"The duchy was re-created for Marie Louise (1814), not for the Bourbon-Parma heir (§3.4); that line returned in 1847",公国为玛丽·路易丝重建（1814年），非为波旁—帕尔马继承人（§3.4）；该系于1847年重返
+P00943,P00870,merged_into,1859,,,enwiki,Annexed by Sardinia after the plebiscites of March 1860,1860年3月公投后并入撒丁
+P00947,P00356,restoration_of,,,,enwiki,Norwegian Constitution of 17 May 1814; independent kingdom again after 277 years as a Danish province,1814年5月17日挪威宪法；作为丹麦行省277年后重为独立王国
+P00947,P00409,split_from,1814,,,enwiki,Treaty of Kiel; Norwegian Constitution of 17 May 1814,基尔条约；1814年5月17日挪威宪法
+P00949,P00339,restoration_of,,,,enwiki,Charter of 1814 replaced the prior order (§3.3 criterion 3),1814年宪章取代原有体制（§3.3 第3条）
+P00949,P00972,succeeded_by,1830,,,enwiki,July Revolution,七月革命
+P00951,P00788,merged_into,1847,,,enwiki,Ceded to Tuscany,让予托斯卡纳
+P00952,P01035,merged_into,1867,,,enwiki,Member state of the North German Confederation (constitution of 1 July 1867),北德意志邦联成员邦（1867年7月1日宪法）
+P00953,P01079,succeeded_by,1918,,,enwiki,"Kingdom of Serbs, Croats and Slovenes",塞尔维亚人、克罗地亚人和斯洛文尼亚人王国
+P00955,P00579,split_from,1816,,,enwiki,"Declaration of Independence, 9 July 1816",1816年7月9日独立宣言
+P00955,P00977,succeeded_by,1831,,,enwiki,"Federal Pact, 4 January 1831",1831年1月4日《联邦条约》
+P00956,P00870,merged_into,1861,,,enwiki,Annexed after the plebiscite of October 1860; Gaeta fell in February 1861,1860年10月公投后并入；1861年2月加埃塔陷落
+P00958,P01009,succeeded_by,1862,,,enwiki,Conquest by Umar Tall,乌马尔·塔勒征服
+P00959,P00579,split_from,1818,,,enwiki,"Chilean Declaration of Independence, 1818",1818年智利独立宣言
+P00960,P01045,succeeded_by,1831,,,enwiki,dissolution of Gran Colombia; Republic of New Granada,大哥伦比亚解体；新格拉纳达共和国
+P00961,P00579,split_from,1821,,,enwiki,Treaty of Córdoba and Declaration of Independence,《科尔多瓦条约》与独立宣言
+P00961,P00999,succeeded_by,1823,,,enwiki,abdication of Agustín I; Supreme Executive Power,阿古斯丁一世退位；最高行政权
+P00962,P00579,split_from,1821,,,enwiki,"independence proclaimed in Lima, 28 July 1821",1821年7月28日利马宣布独立
+P00962,P00981,merged_into,1836,,,enwiki,"divided into North and South Peru, members of the confederation",分为南、北秘鲁，加入邦联
+P00963,P00961,split_from,1823,,,enwiki,"declaration of absolute independence, 1 July 1823",1823年7月1日宣布完全独立
+P00964,P00528,split_from,1822,,,enwiki,"Independence of Brazil, 7 September 1822",1822年9月7日巴西独立
+P00964,P01046,succeeded_by,1889,,,enwiki,"proclamation of the republic, 15 November 1889",1889年11月15日宣布共和
+P00965,P01241,succeeded_by,1973,,,enwiki,,
+P00967,P00881,restoration_of,,,,enwiki,"Turki bin Abdullah, grandson of Muhammad bin Saud, restored Saudi rule six years after the fall of Diriyah; a new state by historiography and the 2022 decree (§3.3 criterion 4)",穆罕默德·本·沙特之孙图尔基·本·阿卜杜拉于迪里耶陷落六年后恢复沙特统治；史学与2022年敕令皆计为新国家（§3.3第4项）
+P00970,P00979,succeeded_by,1832,,,enwiki,Otto chosen king by the London Conference,伦敦会议选定奥托为王
+P00971,P00964,split_from,1828,,,enwiki,"Cisplatine War; preliminary peace convention, 27 August 1828",西斯普拉丁战争；1828年8月27日初步和约
+P00972,P01001,succeeded_by,1848,,,enwiki,February Revolution,二月革命
+P00974,P00950,split_from,1830,,,enwiki,Belgian Revolution,比利时革命
+P00975,P00960,split_from,1830,,,enwiki,"secession of Ecuador, 13 May 1830",1830年5月13日厄瓜多尔分离
+P00977,P01022,succeeded_by,1853,,,enwiki,federal constitution of 1853,1853年联邦宪法
+P00979,P01090,succeeded_by,1924,,,enwiki,Republic proclaimed,宣告共和
+P00979,P01246,succeeded_by,1973,,,enwiki,The junta abolished the monarchy (1 June 1973),军政府废除君主制（1973年6月1日）
+P00981,P00992,succeeded_by,1839,,,enwiki,dissolution after Yungay,永盖之战后解体
+P00982,P00895,merged_into,1846,,,enwiki,annexation (statehood 29 December 1845),兼并（1845年12月29日建州）
+P00982,P00999,split_from,1836,,,enwiki,Texas Revolution,得克萨斯革命
+P00983,P01050,succeeded_by,1921,,,enwiki,,
+P00986,P00963,split_from,1838,,,enwiki,"left the federation, 30 April 1838",1838年4月30日脱离联邦
+P00989,P00579,split_from,1825,,,enwiki,"independence of Upper Peru, 6 August 1825",1825年8月6日上秘鲁独立
+P00989,P00981,member_of,1836,,,enwiki,member state of the confederation,邦联成员国
+P00990,P00963,split_from,1839,,,enwiki,"left the federation, 17 April 1839",1839年4月17日脱离联邦
+P00991,P00963,split_from,1838,,,enwiki,"left the federation, 26 October 1838",1838年10月26日脱离联邦
+P00992,P00962,restoration_of,,,,enwiki,Huancayo Constitution of 1839 replaced that of 1834 (§3.3 criterion 3),1839年万卡约宪法取代1834年宪法（§3.3 第3条）
+P00994,P00999,merged_into,1848,,,enwiki,"reincorporation decreed by Barbachano, 17 August 1848",1848年8月17日巴尔巴查诺宣布重新并入
+P00994,P00999,split_from,1841,,,enwiki,independence from the Centralist Republic,脱离集权共和国独立
+P00995,P00963,split_from,1841,,,enwiki,"declared independence, 30 January 1841",1841年1月30日宣布独立
+P00998,P00579,merged_into,1861,,,enwiki,"annexation to Spain, 18 March 1861",1861年3月18日并入西班牙
+P00998,P00927,split_from,1844,,,enwiki,"Dominican independence, 27 February 1844",1844年2月27日多米尼加独立
+P01001,P01008,succeeded_by,1852,,,enwiki,Coup of 2 December 1851; empire proclaimed 2 December 1852,1851年12月2日政变；1852年12月2日称帝
+P01002,P00963,split_from,1838,,,enwiki,"left the federation, 14 November 1838",1838年11月14日脱离联邦
+P01002,P01140,succeeded_by,1948,,,enwiki,civil war of 1948; Founding Junta,1948年内战；创建委员会
+P01005,P01010,merged_into,1864,,,enwiki,Transvaal Civil War,德兰士瓦内战
+P01007,P00977,split_from,1852,,,enwiki,revolution of 11 September 1852,1852年9月11日革命
+P01007,P01022,merged_into,1861,,,enwiki,after Pavón; reunited under the reformed constitution,帕翁之战后依修订宪法重新统一
+P01008,P01033,succeeded_by,1870,,,enwiki,Sedan; republic proclaimed 4 September 1870,色当战役；1870年9月4日宣布共和
+P01012,P01000,merged_into,1857,,,enwiki,Annexed by Liberia,并入利比里亚
+P01014,P00882,split_from,1856,,,enwiki,,
+P01020,P00895,merged_into,1865,,,enwiki,defeat in the Civil War,内战战败
+P01020,P00895,split_from,1861,,,enwiki,secession of the southern states,南方诸州脱离联邦
+P01026,P00579,split_from,1863,,,enwiki,Restoration War (1863–1865),复国战争（1863—1865年）
+P01026,P00998,restoration_of,,,,enwiki,Numbered Second Republic after the Spanish annexation of 1861–1865 (§3.3 criterion 4),1861–1865年西班牙吞并后的第二共和国（§3.3 第4条）
+P01026,P01210,succeeded_by,,,,enwiki,after the US occupation (1916–1924),美国占领（1916—1924年）之后
+P01027,P01126,succeeded_by,1947,,,enwiki,Abdication of Michael I,米哈伊一世退位
+P01032,P01127,succeeded_by,,,,enwiki,Allied occupation 1945–1952 between the two (I2): Japan had no foreign relations; the 1947 constitution took effect under occupation and sovereignty returned in 1952,两者之间为1945—1952年盟军占领期（I2）：日本无外交权；1947年宪法于占领期间施行，1952年恢复主权
+P01033,P01115,succeeded_by,,,,enwiki,After Vichy (1940–1944): Provisional Government of the French Republic,维希政权（1940—1944年）之后：法兰西共和国临时政府
+P01035,P01073,succeeded_by,1918,,,enwiki,November Revolution,十一月革命
+P01036,P01037,succeeded_by,1874,,,enwiki,Pronunciamiento of Sagunto,萨贡托军事宣言
+P01037,P00579,restoration_of,,,,enwiki,Constitution of 1876 replaced the prior order (§3.3 criterion 3),1876年宪法取代原有体制（§3.3 第3条）
+P01037,P01099,succeeded_by,1931,,,enwiki,Alfonso XIII left; republic proclaimed,阿方索十三世离国；宣告共和
+P01038,P00936,split_from,1878,,,enwiki,,
+P01040,P01117,succeeded_by,1946,,,enwiki,Monarchy abolished by referendum,公投废除君主制
+P01044,P01010,merged_into,1888,,,enwiki,,
+P01047,P00895,merged_into,1898,,,enwiki,"annexation (Newlands Resolution, 7 July 1898)",兼并（1898年7月7日纽兰兹决议）
+P01050,P00967,restoration_of,,,,enwiki,Abdul Rahman's son retook Riyadh 11 years after Mulayda; the Third Saudi State (§3.3 criterion 4),阿卜杜·拉赫曼之子于穆莱达之战11年后收复利雅得；第三沙特国（§3.3第4项）
+P01051,P01037,split_from,,,,enwiki,after the Spanish–American War and the US military government (1898–1902),美西战争及美国军政府（1898—1902年）之后
+P01051,P01159,succeeded_by,1959,,,enwiki,Cuban Revolution,古巴革命
+P01052,P01045,split_from,1903,,,enwiki,"independence, 3 November 1903",1903年11月3日独立
+P01058,P01181,succeeded_by,1961,,,enwiki,Realm → republic (R1),王国→共和国（R1）
+P01061,P01092,succeeded_by,,,,enwiki,,
+P01062,P01138,succeeded_by,,,,enwiki,,
+P01062,P01139,succeeded_by,,,,enwiki,,
+P01065,P01093,succeeded_by,1925,,,enwiki,Republic proclaimed,宣告共和
+P01067,P01050,merged_into,1925,,,enwiki,"conquered by Ibn Saud, who became King of Hejaz (1926)",为伊本·沙特所征服，其于1926年称汉志国王
+P01068,P01087,merged_into,1922,,,enwiki,"founding member of the USSR (Union Treaty, 30 December 1922)",苏联创始加盟共和国（1922年12月30日联盟条约）
+P01069,P00600,split_from,1917,,,enwiki,"declaration of independence, 6 December 1917",1917年12月6日宣布独立
+P01073,P01136,succeeded_by,,,,enwiki,"After the Allied occupation (1945–1949), in the Soviet zone",盟军占领（1945—1949年）之后，于苏占区
+P01073,P01137,succeeded_by,,,,enwiki,After the Allied occupation (1945–1949); the Federal Republic regarded itself as identical with the Reich,盟军占领（1945—1949年）之后；联邦德国自视与德意志国同一
+P01074,P01028,split_from,1918,,,enwiki,Independence proclaimed in Prague (28 October 1918),布拉格宣布独立（1918年10月28日）
+P01075,P00804,restoration_of,,,,enwiki,"Independence restored (11 November 1918), after the partitions (1795)",瓜分（1795年）后恢复独立（1918年11月11日）
+P01075,P01125,succeeded_by,,,,enwiki,After the German and Soviet occupation (1939–1944),德苏占领（1939—1944年）之后
+P01076,P01068,split_from,1918,,,enwiki,"independence from Soviet Russia, recognised in the treaties of 1920",脱离苏维埃俄国独立，1920年诸和约承认
+P01076,P01087,merged_into,1940,,,enwiki,annexed after the Soviet occupation of June 1940,1940年6月苏联占领后被吞并
+P01077,P01068,split_from,1918,,,enwiki,"independence from Soviet Russia, recognised in the treaties of 1920",脱离苏维埃俄国独立，1920年诸和约承认
+P01077,P01087,merged_into,1940,,,enwiki,annexed after the Soviet occupation of June 1940,1940年6月苏联占领后被吞并
+P01078,P01068,split_from,1918,,,enwiki,"independence from Soviet Russia, recognised in the treaties of 1920",脱离苏维埃俄国独立，1920年诸和约承认
+P01078,P01087,merged_into,1940,,,enwiki,annexed after the Soviet occupation of June 1940,1940年6月苏联占领后被吞并
+P01079,P01112,succeeded_by,,,,enwiki,After the Axis occupation (1941–1943); the monarchy was abolished in 1945,经轴心国占领（1941—1943年）后；1945年废除君主制
+P01080,P00409,split_from,1918,,,enwiki,Danish–Icelandic Act of Union (1 December 1918),丹冰联合法（1918年12月1日）
+P01080,P01109,succeeded_by,1944,,,enwiki,Republic proclaimed at Þingvellir (17 June 1944),于议会平原宣布成立共和国（1944年6月17日）
+P01081,P00813,restoration_of,,,,enwiki,"the Hamid al-Din, a branch of the Qasimid house, after Ottoman rule (1849/1872–1918); more than 25 years (§3.3)",卡西姆家族旁支哈米德丁家族，继奥斯曼统治（1849/1872—1918年）之后；逾25年（§3.3）
+P01081,P01188,succeeded_by,,,,enwiki,,
+P01082,P01028,split_from,1918,,,enwiki,Dissolution of Austria-Hungary; German-Austria proclaimed 12 November 1918,奥匈帝国解体；1918年11月12日宣布德意志奥地利
+P01082,P01073,merged_into,1938,,,enwiki,Anschluss (13 March 1938),德奥合并（1938年3月13日）
+P01083,P00367,restoration_of,,,,enwiki,"Kingdom restored by Act I of 1920 (§3.3 fails: no returning house, 71 years)",1920年第一号法律恢复王国（不符§3.3：无王室复位，相隔71年）
+P01083,P01028,split_from,,,,enwiki,Hungary left the union in 1918; the kingdom was restored in 1920 after the republics of 1918–1919,匈牙利于1918年脱离联合；经1918—1919年诸共和国后于1920年恢复王国
+P01083,P01114,succeeded_by,1946,,,enwiki,Act I of 1946 (1 February 1946),1946年第一号法律（1946年2月1日）
+P01085,P00859,split_from,,,,enwiki,dominion from 6 December 1922; sovereign from the Statute of Westminster (1931),1922年12月6日成为自治领；自《威斯敏斯特法》（1931年）起拥有主权
+P01085,P01107,succeeded_by,1937,,,enwiki,Constitution of Ireland (29 December 1937),爱尔兰宪法（1937年12月29日）
+P01086,P00924,restoration_of,,,,enwiki,"Muhammad Ali's house, reigning under British occupation and protectorate 1882–1922 (40 years; §3.3 criterion 5)",穆罕默德·阿里王室于英国占领与保护下在位（1882—1922年，40年；§3.3第5项）
+P01086,P01144,succeeded_by,1953,,,enwiki,,
+P01087,P01335,succeeded_by,1991,,,enwiki,continuator state (UN seat),继续国（承袭联合国席位）
+P01092,P01329,succeeded_by,,,,enwiki,,
+P01093,P01097,succeeded_by,1928,,,enwiki,Zog I proclaimed king,索古一世称王
+P01094,P01275,succeeded_by,1979,,,enwiki,,
+P01097,P01118,succeeded_by,,,,enwiki,"After the Italian and German occupation (1939–1944; puppet regimes, I2)",经意大利与德国占领（1939—1944年；傀儡政权，I2）后
+P01098,P00317,restoration_of,,,,enwiki,Lateran Treaty (1929); the gap since 1870 exceeds 25 years (§3.3),拉特兰条约（1929年）；1870年以来之中断逾25年（§3.3）
+P01099,P01106,succeeded_by,1939,,,enwiki,Nationalist victory in the civil war,国民军赢得内战
+P01100,P01155,succeeded_by,1958,,,enwiki,,
+P01106,P01257,succeeded_by,1975,,,enwiki,Franco's death; Juan Carlos I proclaimed,佛朗哥去世；胡安·卡洛斯一世即位
+P01110,P01074,restoration_of,,,,enwiki,Restored after the German occupation (§3.3 criterion 4: Third Republic),德国占领后恢复（§3.3第4条：第三共和国）
+P01110,P01130,succeeded_by,1948,,,enwiki,Communist coup (25 February 1948),共产党政变（1948年2月25日）
+P01111,P01265,succeeded_by,,,,enwiki,,
+P01113,P01082,restoration_of,,,,enwiki,Declaration of independence (27 April 1945); the 1920/1929 constitution restored (§3.3 criterion 4: a new republic),独立宣言（1945年4月27日）；恢复1920/1929年宪法（§3.3第4条：新共和国）
+P01114,P01135,succeeded_by,1949,,,enwiki,Constitution of 20 August 1949,1949年8月20日宪法
+P01115,P01157,succeeded_by,1958,,,enwiki,Constitution of 4 October 1958,1958年10月4日宪法
+P01116,P01156,merged_into,1958,,,enwiki,,
+P01116,P01156,split_from,1961,,,enwiki,,
+P01116,P01360,succeeded_by,2024,,,enwiki,,
+P01117,P01299,succeeded_by,1990,,,enwiki,End of the communist party-state (v1.14),共产党国家终结（v1.14）
+P01118,P01309,succeeded_by,1991,,,enwiki,Law on Major Constitutional Provisions,《主要宪法条款法》
+P01124,P01258,succeeded_by,,,,enwiki,,
+P01125,P01295,succeeded_by,1989,,,enwiki,Amendment of 29 December 1989,1989年12月29日修宪
+P01126,P01296,succeeded_by,1989,,,enwiki,Revolution of December 1989,1989年12月革命
+P01130,P01297,succeeded_by,1989,,,enwiki,Article 4 repealed (29 November 1989),废除宪法第4条（1989年11月29日）
+P01134,P01147,succeeded_by,,,,enwiki,,
+P01135,P01294,succeeded_by,1989,,,enwiki,"Amended constitution, Republic proclaimed (23 October 1989)",修订宪法，宣布共和国（1989年10月23日）
+P01136,P01137,merged_into,1990,,,enwiki,Accession under Article 23 of the Basic Law (3 October 1990),依基本法第23条加入（1990年10月3日）
+P01143,P01222,succeeded_by,1969,,,enwiki,,
+P01144,P01156,merged_into,1958,,,enwiki,,
+P01145,P00327,restoration_of,,,,enwiki,"Same house and title, but French officials ran the administration 1884–1953 (v1.9: no dependency gap; §3.3 gap > 25)",同一王室与称号，但1884—1953年由法国官员治理（v1.9：非依附间断；§3.3间隔超过25年）
+P01145,P01226,succeeded_by,,,,enwiki,,
+P01147,P01265,succeeded_by,,,,enwiki,,
+P01148,P00858,restoration_of,,,,enwiki,"the Husainid house, reigning under the French protectorate 1881–1956, took the title of king at independence (75 years after the protectorate; §3.3 criterion 5)",侯赛因王室于法国保护下在位（1881—1956年），独立时称王（距保护国75年；§3.3第5项）
+P01148,P01154,succeeded_by,1957,,,enwiki,,
+P01151,P00845,restoration_of,,,,enwiki,"the Alaouite house, reigning under the French protectorate 1912–1956 (44 years; §3.3 criterion 5)",阿拉维王室于法国保护下在位（1912—1956年，44年；§3.3第5项）
+P01152,P01174,succeeded_by,1960,,,enwiki,Realm → republic (R1),王国→共和国（R1）
+P01153,P01196,succeeded_by,,,,enwiki,,
+P01155,P01349,succeeded_by,,,,enwiki,,
+P01160,P01195,succeeded_by,1963,,,enwiki,Realm → republic (R1),王国→共和国（R1）
+P01161,P01225,succeeded_by,1969,,,enwiki,Communist party-state established (v1.14),建立共产党国家（v1.14）
+P01162,P01224,succeeded_by,1969,,,enwiki,,
+P01163,P01341,succeeded_by,1997,,,enwiki,Armed overthrow of Mobutu (AFDL),蒙博托遭武力推翻（刚果解放民主力量联盟）
+P01164,P01253,succeeded_by,1975,,,enwiki,,
+P01165,P01251,succeeded_by,1975,,,enwiki,Communist party-state established (v1.14),建立共产党国家（v1.14）
+P01166,P01261,succeeded_by,1976,,,enwiki,Empire proclaimed (R1),宣布帝国（R1）
+P01179,P01184,succeeded_by,1962,,,enwiki,,
+P01180,P01237,succeeded_by,1971,,,enwiki,Realm → republic (R1),王国→共和国（R1）
+P01183,P01197,succeeded_by,1963,,,enwiki,,
+P01184,P01202,merged_into,1964,,,enwiki,,
+P01185,P00850,restoration_of,,,,enwiki,Interruption of 72 years under colonial rule (§3.3 criterion 5),殖民统治中断72年（§3.3 第5条）
+P01185,P01213,succeeded_by,1966,,,enwiki,,
+P01186,P01263,succeeded_by,1976,,,enwiki,"republic, 1 August 1976",1976年8月1日改行共和
+P01188,P01303,merged_into,1990,,,enwiki,,
+P01193,P01200,succeeded_by,1964,,,enwiki,,
+P01198,P01214,succeeded_by,1966,,,enwiki,,
+P01199,P01248,succeeded_by,1974,,,enwiki,Republic proclaimed,宣告共和
+P01204,P01227,succeeded_by,1970,,,enwiki,Realm → republic (R1),王国→共和国（R1）
+P01205,P01231,succeeded_by,1970,,,enwiki,Realm → republic (R1),王国→共和国（R1）
+P01207,P01196,split_from,1965,,,enwiki,,
+P01208,P01229,succeeded_by,1970,,,enwiki,"Co-operative Republic, 23 February 1970",1970年2月23日合作共和国
+P01209,P01358,succeeded_by,2021,,,enwiki,"republic, 30 November 2021",2021年11月30日改行共和
+P01215,P01303,merged_into,1990,,,enwiki,,
+P01216,P01333,succeeded_by,1992,,,enwiki,,
+P01222,P01356,succeeded_by,2011,,,enwiki,,
+P01224,P01343,succeeded_by,,,,enwiki,the Somali state re-founded after nine years without a central government,九年无中央政府后重建之索马里国家
+P01225,P01334,succeeded_by,1991,,,enwiki,End of the communist party-state (v1.14),共产党国家终结（v1.14）
+P01226,P01250,succeeded_by,,,,enwiki,,
+P01227,P01280,succeeded_by,1980,,,enwiki,After British rule as the colony of Southern Rhodesia (December 1979 – April 1980),其间复为英国南罗得西亚殖民地（1979年12月—1980年4月）
+P01228,P01291,succeeded_by,1987,,,enwiki,"republic proclaimed, 7 October 1987",1987年10月7日宣布共和
+P01230,P01435,restoration_of,,,,enwiki,"end of the British protectorate, 4 June 1970",1970年6月4日英国保护终止
+P01235,P01414,restoration_of,,,,enwiki,"Al Khalifa house; not one polity, because a British adviser ran the administration 1926–1957 (no internal self-government, v1.9)",哈利法家族；不合为一政体，因1926—1957年英国顾问主持行政（无内政自治，v1.9）
+P01241,P01268,succeeded_by,1978,,,enwiki,,
+P01244,P01305,succeeded_by,1991,,,enwiki,,
+P01251,P01298,succeeded_by,1990,,,enwiki,End of the communist party-state (v1.14),共产党国家终结（v1.14）
+P01252,P01301,succeeded_by,1990,,,enwiki,,
+P01253,P01332,succeeded_by,1992,,,enwiki,,
+P01254,P01331,succeeded_by,1992,,,enwiki,End of the communist party-state (v1.14),共产党国家终结（v1.14）
+P01268,P01418,succeeded_by,1987,,,enwiki,,
+P01286,P00665,restoration_of,,,,enwiki,"Same house and title, but the British Resident governed 1906–1959 (v1.9: no dependency gap; §3.3 gap > 25)",同一王室与称号，但1906—1959年由英国驻扎官治理（v1.9：非依附间断；§3.3间隔超过25年）
+P01300,P01078,restoration_of,,,,enwiki,independence restored after Soviet rule (1940–1990/1991; §3.3 criterion 5),苏联统治（1940—1990/1991年）后恢复独立（§3.3第5条）
+P01300,P01087,split_from,1990,,,enwiki,"Act of Re-Establishment, 11 March 1990",1990年3月11日重建国家法案
+P01306,P01072,restoration_of,,,,enwiki,independence restored after Soviet rule (1920/1921–1991),苏联统治（1920/1921—1991年）后恢复独立
+P01306,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01307,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01308,P01087,split_from,1991,,,enwiki,declared independence 25 August 1991; claimed by Moldova,1991年8月25日宣布独立；摩尔多瓦主张其主权
+P01310,P01071,restoration_of,,,,enwiki,independence restored after Soviet rule (1920/1921–1991),苏联统治（1920/1921—1991年）后恢复独立
+P01310,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01311,P01070,restoration_of,,,,enwiki,independence restored after Soviet rule (1920/1921–1991),苏联统治（1920/1921—1991年）后恢复独立
+P01311,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01312,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01313,P01112,split_from,1991,,,enwiki,Secession during the dissolution of Yugoslavia,南斯拉夫解体中脱离
+P01314,P01076,restoration_of,,,,enwiki,independence restored after Soviet rule (1940–1990/1991; §3.3 criterion 5),苏联统治（1940—1990/1991年）后恢复独立（§3.3第5条）
+P01314,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01315,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01316,P01077,restoration_of,,,,enwiki,independence restored after Soviet rule (1940–1990/1991; §3.3 criterion 5),苏联统治（1940—1990/1991年）后恢复独立（§3.3第5条）
+P01316,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01317,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01318,P01112,split_from,1991,,,enwiki,Secession during the dissolution of Yugoslavia,南斯拉夫解体中脱离
+P01319,P01112,split_from,1991,,,enwiki,Secession during the dissolution of Yugoslavia,南斯拉夫解体中脱离
+P01320,P01224,split_from,1991,,,enwiki,,
+P01322,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01323,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01324,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01325,P01087,split_from,1991,,,enwiki,dissolution of the Soviet Union (1991),苏联解体（1991年）
+P01326,P01112,split_from,1992,,,enwiki,Secession during the dissolution of Yugoslavia,南斯拉夫解体中脱离
+P01327,P01348,succeeded_by,2001,,,enwiki,,
+P01328,P01112,split_from,1992,,,enwiki,Formed by Serbia and Montenegro after the dissolution,解体后由塞尔维亚与黑山组成
+P01328,P01351,succeeded_by,2006,,,enwiki,Montenegro's independence; Serbia continued the union's international personality,黑山独立；塞尔维亚延续国家联盟之国际人格
+P01336,P01297,split_from,,,,enwiki,Dissolution of Czechoslovakia (1 January 1993),捷克斯洛伐克解体（1993年1月1日）
+P01337,P01145,restoration_of,,,,enwiki,New constitution of 1993 (§3.3 criterion 3),1993年新宪法（§3.3 第3条）
+P01338,P01297,split_from,,,,enwiki,Dissolution of Czechoslovakia (1 January 1993),捷克斯洛伐克解体（1993年1月1日）
+P01339,P01244,split_from,1991,,,enwiki,,
+P01342,P00960,split_from,1830,,,enwiki,"secession of Venezuela, 1830",1830年委内瑞拉分离
+P01350,P01328,split_from,2006,,,enwiki,Independence referendum,独立公投
+P01353,P01351,split_from,2008,,,enwiki,Declaration of independence (not recognised by Serbia),宣布独立（塞尔维亚不承认）
+P01354,P01149,split_from,2011,,,enwiki,,
+P01362,P00165,restoration_of,,,,enwiki,,
+P01364,P00563,split_from,,,,enwiki,,
+P01367,P00336,split_from,1042,,,enwiki,,
+P01369,P00733,restoration_of,,,,enwiki,,
+P01370,P00099,restoration_of,,,,enwiki,,
+P01371,P01370,restoration_of,,,,enwiki,,
+P01372,P00149,succeeded_by,,,,enwiki,,
+P01373,P00115,claims_succession_of,,,,enwiki,The Perumals claimed descent from the early historic Cheras,佩鲁马尔王朝自称出自早期哲罗
+P01374,P01382,succeeded_by,,,,enwiki,,
+P01376,P01381,succeeded_by,,,,enwiki,,
+P01377,P00656,restoration_of,,,,enwiki,,
+P01378,P00695,restoration_of,,,,enwiki,,
+P01379,P00695,restoration_of,,,,enwiki,,
+P01383,P00699,split_from,1521,,,enwiki,,
+P01386,P00556,split_from,1482,,,enwiki,,
+P01387,P00556,split_from,1482,,,enwiki,,
+P01388,P01386,split_from,1620,,,enwiki,,
+P01392,P00911,succeeded_by,1799,,,enwiki,,
+P01393,P00847,member_of,1761,1817,,enwiki,,
+P01394,P00847,member_of,1761,1818,,enwiki,,
+P01395,P00847,member_of,1739,1818,,enwiki,,
+P01396,P00139,merged_into,562,,,enwiki,,
+P01400,P00137,succeeded_by,,,,enwiki,after Seleucid rule 200–189,其间塞琉古统治（前200—前189年）
+P01402,P00313,restoration_of,,,,enwiki,,
+P01404,P01403,restoration_of,,,,enwiki,,
+P01406,P00282,restoration_of,,,,enwiki,,
+P01407,P00359,vassal_of,963,1045,,enwiki,,
+P01408,P00518,merged_into,1154,,,enwiki,,
+P01410,P00652,restoration_of,,,,enwiki,the Afrasiyabid house after Marashi and Timurid rule,马拉什与帖木儿统治后阿弗拉西亚布家族复起
+P01411,P00735,restoration_of,,,,enwiki,,
+P01411,P00890,succeeded_by,1762,,,enwiki,,
+P01413,P01412,restoration_of,,,,enwiki,"sons of Bagrat I, who held Imereti as duke 1330–1372",1330—1372年以公爵领伊梅雷蒂之巴格拉特一世诸子
+P01415,P01089,succeeded_by,1923,,,enwiki,republic proclaimed by the same Assembly (R1),同一议会宣布共和（R1）
+P01418,P01327,succeeded_by,1992,,,enwiki,,
+P01419,P00352,split_from,981,,,enwiki,Separated from the union with Capua,脱离与卡普阿之联合
+P01422,P00538,restoration_of,,,,enwiki,Self-rule restored after 41 years,历41年后恢复自治
+P01426,P00235,merged_into,954,,,enwiki,Eric Bloodaxe expelled,血斧埃里克被逐
+P01427,P00235,merged_into,917,,,enwiki,Submitted to Edward the Elder,臣服长者爱德华
+P01430,P00338,member_of,1291,1648,,enwiki,De facto separate after the Swabian War (1499); exemption recognised at Westphalia (1648),施瓦本战争（1499年）后事实上分离；威斯特伐利亚和约（1648年）承认其豁免
+P01430,P01431,succeeded_by,,,,enwiki,"across the Helvetic Republic (1798–1803), a French client excluded under I2 T3",跨海尔维第共和国（1798—1803年），法国附庸国，依I2 T3不计入
+P01431,P01003,succeeded_by,1848,,,enwiki,Federal Constitution of 12 September 1848,1848年9月12日联邦宪法
+P01432,P00715,restoration_of,,,,enwiki,Manco Inca's state in Vilcabamba after the revolt of 1536,1536年起事后曼科·印加于比尔卡班巴所建国家
+P01433,P00938,restoration_of,,,,enwiki,Admirable Campaign,可敬的战役
+P01434,P00960,merged_into,1819,,,enwiki,"Fundamental Law of Angostura, 17 December 1819",1819年12月17日安戈斯图拉《根本法》
+P01434,P01433,restoration_of,,,,enwiki,Guayana campaign; government at Angostura,圭亚那战役；安戈斯图拉政府
+P01436,P00338,member_of,1356,1701,,enwiki,Elector,选帝侯
+P01436,P00780,merged_into,1701,,,enwiki,Treated as part of the Prussian kingdom,被视为普鲁士王国之一部分

@@ -1,6 +1,6 @@
 # Historical Polities v2 — Schema Specification
 
-**Status:** **v1.1** (v1.0 frozen S05 + amendment S07: ruler role `effective_ruler`). Later changes by amendment, as for the standards.
+**Status:** **v1.5** (v1.0 frozen S05 + amendments S07: ruler role `effective_ruler`; S11: change log `changes/log.csv`, checks V17–V19, rules for merging and splitting polities; S13: ruler `alt_name_en`/`alt_name_zh`, check V20; **v1.4** S18: V20 allows `alt_name_zh` in the form temple name（era name）; **v1.5** S45: personal unions, `unions.csv` and `union_members.csv` (§2.4a), check V21). Later changes by amendment, as for the standards.
 **Implements:** [`standards.md`](standards.md) v1.0. Where this spec and the standards disagree, the standards win, unless the difference is listed in §9 as a proposed amendment.
 **Legend:** ✅ follows from the standards or was confirmed by Xuhui (S05) · 🟡 proposed, to be settled at the stage named.
 
@@ -30,6 +30,7 @@ This document defines every table in `data/` and `vocab/`: file name, columns, t
 |---|---|---|
 | Polity | `P00001` | See [ID plan](../../notes/id-assignment-plan.md). Never reused, never renumbered. |
 | Lineage | `L0001` | Next free number. |
+| Union | `U0001` | Next free number (v1.5). |
 | Phase | `P00001-01` | Polity ID + 2-digit sequence. A new phase takes the next free sequence number; existing phases are never renumbered, even if a phase is inserted between them. Display order comes from `start`, not from the number. ✅ |
 | Ruler row | `R000001` | Next free number. |
 | Vocabulary term | prefixed slug: `reg.`, `eth.`, `lang.`, `rel.`, `place.`, `gov.`, `title.` | Lowercase ASCII from the English term, `_` for spaces. A slug may *look* hierarchical (`gov.party.communist`) but the `parent` column is authoritative. On a collision, append a short distinguishing word chosen in review (never a bare `_2`). |
@@ -80,6 +81,21 @@ PK: (`polity_id`, `name_type`, `name_en`, `name_zh`, `start`). Empty in Stage 1;
 
 ### 2.4 `lineages.csv` ✅ (§1)
 `lineage_id` (PK), `name_en`, `name_zh`, `note_en`, `note_zh`. Members are the polities with this `lineage_id`, ordered by start. A lineage carries no ratings. Empty in Stage 1.
+
+### 2.4a `unions.csv` and `union_members.csv` — personal unions ✅ (v1.5, S45; standards v1.15)
+A personal union is a named group of polities that shared a monarch while each stayed its own polity (standards §3.2). Unlike a lineage, a polity can belong to several unions, and each membership has years.
+
+`unions.csv`: `union_id` (PK, `U0001`), `name_en`, `name_zh`, `note_en`, `note_zh`.
+
+`union_members.csv`:
+| Column | Type | Req. | Notes |
+|---|---|---|---|
+| `union_id` | → `unions` | ✔ | |
+| `polity_id` | → `polities` | ✔ | |
+| `start`, `end` | year | `start` ✔ | Years of this polity's membership; empty `end` = present. A broken union is several rows (e.g. Poland–Lithuania 1386–1434, 1447–1492, 1501–1569). |
+| `source`, `note_en`, `note_zh` | | | |
+
+PK: (`union_id`, `polity_id`, `start`). The union's own years are computed (earliest start to latest end). A union carries no ratings and is not a polity. Merging polities rekeys memberships (and joins ranges that touch); splitting cuts them at the split year; removing a polity deletes them.
 
 ### 2.5 `relations.csv` ✅ (§4)
 | Column | Type | Req. | Notes |
@@ -158,7 +174,8 @@ All nine dimensions are stored per phase, because Duration, Area and Population 
 | `polity_id` | → `polities` | ✔ | |
 | `role` | enum `monarch, head_of_state, head_of_government, party_leader, governor_general, regent, rival_claimant, effective_ruler` | ✔ | `effective_ruler` added in v1.1 (standards v1.2) |
 | `title_id` | → `vocab/titles` | ✔ | |
-| `name_en`, `name_zh` | text | ✔ | |
+| `name_en`, `name_zh` | text | ✔ | Main name (A.5). **No brackets** (V20): alternative names go to `alt_name_*`, circumstances to `note_*` |
+| `alt_name_en`, `alt_name_zh` | text | | *v1.3:* another name the ruler is known by: temple, posthumous or regnal name, regnal number, personal or baptismal name, epithet, peerage title held in office (e.g. 赵顼 / 宋神宗; Prajadhipok / Rama VII; John Hope / Earl of Hopetoun). Displayed as `name（alt）` |
 | `start`, `end` | year | ✔ (one of) | A.2: omit rows with both unknown |
 | `start_precision`, `end_precision` | enum | | |
 | `is_acting` | bool | ✔ | Default `false` |
@@ -171,6 +188,25 @@ All nine dimensions are stored per phase, because Duration, Area and Population 
 
 ### 2.12 `retired_ids.csv` ✅
 `id` (PK, a polity or lineage ID that no longer exists), `replaced_by` (the surviving ID, or empty), `reason_en`, `reason_zh`, `session` (e.g. `S12`). Keeps IDs from ever being reused and lets old links redirect. Empty in Stage 1.
+
+### 2.13 `changes/log.csv` — change log ✅ (v1.2, S11)
+Every scripted change from Stage 2 onward is logged here by `scripts/edit_ops.py`. Not part of the workbook; never edited by hand.
+
+| Column | Notes |
+|---|---|
+| `session` | e.g. `S12` |
+| `seq` | running number within the session |
+| `op` | `set_span`, `verify_span`, `add_span`, `absorb_phase`, `merge`, `split`, `set_polity`, `add_polity`, `add_ruler`, `move_ruler`, `set_ruler`, `verify_ruler`, `delete_ruler`, `add_name`, `add_relation`, `add_lineage`, `add_source`, `add_term`, `rename_ruler` (source optional: without one it is a mechanical move); mechanical follow-ups: `rekey_phase`, `split_phase`, `set_phase`, `set_grade`, `set_measure`, `set_attribute`, `move_attribute`, `delete_row` |
+| `ids` | affected IDs; `old->new` for re-keyed IDs |
+| `detail` | what changed, old → new. Deleted rows are stored in full as JSON, so nothing is lost |
+| `source` | source key(s); required for fact-changing ops (V17) |
+
+The script that made a session's changes is kept next to the log as `changes/Sxx_<topic>.py`, so every change can be replayed and read.
+
+### 2.14 Merging and splitting polities ✅ (v1.2, S11; implements standards §3.3 and R1–R3)
+**Merge** (a restoration that continues the earlier polity): the surviving polity is the earlier one. The absorbed polity's spans become further spans; its phases get new phase IDs under the surviving polity (next free numbers; the mapping is logged); its rulers, names and relations move across. Attribute rows that repeat a surviving whole-polity value are dropped; differing values become time-ranged rows (not primary) and the surviving polity's own whole-polity row for that attribute is limited to its original period. Polity-level grades become the envelope of the two (best grade per dimension), Duration is recomputed from the spans (gap excluded); measures keep the higher peak. The absorbed ID goes into `retired_ids.csv` with `replaced_by`.
+**Split** at year *y*: the existing polity keeps its ID and ends in *y*; the new polity gets the next free polity ID and starts in *y*. Phases after *y* move (new IDs); a phase crossing *y* is split in two. Rulers starting in or after *y* move unless listed otherwise. Whole-polity attributes are copied to both; polity-level grades and measures are copied to the new polity and flagged for re-rating; Duration is recomputed for both. A `succeeded_by` relation links the two by default.
+**Shortening a span** (e.g. a polity now ending at protectorate status, I2): phases wholly outside the new span are deleted (logged in full with their ratings and measures); rulers left outside are reported for review, never deleted automatically.
 
 ---
 
@@ -205,7 +241,7 @@ Errors block; warnings are reported.
 | V3 | Every foreign key resolves (incl. vocab `parent`, `present_day_codes`) | error |
 | V4 | Enum values valid; attribute roles allowed for the attribute | error |
 | V5 | Years are integers ≠ 0; `start ≤ end`; empty `end` only where allowed | error |
-| V6 | Spans ordered, non-overlapping, gaps ≤ 25 years | error |
+| V6 | Spans ordered, non-overlapping, gaps ≤ 25 years (error); the note of a span after a gap opens with "After a gap (A–B: cause)" / "经中断（A—B年：原因）" or the dependency-gap form (warning, standards v1.13) | error / warning |
 | V7 | Phases tile spans exactly | error |
 | V8 | Exactly one `is_primary` per (polity, attribute) | error |
 | V9 | Labels unique per language | error |
@@ -216,17 +252,22 @@ Errors block; warnings are reported.
 | V14 | Missing `_zh` where `_en` is filled (phase notes exempt until Stage 3) | warning |
 | V15 | `dur` matches the age at phase end; `area`/`pop` match the thresholds wherever `measures.csv` has a value for that scope | error |
 | V16 | Borderline duration: a non-exact start or end whose uncertainty window (standards §6.1) could move the Duration grade across a band | warning |
+| V17 | Provenance (v1.2): fact-changing rows in `changes/log.csv` have a source; every `source` key exists in `sources.csv` (error); span precision/certainty set without a source (warning) | error / warning |
+| V18 | Relations (v1.2): no duplicates; `succeeded_by`/`restoration_of` not recorded in both directions and in time order (error); lineages with fewer than 2 members (warning) | error / warning |
+| V20 | Ruler names (v1.3): no brackets in `name_*` or `alt_name_*` (error), except `alt_name_zh` written temple name（era name）, e.g. 明成祖（永乐） (v1.4, S18); `alt_name_zh` missing where `alt_name_en` is filled (V14 warning) | error |
+| V19 | Retired IDs (v1.2): a retired ID no longer exists; `replaced_by` is not itself retired (error); `session` filled (warning) | error / warning |
+| V21 | Personal unions (v1.5): each membership's years lie inside its polity's spans; every union has at least 2 member polities; every membership overlaps another member's; source keys exist | error |
 
 ---
 
 ## 5. Build outputs (summary; detailed with `build.py`)
-`build.py` reads every table above and writes `site/data/index.json` (overview rows: label, years, region, primary attributes, Overall, peak phase score) and `site/data/polity/P00001.json` (everything about one polity). Computed values (start/end, durations, scores) exist only in these outputs.
+`scripts/build.py` reads every table above and writes, to `../build/data/` by default (outside `repo/`; `--out` to change): `index.json` (one row per polity: labels, years, duration, region, countries, primary attributes, area, population, envelope grades, Overall, peak phase score, and `[start, end, score]` per phase for Query by Year), `vocab.json` (all terms and enum labels), `unions.json` (v1.5: each union's names, notes, computed years and members with their years), `meta.json` (build date, present year, versions, counts) and `polity/P00001.json` (everything about one polity; rulers pre-sorted by Appendix A.8; a `lineage` block and, v1.5, a `unions` block: each union with this polity's ranges and its partners). `index.json` rows carry `unions` (a list of union IDs) for filtering. It refuses to build if the validator reports errors. Phase score = computed from the phase's ratings row, else its `legacy_score`. Computed values (start/end, durations, scores) exist only in these outputs.
 
 ## 6. AI ruler import
 AI output may keep the master prompt's 5-column `Polity / Title / Name / Start / End` TSV with `"English / 中文"` cells (Appendix A). `import_rulers.py` splits the pairs, resolves polity and title IDs (stopping on anything unmatched), maps acting titles to `is_acting`, and appends new `R` IDs.
 
 ## 7. Workbook layout
-Sheet order: polities, spans, phases, measures, ratings, polity_attributes, rulers, polity_names, relations, lineages, sources, retired_ids, then the `vocab_*` sheets. Dropdowns (data validation) on every enum and foreign-key column point at the vocabulary sheets. Helper columns (`_…`) can show labels via lookup formulas.
+Sheet order: polities, spans, phases, measures, ratings, polity_attributes, rulers, polity_names, relations, lineages, unions, union_members, sources, retired_ids, then the `vocab_*` sheets. Dropdowns (data validation) on every enum and foreign-key column point at the vocabulary sheets. Helper columns (`_…`) can show labels via lookup formulas.
 
 ## 8. Legacy → v2 mapping (losslessness checklist)
 
@@ -267,3 +308,5 @@ Sheet order: polities, spans, phases, measures, ratings, polity_attributes, rule
 | 5 | Legacy polities default to evidence tier A | ✅ |
 | 6 | `retired_ids.csv` for merged and removed polities | ✅ |
 | 7 | `_`-prefixed helper columns, not exported | ✅ |
+| 9 | (S13, v1.3) Ruler alternative names in `alt_name_en`/`alt_name_zh`; no brackets in names (V20); for Sinosphere monarchs the personal name stays the main name | ✅ |
+| 8 | (S11, v1.2) Change log `changes/log.csv` + per-session change scripts; merge/split rules §2.14; checks V17–V19 | ✅ |

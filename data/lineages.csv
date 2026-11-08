@@ -1,1 +1,69 @@
 lineage_id,name_en,name_zh,note_en,note_zh
+L0002,Zhou,周,Western and Eastern Zhou (R3),西周与东周（R3）
+L0004,Han,汉,"Western and Eastern Han: same house, but a distinct regime after the Xin interregnum (R3; §3.3 criterion 4)",西汉与东汉：同一皇族，新朝之后为不同政权（R3；§3.3 第4条）
+L0005,Jin,晋,Western and Eastern Jin (R3),西晋与东晋（R3）
+L0006,Chouchi,仇池,,
+L0007,Northern Wei,北魏,"Tuoba Dai, Northern Wei and its eastern and western successors",拓跋代、北魏及东西魏
+L0008,Song,宋,"Northern and Southern Song: same house, re-founded in the south after the Jingkang incident (R3)",北宋与南宋：同一皇族，靖康之变后于南方重建（R3）
+L0009,Liao,辽,Liao and Qara Khitai (Western Liao): the Yelü house re-founded the state in Central Asia (R3),辽与西辽：耶律氏于中亚重建国家（R3）
+L0010,Japan,日本,"Successive regimes of the Japanese state under the imperial house (R1; R2 under dual rule). Not independent during the Allied occupation, 1945–1952 (I2)",天皇家统绪下日本国家的历代政权（R1；二元统治下的R2）。1945—1952年盟军占领期间非独立（I2）
+L0011,Ming,明,"Ming and Southern Ming: same house, re-established in the south after 1644 (R3)",明与南明：同一皇族，1644年后于南方重建（R3）
+L0012,Yuan,元,"Yuan and its continuation in Mongolia after 1368 (Northern Yuan) under the Borjigin (R3, R2 in 1388)",元及1368年后在蒙古的延续（北元），孛儿只斤氏（R3；1388年R2）
+L0014,Republic of China,中华民国,Republic of China before and after the move to Taiwan in 1949 (R3),1949年迁台前后的中华民国（R3）
+L0015,Thailand (Chakri),泰国（却克里王朝）,The Chakri kingdom before and after the revolution of 1932 (R1),1932年革命前后的却克里王朝王国（R1）
+L0017,Cambodia,柬埔寨,Independent Cambodia since 1953; the Vietnamese-backed People’s Republic of Kampuchea (1979–1989) is not included (I2),1953年独立以来的柬埔寨；越南扶植的柬埔寨人民共和国（1979—1989）不计入（I2）
+L0018,Laos,老挝,Independent Laos since 1953,1953年独立以来的老挝
+L0019,Vietnam,越南,"Democratic Republic of Vietnam and its continuation as the Socialist Republic (R1, 1976)",越南民主共和国及其延续越南社会主义共和国（R1，1976）
+L0020,South Vietnam,南越,"State of Vietnam and Republic of Vietnam (R1, 1955)",越南国与越南共和国（R1，1955）
+L0021,Malacca–Johor,马六甲—柔佛,"Parameswara’s line: Singapura, Malacca (1402, R3), Johor (1528, R3); the Bendahara dynasty from 1699 (R2)",拜里米苏拉一系：新加坡拉、马六甲（1402，R3）、柔佛（1528，R3）；1699年起为盘陀诃罗王朝（R2）
+L0022,Malaysia,马来西亚,"Federation of Malaya and its union with Sabah, Sarawak and Singapore as Malaysia (R1, 1963)",马来亚联合邦及其与沙巴、砂拉越、新加坡组成马来西亚（R1，1963）
+L0023,Afghanistan,阿富汗,,
+L0024,Pandya,潘地亚,The Pandya house across the Kalabhra interregnum and the Chola period,跨越卡拉布拉空位期与朱罗时期之潘地亚王室
+L0025,Malwa Sultanate,马尔瓦苏丹国,,
+L0026,Malla,马拉,,
+L0027,Armenia,亚美尼亚,"Kingdoms and republics of Armenia; gaps are periods of foreign rule (Seleucid, Roman/Parthian appointees, Arab, Byzantine, Mongol, Ottoman, Persian, Russian and Soviet rule). Cilician Armenia lay outside the core territory",亚美尼亚诸王国与共和国；其间为外族统治（塞琉古、罗马/帕提亚所立之君、阿拉伯、拜占庭、蒙古、奥斯曼、波斯、俄国与苏联）。奇里乞亚亚美尼亚不在核心地域
+L0028,Abbasid Caliphate,阿拔斯王朝,The Abbasid caliphate 750–945 and its restoration as a state in Iraq 1152–1258; between them the caliphs kept their title under Buyid and Seljuk rule (945–1152). The Cairo shadow caliphs (1261–1517) are not a polity,阿拔斯哈里发国（750—945年）及其在伊拉克复国（1152—1258年）；其间（945—1152年）哈里发在白益与塞尔柱统治下保有称号。开罗傀儡哈里发（1261—1517年）不作政权收录
+L0029,Imereti,伊梅雷蒂,"Kings of western Georgia; the 1463 kingdom was founded by Bagrat II (VI), of a collateral Bagrationi line",西格鲁吉亚诸王；1463年之王国由巴格拉季昂尼旁支之巴格拉特二世（六世）所建
+L0030,Saudi states,沙特诸国,"The Al Saud: the Sheikhdom of Diriyah and the First, Second and Third Saudi States. Gaps: Ottoman-Egyptian conquest (1818–1824) and Rashidi rule (1891–1902)",沙特家族：迪里耶谢赫国及第一、第二、第三沙特国。其间为奥斯曼-埃及征服（1818—1824年）与拉希德家族统治（1891—1902年）
+L0031,Ancient Egypt,古埃及,"The main line of the Egyptian state from the First Dynasty to the Ptolemies. Rival kingdoms of the intermediate periods (Herakleopolis, the Delta, Abydos, the Hyksos, Thebes in the 16th Dynasty, the 23rd and 24th Dynasties) stand outside it; gaps are Hyksos, Kushite, Assyrian and Persian rule",自第一王朝至托勒密王朝之埃及国家主线。中间期之对立王国（赫拉克利奥波利斯、三角洲、阿拜多斯、希克索斯、第十六王朝底比斯、第二十三与二十四王朝）不在其内；其间为希克索斯、库施、亚述与波斯统治
+L0032,Ancient Rome,古罗马,The Roman state from the regal period to the end of the western empire. The Eastern Roman (Byzantine) Empire split from the Roman Empire in 395 and is outside the lineage,自王政时期至西部帝国终结之罗马国家。东罗马（拜占庭）帝国于395年自罗马帝国分出，不在本谱系内
+L0033,Spain,西班牙,"The Spanish monarchy from the union of the crowns under Charles I (1516) and its successors: the Bourbon kingdom (1700; whether this split stands is a 2.14 item), the First Republic (1873), the Restoration (1874), the Second Republic (1931), the Francoist State (1936; rival of the Republic until 1939) and the Kingdom (1975). Joseph Bonaparte's client kingdom (1808–1813) and the crowns of Castile and Aragon before 1516 are outside the lineage",自查理一世合并诸王冠（1516年）起之西班牙君主国及其后继：波旁王国（1700年；此分立是否成立留待2.14）、第一共和国（1873年）、复辟王国（1874年）、第二共和国（1931年）、佛朗哥国家（1936年；至1939年与共和国对立）与王国（1975年）。约瑟夫·波拿巴之附庸王国（1808—1813年）及1516年前之卡斯蒂利亚、阿拉贡王冠不在其内
+L0034,Greece,希腊,"The modern Greek state from the Provisional Administration (1822): the Hellenic State, the Kingdom (1832; restored 1935), the Second Republic (1924) and the Hellenic Republic (1973). Gap: Axis occupation (1941–1944)",自临时行政当局（1822年）起之近代希腊国家：希腊国、王国（1832年；1935年复辟）、第二共和国（1924年）与希腊共和国（1973年）。中断：轴心国占领（1941—1944年）
+L0035,Italy,意大利,"The Kingdom of Sardinia, renamed Kingdom of Italy (1861, v1.7), and the Italian Republic (1946, R1). The Napoleonic Italian Republic and Kingdom of Italy (1797–1814) are outside the lineage",撒丁王国（1861年更名意大利王国，v1.7）与意大利共和国（1946年，R1）。拿破仑时期之意大利共和国与意大利王国（1797—1814年）不在其内
+L0036,Romania,罗马尼亚,"The Romanian United Principalities (1862) and Kingdom of Romania, the People's (Socialist) Republic (1947, R1) and Romania (1989, v1.14). Wallachia and Moldavia before 1862 are outside the lineage",罗马尼亚联合公国（1862年）与罗马尼亚王国、人民（社会主义）共和国（1947年，R1）与罗马尼亚（1989年，v1.14）。1862年前之瓦拉几亚与摩尔达维亚不在其内
+L0037,Bulgaria,保加利亚,"The First and Second Bulgarian Empires and the modern state: the Principality and Tsardom (1879), the People's Republic (1946) and the Republic (1990), the ""three Bulgarian states"" of Bulgarian historiography. Gaps: Byzantine rule (1018–1185) and Ottoman rule (1396–1878). Old Great Bulgaria is outside the lineage",第一、第二保加利亚帝国与近代国家：公国及沙皇国（1879年）、人民共和国（1946年）与共和国（1990年），即保加利亚史学所称“三个保加利亚国家”。中断：拜占庭统治（1018—1185年）与奥斯曼统治（1396—1878年）。大保加利亚不在其内
+L0038,Albania,阿尔巴尼亚,"The Principality (1914), the Republic (1925), the Kingdom (1928), the People's Socialist Republic (1944, R1) and the Republic of Albania (1991, v1.14). Gap: Italian and German occupation (1939–1944; puppet regimes, I2)",公国（1914年）、共和国（1925年）、王国（1928年）、社会主义人民共和国（1944年，R1）与阿尔巴尼亚共和国（1991年，v1.14）。中断：意大利与德国占领（1939—1944年；傀儡政权，I2）
+L0039,Yugoslavia,南斯拉夫,"The Kingdom of Serbs, Croats and Slovenes / Yugoslavia (1918), socialist Yugoslavia (1943) and the Federal Republic of Yugoslavia / Serbia and Montenegro (1992–2006). Gap: Axis occupation (1941–1943). The other successor republics are outside the lineage",塞尔维亚人、克罗地亚人和斯洛文尼亚人王国／南斯拉夫王国（1918年）、社会主义南斯拉夫（1943年）与南斯拉夫联盟共和国／塞尔维亚和黑山（1992—2006年）。中断：轴心国占领（1941—1943年）。其他继承共和国不在其内
+L0040,England and Britain,英格兰与英国,"The Kingdom of England (Wessex; Anglo-Danish 1016–1042; from 1066), the Commonwealth (1649–1660), and Great Britain / the United Kingdom (1707, R1: union with Scotland). Scotland is outside the lineage.",英格兰王国（威塞克斯；1016—1042年丹麦王朝；1066年起）、英格兰共和国（1649—1660年）及大不列颠/联合王国（1707年，R1：与苏格兰合并）。苏格兰不在此统绪内。
+L0041,France,法国,"The French state from West Francia (843): the Kingdom, the First Republic (1792), First Empire (1804), Bourbon Restoration (1814), July Monarchy (1830), Second Republic (1848), Second Empire (1852), Third Republic (1870), Fourth Republic (1944/1946) and Fifth Republic (1958). Vichy France (1940–1944) is not in the data.",自西法兰克（843年）以来之法国：王国、第一共和国（1792年）、第一帝国（1804年）、波旁复辟（1814年）、七月王朝（1830年）、第二共和国（1848年）、第二帝国（1852年）、第三共和国（1870年）、第四共和国（1944/1946年）与第五共和国（1958年）。维希法国（1940—1944年）未收录。
+L0042,Germany,德国,"The German Empire (from the North German Confederation, 1867), the German Reich of the Weimar Republic and Nazi Germany (1918), and the Federal Republic (1955; Basic Law 1949). The Holy Roman Empire, Prussia and the GDR (a parallel state, 1954–1990) are outside.",德意志帝国（源自1867年北德意志邦联）、魏玛共和国与纳粹德国时期之德意志国（1918年）及联邦德国（1955年；1949年基本法）。神圣罗马帝国、普鲁士及民主德国（1954—1990年并立之国）不在此统绪内。
+L0043,Austria,奥地利,"The Archduchy of Austria and Austrian Empire (1453), Austria-Hungary (1867), the First Republic (1918) and the Second Republic (1955; proclaimed 1945).",奥地利大公国与奥地利帝国（1453年）、奥匈帝国（1867年）、第一共和国（1918年）与第二共和国（1955年；1945年宣布）。
+L0044,Hungary,匈牙利,"The Kingdom of Hungary (895–1849), the restored kingdom (1920), the Second Republic (1946), the People’s Republic (1949) and the Third Republic (1989). Austria-Hungary (1867–1918) is in the Austria lineage.",匈牙利王国（895—1849年）、复辟王国（1920年）、第二共和国（1946年）、人民共和国（1949年）与第三共和国（1989年）。奥匈帝国（1867—1918年）列入奥地利统绪。
+L0045,Poland,波兰,"The Kingdom of Poland (960), the Polish–Lithuanian Commonwealth (1569–1795), the Second Republic (1918), the People’s Republic (1944) and the Third Republic (1989). The Duchy of Warsaw (1807–1813) is outside.",波兰王国（960年）、波兰立陶宛联邦（1569—1795年）、第二共和国（1918年）、人民共和国（1944年）与第三共和国（1989年）。华沙公国（1807—1813年）不在此统绪内。
+L0046,Norway,挪威,"The medieval Kingdom of Norway (872–1537) and the Kingdom of Norway since 1814; between them a Danish province (gap > 25 years, §3.3).",中世纪挪威王国（872—1537年）与1814年以来之挪威王国；其间为丹麦行省（中断逾25年，§3.3）。
+L0047,Iceland,冰岛,"The Icelandic Commonwealth (930–1262), the Kingdom of Iceland (1918) and the Republic (1944); between 1262 and 1918 under Norway and Denmark.",冰岛联邦（930—1262年）、冰岛王国（1918年）与共和国（1944年）；1262—1918年间属挪威与丹麦。
+L0048,Czechoslovakia,捷克斯洛伐克,"The First Republic (1918), the Third Republic (1945), the Czechoslovak Socialist Republic (1948) and the Czech and Slovak Federative Republic (to 1992). Bohemia and the two successor republics are outside.",第一共和国（1918年）、第三共和国（1945年）、捷克斯洛伐克社会主义共和国（1948年）与捷克和斯洛伐克联邦共和国（至1992年）。波希米亚及两个继承共和国不在此统绪内。
+L0049,Ireland,爱尔兰,The Irish Free State (1931; dominion from 1922) and Ireland (1937).,爱尔兰自由邦（1931年；1922年起为自治领）与爱尔兰（1937年）。
+L0050,Switzerland,瑞士,"The Old Swiss Confederacy (1291–1798), the Swiss Confederation of the Mediation and Restoration (1803–1848) and the federal state (1848); the Helvetic Republic (1798–1803) was a French client (I2 T3).",旧瑞士邦联（1291—1798年）、调停与复辟时期之瑞士邦联（1803—1848年）及联邦国家（1848年）；海尔维第共和国（1798—1803年）为法国附庸国（I2 T3）。
+L0051,Netherlands,荷兰,"The Dutch Republic (1581–1795), the Batavian Republic (1795–1798) and the Kingdom of the Netherlands (1813).",荷兰共和国（1581—1795年）、巴达维亚共和国（1795—1798年）与荷兰王国（1813年）。
+L0052,Russia,俄罗斯,"The Muscovite and Russian state from the Principality of Moscow (1263) to the Russian Empire (to 1917), Soviet Russia (1917), the Soviet Union (1922) and the Russian Federation (1991), the USSR's continuator. Kievan Rus' and Vladimir-Suzdal are outside.",自莫斯科公国（1263年）至俄罗斯帝国（至1917年）、苏维埃俄国（1917年）、苏联（1922年）与其继续国俄罗斯联邦（1991年）之莫斯科—俄罗斯国家。基辅罗斯与弗拉基米尔-苏兹达尔不在其内。
+L0053,Lithuania,立陶宛,"The Grand Duchy of Lithuania (c. 1236–1569), the interwar republic (1918–1940) and the restored republic (1990). The Polish–Lithuanian Commonwealth (1569–1795) is in the Poland lineage.",立陶宛大公国（约1236—1569年）、两次大战间共和国（1918—1940年）与恢复之共和国（1990年）。波兰立陶宛联邦（1569—1795年）列入波兰统绪。
+L0054,Estonia,爱沙尼亚,The interwar republic (1918–1940) and the restored republic (1991).,两次大战间共和国（1918—1940年）与恢复之共和国（1991年）。
+L0055,Latvia,拉脱维亚,The interwar republic (1918–1940) and the restored republic (1991).,两次大战间共和国（1918—1940年）与恢复之共和国（1991年）。
+L0056,Mexico,墨西哥,Independent Mexico: the First Empire and the republic,独立后之墨西哥：第一帝国与共和国
+L0057,Costa Rica,哥斯达黎加,"First Republic (from the Free State, 1838) and Second Republic (1948)",第一共和国（自1838年自由邦起）与第二共和国（1948年）
+L0058,Haiti,海地,"Independent Haiti: the First Empire, the northern State and Kingdom, the republic (in the south from 1806, all Haiti from 1820) and the Second Empire",独立后之海地：第一帝国、北方之海地国与海地王国、共和国（1806年起据南方，1820年起统一全境）及第二帝国
+L0059,Dominican Republic,多米尼加共和国,"The numbered Dominican republics: First (1844), Second (1863/1865), Third (1924)",多米尼加历届编号共和国：第一（1844年）、第二（1863/1865年）、第三（1924年）
+L0060,Cuba,古巴,First Republic (1902) and the socialist republic (1959),第一共和国（1902年）与社会主义共和国（1959年）
+L0061,Trinidad and Tobago,特立尼达和多巴哥,Commonwealth realm (1962) and republic (1976),英联邦王国（1962年）与共和国（1976年）
+L0062,Barbados,巴巴多斯,Commonwealth realm (1966) and republic (2021),英联邦王国（1966年）与共和国（2021年）
+L0063,Inca,印加,"The Inca state of Cusco and Tawantinsuyu, and the Neo-Inca State of Vilcabamba",库斯科与塔万廷苏尤之印加国家，及比尔卡班巴新印加国
+L0064,Venezuela,委内瑞拉,"The First, Second and Third Republics (1811–1819) and the republic of 1830",第一、第二、第三共和国（1811—1819年）及1830年起之共和国
+L0065,Colombia,哥伦比亚,"United Provinces of New Granada (1811), the Republic of Colombia of 1819 (Gran Colombia) and the republic of 1831",新格拉纳达联合省（1811年）、1819年之哥伦比亚共和国（大哥伦比亚）及1831年起之共和国
+L0066,Argentina,阿根廷,"United Provinces of the Río de la Plata, the Argentine Confederation, the State of Buenos Aires and the Argentine Republic",拉普拉塔联合省、阿根廷邦联、布宜诺斯艾利斯国及阿根廷共和国
+L0067,Peru,秘鲁,Peruvian Republic (1821) and Republic of Peru (1838/1839),秘鲁共和国（1821年）与秘鲁共和国（1838/1839年）
+L0068,Brazil,巴西,Empire (1822) and republic (1889),帝国（1822年）与共和国（1889年）
+L0069,Guyana,圭亚那,Commonwealth realm (1966) and republic (1970),英联邦王国（1966年）与共和国（1970年）
+L0070,Tonga,汤加,Tuʻi Tonga Empire and the Tupou kingdom (before and after the British protectorate),图伊汤加帝国与图普王国（英国保护前后）
+L0071,Fiji,斐济,"Kingdom of Fiji, Fiji realm and Republic of Fiji",斐济王国、斐济（英联邦王国）与斐济共和国
+L0072,Hawaii,夏威夷,Hawaiian Kingdom and Republic of Hawaii,夏威夷王国与夏威夷共和国
