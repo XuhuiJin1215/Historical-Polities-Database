@@ -32,6 +32,8 @@ SORT = {  # CSV path -> key(row)
     'data/spans.csv': lambda r: (r['polity_id'], _int(r['span_no'])),
     'data/polity_names.csv': lambda r: (r['polity_id'], r['name_type'], r['start'], r['name_en'], r['name_zh']),
     'data/lineages.csv': lambda r: r['lineage_id'],
+    'data/unions.csv': lambda r: r['union_id'],
+    'data/union_members.csv': lambda r: (r['union_id'], _int(r['start']), r['polity_id']),
     'data/relations.csv': lambda r: (r['from_id'], r['to_id'], r['type'], r['start']),
     'data/polity_attributes.csv': lambda r: (r['polity_id'], ATTR_ORDER.get(r['attribute'], 9), r['value_id'], r['role'], r['start']),
     'data/measures.csv': lambda r: r['scope_id'],

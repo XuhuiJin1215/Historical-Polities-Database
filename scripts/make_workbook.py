@@ -30,7 +30,7 @@ HEAD_FILL = PatternFill('solid', fgColor='305496')
 HELP_HEAD_FILL = PatternFill('solid', fgColor='808080')
 HELP_FILL = PatternFill('solid', fgColor='EDEDED')
 SHEET_ORDER = ['polities', 'spans', 'phases', 'measures', 'ratings', 'polity_attributes', 'rulers', 'polity_names',
-               'relations', 'lineages', 'sources', 'retired_ids']
+               'relations', 'lineages', 'unions', 'union_members', 'sources', 'retired_ids']
 GRADES = ['S', 'A', 'B', 'C', 'D']
 ENUM_LISTS = {  # name of the hidden list -> values (from the validator, so they always agree)
     'precision': sorted(ENUM['precision']), 'certainty': ['certain', 'probable', 'disputed'],
@@ -44,7 +44,7 @@ VOCAB_SHEETS = {  # list name -> sheet holding the ids in column A
     'regions': 'vocab_regions', 'countries': 'vocab_countries', 'ethnic_groups': 'vocab_ethnic_groups',
     'languages': 'vocab_languages', 'religions': 'vocab_religions', 'places': 'vocab_places',
     'government_types': 'vocab_government_types', 'titles': 'vocab_titles',
-    'polities': 'polities', 'lineages': 'lineages', 'sources': 'sources',
+    'polities': 'polities', 'lineages': 'lineages', 'unions': 'unions', 'sources': 'sources',
 }
 # column -> (list name, strict?)   strict=False lets a value outside the list through with a warning (e.g. "enwiki;zhwiki")
 DROPDOWNS = {
@@ -59,6 +59,7 @@ DROPDOWNS = {
     'rulers': {'polity_id': ('polities', 1), 'role': ('ruler_role', 1), 'title_id': ('titles', 1), 'is_acting': ('bool', 1)},
     'polity_names': {'polity_id': ('polities', 1), 'name_type': ('name_type', 1)},
     'relations': {'from_id': ('polities', 1), 'to_id': ('polities', 1), 'type': ('relation_type', 1)},
+    'union_members': {'union_id': ('unions', 1), 'polity_id': ('polities', 1)},
     'vocab_places': {'country': ('countries', 1)},
     'vocab_titles': {'gender': ('gender', 1)},
     'vocab_countries': {'is_current': ('bool', 1)},
@@ -75,6 +76,7 @@ HELPERS = {
     'rulers': {'polity_id': ('_polity', 'polities'), 'title_id': ('_title', 'titles')},
     'polity_names': {'polity_id': ('_polity', 'polities')},
     'relations': {'from_id': ('_from', 'polities'), 'to_id': ('_to', 'polities')},
+    'union_members': {'polity_id': ('_polity', 'polities')},
     'polities': {'region_id': ('_region', 'regions')},
 }
 

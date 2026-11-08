@@ -1,4 +1,4 @@
-"""Validator for the Historical Polities v2 data (schema v1.1, §4 checks V1–V16).
+"""Validator for the Historical Polities v2 data (schema v1.5, §4 checks V1–V21).
 
 Standard library only, so it runs anywhere (locally and in GitHub Actions).
 Usage:  python scripts/validate.py [--repo .] [--max 20] [--strict]
@@ -17,6 +17,9 @@ SPEC = {  # file -> [(column, required)]
     'data/polity_names.csv': [('polity_id', REQ), ('name_type', REQ), ('name_en', OPT), ('name_zh', OPT), ('start', OPT),
         ('end', OPT), ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
     'data/lineages.csv': [('lineage_id', REQ), ('name_en', REQ), ('name_zh', REQ), ('note_en', OPT), ('note_zh', OPT)],
+    'data/unions.csv': [('union_id', REQ), ('name_en', REQ), ('name_zh', REQ), ('note_en', OPT), ('note_zh', OPT)],
+    'data/union_members.csv': [('union_id', REQ), ('polity_id', REQ), ('start', REQ), ('end', OPT), ('source', OPT),
+        ('note_en', OPT), ('note_zh', OPT)],
     'data/relations.csv': [('from_id', REQ), ('to_id', REQ), ('type', REQ), ('start', OPT), ('end', OPT), ('certainty', OPT),
         ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
     'data/polity_attributes.csv': [('polity_id', REQ), ('attribute', REQ), ('value_id', REQ), ('role', OPT), ('start', OPT),
@@ -29,6 +32,7 @@ SPEC = {  # file -> [(column, required)]
         + [(f'{d}_why_{l}', OPT) for d in ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc') for l in ('en', 'zh')]
         + [('method', REQ), ('rubric_version', REQ), ('prompt_version', OPT), ('rated_on', OPT), ('note_en', OPT), ('note_zh', OPT)],
     'data/rulers.csv': [('ruler_id', REQ), ('polity_id', REQ), ('role', REQ), ('title_id', REQ), ('name_en', REQ), ('name_zh', REQ),
+        ('alt_name_en', OPT), ('alt_name_zh', OPT),
         ('start', OPT), ('end', OPT), ('start_precision', OPT), ('end_precision', OPT), ('is_acting', REQ), ('certainty', OPT),
         ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
     'data/sources.csv': [('source_id', REQ), ('citation', REQ), ('url', OPT), ('accessed', OPT), ('note', OPT)],
@@ -70,7 +74,7 @@ GRADES = {'S', 'A', 'B', 'C', 'D'}
 DUR_T, AREA_T, POP_T = (500, 200, 100, 50), (1e7, 3e6, 1e6, 1e5), (1e8, 3e7, 1e7, 3e6)
 WINDOW = {'': 0, 'exact': 0, 'circa': 10, 'decade': 9, 'century': 99}   # §6.1 (proposed), years of possible shift
 RE_ID = {'polity': re.compile(r'P\d{5}$'), 'phase': re.compile(r'P\d{5}-\d{2}$'), 'ruler': re.compile(r'R\d{6}$'),
-         'lineage': re.compile(r'L\d{4}$'), 'iso3': re.compile(r'[A-Z]{3}$')}
+         'lineage': re.compile(r'L\d{4}$'), 'union': re.compile(r'U\d{4}$'), 'iso3': re.compile(r'[A-Z]{3}$')}
 SLUG = re.compile(r'[a-z0-9_.]+$')
 
 # ---------------------------------------------------------------- helpers
@@ -148,6 +152,8 @@ def main():
     unique('data/measures.csv', lambda r: r['scope_id'], 'scope_id')
     unique('data/ratings.csv', lambda r: r['scope_id'], 'scope_id')
     unique('data/lineages.csv', lambda r: r['lineage_id'], 'lineage_id')
+    unique('data/unions.csv', lambda r: r['union_id'], 'union_id')
+    unique('data/union_members.csv', lambda r: (r['union_id'], r['polity_id'], r['start']), 'union member')
     unique('data/sources.csv', lambda r: r['source_id'], 'source_id')
     unique('data/retired_ids.csv', lambda r: r['id'], 'id')
     unique('data/polity_attributes.csv', lambda r: (r['polity_id'], r['attribute'], r['value_id'], r['role'], r['start']), 'attribute row')
@@ -163,7 +169,8 @@ def main():
                 R.err('V2', f'vocab/{vf}.csv:{i} bad id {t["id"]!r}')
         vocab_ids[vf] = {t['id'] for t in Vv(vf)}
     for f, col, kind in (('data/polities.csv', 'polity_id', 'polity'), ('data/phases.csv', 'phase_id', 'phase'),
-                         ('data/rulers.csv', 'ruler_id', 'ruler'), ('data/lineages.csv', 'lineage_id', 'lineage')):
+                         ('data/rulers.csv', 'ruler_id', 'ruler'), ('data/lineages.csv', 'lineage_id', 'lineage'),
+                         ('data/unions.csv', 'union_id', 'union')):
         for i, r in enumerate(T[f], start=2):
             if r[col] and not RE_ID[kind].match(r[col]):
                 R.err('V2', f'{f}:{i} bad {col} {r[col]!r}')
@@ -172,6 +179,7 @@ def main():
     phase_by_id = {r['phase_id']: r for r in D('phases')}
     sources = {r['source_id'] for r in D('sources')}
     lineages = {r['lineage_id'] for r in D('lineages')}
+    unions = {r['union_id'] for r in D('unions')}
 
     # ---------- V3: foreign keys ----------
     def fk(f, i, col, val, pool, what):
@@ -221,7 +229,7 @@ def main():
                 for s in r['source'].split(';') if r['source'] else []:
                     fk(f, i, 'source', s, sources, 'sources')
     for i, r in enumerate(D('retired_ids'), start=2):
-        fk('data/retired_ids.csv', i, 'replaced_by', r['replaced_by'], set(pol) | lineages, 'polities/lineages')
+        fk('data/retired_ids.csv', i, 'replaced_by', r['replaced_by'], set(pol) | lineages | unions, 'polities/lineages/unions')
 
     # ---------- V4: enum values ----------
     enums_csv = {(r['field'], r['value']) for r in Vv('enums')}
@@ -313,13 +321,16 @@ def main():
             R.err('V6', f'{pid}: no span'); continue
         if [x[0] for x in sp] != list(range(1, len(sp) + 1)):
             R.err('V6', f'{pid}: span_no not 1..n')
-        for (n1, s1, e1, _), (n2, s2, e2, _) in zip(sp, sp[1:]):
+        for (n1, s1, e1, _), (n2, s2, e2, r2) in zip(sp, sp[1:]):
             if e1 is None:
                 R.err('V6', f'{pid}: span {n1} is open-ended but is not the last span')
             elif s2 <= e1:
                 R.err('V6', f'{pid}: span {n2} starts before span {n1} ends')
-            elif era_years(e1, s2) - 2 > 25:
+            elif era_years(e1, s2) - 2 > 25 and 'dependency gap' not in r2['note_en']:   # §3.3a dependency gaps (v1.7)
                 R.err('V6', f'{pid}: gap of {era_years(e1, s2) - 2} years between spans {n1} and {n2} (> 25, §3.3)')
+            if e1 is not None and s2 > e1 and not (r2['note_en'].startswith(('After a gap (', 'After a dependency gap ('))
+                                                   and r2['note_zh'].startswith(('经中断（', '经依附中断（'))):   # v1.13 gap explanations
+                R.warn('V6', f'{pid}: span {n2} note does not open with the gap and its cause ("After a gap (A–B: cause), …" / "经中断（A—B年：原因）后，…"; §3.3a v1.13)')
 
     # ---------- V7: phases tile spans ----------
     phases = collections.defaultdict(list)
@@ -417,7 +428,7 @@ def main():
         if not f.startswith('data/') or f == 'data/retired_ids.csv':
             continue
         for i, r in enumerate(T[f], start=2):
-            for c in ('polity_id', 'from_id', 'to_id', 'scope_id', 'lineage_id'):
+            for c in ('polity_id', 'from_id', 'to_id', 'scope_id', 'lineage_id', 'union_id'):
                 if c in r and (r[c] in retired or r[c][:6] in retired):
                     R.err('V11', f'{f}:{i} uses retired ID {r[c]}')
 
@@ -499,10 +510,96 @@ def main():
             if m['population_m'] and r['pop'] in GRADES and grade(float(m['population_m']) * 1e6, POP_T) != r['pop']:
                 R.err('V15', f'data/ratings.csv:{i} {sid}: pop {r["pop"]} but {m["population_m"]} million → {grade(float(m["population_m"]) * 1e6, POP_T)}')
 
+    # ---------- V17: provenance of Stage 2+ changes ----------
+    FACT_OPS = {'set_span', 'verify_span', 'add_span', 'add_gap', 'absorb_phase', 'remove_polity', 'merge', 'split', 'set_polity', 'add_polity', 'add_ruler', 'move_ruler', 'set_ruler',
+                'verify_ruler', 'delete_ruler', 'add_name', 'add_relation', 'add_lineage', 'add_term'}  # rename_ruler with a source is logged but not required to have one
+    logp = os.path.join(a.repo, 'changes/log.csv')
+    if os.path.exists(logp):
+        with open(logp, encoding='utf-8', newline='') as fh:
+            for i, r in enumerate(csv.DictReader(fh), start=2):
+                if r.get('op') in FACT_OPS and not r.get('source'):
+                    R.err('V17', f'changes/log.csv:{i} {r["op"]} {r["ids"]} has no source (standards §10)')
+    src_keys = {r['source_id'] for r in D('sources')}
+    for f in ('spans', 'rulers', 'polity_names', 'relations', 'polity_attributes', 'measures'):
+        for i, r in enumerate(D(f), start=2):
+            for k in r.get('source', '').split(';') if r.get('source') else []:
+                if k not in src_keys:
+                    R.err('V17', f'data/{f}.csv:{i} source {k!r} not in data/sources.csv')
+    for i, r in enumerate(D('spans'), start=2):
+        if (r['start_precision'] or r['end_precision'] or r['certainty']) and not r['source']:
+            R.warn('V17', f'data/spans.csv:{i} {r["polity_id"]} precision/certainty set without a source')
+
+    # ---------- V18: relations and lineages ----------
+    seen_rel = {}
+    first_start = {pid: sorted(sp)[0][1] for pid, sp in spans.items() if sp}
+    for i, r in enumerate(D('relations'), start=2):
+        k = (r['from_id'], r['to_id'], r['type'], r['start'])
+        if k in seen_rel:
+            R.err('V18', f'data/relations.csv:{i} duplicate of row {seen_rel[k]}')
+        seen_rel.setdefault(k, i)
+        if r['type'] in ('succeeded_by', 'restoration_of') and r['from_id'] in first_start and r['to_id'] in first_start:
+            a_, b_ = (r['from_id'], r['to_id']) if r['type'] == 'succeeded_by' else (r['to_id'], r['from_id'])
+            if first_start[b_] < first_start[a_]:
+                R.err('V18', f'data/relations.csv:{i} {r["type"]}: {b_} starts before {a_}')
+        if (r['to_id'], r['from_id'], r['type'], r['start']) in seen_rel and r['type'] in ('succeeded_by', 'restoration_of'):
+            R.err('V18', f'data/relations.csv:{i} {r["type"]} recorded in both directions')
+    members = collections.Counter(r['lineage_id'] for r in D('polities') if r['lineage_id'])
+    for r in D('lineages'):
+        if members[r['lineage_id']] < 2:
+            R.warn('V18', f'lineage {r["lineage_id"]} {r["name_en"]} has {members[r["lineage_id"]]} member(s)')
+
+    # ---------- V19: retired IDs ----------
+    for i, r in enumerate(D('retired_ids'), start=2):
+        if r['id'] in pol or r['id'] in lineages or r['id'] in unions:
+            R.err('V19', f'data/retired_ids.csv:{i} {r["id"]} is retired but still exists')
+        if r['replaced_by'] in retired:
+            R.err('V19', f'data/retired_ids.csv:{i} {r["id"]} -> {r["replaced_by"]}, which is itself retired')
+        if not r['session']:
+            R.warn('V19', f'data/retired_ids.csv:{i} {r["id"]} has no session')
+
+    # ---------- V20: ruler names without brackets ----------
+    for i, r in enumerate(D('rulers'), start=2):
+        for c in ('name_en', 'name_zh', 'alt_name_en', 'alt_name_zh'):
+            v = r.get(c, '')
+            if c == 'alt_name_zh' and re.fullmatch(r'[^()（）\[\]]+（[^()（）\[\]]+）', v):
+                continue        # temple name（era name）, e.g. 明成祖（永乐） (schema v1.4, S18)
+            if re.search(r'[()（）\[\]]', v):
+                R.err('V20', f'data/rulers.csv:{i} {r["ruler_id"]} {c} contains brackets; use alt_name_* or note_* (schema v1.3)')
+        if r.get('alt_name_en') and not r.get('alt_name_zh'):
+            R.warn('V14', f'data/rulers.csv:{i} alt_name_zh missing')
+
+    # ---------- V21: personal unions (schema v1.5, standards v1.15) ----------
+    um = collections.defaultdict(list)
+    for i, r in enumerate(D('union_members'), start=2):
+        f = 'data/union_members.csv'
+        fk(f, i, 'union_id', r['union_id'], unions, 'unions')
+        fk(f, i, 'polity_id', r['polity_id'], pol, 'polities')
+        for k in (r['source'].split(';') if r['source'] else []):
+            if k not in sources:
+                R.err('V21', f'{f}:{i} source {k!r} not in data/sources.csv')
+        try:
+            s_, e_ = int(r['start']), (int(r['end']) if r['end'] else None)
+        except ValueError:
+            R.err('V21', f'{f}:{i} start/end not integers'); continue
+        if s_ == 0 or e_ == 0 or (e_ is not None and e_ < s_):
+            R.err('V21', f'{f}:{i} bad range {r["start"]}–{r["end"]}')
+            continue
+        where = inside(r['polity_id'], s_, e_)
+        if r['polity_id'] in pol and where != 'inside':
+            R.err('V21', f'{f}:{i} {r["union_id"]} {r["polity_id"]} {r["start"]}–{r["end"] or "present"} is {where} its spans')
+        um[r['union_id']].append((r['polity_id'], s_, open_end(e_), i))
+    for r in D('unions'):
+        ms = um.get(r['union_id'], [])
+        if len({m[0] for m in ms}) < 2:
+            R.err('V21', f'union {r["union_id"]} {r["name_en"]} has fewer than 2 member polities')
+        for pid, s_, e_, i in ms:
+            if not any(q != pid and not (e_ < s2 or s_ > e2) for q, s2, e2, _ in ms):
+                R.err('V21', f'data/union_members.csv:{i} {r["union_id"]} {pid} overlaps no other member')
+
     # ---------- report ----------
     checks = sorted({c for c, _ in R.items}, key=lambda c: int(c[1:]))
     print(f'Historical Polities v2 validator · {len(pol)} polities, {len(D("phases"))} phases, {len(D("rulers"))} rulers · present = {today}')
-    for c in ['V%d' % n for n in range(1, 17)]:
+    for c in ['V%d' % n for n in range(1, 22)]:
         e, w = R.items.get((c, 'error'), []), R.items.get((c, 'warning'), [])
         status = 'FAIL' if e else ('warn' if w else 'ok')
         print(f'{c:>4} {status:<4} errors {len(e):>5}  warnings {len(w):>5}')
