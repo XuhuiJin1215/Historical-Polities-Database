@@ -18,4 +18,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate
-        run: python scripts/validate.py --max 50
+        run: python scripts/validate.py --strict --max 50

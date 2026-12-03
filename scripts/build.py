@@ -14,6 +14,10 @@ Output:
     administrations.json non-polity territories (schema v1.7): type, years, administering polities, the one counted to
     media.json           flag images (schema v1.9): local file name, licence, author and credit, Commons page, for credits
     events.json          every stored event (schema v1.8) with its polity links, for Query by Year and event pages
+    lineages.json        every lineage with its members in order (S386, Stage 4)
+    years.json           compact per-polity rows for Query by Year: spans, dated names, phases, rulers, government, capital,
+                         overlords, unions (S386)
+    retired.json         retired polity ID -> its replacement, for redirects of old links (S386)
     exclusions.json      candidates screened out (schema v1.10) merged with the polities removed since Stage 2 (retired IDs
                          without a replacement), for a "Not included" list (S81 D3; display decided in Stage 4)
     polity/P00001.json   everything about one polity (spans, attributes, phases, ratings, rulers, relations, names, lineage, unions,
@@ -389,6 +393,7 @@ def main():
 
         index.append(slim({
             'id': pid, 'en': lab_en, 'zh': lab_zh, 'start': start, 'end': end, 'duration': duration,
+            'qen': p['qualifier_en'], 'qzh': p['qualifier_zh'],          # S387: the site shows the qualifier faded beside the name
             'region': p['region_id'], 'region2': p['region2_id'], 'countries': countries, 'tier': p['evidence_tier'],
             'lineage': p['lineage_id'],
             'unions': sorted({m['union_id'] for m in memberships[pid]}) or None,
@@ -460,6 +465,38 @@ def main():
     def dump(name, obj):
         with open(os.path.join(out, name), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+    # ---------- Stage 4 (S386): lineages.json and years.json for the site ----------
+    first_start = {q: min(int(s['start']) for s in spans[q]) for q in pol}
+    dump('lineages.json', {lid: slim({'name_en': l['name_en'], 'name_zh': l['name_zh'], 'note_en': l['note_en'],
+                                      'note_zh': l['note_zh'],
+                                      'members': sorted(lineage_members[lid], key=lambda x: first_start[x])})
+                           for lid, l in lineages.items()})
+    ROLE_CODE = {r: i for i, r in enumerate(ROLE_ORDER)}
+    def gstr(g):
+        return ''.join(g[d] for d in DIMS)
+    years = {}
+    for q in pol:
+        rows = {}
+        rows['s'] = [[int(s['start']), yr(s['end'])] for s in sorted(spans[q], key=lambda s: int(s['span_no']))]
+        rows['n'] = [[yr(r['start']), yr(r['end']), r['name_en'], r['name_zh']] for r in names[q]
+                     if r['name_type'] in ('official', 'conventional') and r['start']]
+        phs = []
+        for ph in sorted(phases[q], key=lambda x: (int(x['start']), x['phase_id'])):
+            g = rat.get(ph['phase_id'])
+            gg = {d: g[d] for d in DIMS} if g and all(g[d] for d in DIMS) else None
+            sc = score(gg) if gg else num(ph['legacy_score'])
+            phs.append([int(ph['start']), yr(ph['end']), sc, gstr(gg) if gg else '', ph['name_en'], ph['name_zh']])
+        rows['p'] = phs
+        rows['r'] = [[yr(r['start']), yr(r['end']), ROLE_CODE.get(r['role'], 9), r['title_id'], r['name_en'], r['name_zh']]
+                     + ([1] if r['is_acting'] == 'true' else []) for r in ruler_order(rulers[q])]
+        rows['g'] = [[yr(r['start']), yr(r['end']), r['value_id']] for r in attrs[q] if r['attribute'] == 'government_type']
+        rows['c'] = [[yr(r['start']), yr(r['end']), r['value_id']] for r in attrs[q] if r['attribute'] == 'capital']
+        rows['v'] = [[yr(r['start']), yr(r['end']), r['type'], r['to_id']] for r in rel_out[q]
+                     if r['type'] in ('vassal_of', 'member_of')]
+        rows['u'] = [[int(m['start']), yr(m['end']), m['union_id']] for m in memberships[q]]
+        years[q] = {k: v_ for k, v_ in rows.items() if v_}
+    dump('retired.json', {r['id']: r['replaced_by'] for r in D['retired_ids'] if r['id'].startswith('P') and r['replaced_by']})
+    dump('years.json', {'roles': ROLE_ORDER, 'dims': list(DIMS), 'polities': years})
     dump('index.json', index)
     dump('vocab.json', vocab)
     dump('unions.json', unions_out)

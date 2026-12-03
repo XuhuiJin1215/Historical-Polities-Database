@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historical Polities</title>
+<meta name="description" content="Historical Polities: states from 3500 BCE to the present, with rulers, phases, ratings, lineages and events. EN / 中文.">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>
+  try { const t = localStorage.getItem('hp-theme'); if (t) document.documentElement.dataset.theme = t;
+        const l = localStorage.getItem('hp-lang'); if (l) document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'en'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="#/">Historical Polities</a>
+  <nav class="mainnav" aria-label="Main">
+    <a href="#/" data-nav="overview" data-t="nav.overview">Overview</a>
+    <a href="#/year" data-nav="year" data-t="nav.year">Query by Year</a>
+    <a href="#/explore" data-nav="explore" data-t="nav.explore">Explore</a>
+    <a href="#/about" data-nav="about" data-t="nav.about">About</a>
+  </nav>
+  <div class="tools">
+    <div class="search">
+      <input id="gsearch" type="search" autocomplete="off" aria-label="Search polities" data-ta="search.ph" data-tp="search.ph" placeholder="Search polities">
+      <ul id="gsearch-list" class="search-list" role="listbox" hidden></ul>
+    </div>
+    <button id="lang" class="mh-btn" type="button" aria-label="Switch language">中文</button>
+    <button id="theme" class="mh-btn icon" type="button" aria-label="Switch light or dark"><span aria-hidden="true">☾</span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<div id="sheet" class="sheet" role="dialog" aria-label="Details" hidden><button class="sheet-x" type="button" aria-label="Close">×</button><div class="sheet-body"></div></div>
+<footer class="colophon" id="colophon"></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
