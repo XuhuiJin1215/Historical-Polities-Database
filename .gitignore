@@ -1,0 +1,4 @@
+# Excel lock files and caches
+~$*.xlsx
+__pycache__/
+*.pyc

@@ -1,12 +1,12 @@
-# Runs the data validator (scripts/validate.py, schema §4 checks V1–V16) on every push and pull request
+# Runs the data validator (scripts/validate.py, schema §4 checks V1–V47) on every push and pull request
 # that touches the data. A red ✗ on the commit means at least one error; warnings don't fail the run.
 name: Validate data
 
 on:
   push:
-    paths: ['data/**', 'vocab/**', 'scripts/validate.py', '.github/workflows/validate.yml']
+    paths: ['data/**', 'vocab/**', 'scripts/validate.py', '.github/workflows/validate.yml', 'docs/accepted-warnings.csv']
   pull_request:
-    paths: ['data/**', 'vocab/**', 'scripts/validate.py', '.github/workflows/validate.yml']
+    paths: ['data/**', 'vocab/**', 'scripts/validate.py', '.github/workflows/validate.yml', 'docs/accepted-warnings.csv']
   workflow_dispatch:
 
 jobs:

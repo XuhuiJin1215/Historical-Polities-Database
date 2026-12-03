@@ -1,17 +1,19 @@
-"""Validator for the Historical Polities v2 data (schema v1.5, §4 checks V1–V21).
+"""Validator for the Historical Polities v2 data (schema v1.15, §4 checks V1–V47; V44 narrowed in S126; V46 added in S138b; V47 and
+docs/accepted-warnings.csv added in S367).
 
 Standard library only, so it runs anywhere (locally and in GitHub Actions).
-Usage:  python scripts/validate.py [--repo .] [--max 20] [--strict]
-Exit code 1 if there are errors (or warnings with --strict).
+Usage:  python scripts/validate.py [--repo .] [--max 20] [--strict] [--show-accepted]
+Exit code 1 if there are errors (or open warnings with --strict). Warnings listed in docs/accepted-warnings.csv (check, id, match,
+reason, session) are counted as accepted and not shown, unless --show-accepted (schema v1.15 §4.1, S366 D2 a).
 """
-import argparse, csv, collections, datetime, os, re, sys
+import math, argparse, csv, collections, datetime, os, re, sys
 
 # ---------------------------------------------------------------- specification
 REQ, OPT = True, False
 SPEC = {  # file -> [(column, required)]
     'data/polities.csv': [('polity_id', REQ), ('name_en', REQ), ('name_zh', REQ), ('qualifier_en', OPT), ('qualifier_zh', OPT),
         ('lineage_id', OPT), ('region_id', REQ), ('region2_id', OPT), ('present_day_codes', REQ), ('founder_en', OPT),
-        ('founder_zh', OPT), ('evidence_tier', REQ), ('note_en', OPT), ('note_zh', OPT)],
+        ('founder_zh', OPT), ('evidence_tier', REQ), ('wikidata', OPT), ('enwiki', OPT), ('note_en', OPT), ('note_zh', OPT)],   # v1.11 (S84)
     'data/spans.csv': [('polity_id', REQ), ('span_no', REQ), ('start', REQ), ('end', OPT), ('start_precision', OPT),
         ('end_precision', OPT), ('certainty', OPT), ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
     'data/polity_names.csv': [('polity_id', REQ), ('name_type', REQ), ('name_en', OPT), ('name_zh', OPT), ('start', OPT),
@@ -23,9 +25,30 @@ SPEC = {  # file -> [(column, required)]
     'data/relations.csv': [('from_id', REQ), ('to_id', REQ), ('type', REQ), ('start', OPT), ('end', OPT), ('certainty', OPT),
         ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
     'data/polity_attributes.csv': [('polity_id', REQ), ('attribute', REQ), ('value_id', REQ), ('role', OPT), ('start', OPT),
-        ('end', OPT), ('is_primary', REQ), ('certainty', OPT), ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
-    'data/measures.csv': [('scope_id', REQ), ('area_kkm2', OPT), ('area_year', OPT), ('population_m', OPT),
-        ('population_year', OPT), ('certainty', OPT), ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
+        ('start_precision', OPT), ('end', OPT), ('end_precision', OPT), ('share_pct', OPT), ('share_year', OPT),
+        ('is_primary', REQ), ('certainty', OPT), ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],   # v1.6 (S71)
+    'data/measures.csv': [('scope_id', REQ), ('area_kkm2', OPT), ('area_year', OPT), ('area_method', OPT), ('area_source', OPT),
+        ('area_certainty', OPT), ('population_m', OPT), ('population_year', OPT), ('population_method', OPT),
+        ('population_source', OPT), ('population_certainty', OPT), ('note_en', OPT), ('note_zh', OPT)],   # v1.7 (S73)
+    'data/administrations.csv': [('admin_id', REQ), ('name_en', REQ), ('name_zh', OPT), ('type', REQ), ('start', REQ), ('end', OPT),
+        ('start_precision', OPT), ('end_precision', OPT), ('admin_polity_ids', OPT), ('native_polity_id', OPT),
+        ('present_day_codes', OPT), ('wikidata', OPT), ('certainty', OPT), ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],   # v1.7
+    'data/events.csv': [('event_id', REQ), ('name_en', REQ), ('name_zh', REQ), ('type', REQ), ('start', REQ), ('end', OPT),
+        ('start_precision', OPT), ('end_precision', OPT), ('start_month', OPT), ('start_day', OPT), ('place_id', OPT),
+        ('wikidata', OPT), ('certainty', OPT), ('source', OPT), ('note_en', REQ), ('note_zh', OPT)],   # v1.8 (S77; standards §4a)
+    'data/event_polities.csv': [('event_id', REQ), ('polity_id', REQ), ('role', REQ), ('marks', OPT), ('note_en', OPT),
+        ('note_zh', OPT)],                                                                                # v1.8 (S77)
+    'data/flags.csv': [('polity_id', REQ), ('start', REQ), ('end', OPT), ('start_precision', OPT), ('end_precision', OPT),
+        ('commons_file', REQ), ('name_en', OPT), ('name_zh', OPT), ('evidence', REQ), ('is_primary', REQ), ('certainty', OPT),
+        ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],                                          # v1.9 (S79; standards §7c)
+    'data/media.csv': [('commons_file', REQ), ('licence', REQ), ('licence_name', OPT), ('licence_url', OPT), ('author', OPT),
+        ('credit', OPT), ('attribution_required', REQ), ('sha1', OPT), ('width', OPT), ('height', OPT), ('mime', OPT),
+        ('retrieved', OPT)],                                                     # v1.9: written by scripts/fetch_media.py
+    'data/exclusions.csv': [('exclusion_id', REQ), ('name_en', REQ), ('name_zh', REQ), ('start', REQ), ('end', OPT),
+        ('start_precision', OPT), ('end_precision', OPT), ('region_id', REQ), ('outcome', REQ), ('related_polity_id', OPT),
+        ('reason_en', REQ), ('reason_zh', REQ), ('source', REQ), ('session', REQ)],         # v1.10 (S82; standards I6, S81 D3)
+    'data/crosswalk_cliopatria.csv': [('polity_id', REQ), ('cliopatria_name', REQ), ('relation', REQ), ('wikidata', OPT),
+        ('release', REQ), ('note_en', OPT), ('note_zh', OPT)],                              # v1.10 (S82; S81 D7)
     'data/phases.csv': [('phase_id', REQ), ('polity_id', REQ), ('name_en', REQ), ('name_zh', OPT), ('start', REQ), ('end', OPT),
         ('note_en', OPT), ('note_zh', OPT), ('legacy_score', OPT)],
     'data/ratings.csv': [('scope_id', REQ)] + [(d, REQ) for d in ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')]
@@ -42,10 +65,14 @@ VBASE = [('id', REQ), ('en', REQ), ('zh', REQ), ('parent', OPT), ('note_en', OPT
 VOCAB = {  # file -> (id prefix, extra columns)
     'regions': ('reg.', [('sort', OPT)]),
     'countries': ('', [('is_current', REQ)]),
-    'ethnic_groups': ('eth.', []), 'languages': ('lang.', []), 'religions': ('rel.', []),
-    'places': ('place.', [('modern_en', OPT), ('modern_zh', OPT), ('country', OPT), ('lat', OPT), ('lon', OPT)]),
+    'ethnic_groups': ('eth.', [('level', OPT), ('wikidata', OPT)]),
+    'languages': ('lang.', [('level', OPT), ('iso639_3', OPT), ('glottocode', OPT), ('wikidata', OPT)]),
+    'religions': ('rel.', [('level', OPT), ('wikidata', OPT)]),
+    'ideologies': ('ideo.', [('wikidata', OPT)]),                                   # v1.6 (S71)
+    'places': ('place.', [('modern_en', OPT), ('modern_zh', OPT), ('country', OPT), ('lat', OPT), ('lon', OPT), ('wikidata', OPT)]),
     'government_types': ('gov.', [('roles', REQ), ('definition_en', OPT), ('definition_zh', OPT)]),
     'titles': ('title.', [('gender', REQ), ('rank_note', OPT)]),
+    'event_types': ('evt.', [('level', REQ)]),                                       # v1.8 (S77; standards §4a D6)
 }
 for f, (_, extra) in VOCAB.items():
     # countries keep is_current before the notes; other vocabularies append their extra columns
@@ -58,24 +85,54 @@ ENUM = {
     'evidence_tier': {'A', 'B', 'C'},
     'name_type': {'official', 'conventional', 'historiographic', 'alternative'},
     'relation_type': {'succeeded_by', 'restoration_of', 'split_from', 'merged_into', 'vassal_of', 'member_of', 'claims_succession_of'},
-    'attribute': {'ethnic_group', 'language', 'religion', 'capital', 'government_type'},
+    'attribute': {'ethnic_group', 'language', 'religion', 'ideology', 'capital', 'government_type'},
     'ruler_role': {'monarch', 'head_of_state', 'head_of_government', 'party_leader', 'governor_general', 'regent',
                    'rival_claimant', 'effective_ruler'},
     'rating_method': {'legacy', 'manual', 'ai_assisted'},
     'gender': {'m', 'f', 'n'},
+    'measure_method': {'census', 'published', 'gis', 'derived', 'estimate', 'legacy'},          # v1.7 (S72 D10)
+    'admin_type': {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium',
+                   'military_occupation', 'occupation_zone', 'international_administration', 'client_state'},   # v1.7 (S72 D13)
+    'event_role': {'party', 'affected'},                                                        # v1.8 (S76 D5)
+    'event_marks': {'start', 'end', 'phase'},                                                   # v1.8 (S76 D8)
+    'flag_evidence': {'official', 'attested', 'depicted'},                                      # v1.9 (S78 D2)
+    'licence': {'public_domain', 'cc0', 'cc_by', 'cc_by_sa', 'other'},                          # v1.9 (S78 D6); other = not free
+    'exclusion_outcome': {'i1', 'i2_t1', 'i2_t2', 'i2_t3', 'i3', 'i4', 'i5_v1', 'i5_v2', 'i5_v3', 'filter', 'non_polity',
+                          'defer'},                                                             # v1.10 (S81 D2/D3)
+    'crosswalk_relation': {'same', 'part', 'contains', 'composite'},                            # v1.10 (S81 D7)
     'bool': {'true', 'false'},
 }
-ATTR_VOCAB = {'ethnic_group': 'ethnic_groups', 'language': 'languages', 'religion': 'religions', 'capital': 'places',
-              'government_type': 'government_types'}
-ATTR_ROLES = {'ethnic_group': {'ruling', 'majority'}, 'language': {'official', 'majority'},
-              'religion': {'official', 'ruling', 'majority'}, 'capital': {'seat', 'secondary', 'symbolic'}, 'government_type': {''}}
+ATTR_VOCAB = {'ethnic_group': 'ethnic_groups', 'language': 'languages', 'religion': 'religions', 'ideology': 'ideologies',
+              'capital': 'places', 'government_type': 'government_types'}
+# v1.6 (S70 D1–D4): a row is either a status row or a prevalence row (band = share of the directly governed population)
+BANDS = {'predominant': 80, 'majority': 50, 'major': 20, 'minor': 10, 'small': 5, 'minimal': 0}   # lower bounds, %
+BAND_TOP = {'predominant': 100, 'majority': 79.999, 'major': 49.999, 'minor': 19.999, 'small': 9.999, 'minimal': 4.999}
+STATUS = {'ethnic_group': {'ruling'}, 'language': {'official', 'liturgical'}, 'religion': {'official', 'ruling'},
+          'ideology': {'official'}}
+LEGACY_ROLES = {'capital': {'symbolic'}}   # legacy rows, replaced in the Stage 3 batches (S70 D10); zero by the Stage 3 close
+ATTR_ROLES = {'ethnic_group': STATUS['ethnic_group'] | set(BANDS), 'language': STATUS['language'] | set(BANDS),
+              'religion': STATUS['religion'] | set(BANDS), 'ideology': STATUS['ideology'],
+              'capital': {'seat', 'official', 'secondary'} | LEGACY_ROLES['capital'], 'government_type': {''}}
+VOCAB_LEVELS = {'religions': ('family', 'tradition', 'branch', 'school'),      # top -> bottom (S70 D7–D9)
+                'languages': ('family', 'branch', 'language', 'stage'),
+                'ethnic_groups': ('grouping', 'people'),
+                'event_types': ('family', 'type')}                             # v1.8 (S76 D6)
 DIMS = ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')
 GRADES = {'S', 'A', 'B', 'C', 'D'}
 DUR_T, AREA_T, POP_T = (500, 200, 100, 50), (1e7, 3e6, 1e6, 1e5), (1e8, 3e7, 1e7, 3e6)
 WINDOW = {'': 0, 'exact': 0, 'circa': 10, 'decade': 9, 'century': 99}   # §6.1 (proposed), years of possible shift
 RE_ID = {'polity': re.compile(r'P\d{5}$'), 'phase': re.compile(r'P\d{5}-\d{2}$'), 'ruler': re.compile(r'R\d{6}$'),
-         'lineage': re.compile(r'L\d{4}$'), 'union': re.compile(r'U\d{4}$'), 'iso3': re.compile(r'[A-Z]{3}$')}
+         'lineage': re.compile(r'L\d{4}$'), 'union': re.compile(r'U\d{4}$'), 'iso3': re.compile(r'[A-Z]{3}$'),
+         'wikidata': re.compile(r'Q\d+$'), 'iso639_3': re.compile(r'[a-z]{3}$'), 'glottocode': re.compile(r'[a-z0-9]{4}\d{4}$')}
+RE_ID['admin'] = re.compile(r'A\d{4}$')
+RE_ID['event'] = re.compile(r'E\d{5}$')                                         # v1.8 (S77)
+RE_ID['exclusion'] = re.compile(r'X\d{4}$')                                     # v1.10 (S82)
+RE_RELEASE = re.compile(r'v\d+\.\d+$')                                          # Cliopatria release, e.g. v0.21
 SLUG = re.compile(r'[a-z0-9_.]+$')
+# v1.7 (S72 D13): administered territories that count to their first administrator (standards §7b); the rest count to nobody
+ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}
+FREE_LICENCES = {'public_domain', 'cc0', 'cc_by', 'cc_by_sa'}                       # v1.9 (S78 D6)
+MEASURES = (('area', 'area_kkm2', 'area_year', AREA_T), ('population', 'population_m', 'population_year', POP_T))
 
 # ---------------------------------------------------------------- helpers
 class Report:
@@ -93,6 +150,10 @@ def grade(v, t):
         if v >= x:
             return g
     return 'D'
+def area_grade(kkm2):
+    """Area grade from a value in thousand km²: graded at the precision of that unit, i.e. rounded to the nearest whole
+    thousand km² (half up) before the thresholds are applied (standards v1.38 §7b, S102: 99,720 km² -> 100 thousand -> C)."""
+    return grade(math.floor(float(kkm2) + 0.5) * 1e3, AREA_T)
 
 def era_years(a, b):
     """Inclusive count of years from a to b, historical numbering (no year 0)."""
@@ -102,7 +163,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', default='.')
     ap.add_argument('--max', type=int, default=20, help='messages shown per check')
-    ap.add_argument('--strict', action='store_true', help='treat warnings as errors')
+    ap.add_argument('--strict', action='store_true', help='treat open warnings as errors')
+    ap.add_argument('--show-accepted', action='store_true', help='also list warnings accepted in docs/accepted-warnings.csv')
     a = ap.parse_args()
     R = Report()
     today = datetime.date.today().year
@@ -156,6 +218,13 @@ def main():
     unique('data/union_members.csv', lambda r: (r['union_id'], r['polity_id'], r['start']), 'union member')
     unique('data/sources.csv', lambda r: r['source_id'], 'source_id')
     unique('data/retired_ids.csv', lambda r: r['id'], 'id')
+    unique('data/administrations.csv', lambda r: r['admin_id'], 'admin_id')
+    unique('data/events.csv', lambda r: r['event_id'], 'event_id')
+    unique('data/event_polities.csv', lambda r: (r['event_id'], r['polity_id']), 'event link')
+    unique('data/flags.csv', lambda r: (r['polity_id'], r['start']), 'flag row')
+    unique('data/media.csv', lambda r: r['commons_file'], 'commons_file')
+    unique('data/exclusions.csv', lambda r: r['exclusion_id'], 'exclusion_id')                       # v1.10
+    unique('data/crosswalk_cliopatria.csv', lambda r: (r['polity_id'], r['cliopatria_name']), 'crosswalk row')
     unique('data/polity_attributes.csv', lambda r: (r['polity_id'], r['attribute'], r['value_id'], r['role'], r['start']), 'attribute row')
     unique('data/polity_names.csv', lambda r: (r['polity_id'], r['name_type'], r['name_en'], r['name_zh'], r['start']), 'name row')
     unique('data/relations.csv', lambda r: (r['from_id'], r['to_id'], r['type'], r['start']), 'relation')
@@ -168,9 +237,14 @@ def main():
             if not ok:
                 R.err('V2', f'vocab/{vf}.csv:{i} bad id {t["id"]!r}')
         vocab_ids[vf] = {t['id'] for t in Vv(vf)}
+        for i, t in enumerate(Vv(vf), start=2):         # external identifiers (v1.6)
+            for col in ('wikidata', 'iso639_3', 'glottocode'):
+                if t.get(col) and not RE_ID[col].match(t[col]):
+                    R.err('V2', f'vocab/{vf}.csv:{i} bad {col} {t[col]!r}')
     for f, col, kind in (('data/polities.csv', 'polity_id', 'polity'), ('data/phases.csv', 'phase_id', 'phase'),
                          ('data/rulers.csv', 'ruler_id', 'ruler'), ('data/lineages.csv', 'lineage_id', 'lineage'),
-                         ('data/unions.csv', 'union_id', 'union')):
+                         ('data/unions.csv', 'union_id', 'union'), ('data/administrations.csv', 'admin_id', 'admin'),
+                         ('data/events.csv', 'event_id', 'event'), ('data/exclusions.csv', 'exclusion_id', 'exclusion')):
         for i, r in enumerate(T[f], start=2):
             if r[col] and not RE_ID[kind].match(r[col]):
                 R.err('V2', f'{f}:{i} bad {col} {r[col]!r}')
@@ -192,7 +266,7 @@ def main():
         fk(f, i, 'lineage_id', r['lineage_id'], lineages, 'lineages')
         for c in r['present_day_codes'].split(';') if r['present_day_codes'] else []:
             fk(f, i, 'present_day_codes', c, vocab_ids['countries'], 'countries')
-    for n in ('spans', 'polity_attributes', 'polity_names', 'phases', 'rulers'):
+    for n in ('spans', 'polity_attributes', 'polity_names', 'phases', 'rulers', 'event_polities', 'flags', 'crosswalk_cliopatria'):
         for i, r in enumerate(D(n), start=2):
             fk(f'data/{n}.csv', i, 'polity_id', r['polity_id'], pol, 'polities')
     for i, r in enumerate(D('relations'), start=2):
@@ -214,6 +288,12 @@ def main():
             R.err('V3', f'data/phases.csv:{i} phase_id {r["phase_id"]} does not belong to {r["polity_id"]}')
     for i, r in enumerate(Vv('places'), start=2):
         fk('vocab/places.csv', i, 'country', r['country'], vocab_ids['countries'], 'countries')
+    events = {r['event_id']: r for r in D('events')}                                   # v1.8 (S77)
+    for i, r in enumerate(D('events'), start=2):
+        fk('data/events.csv', i, 'type', r['type'], vocab_ids['event_types'], 'event_types')
+        fk('data/events.csv', i, 'place_id', r['place_id'], vocab_ids['places'], 'places')
+    for i, r in enumerate(D('event_polities'), start=2):
+        fk('data/event_polities.csv', i, 'event_id', r['event_id'], events, 'events')
     for vf in VOCAB:
         parents = {t['id']: t['parent'] for t in Vv(vf)}
         for i, t in enumerate(Vv(vf), start=2):
@@ -224,12 +304,12 @@ def main():
                     R.err('V3', f'vocab/{vf}.csv:{i} parent cycle at {t["id"]}'); break
                 seen.add(cur); cur = parents[cur]
     for f, cols in SPEC.items():
-        if 'source' in dict(cols):
+        for col in [c for c, _ in cols if c == 'source' or c.endswith('_source')]:      # v1.7: per-value sources in measures
             for i, r in enumerate(T[f], start=2):
-                for s in r['source'].split(';') if r['source'] else []:
-                    fk(f, i, 'source', s, sources, 'sources')
+                for s in r[col].split(';') if r[col] else []:
+                    fk(f, i, col, s, sources, 'sources')
     for i, r in enumerate(D('retired_ids'), start=2):
-        fk('data/retired_ids.csv', i, 'replaced_by', r['replaced_by'], set(pol) | lineages | unions, 'polities/lineages/unions')
+        fk('data/retired_ids.csv', i, 'replaced_by', r['replaced_by'], set(pol) | lineages | unions | {r['event_id'] for r in D('events')}, 'polities/lineages/unions/events')
 
     # ---------- V4: enum values ----------
     enums_csv = {(r['field'], r['value']) for r in Vv('enums')}
@@ -242,8 +322,14 @@ def main():
         names = dict(cols)
         for i, r in enumerate(T[f], start=2):
             for c in ('start_precision', 'end_precision'):
-                if c in names: en(f, i, c, r[c], 'precision', 'precision')
-            if 'certainty' in names: en(f, i, 'certainty', r['certainty'], 'certainty', 'certainty')
+                if c in names and not (f == 'data/rulers.csv' and r[c] in ('unknown', 'floruit')):   # v1.12 (S87): rulers only
+                    en(f, i, c, r[c], 'precision', 'precision')
+                elif c in names and r[c] == 'unknown' and r[c.split('_')[0]]:
+                    R.err('V4', f'{f}:{i} {c} unknown but {c.split("_")[0]} is set (A.2 v1.35)')
+                elif c in names and r[c] == 'floruit' and not r[c.split('_')[0]]:
+                    R.err('V4', f'{f}:{i} {c} floruit needs a year (A.2 v1.35)')
+            for c in [c for c in names if c == 'certainty' or c.endswith('_certainty')]:
+                en(f, i, c, r[c], 'certainty', 'certainty')
     for i, r in enumerate(D('polities'), start=2): en('data/polities.csv', i, 'evidence_tier', r['evidence_tier'], 'evidence_tier', 'evidence_tier')
     for i, r in enumerate(D('polity_names'), start=2): en('data/polity_names.csv', i, 'name_type', r['name_type'], 'name_type', 'name_type')
     for i, r in enumerate(D('relations'), start=2): en('data/relations.csv', i, 'type', r['type'], 'relation_type', 'relation_type')
@@ -256,10 +342,41 @@ def main():
         en(f, i, 'is_primary', r['is_primary'], 'bool')
         if r['attribute'] in ATTR_ROLES and r['role'] not in ATTR_ROLES[r['attribute']]:
             R.err('V4', f'{f}:{i} role {r["role"]!r} not allowed for {r["attribute"]}')
+        if (r['share_pct'] or r['share_year']) and r['role'] not in BANDS:
+            R.err('V4', f'{f}:{i} share_pct/share_year only on prevalence rows (role is {r["role"]!r})')
         elif r['role'] and ('attribute_role', r['role']) not in enums_csv:
             R.err('V4', f'{f}:{i} role {r["role"]!r} has no bilingual label in vocab/enums.csv')
     for i, r in enumerate(D('ratings'), start=2):
         en('data/ratings.csv', i, 'method', r['method'], 'rating_method', 'rating_method')
+    for i, r in enumerate(D('measures'), start=2):                       # v1.7
+        for c in ('area_method', 'population_method'):
+            en('data/measures.csv', i, c, r[c], 'measure_method', 'measure_method')
+    for i, r in enumerate(D('administrations'), start=2):
+        en('data/administrations.csv', i, 'type', r['type'], 'admin_type', 'admin_type')
+    for i, r in enumerate(D('event_polities'), start=2):                 # v1.8
+        en('data/event_polities.csv', i, 'role', r['role'], 'event_role', 'event_role')
+        en('data/event_polities.csv', i, 'marks', r['marks'], 'event_marks', 'event_marks')
+    for i, r in enumerate(D('flags'), start=2):                          # v1.9
+        en('data/flags.csv', i, 'evidence', r['evidence'], 'flag_evidence', 'flag_evidence')
+        en('data/flags.csv', i, 'is_primary', r['is_primary'], 'bool')
+    for i, r in enumerate(D('media'), start=2):
+        en('data/media.csv', i, 'licence', r['licence'], 'licence', 'licence')
+        en('data/media.csv', i, 'attribution_required', r['attribution_required'], 'bool')
+    for i, r in enumerate(D('exclusions'), start=2):                     # v1.10
+        en('data/exclusions.csv', i, 'outcome', r['outcome'], 'exclusion_outcome', 'exclusion_outcome')
+    for i, r in enumerate(D('crosswalk_cliopatria'), start=2):
+        en('data/crosswalk_cliopatria.csv', i, 'relation', r['relation'], 'crosswalk_relation', 'crosswalk_relation')
+    for vf, levels in VOCAB_LEVELS.items():                 # v1.6: vocabulary levels, parent above child
+        lv = {t['id']: t['level'] for t in Vv(vf)}
+        for i, t in enumerate(Vv(vf), start=2):
+            if t['level'] and t['level'] not in levels:
+                R.err('V4', f'vocab/{vf}.csv:{i} level {t["level"]!r} not in {levels}')
+            elif t['level'] and ('vocab_level', t['level']) not in enums_csv:
+                R.err('V4', f'vocab/{vf}.csv:{i} level {t["level"]!r} has no bilingual label in vocab/enums.csv')
+            pl = lv.get(t['parent'], '')
+            if t['level'] in levels and pl in levels and levels.index(pl) > levels.index(t['level']):   # same level may nest
+                R.warn('V4', f'vocab/{vf}.csv:{i} {t["id"]} ({t["level"]}) has parent {t["parent"]} at level {pl}')
+    for i, r in enumerate(D('ratings'), start=2):        # S73: moved out of the vocabulary loop (it checked only one row)
         for d in DIMS:
             if r[d] and r[d] not in GRADES:
                 R.err('V4', f'data/ratings.csv:{i} {d} {r[d]!r} is not a grade S–D')
@@ -350,16 +467,17 @@ def main():
         # walk spans and phases together
         k = 0
         for n, s, e, _ in sp:
-            cursor = s
+            cursor, prev_end = s, None
             while k < len(ph) and ph[k][0] <= open_end(e):
                 ps, pe, phid = ph[k]
-                if ps != cursor:
+                if ps != cursor and not (prev_end is not None and ps == prev_end):   # v1.6: shared boundary year (S70 D14)
                     R.err('V7', f'{phid}: starts {ps}, expected {cursor} (gap or overlap)')
                 if pe is None and e is not None:
                     R.err('V7', f'{phid}: open-ended but span {n} ends {e}')
                 if pe is not None and pe > open_end(e):
                     R.err('V7', f'{phid}: ends {pe}, after span {n} ends {e}')
                 cursor = nxt(pe) if pe is not None else None
+                prev_end = pe
                 k += 1
                 if cursor is None:
                     break
@@ -411,10 +529,14 @@ def main():
                 e = int(r['end']) if r['end'] else None
             except ValueError:
                 continue
+            if n == 'rulers' and e is None and r.get('end_precision') == 'unknown':     # v1.12 (S87): end not known, not present
+                e = s
+            if n == 'rulers' and s is None and r.get('start_precision') == 'unknown':
+                s = e
             where = inside(r['polity_id'], s, e)
             if where in ('partly', 'outside'):
                 R.warn('V10', f'data/{n}.csv:{i} {r.get(idc) or r["polity_id"]} {r["start"]}–{r["end"] or "present"} {where} the spans of {r["polity_id"]}')
-            if n == 'rulers' and e is None and r['end'] == '' and spans.get(r['polity_id']) and sorted(spans[r['polity_id']])[-1][2] is not None:
+            if n == 'rulers' and e is None and r['end'] == '' and r.get('end_precision') != 'unknown' and spans.get(r['polity_id']) and sorted(spans[r['polity_id']])[-1][2] is not None:
                 R.err('V5', f'data/rulers.csv:{i} {r["ruler_id"]}: open end (present) but polity {r["polity_id"]} has ended')
     for i, r in enumerate(D('relations'), start=2):
         if r['start']:
@@ -428,7 +550,7 @@ def main():
         if not f.startswith('data/') or f == 'data/retired_ids.csv':
             continue
         for i, r in enumerate(T[f], start=2):
-            for c in ('polity_id', 'from_id', 'to_id', 'scope_id', 'lineage_id', 'union_id'):
+            for c in ('polity_id', 'from_id', 'to_id', 'scope_id', 'lineage_id', 'union_id', 'event_id'):
                 if c in r and (r[c] in retired or r[c][:6] in retired):
                     R.err('V11', f'{f}:{i} uses retired ID {r[c]}')
 
@@ -443,9 +565,13 @@ def main():
         used['titles'].add(r['title_id'])
     for t in Vv('places'):
         used['countries'].add(t['country'])
+    for r in D('administrations'):                          # v1.16 (S384 C11 D1): codes of non-polity territories count
+        used['countries'] |= set(r['present_day_codes'].split(';'))
+    for r in D('events'):                                   # v1.8: places of battles, treaties, councils
+        used['places'].add(r['place_id'])
     for vf in VOCAB:
-        if vf == 'government_types':
-            continue        # seeded from Appendix B before use
+        if vf in ('government_types', 'ideologies', 'event_types'):
+            continue        # seeded before use (Appendix B; S71; S77)
         parents = {t['parent'] for t in Vv(vf)}
         for t in Vv(vf):
             if t['id'] not in used[vf] and t['id'] not in parents:
@@ -505,14 +631,17 @@ def main():
             R.warn('V16', f'{sid}: duration {age} ± {w} years could change the grade ({grade(age - w, DUR_T)}–{grade(age + w, DUR_T)}); review by hand')
         m = meas.get(sid)
         if m:
-            if m['area_kkm2'] and r['area'] in GRADES and grade(float(m['area_kkm2']) * 1e3, AREA_T) != r['area']:
-                R.err('V15', f'data/ratings.csv:{i} {sid}: area {r["area"]} but {m["area_kkm2"]} thousand km² → {grade(float(m["area_kkm2"]) * 1e3, AREA_T)}')
+            if m['area_kkm2'] and r['area'] in GRADES and area_grade(m['area_kkm2']) != r['area']:
+                R.err('V15', f'data/ratings.csv:{i} {sid}: area {r["area"]} but {m["area_kkm2"]} thousand km² → {area_grade(m["area_kkm2"])} (graded to the whole thousand km², v1.38)')
             if m['population_m'] and r['pop'] in GRADES and grade(float(m['population_m']) * 1e6, POP_T) != r['pop']:
                 R.err('V15', f'data/ratings.csv:{i} {sid}: pop {r["pop"]} but {m["population_m"]} million → {grade(float(m["population_m"]) * 1e6, POP_T)}')
 
     # ---------- V17: provenance of Stage 2+ changes ----------
-    FACT_OPS = {'set_span', 'verify_span', 'add_span', 'add_gap', 'absorb_phase', 'remove_polity', 'merge', 'split', 'set_polity', 'add_polity', 'add_ruler', 'move_ruler', 'set_ruler',
-                'verify_ruler', 'delete_ruler', 'add_name', 'add_relation', 'add_lineage', 'add_term'}  # rename_ruler with a source is logged but not required to have one
+    FACT_OPS = {'set_span', 'verify_span', 'add_span', 'add_gap', 'absorb_phase', 'remove_polity', 'merge', 'split', 'set_polity', 'add_polity', 'add_ruler', 'move_ruler', 'set_ruler', 'add_administration',
+                'verify_ruler', 'delete_ruler', 'add_name', 'add_relation', 'add_lineage', 'add_term',
+                'add_event', 'set_event', 'link_event',                   # v1.8 (S77)
+                'add_flag', 'set_flag',                                   # v1.9 (S79)
+                'add_exclusion', 'set_exclusion'}                         # v1.10 (S82)  # rename_ruler with a source is logged but not required to have one
     logp = os.path.join(a.repo, 'changes/log.csv')
     if os.path.exists(logp):
         with open(logp, encoding='utf-8', newline='') as fh:
@@ -520,11 +649,12 @@ def main():
                 if r.get('op') in FACT_OPS and not r.get('source'):
                     R.err('V17', f'changes/log.csv:{i} {r["op"]} {r["ids"]} has no source (standards §10)')
     src_keys = {r['source_id'] for r in D('sources')}
-    for f in ('spans', 'rulers', 'polity_names', 'relations', 'polity_attributes', 'measures'):
+    for f in ('spans', 'rulers', 'polity_names', 'relations', 'polity_attributes', 'measures', 'administrations', 'events', 'flags', 'exclusions'):
         for i, r in enumerate(D(f), start=2):
-            for k in r.get('source', '').split(';') if r.get('source') else []:
-                if k not in src_keys:
-                    R.err('V17', f'data/{f}.csv:{i} source {k!r} not in data/sources.csv')
+            for col in ('source', 'area_source', 'population_source'):
+                for k in r.get(col, '').split(';') if r.get(col) else []:
+                    if k not in src_keys:
+                        R.err('V17', f'data/{f}.csv:{i} {col} {k!r} not in data/sources.csv')
     for i, r in enumerate(D('spans'), start=2):
         if (r['start_precision'] or r['end_precision'] or r['certainty']) and not r['source']:
             R.warn('V17', f'data/spans.csv:{i} {r["polity_id"]} precision/certainty set without a source')
@@ -550,7 +680,7 @@ def main():
 
     # ---------- V19: retired IDs ----------
     for i, r in enumerate(D('retired_ids'), start=2):
-        if r['id'] in pol or r['id'] in lineages or r['id'] in unions:
+        if r['id'] in pol or r['id'] in lineages or r['id'] in unions or r['id'] in events:
             R.err('V19', f'data/retired_ids.csv:{i} {r["id"]} is retired but still exists')
         if r['replaced_by'] in retired:
             R.err('V19', f'data/retired_ids.csv:{i} {r["id"]} -> {r["replaced_by"]}, which is itself retired')
@@ -596,19 +726,603 @@ def main():
             if not any(q != pid and not (e_ < s2 or s_ > e2) for q, s2, e2, _ in ms):
                 R.err('V21', f'data/union_members.csv:{i} {r["union_id"]} {pid} overlaps no other member')
 
+    # ---------- V22: justifications for rubric v2 ratings (rubric v2.0, standards v1.27 §9) ----------
+    def rubric_major(v):
+        try:
+            return int(float(v))
+        except ValueError:
+            return 0
+    QUAL = ('econ', 'mil', 'cult', 'tech', 'gov', 'soc')
+    for i, r in enumerate(D('ratings'), start=2):
+        if r['method'] == 'legacy' or rubric_major(r['rubric_version']) < 2:
+            continue
+        missing = [f'{d}_why_{l}' for d in QUAL for l in ('en', 'zh') if not r.get(f'{d}_why_{l}', '').strip()]
+        if missing:
+            R.warn('V22', f'data/ratings.csv:{i} {r["scope_id"]}: missing justification(s) {", ".join(missing)} (rubric v2.0 G7)')
+
+    # ---------- V23: prevalence bands (v1.6, S70 D2–D3) ----------
+    span_rng = {pid: (min(s for _, s, _, _ in v), max(open_end(e) for _, _, e, _ in v)) for pid, v in spans.items()}
+    def rng(r):
+        lo, hi = span_rng.get(r['polity_id'], (0, today))
+        try:
+            return (int(r['start']) if r['start'] else lo, int(r['end']) if r['end'] else hi)
+        except ValueError:
+            return None
+    groups = collections.defaultdict(list)
+    for i, r in enumerate(D('polity_attributes'), start=2):
+        groups[(r['polity_id'], r['attribute'])].append((i, r))
+    for (pid, att), rows in groups.items():
+        prev = [(i, r, rng(r)) for i, r in rows if r['role'] in BANDS and rng(r)]
+        stat = [(r['value_id'], rng(r)) for i, r in rows if r['role'] in STATUS.get(att, ()) and rng(r)]
+        for i, r, (s, e) in prev:
+            if r['share_pct']:
+                try:
+                    x = float(r['share_pct'])
+                    if not BANDS[r['role']] <= x <= BAND_TOP[r['role']]:
+                        R.err('V23', f'data/polity_attributes.csv:{i} share_pct {x} outside band {r["role"]}')
+                except ValueError:
+                    R.err('V23', f'data/polity_attributes.csv:{i} share_pct {r["share_pct"]!r} is not a number')
+            if r['share_year'] and not re.fullmatch(r'-?\d+', r['share_year']):
+                R.err('V23', f'data/polity_attributes.csv:{i} share_year {r["share_year"]!r} is not a year')
+            if r['role'] == 'minimal' and not any(v == r['value_id'] and not (e2 < s or s2 > e) for v, (s2, e2) in stat):
+                R.err('V23', f'data/polity_attributes.csv:{i} minimal {r["value_id"]} without a status row for the same value and years')
+        for y in sorted({s for _, _, (s, _) in prev} | {e for _, _, (_, e) in prev}):
+            best = {}
+            for i, r, (s, e) in prev:
+                if s <= y <= e:
+                    best[r['value_id']] = max(best.get(r['value_id'], 0), BANDS[r['role']])
+            if sum(best.values()) > 100:
+                R.err('V23', f'{pid} {att} {y}: band lower bounds sum to {sum(best.values())}% ({", ".join(sorted(best))})')
+                break
+
+    # ---------- V24: government-type changes at phase starts (v1.6, S70 D11/D12 Ph2a) ----------
+    ph_starts = collections.defaultdict(set)
+    for r in D('phases'):
+        try:
+            ph_starts[r['polity_id']].add(int(r['start']))
+        except ValueError:
+            pass
+    for i, r in enumerate(D('polity_attributes'), start=2):
+        if r['attribute'] == 'government_type' and r['start']:
+            try:
+                y = int(r['start'])
+            except ValueError:
+                continue
+            if y not in ph_starts[r['polity_id']]:
+                R.warn('V24', f'data/polity_attributes.csv:{i} {r["polity_id"]} government type {r["value_id"]} from {y}: no phase starts then')
+
+    # ---------- V25: phase rules for phases re-cut in Stage 3 (v1.6, S70 D13/D15) ----------
+    # Applies to phases graded under rubric v2 (method not legacy), i.e. phases re-cut in the Stage 3 batches.
+    EVAL = re.compile(r'\b(apex|zenith|golden|height|peak|decline|declining|collapse|florescence|flourishing|glory|twilight|waning)\b', re.I)
+    nph = collections.Counter(r['polity_id'] for r in D('phases'))
+    v2 = {r['scope_id'] for r in D('ratings') if r['method'] != 'legacy' and rubric_major(r['rubric_version']) >= 2}
+    for i, r in enumerate(D('phases'), start=2):
+        if r['phase_id'] not in v2:
+            continue
+        f = 'data/phases.csv'
+        if EVAL.search(r['name_en']):
+            R.warn('V25', f'{f}:{i} {r["phase_id"]}: evaluative word in name {r["name_en"]!r}')
+        if not r['name_zh']:
+            R.warn('V25', f'{f}:{i} {r["phase_id"]}: name_zh missing')
+        try:
+            s, e = int(r['start']), int(r['end']) if r['end'] else today
+        except ValueError:
+            continue
+        n = era_years(s, e)
+        tier = pol.get(r['polity_id'], {}).get('evidence_tier')
+        noted = re.search(r'(Short|Long) phase:', r['note_en'])
+        if n < 10 and nph[r['polity_id']] > 1 and not noted:
+            R.warn('V25', f'{f}:{i} {r["phase_id"]}: {n} years (< 10) — mandatory boundary? say so in the note ("Short phase: …")')
+        if n > 150 and tier == 'A' and not noted:
+            R.warn('V25', f'{f}:{i} {r["phase_id"]}: {n} years (> 150, tier A) — no turning point? say so in the note ("Long phase: …")')
+
+    # ---------- V26–V29: measures (schema v1.7, standards v1.29 §7b; S72 D9–D11) ----------
+    def scope_range(sid):
+        if sid in pol:
+            return span_rng.get(sid)
+        ph = phase_by_id.get(sid)
+        if not ph:
+            return None
+        try:
+            return int(ph['start']), (int(ph['end']) if ph['end'] else today)
+        except ValueError:
+            return None
+    m_by = {}
+    for i, r in enumerate(D('measures'), start=2):
+        f, sid = 'data/measures.csv', r['scope_id']
+        m_by[sid] = r
+        rg = scope_range(sid)
+        for name, vcol, ycol, _ in MEASURES:
+            meth, src, cert = r[f'{name}_method'], r[f'{name}_source'], r[f'{name}_certainty']
+            if not r[vcol]:
+                if r[ycol] or meth or src or cert:
+                    R.err('V26', f'{f}:{i} {sid}: {name} year/method/source/certainty set without a value')
+                continue
+            if not meth:
+                R.err('V26', f'{f}:{i} {sid}: {name} value without {name}_method')
+            elif meth != 'legacy':
+                if not r[ycol]:
+                    R.err('V26', f'{f}:{i} {sid}: {name} value without {ycol} (method {meth})')
+                if not src:
+                    R.err('V26', f'{f}:{i} {sid}: {name} value without {name}_source (method {meth})')
+            if r[ycol] and rg and re.fullmatch(r'-?\d+', r[ycol]) and not rg[0] <= int(r[ycol]) <= rg[1]:
+                R.err('V26', f'{f}:{i} {sid}: {ycol} {r[ycol]} outside the scope {rg[0]}–{rg[1]}')
+    # V27: rubric-v2 phases need a measures row; a polity row is retired once every phase has one
+    for r in D('ratings'):
+        sid = r['scope_id']
+        if sid in phase_by_id and r['method'] != 'legacy' and rubric_major(r['rubric_version']) >= 2:
+            m = m_by.get(sid)
+            if not m or not m['area_kkm2'] or not m['population_m']:
+                R.warn('V27', f'{sid}: graded under rubric v2 but area and/or population missing in measures.csv (S72 D9)')
+    ph_of = collections.defaultdict(list)
+    for r in D('phases'):
+        ph_of[r['polity_id']].append(r['phase_id'])
+    for pid, phs in ph_of.items():
+        if pid in m_by and all(p in m_by for p in phs):
+            R.warn('V27', f'{pid}: every phase has a measures row; delete the polity row (the build uses the phase maximum)')
+    # V28: sourced values near a grade threshold that are only estimated or uncertain (legacy rows are left to the batches)
+    for sid, r in m_by.items():
+        for name, vcol, _, thr in MEASURES:
+            meth, cert = r[f'{name}_method'], r[f'{name}_certainty']
+            if not r[vcol] or meth in ('', 'legacy'):
+                continue
+            try:
+                v = float(r[vcol]) * (1e3 if name == 'area' else 1e6)
+            except ValueError:
+                continue
+            near = [t for t in thr if t / 1.1 <= v <= t * 1.1]
+            if near and (meth == 'estimate' or cert in ('probable', 'disputed')):
+                R.warn('V28', f'{sid}: {name} {r[vcol]} within 10% of the threshold {near[0]:,.0f} ({meth}, certainty {cert or "certain"}): '
+                              'find a published figure or review the grade (S72 D11)')
+    # V29: identical non-legacy figures on two polities (copied placeholders)
+    seen = {}
+    for sid, r in m_by.items():
+        if not (r['area_kkm2'] and r['population_m']) or 'legacy' in (r['area_method'], r['population_method']):
+            continue
+        owner = sid.split('-')[0]
+        k = (r['area_kkm2'], r['population_m'])
+        if k in seen and seen[k].split('-')[0] != owner and not any('V29: checked' in m_by[x]['note_en'] for x in (sid, seen[k])):   # S249 D3 a
+            R.warn('V29', f'{sid} has the same area and population as {seen[k]} ({k[0]} thousand km², {k[1]} million): copied?')
+        seen.setdefault(k, sid)
+
+    # ---------- V30: administered territories (schema v1.7, S72 D13) ----------
+    for i, r in enumerate(D('administrations'), start=2):
+        f = 'data/administrations.csv'
+        ids = r['admin_polity_ids'].split(';') if r['admin_polity_ids'] else []
+        try:
+            s_, e_ = int(r['start']), (int(r['end']) if r['end'] else None)
+        except ValueError:
+            continue                                          # reported under V5
+        for q in ids:
+            if q not in pol:
+                R.err('V30', f'{f}:{i} {r["admin_id"]}: administering polity {q!r} not found')
+            elif inside(q, s_, e_) == 'outside':
+                R.warn('V30', f'{f}:{i} {r["admin_id"]}: {q} does not exist in {r["start"]}–{r["end"] or "present"}')
+        if len(ids) != len(set(ids)):
+            R.err('V30', f'{f}:{i} {r["admin_id"]}: administering polity listed twice')
+        if not ids and r['type'] != 'international_administration':      # schema v1.14 (S146 D1 a)
+            R.err('V30', f'{f}:{i} {r["admin_id"]}: an administering polity is required (only an international_administration may have none)')
+        if r['type'] == 'condominium' and len(ids) < 2:
+            R.err('V30', f'{f}:{i} {r["admin_id"]}: a condominium needs at least two administering polities (effective one first)')
+        if r['native_polity_id'] and r['native_polity_id'] not in pol:
+            R.err('V30', f'{f}:{i} {r["admin_id"]}: native polity {r["native_polity_id"]!r} not found')
+        elif r['native_polity_id'] and inside(r['native_polity_id'], s_, e_) == 'inside':
+            R.warn('V30', f'{f}:{i} {r["admin_id"]}: native polity {r["native_polity_id"]} is a polity throughout these years (gap expected)')
+        for c in r['present_day_codes'].split(';') if r['present_day_codes'] else []:
+            fk(f, i, 'present_day_codes', c, vocab_ids['countries'], 'countries')
+        if r['wikidata'] and not RE_ID['wikidata'].match(r['wikidata']):
+            R.err('V30', f'{f}:{i} bad wikidata {r["wikidata"]!r}')
+
+    # ---------- V31: core code vs capitals (standards v1.30 §8, S74 D4) ----------
+    place_country = {t['id']: t['country'] for t in Vv('places')}
+    cap_countries = collections.defaultdict(set)
+    for r in D('polity_attributes'):
+        if r['attribute'] == 'capital' and place_country.get(r['value_id']):
+            cap_countries[r['polity_id']].add(place_country[r['value_id']])
+    for pid, cs in cap_countries.items():
+        codes = pol[pid]['present_day_codes'].split(';') if pid in pol and pol[pid]['present_day_codes'] else []
+        if codes and codes[0] not in cs:
+            R.warn('V31', f'{pid} {pol[pid]["name_en"]}: first code {codes[0]} is not the country of any capital ({", ".join(sorted(cs))}); '
+                          'check the core order or the place\'s country')
+        for c in sorted(cs - set(codes)):
+            R.warn('V31', f'{pid} {pol[pid]["name_en"]}: capital in {c} but {c} not in present_day_codes (capital clause)')
+
+    # ---------- V32–V35: events (schema v1.8, standards v1.31 §4a; S76) ----------
+    evt_level = {t['id']: t['level'] for t in Vv('event_types')}
+    ev_rng = {}
+    for i, r in enumerate(D('events'), start=2):
+        f, eid = 'data/events.csv', r['event_id']
+        try:
+            s_ = int(r['start']); e_ = int(r['end']) if r['end'] else None
+            ev_rng[eid] = (s_, e_)
+        except ValueError:
+            continue                                                    # reported under V5
+        if r['type'] in evt_level and evt_level[r['type']] != 'type':
+            R.err('V32', f'{f}:{i} {eid}: type {r["type"]} is a family; use one of its types')
+        if not r['source']:
+            R.err('V32', f'{f}:{i} {eid}: source missing (standards §4a D10)')
+        if not r['note_zh']:
+            R.warn('V32', f'{f}:{i} {eid}: note_zh missing')
+        m, d_ = r['start_month'], r['start_day']
+        if m or d_:
+            if s_ < 0:
+                R.err('V32', f'{f}:{i} {eid}: month/day only for CE dates')
+            if not re.fullmatch(r'\d{1,2}', m or '') or not 1 <= int(m) <= 12:
+                R.err('V32', f'{f}:{i} {eid}: start_month {m!r} must be 1–12 (and is required with a day)')
+            elif d_:
+                ml = (31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)[int(m) - 1]
+                if not re.fullmatch(r'\d{1,2}', d_) or not 1 <= int(d_) <= ml:
+                    R.err('V32', f'{f}:{i} {eid}: start_day {d_!r} is not a day of month {m}')
+            if r['start_precision'] not in ('', 'exact'):
+                R.err('V32', f'{f}:{i} {eid}: month/day given but the start year is {r["start_precision"]}')
+        if r['wikidata'] and not RE_ID['wikidata'].match(r['wikidata']):
+            R.err('V32', f'{f}:{i} {eid}: bad wikidata {r["wikidata"]!r}')
+    links = collections.defaultdict(list)
+    for i, r in enumerate(D('event_polities'), start=2):
+        links[r['event_id']].append((i, r))
+    for eid in events:
+        if not links.get(eid):
+            R.err('V33', f'data/events.csv: {eid} {events[eid]["name_en"]} is linked to no polity')
+    phase_starts = collections.defaultdict(set)
+    for r in D('phases'):
+        try:
+            phase_starts[r['polity_id']].add(int(r['start']))
+        except ValueError:
+            pass
+    for eid, rows in links.items():
+        if eid not in ev_rng:
+            continue
+        s_, e_ = ev_rng[eid]
+        e_ = open_end(e_)
+        for i, r in rows:
+            f, pid = 'data/event_polities.csv', r['polity_id']
+            if pid not in pol:
+                continue                                                # reported under V3
+            lo, hi = span_rng.get(pid, (None, None))
+            if lo is not None and (e_ < lo or s_ > hi):
+                R.err('V33', f'{f}:{i} {eid} ({s_}–{e_}) lies outside {pid}\'s existence ({lo}–{hi})')
+            sp = spans.get(pid, [])
+            if r['marks'] == 'start' and not any(s_ <= a_ <= e_ for _, a_, _, _ in sp):
+                R.err('V34', f'{f}:{i} {eid} marks the start of {pid}, but no span of {pid} starts in {s_}–{e_}')
+            elif r['marks'] == 'end' and not any(b_ is not None and s_ <= b_ <= e_ for _, _, b_, _ in sp):
+                R.err('V34', f'{f}:{i} {eid} marks the end of {pid}, but no span of {pid} ends in {s_}–{e_}')
+            elif r['marks'] == 'phase' and not any(s_ <= y <= e_ for y in phase_starts[pid]):
+                R.err('V34', f'{f}:{i} {eid} marks a phase of {pid}, but no phase of {pid} starts in {s_}–{e_}')
+    # V35: phase boundaries of rubric-v2 phases explained by a derived change or by a stored event (warning)
+    derived = collections.defaultdict(set)
+    for pid, sp in spans.items():
+        for _, a_, b_, _ in sp:
+            derived[pid].add(a_)
+            if b_ is not None:
+                derived[pid].add(b_)
+    for r in D('relations'):
+        for c in ('start', 'end'):
+            if r[c]:
+                derived[r['from_id']].add(int(r[c])); derived[r['to_id']].add(int(r[c]))
+    for r in D('union_members'):
+        for c in ('start', 'end'):
+            if r[c]:
+                derived[r['polity_id']].add(int(r[c]))
+    for r in D('polity_attributes'):
+        if r['start'] and r['role'] not in BANDS:          # status rows, capitals, government types; not prevalence bands
+            derived[r['polity_id']].add(int(r['start']))
+    for r in D('rulers'):
+        if r['start'] and r['role'] in ('monarch', 'head_of_state', 'effective_ruler', 'party_leader') and r['is_acting'] != 'true':
+            derived[r['polity_id']].add(int(r['start']))
+    marked = collections.defaultdict(list)
+    for eid, rows in links.items():
+        if eid in ev_rng:
+            for _, r in rows:
+                if r['marks'] == 'phase':
+                    marked[r['polity_id']].append((ev_rng[eid][0], open_end(ev_rng[eid][1])))
+    for i, r in enumerate(D('phases'), start=2):
+        if r['phase_id'] not in v2:
+            continue
+        try:
+            y = int(r['start'])
+        except ValueError:
+            continue
+        pid = r['polity_id']
+        if y in {a_ for _, a_, _, _ in spans.get(pid, [])}:
+            continue                                        # first phase of a span: the span start explains it
+        if {y, y - 1} & derived[pid] or any(a_ <= y <= b_ or a_ <= y - 1 <= b_ for a_, b_ in marked[pid]):
+            continue
+        R.warn('V35', f'data/phases.csv:{i} {r["phase_id"]} starts {y}: no derived change and no stored event marks this boundary (§1a Ph3, §4a)')
+
+    # ---------- V45: polity-level ratings row retired once every phase is graded under rubric v2 (v1.12, S87) ----------
+    v2ph = {r['scope_id'] for r in D('ratings') if r['scope_id'] in phase_by_id and r['method'] != 'legacy' and rubric_major(r['rubric_version']) >= 2}
+    for r in D('ratings'):
+        if r['scope_id'] in pol and ph_of.get(r['scope_id']) and all(p in v2ph for p in ph_of[r['scope_id']]):
+            R.warn('V45', f'{r["scope_id"]}: every phase is graded under rubric v2; delete the polity-level ratings row (the build uses the phase envelope)')
+
+    # ---------- V36–V39: flags and media (schema v1.9, standards v1.32 §7c; S78) ----------
+    media = {r['commons_file']: r for r in D('media')}
+    RE_FILE = re.compile(r'[^/\\#<>\[\]|{}]+\.(svg|png|jpg|jpeg|gif|tif|tiff|webp)$', re.I)
+    fl_by = collections.defaultdict(list)
+    for i, r in enumerate(D('flags'), start=2):
+        f, pid = 'data/flags.csv', r['polity_id']
+        cf = r['commons_file']
+        if cf.lower().startswith(('file:', 'image:')) or not RE_FILE.match(cf):
+            R.err('V36', f'{f}:{i} {pid}: commons_file {cf!r} must be a Commons file name without "File:" (e.g. Flag of England.svg)')
+        if not r['source']:
+            R.err('V36', f'{f}:{i} {pid}: source missing (standards §7c)')
+        try:
+            s_, e_ = int(r['start']), (int(r['end']) if r['end'] else None)
+        except ValueError:
+            continue                                                  # reported under V5
+        if pid in pol and inside(pid, s_, e_) != 'inside':
+            R.err('V36', f'{f}:{i} {pid}: flag {s_}–{e_ or "present"} is not inside one span of the polity (split the row at a gap)')
+        fl_by[pid].append((s_, open_end(e_), i, r))
+        if cf not in media:
+            R.warn('V37', f'{f}:{i} {pid}: {cf} has no media.csv row yet (run python scripts/fetch_media.py)')
+        if r['evidence'] == 'depicted' and r['certainty'] not in ('probable', 'disputed'):
+            R.warn('V39', f'{f}:{i} {pid}: evidence depicted needs certainty probable or disputed')
+    for pid, rows in fl_by.items():
+        rows.sort()
+        for (a1, b1, i1, r1), (a2, b2, i2, r2) in zip(rows, rows[1:]):
+            if a2 < b1:
+                R.err('V36', f'data/flags.csv:{i2} {pid}: overlaps the flag row {i1} ({a1}–{b1}); only a shared year of change is allowed')
+        prim = [x for x in rows if x[3]['is_primary'] == 'true']
+        if len(prim) != 1:
+            R.err('V36', f'{pid}: {len(prim)} flag rows marked is_primary (exactly one; the row covering most years)')
+        else:
+            longest = max(rows, key=lambda x: (era_years(x[0], x[1]), -x[0]))
+            if era_years(longest[0], longest[1]) > era_years(prim[0][0], prim[0][1]):
+                R.warn('V36', f'{pid}: primary flag ({prim[0][0]}–{prim[0][1]}) is not the row covering most years ({longest[0]}–{longest[1]}, §7c)')
+    used_files = {r['commons_file'] for r in D('flags')}
+    for i, r in enumerate(D('media'), start=2):
+        f = 'data/media.csv'
+        if r['licence'] and r['licence'] not in FREE_LICENCES:
+            R.err('V38', f'{f}:{i} {r["commons_file"]}: licence {r["licence"]!r} is not a free licence; choose another file (standards §7c)')
+        if r['attribution_required'] == 'true' and not (r['author'] or r['credit']):
+            R.err('V38', f'{f}:{i} {r["commons_file"]}: attribution required but no author or credit recorded')
+        if r['sha1'] and not re.fullmatch(r'[0-9a-f]{40}', r['sha1']):
+            R.err('V38', f'{f}:{i} {r["commons_file"]}: bad sha1')
+        for c in ('width', 'height'):
+            if r[c] and not re.fullmatch(r'\d+', r[c]):
+                R.err('V38', f'{f}:{i} {r["commons_file"]}: {c} {r[c]!r} is not a whole number')
+        if r['commons_file'] not in used_files:
+            R.warn('V39', f'{f}:{i} {r["commons_file"]} is used by no flag row')
+
+    # ---------- V40: exclusions (schema v1.10, standards v1.33 I6 / coverage; S81 D3) ----------
+    retired_ids = {r['id'] for r in D('retired_ids')}
+    labels = collections.defaultdict(list)
+    for r in D('polities'):
+        labels[r['name_en'].casefold()].append(r['polity_id'])
+    seen_x = {}
+    for i, r in enumerate(D('exclusions'), start=2):
+        f, xid = 'data/exclusions.csv', r['exclusion_id']
+        if r['region_id'] and r['region_id'] not in vocab_ids['regions']:
+            R.err('V40', f'{f}:{i} {xid}: region_id {r["region_id"]!r} not in regions')
+        if r['related_polity_id'] and r['related_polity_id'] not in pol and r['related_polity_id'] not in retired_ids:
+            R.err('V40', f'{f}:{i} {xid}: related_polity_id {r["related_polity_id"]!r} is neither a polity nor a retired ID')
+        if r['outcome'] in ('i2_t1', 'i2_t2', 'i2_t3', 'i5_v1', 'i5_v2', 'i5_v3', 'filter') and not r['related_polity_id']:
+            R.warn('V40', f'{f}:{i} {xid}: outcome {r["outcome"]} usually names the overlord, patron or system (related_polity_id)')
+        if not re.fullmatch(r'S\d+[a-z]?', r['session'] or ''):
+            R.err('V40', f'{f}:{i} {xid}: session {r["session"]!r} must look like S82')
+        try:
+            s_, e_ = int(r['start']), (int(r['end']) if r['end'] else None)
+            if e_ is not None and e_ < s_:
+                R.err('V40', f'{f}:{i} {xid}: end {e_} before start {s_}')
+        except ValueError:
+            R.err('V40', f'{f}:{i} {xid}: start/end must be whole years'); continue
+        k = (r['name_en'].casefold(), s_)
+        if k in seen_x:
+            R.err('V40', f'{f}:{i} {xid}: same name and start as row {seen_x[k]}')
+        seen_x.setdefault(k, i)
+        for pid in labels.get(r['name_en'].casefold(), []):
+            if inside(pid, s_, e_) != 'outside':
+                R.warn('V40', f'{f}:{i} {xid}: {r["name_en"]} is also the label of {pid} in overlapping years; check that both are meant')
+        if r['outcome'] == 'defer':
+            R.warn('V40', f'{f}:{i} {xid}: deferred; decide by the Stage 3 close')
+
+    # ---------- V41: tier C polities (standards v1.33 I4 T-C4/T-C5; S81 D6) ----------
+    first_note = {}
+    for r in D('spans'):
+        if r['span_no'] == '1':
+            first_note[r['polity_id']] = r['note_en']
+    ruler_count = collections.Counter(r['polity_id'] for r in D('rulers'))
+    for pid, r in pol.items():
+        if r['evidence_tier'] != 'C':
+            continue
+        if 'Evidence tier C' not in first_note.get(pid, ''):
+            R.warn('V41', f'{pid} {r["name_en"]}: tier C without the T-C4 note ("Evidence tier C (I4 v1.24): no readable contemporary '
+                          f'record; hierarchy: …; monuments: …; administration: …") in its first span')
+        if ruler_count[pid]:
+            R.warn('V41', f'{pid} {r["name_en"]}: tier C with {ruler_count[pid]} ruler rows (T-C5: none unless names survive; then consider tier B)')
+
+    # ---------- V42: Cliopatria crosswalk (schema v1.10; S81 D7) ----------
+    for i, r in enumerate(D('crosswalk_cliopatria'), start=2):
+        f = 'data/crosswalk_cliopatria.csv'
+        if r['wikidata'] and not RE_ID['wikidata'].match(r['wikidata']):
+            R.err('V42', f'{f}:{i} {r["polity_id"]}: bad wikidata {r["wikidata"]!r}')
+        if not RE_RELEASE.match(r['release'] or ''):
+            R.err('V42', f'{f}:{i} {r["polity_id"]}: release {r["release"]!r} must look like v0.21')
+        if r['relation'] == 'composite' and not r['cliopatria_name'].startswith('('):
+            R.warn('V42', f'{f}:{i} {r["polity_id"]}: relation composite but {r["cliopatria_name"]!r} is not a Cliopatria composite (name in parentheses)')
+        if r['cliopatria_name'].startswith('(') and r['relation'] != 'composite':
+            R.warn('V42', f'{f}:{i} {r["polity_id"]}: {r["cliopatria_name"]!r} is a Cliopatria composite; relation should be composite')
+
+    # ---------- V43: Wikidata and enwiki links (schema v1.11; S83 D7) ----------
+    qid_pol = collections.defaultdict(list)
+    for i, r in enumerate(D('polities'), start=2):
+        f = 'data/polities.csv'
+        if r['wikidata']:
+            if not RE_ID['wikidata'].match(r['wikidata']):
+                R.err('V43', f'{f}:{i} {r["polity_id"]}: bad wikidata {r["wikidata"]!r}')
+            qid_pol[r['wikidata']].append(r['polity_id'])
+        if r['enwiki'] and (r['enwiki'].startswith(('http', 'en.wikipedia')) or '_' in r['enwiki'] or r['enwiki'] != r['enwiki'].strip()):
+            R.err('V43', f'{f}:{i} {r["polity_id"]}: enwiki {r["enwiki"]!r} must be the article title with spaces (e.g. Kingdom of England)')
+    for q, ids in qid_pol.items():
+        if len(ids) > 1:
+            R.warn('V43', f'{q} is the wikidata item of {len(ids)} polities ({", ".join(ids)}): check that the article is not a shared overview')
+    for vf in VOCAB:
+        seen_q = {}
+        for i, t in enumerate(Vv(vf), start=2):
+            q = t.get('wikidata')
+            if q and q in seen_q:
+                R.warn('V43', f'vocab/{vf}.csv:{i} {t["id"]}: wikidata {q} also on {seen_q[q]}')
+            if q:
+                seen_q.setdefault(q, t['id'])
+    for i, t in enumerate(Vv('places'), start=2):
+        f = 'vocab/places.csv'
+        for c, lim in (('lat', 90), ('lon', 180)):
+            if t[c]:
+                try:
+                    if abs(float(t[c])) > lim:
+                        R.err('V43', f'{f}:{i} {t["id"]}: {c} {t[c]} out of range')
+                except ValueError:
+                    R.err('V43', f'{f}:{i} {t["id"]}: {c} {t[c]!r} is not a number')
+        if bool(t['lat']) != bool(t['lon']):
+            R.err('V43', f'{f}:{i} {t["id"]}: lat and lon must both be set or both empty')
+        if t['wikidata'] and not t['lat'] and t['id'] != 'place.itinerant':
+            R.warn('V43', f'{f}:{i} {t["id"]}: has a wikidata item but no coordinates (fetch_wikidata.py found none: enter them by hand)')
+
+    # ---------- V44: Wikipedia-only facts marked certain (standards §10 S3/S4; S85, narrowed in S126 v1.41) ----------
+    # A Wikipedia-only `source` is itself the S4 statement (v1.41); what breaks S4 is such a fact marked `certain`.
+    WIKI = {'enwiki', 'zhwiki'}
+    DECISIVE = {'set_span', 'add_span', 'add_gap', 'merge', 'split', 'add_polity'}
+    touched = set()
+    if os.path.exists(logp):
+        with open(logp, encoding='utf-8', newline='') as fh:
+            for r in csv.DictReader(fh):
+                m_ = re.match(r'S(\d+)', r.get('session') or '')
+                if m_ and int(m_.group(1)) >= 85 and r.get('op') in DECISIVE:
+                    touched.update(re.findall(r'P\d{5}', r.get('ids') or ''))
+    for i, r in enumerate(D('spans'), start=2):
+        if r['polity_id'] in touched and r['source'] and set(r['source'].split(';')) <= WIKI and r['certainty'] == 'certain':
+            R.warn('V44', f'data/spans.csv:{i} {r["polity_id"]}#{r["span_no"]}: certain, but only Wikipedia cited '
+                          f'(add an independent source, or lower the certainty to probable; §10 S3/S4)')
+    for i, r in enumerate(D('measures'), start=2):
+        for kind in ('area', 'population'):
+            if r[f'{kind}_method'] and r[f'{kind}_method'] != 'legacy' and r[f'{kind}_source'] \
+                    and set(r[f'{kind}_source'].split(';')) <= WIKI and r[f'{kind}_certainty'] == 'certain':
+                R.warn('V44', f'data/measures.csv:{i} {r["scope_id"]}: {kind} certain, but only Wikipedia cited (§10 S3/S4)')
+
+    # ---------- V46: nominal-year labels in the standard form (standards v1.44, schema v1.13; S138b) ----------
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import nominal_labels
+    for i, r in enumerate(D('spans'), start=2):
+        for msg in nominal_labels.check(r['note_en'], r['note_zh']):
+            R.warn('V46', f'data/spans.csv:{i} {r["polity_id"]}#{r["span_no"]}: {msg} (standards v1.44 nominal years)')
+
+    # ---------- V47: names and duplicates (schema v1.15, S367; the S224 name-uniqueness practice, S216 duplicates) ----------
+    # Display labels are already unique (V9, errors). V47 warns on: (a) an alternative name equal to another polity's display name,
+    # without a note on the row; (b) one polity with two ruler rows of the same name, role and title whose known years overlap;
+    # (c) two events with the same English or Chinese name or the same QID; (d) two polities of different regions with the same
+    # name, Chinese name, QID or enwiki title whose spans overlap (a polity entered twice).
+    main_lab = {'en': collections.defaultdict(set), 'zh': collections.defaultdict(set)}
+    for r in D('polities'):
+        main_lab['en'][r['name_en']].add(r['polity_id']); main_lab['zh'][r['name_zh']].add(r['polity_id'])
+    for i, r in enumerate(D('polity_names'), start=2):
+        for lang in ('en', 'zh'):
+            others = sorted(main_lab[lang].get(r['name_' + lang], set()) - {r['polity_id']}) if r['name_' + lang] else []
+            if others and not r['note_' + lang]:
+                R.warn('V47', f'data/polity_names.csv:{i} {r["polity_id"]}: alternative name {r["name_" + lang]!r} is also the name of '
+                              f'{", ".join(others)}; keep it with a note_{lang} (name-uniqueness, S224)')
+    def _yrs(r):
+        try:
+            s_ = int(r['start']); e_ = int(r['end']) if r['end'] else None
+        except ValueError:
+            return None
+        if e_ is None:
+            if r['end_precision'] == 'unknown':
+                return None
+            e_ = today
+        return s_, e_
+    rg = collections.defaultdict(list)
+    for i, r in enumerate(D('rulers'), start=2):
+        rg[(r['polity_id'], r['name_en'], r['role'], r['title_id'])].append((i, r))
+    for k, rs in rg.items():
+        for x in range(len(rs)):
+            for y in range(x + 1, len(rs)):
+                a_, b_ = _yrs(rs[x][1]), _yrs(rs[y][1])
+                if a_ and b_ and a_[0] < b_[1] and b_[0] < a_[1]:
+                    R.warn('V47', f'data/rulers.csv:{rs[y][0]} {rs[y][1]["ruler_id"]}: {k[1]} ({k[2]}) overlaps {rs[x][1]["ruler_id"]} '
+                                  f'({rs[x][1]["start"]}–{rs[x][1]["end"]} and {rs[y][1]["start"]}–{rs[y][1]["end"]}); a duplicate row?')
+    for col in ('name_en', 'name_zh', 'wikidata'):
+        seen_e = collections.defaultdict(list)
+        for r in D('events'):
+            if r[col]:
+                seen_e[r[col]].append(r['event_id'])
+        for v, ids in seen_e.items():
+            if len(ids) > 1:
+                R.warn('V47', f'{", ".join(ids)}: events share the {col} {v!r}; merge duplicates or tell them apart')
+    def _ov(p, q):
+        return any(a_ < (b1 if b1 is not None else today + 1) and b0 < (a1 if a1 is not None else today + 1)
+                   for _, a_, a1, _ in spans.get(p, []) for _, b0, b1, _ in spans.get(q, []))
+    dup_pairs = collections.defaultdict(set)
+    for col in ('name_en', 'name_zh', 'wikidata', 'enwiki'):
+        by = collections.defaultdict(list)
+        for r in D('polities'):
+            if r[col]:
+                by[r[col]].append(r['polity_id'])
+        for ids in by.values():
+            for x in range(len(ids)):
+                for y in range(x + 1, len(ids)):
+                    p, q = ids[x], ids[y]
+                    if pol[p]['region_id'] != pol[q]['region_id'] and _ov(p, q):
+                        dup_pairs[(p, q)].add(col)
+    for (p, q), cols in sorted(dup_pairs.items()):
+        R.warn('V47', f'{p} and {q}: same {", ".join(sorted(cols))} in regions {pol[p]["region_id"]} and {pol[q]["region_id"]} '
+                      f'with overlapping spans; one polity entered twice?')
+
+    # ---------- accepted warnings (schema v1.15 §4.1; S366 D2 a, S367) ----------
+    acc_path = os.path.join(a.repo, 'docs/accepted-warnings.csv')
+    accepted = collections.defaultdict(list)     # check -> messages accepted
+    ACC_COLS = ['check', 'id', 'match', 'reason', 'session']
+    acc_rows = []
+    if os.path.exists(acc_path):
+        with open(acc_path, encoding='utf-8', newline='') as fh:
+            raw = fh.read()
+        if raw.startswith('﻿') or '\r\n' in raw:
+            R.err('V1', 'docs/accepted-warnings.csv: must be UTF-8 without BOM, LF line endings')
+        lines = raw.lstrip('﻿').splitlines()
+        if lines and next(csv.reader([lines[0]])) != ACC_COLS:
+            R.err('V1', f'docs/accepted-warnings.csv: header must be {ACC_COLS}')
+        seen_acc = set()
+        for i, r in enumerate(csv.DictReader(lines), start=2):
+            if not re.fullmatch(r'V\d+', r.get('check') or '') or not (1 <= int(r['check'][1:]) <= 47):
+                R.err('V1', f'docs/accepted-warnings.csv:{i} check {r.get("check")!r} is not V1–V47'); continue
+            if not r.get('id') or not r.get('reason') or not re.fullmatch(r'S\d+[a-z]?', r.get('session') or ''):
+                R.err('V1', f'docs/accepted-warnings.csv:{i}: id, reason and session (like S367) are required'); continue
+            k = (r['check'], r['id'], r['match'])
+            if k in seen_acc:
+                R.err('V1', f'docs/accepted-warnings.csv:{i}: the same check, id and match as an earlier row'); continue
+            seen_acc.add(k)
+            rx = re.compile(r'(?<![\w.])' + re.escape(r['id']) + r'(?![\w.-])')
+            acc_rows.append([i, r, rx, 0])
+    for (c, lvl), msgs in list(R.items.items()):
+        if lvl != 'warning':
+            continue
+        keep = []
+        for m in msgs:
+            hit = next((x for x in acc_rows if x[1]['check'] == c and x[2].search(m) and x[1]['match'] in m), None)
+            if hit:
+                hit[3] += 1; accepted[c].append(f'{m}  [accepted {hit[1]["session"]}: {hit[1]["reason"]}]')
+            else:
+                keep.append(m)
+        R.items[(c, lvl)] = keep
+    for i, r, _, n in acc_rows:
+        if n == 0:
+            R.warn(r['check'], f'docs/accepted-warnings.csv:{i} {r["id"]}: accepted warning no longer raised; remove the row')
+
     # ---------- report ----------
     checks = sorted({c for c, _ in R.items}, key=lambda c: int(c[1:]))
     print(f'Historical Polities v2 validator · {len(pol)} polities, {len(D("phases"))} phases, {len(D("rulers"))} rulers · present = {today}')
-    for c in ['V%d' % n for n in range(1, 22)]:
+    for c in ['V%d' % n for n in range(1, 48)]:
         e, w = R.items.get((c, 'error'), []), R.items.get((c, 'warning'), [])
+        acc = accepted.get(c, [])
         status = 'FAIL' if e else ('warn' if w else 'ok')
-        print(f'{c:>4} {status:<4} errors {len(e):>5}  warnings {len(w):>5}')
-        for m in (e + w)[:a.max]:
+        print(f'{c:>4} {status:<4} errors {len(e):>5}  warnings {len(w):>5}' + (f'  accepted {len(acc):>5}' if acc else ''))
+        shown = e + w + (acc if a.show_accepted else [])
+        for m in shown[:a.max]:
             print(f'       - {m}')
-        if len(e + w) > a.max:
-            print(f'       … {len(e + w) - a.max} more')
+        if len(shown) > a.max:
+            print(f'       … {len(shown) - a.max} more')
     ne, nw = R.count('error'), R.count('warning')
-    print(f'Total: {ne} errors, {nw} warnings')
+    na = sum(len(v) for v in accepted.values())
+    print(f'Total: {ne} errors, {nw} warnings' + (f' ({na} more accepted in docs/accepted-warnings.csv)' if na else ''))
     sys.exit(1 if ne or (a.strict and nw) else 0)
 
 if __name__ == '__main__':

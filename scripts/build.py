@@ -1,4 +1,4 @@
-"""Build the website data from the canonical CSVs (schema v1.5, §5).
+"""Build the website data from the canonical CSVs (schema v1.11, §5).
 
 Usage (from the repo root):
     python scripts/build.py                 # -> ../build/data/  (outside repo/, so it is never uploaded by hand)
@@ -11,18 +11,28 @@ Output:
     vocab.json           every vocabulary term and enum label (EN/ZH), keyed by id
     index.json           one compact row per polity: overview table + Query by Year
     unions.json          every personal union (schema v1.5): name, years, members with their years
-    polity/P00001.json   everything about one polity (spans, attributes, phases, ratings, rulers, relations, names, lineage, unions)
+    administrations.json non-polity territories (schema v1.7): type, years, administering polities, the one counted to
+    media.json           flag images (schema v1.9): local file name, licence, author and credit, Commons page, for credits
+    events.json          every stored event (schema v1.8) with its polity links, for Query by Year and event pages
+    exclusions.json      candidates screened out (schema v1.10) merged with the polities removed since Stage 2 (retired IDs
+                         without a replacement), for a "Not included" list (S81 D3; display decided in Stage 4)
+    polity/P00001.json   everything about one polity (spans, attributes, phases, ratings, rulers, relations, names, lineage, unions,
+                         and `timeline`: entries derived from the tables merged with the stored events, standards §4a D3)
 All computed values (start/end, durations, phase scores, Overall, peak phase score) exist only here, never in the CSVs.
 """
 import argparse, csv, collections, datetime, json, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCHEMA_VERSION, STANDARDS_VERSION = '1.5', '1.15'
+sys.path.insert(0, HERE)
+from fetch_media import media_filename, commons_url      # v1.9: same local names as the fetch script
+SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.17', '1.68', '3.2'
+ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}   # standards §7b
+METHOD_ZH = {'census': '普查', 'published': '文献', 'gis': '地图测算', 'derived': '推算', 'estimate': '估计'}
 DIMS = ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')
 WEIGHT = dict(dur=1, area=2, pop=2, econ=3, mil=3, cult=3, tech=3, gov=2, soc=1)
 GV = {'S': 5, 'A': 4, 'B': 3, 'C': 2, 'D': 1}
 VG = {v: k for k, v in GV.items()}
-ATTRS = ('ethnic_group', 'language', 'religion', 'capital', 'government_type')
+ATTRS = ('ethnic_group', 'language', 'religion', 'ideology', 'capital', 'government_type')
 ROLE_ORDER = ['party_leader', 'effective_ruler', 'monarch', 'head_of_state', 'head_of_government', 'regent',
               'governor_general', 'rival_claimant']
 
@@ -72,8 +82,11 @@ def main():
     present = datetime.date.today().year
 
     D = {n: read(repo, f'data/{n}.csv') for n in ('polities', 'spans', 'phases', 'measures', 'ratings', 'polity_attributes',
-                                                    'rulers', 'polity_names', 'relations', 'lineages', 'unions', 'union_members', 'sources')}
-    vocab_files = ('regions', 'countries', 'ethnic_groups', 'languages', 'religions', 'places', 'government_types', 'titles')
+                                                    'rulers', 'polity_names', 'relations', 'lineages', 'unions', 'union_members', 'sources',
+                                                    'administrations', 'events', 'event_polities', 'flags', 'media',
+                                                    'exclusions', 'crosswalk_cliopatria', 'retired_ids')}
+    vocab_files = ('regions', 'countries', 'ethnic_groups', 'languages', 'religions', 'ideologies', 'places', 'government_types',
+                   'titles', 'event_types')
     V = {n: read(repo, f'vocab/{n}.csv') for n in vocab_files}
 
     # ---------- vocab.json ----------
@@ -132,8 +145,78 @@ def main():
 
     def measures_of(scope):
         m = meas.get(scope)
-        return slim({'area_kkm2': num(m['area_kkm2']), 'area_year': yr(m['area_year']), 'population_m': num(m['population_m']),
-                     'population_year': yr(m['population_year']), 'certainty': m['certainty'], 'source': m['source']}) if m else None
+        if not m:
+            return None
+        out = {}
+        for pre, v, y in (('area', 'area_kkm2', 'area_year'), ('population', 'population_m', 'population_year')):
+            out.update({v: num(m[v]), y: yr(m[y]), f'{pre}_method': m[f'{pre}_method'], f'{pre}_source': m[f'{pre}_source'],
+                        f'{pre}_certainty': m[f'{pre}_certainty']})
+        out.update({'note_en': m['note_en'], 'note_zh': m['note_zh']})
+        return slim(out)
+
+    def polity_measures(pid):
+        """v1.7 (S72 D9): once phases carry measures, the polity peak is the maximum over its phases (per value);
+        otherwise the polity row (legacy)."""
+        rows = [meas[ph['phase_id']] for ph in phases[pid] if ph['phase_id'] in meas]
+        if not rows:
+            return measures_of(pid)
+        out = {'basis': 'phases'}
+        for pre, v, y in (('area', 'area_kkm2', 'area_year'), ('population', 'population_m', 'population_year')):
+            best = max((r for r in rows if r[v]), key=lambda r: float(r[v]), default=None)
+            if best:
+                out.update({v: num(best[v]), y: yr(best[y]), f'{pre}_method': best[f'{pre}_method'],
+                            f'{pre}_source': best[f'{pre}_source'], f'{pre}_certainty': best[f'{pre}_certainty']})
+        return slim(out)
+
+    def fmt_area(kkm2):
+        km2 = kkm2 * 1000
+        if km2 >= 1e6:
+            return f'{km2 / 1e6:.1f} million km²', f'{km2 / 1e4:,.0f}万平方公里'
+        if km2 >= 1e4:
+            return f'{km2:,.0f} km²', f'{km2 / 1e4:.1f}万平方公里'.replace('.0万', '万')
+        return f'{km2:,.0f} km²', f'{km2:,.0f}平方公里'
+
+    def fmt_pop(m):
+        if m >= 100:
+            return f'{m:,.0f} million', ('%.2f' % (m / 100)).rstrip('0').rstrip('.') + '亿'
+        if m >= 1:
+            return f'{m:g} million', f'{m * 100:,.0f}万'
+        return f'{m * 1e6:,.0f}', f'{m * 100:g}万'
+
+    def age_at(pid, end_year):
+        """Years inside the polity's spans up to the end of a phase (standards §9.1, option B)."""
+        total = 0
+        for s in spans[pid]:
+            s0, s1 = int(s['start']), (yr(s['end']) or present)
+            if s0 > end_year:
+                continue
+            total += years_between(s0, min(s1, end_year))
+        return total
+
+    def why_of(scope, r, age):
+        """Justifications per dimension (rubric v2.0 §R9). Qualitative lines come from ratings.csv; Duration, Area and
+        Population lines are generated from the numbers when the row leaves them empty."""
+        out = {}
+        for d in DIMS:
+            en, zh = r.get(f'{d}_why_en', ''), r.get(f'{d}_why_zh', '')
+            if not en and d == 'dur' and age is not None:
+                en, zh = f'Age at the end of the phase: {age} years.', f'阶段结束时已存续{age}年。'
+            elif not en and d in ('area', 'pop'):
+                m = meas.get(scope)
+                pre = 'area' if d == 'area' else 'population'
+                col, ycol = ('area_kkm2', 'area_year') if d == 'area' else ('population_m', 'population_year')
+                if m and m[col]:
+                    e, z = (fmt_area if d == 'area' else fmt_pop)(float(m[col]))
+                    y = yr(m[ycol]) if m[ycol] else None
+                    meth = m.get(f'{pre}_method', '')
+                    ys_en = f' ({abs(y)} {"BCE" if y < 0 else "CE"}' + (f'; {meth}' if meth and meth != 'legacy' else '') + ')' if y else ''
+                    ys_zh = f'（{"前" if y < 0 else ""}{abs(y)}年' + (f'；{METHOD_ZH.get(meth, meth)}' if meth and meth != 'legacy' else '') + '）' if y else ''
+                    en, zh = f'Peak c. {e}{ys_en}.', f'高峰约{z}{ys_zh}。'
+                else:
+                    en, zh = 'Estimated; no recorded figure.', '估计值，暂无记录数据。'
+            if en or zh:
+                out[d] = slim({'en': en, 'zh': zh})
+        return out or None
 
     def ruler_order(rows):
         """Appendix A.8: group by title; groups ordered by their first holder's start (party leader first on ties);
@@ -146,6 +229,110 @@ def main():
             first = yr(rs[0]['start']) if rs[0]['start'] else yr(rs[0]['end'])
             return (first, ROLE_ORDER.index(rs[0]['role']) if rs[0]['role'] in ROLE_ORDER else 99)
         return [r for _, rs in sorted(groups.items(), key=gkey) for r in rs]
+
+    # ---------- events (schema v1.8, standards v1.31 §4a) ----------
+    ev = {e['event_id']: e for e in D['events']}
+    ev_links = collections.defaultdict(list)          # event_id -> links
+    pol_links = collections.defaultdict(list)         # polity_id -> links
+    for r in D['event_polities']:
+        ev_links[r['event_id']].append(r); pol_links[r['polity_id']].append(r)
+    def ev_range(eid):
+        e = ev[eid]
+        return int(e['start']), (yr(e['end']) if e['end'] else present)
+    def marked_by(pid, kind, year):
+        """Stored events linked to pid whose `marks` is `kind` and whose years contain `year` (V34)."""
+        return sorted(r['event_id'] for r in pol_links[pid]
+                      if r['marks'] == kind and ev_range(r['event_id'])[0] <= year <= ev_range(r['event_id'])[1]) or None
+    first_start = {pid: min(int(x['start']) for x in rows) for pid, rows in spans.items()}
+    last_end = {pid: (yr(sorted(rows, key=lambda x: int(x['span_no']))[-1]['end'])) for pid, rows in spans.items()}
+    REL_YEAR = {'succeeded_by': 'last_end', 'merged_into': 'last_end', 'split_from': 'first_start', 'restoration_of': 'first_start'}
+    ORDER = {'event': 0, 'start': 1, 'restored': 1, 'end': 3, 'gap': 3}     # an event sorts before the boundary it marks
+    def timeline_of(pid):
+        """Derived entries (spans, relations, unions, dated status/capital/government rows) + stored events, by date."""
+        out_, sp = [], sorted(spans[pid], key=lambda x: int(x['span_no']))
+        for k, s_ in enumerate(sp):
+            y0, y1 = int(s_['start']), yr(s_['end'])
+            kind0 = 'start' if k == 0 else 'restored'
+            out_.append(slim({'year': y0, 'kind': kind0, 'precision': s_['start_precision'], 'marked_by': marked_by(pid, 'start', y0)}))
+            if y1 is not None:
+                kind1 = 'end' if k == len(sp) - 1 else 'gap'
+                out_.append(slim({'year': y1, 'kind': kind1, 'precision': s_['end_precision'], 'marked_by': marked_by(pid, 'end', y1)}))
+        for r, direction, other in [(r, 'out', r['to_id']) for r in rel_out[pid]] + [(r, 'in', r['from_id']) for r in rel_in[pid]]:
+            if r['type'] == 'claims_succession_of':
+                continue
+            y = yr(r['start'])
+            if y is None and r['type'] in REL_YEAR:
+                src = r['from_id']
+                y = first_start.get(src) if REL_YEAR[r['type']] == 'first_start' else last_end.get(src)
+            if y is None:
+                continue
+            out_.append(slim({'year': y, 'kind': 'relation', 'type': r['type'], 'direction': direction, 'other': other,
+                              'end': yr(r['end']), 'note_en': r['note_en'], 'note_zh': r['note_zh']}))
+            if r['end'] and r['type'] in ('vassal_of', 'member_of'):
+                out_.append({'year': int(r['end']), 'kind': 'relation_end', 'type': r['type'], 'direction': direction, 'other': other})
+        for m in memberships[pid]:
+            out_.append({'year': int(m['start']), 'kind': 'union_join', 'union': m['union_id']})
+            if m['end']:
+                out_.append({'year': int(m['end']), 'kind': 'union_leave', 'union': m['union_id']})
+        for r in attrs[pid]:
+            if r['start'] and r['role'] not in ('predominant', 'majority', 'major', 'minor', 'small', 'minimal'):
+                out_.append(slim({'year': int(r['start']), 'kind': 'attribute', 'attribute': r['attribute'], 'value': r['value_id'],
+                                  'role': r['role'], 'precision': r['start_precision']}))
+        for r in pol_links[pid]:
+            e = ev[r['event_id']]
+            out_.append(slim({'year': int(e['start']), 'kind': 'event', 'id': e['event_id'], 'end': yr(e['end']),
+                              'ongoing': True if not e['end'] else None,
+                              'month': yr(e['start_month']), 'day': yr(e['start_day']), 'type': e['type'],
+                              'name_en': e['name_en'], 'name_zh': e['name_zh'], 'role': r['role'], 'marks': r['marks'],
+                              'note_en': r['note_en'] or e['note_en'], 'note_zh': r['note_zh'] or e['note_zh']}))
+        def when(x):            # a marked boundary takes the month and day of the event that marks it
+            src = ev[x['marked_by'][0]] if x.get('marked_by') else x
+            m_, d_ = (yr(src['start_month']), yr(src['start_day'])) if x.get('marked_by') else (x.get('month'), x.get('day'))
+            return (x['year'], m_ or 0, d_ or 0, ORDER.get(x['kind'], 2))
+        out_.sort(key=when)
+        return out_ or None
+    events_out = {eid: slim({'name_en': e['name_en'], 'name_zh': e['name_zh'], 'type': e['type'], 'start': int(e['start']),
+                             'end': yr(e['end']), 'ongoing': True if not e['end'] else None,
+                             'start_precision': e['start_precision'], 'end_precision': e['end_precision'],
+                             'month': yr(e['start_month']), 'day': yr(e['start_day']), 'place': e['place_id'],
+                             'wikidata': e['wikidata'], 'certainty': e['certainty'], 'source': e['source'],
+                             'note_en': e['note_en'], 'note_zh': e['note_zh'],
+                             'polities': [slim({'id': r['polity_id'], 'role': r['role'], 'marks': r['marks'],
+                                                'note_en': r['note_en'], 'note_zh': r['note_zh']})
+                                          for r in sorted(ev_links[eid], key=lambda r: r['polity_id'])]})
+                  for eid, e in sorted(ev.items())}
+
+    crosswalk = collections.defaultdict(list)                       # v1.10 (S82)
+    for r in D['crosswalk_cliopatria']:
+        crosswalk[r['polity_id']].append(r)
+    # ---------- flags (schema v1.9, standards v1.32 §7c) ----------
+    med = {m['commons_file']: m for m in D['media']}
+    flags_of = collections.defaultdict(list)
+    for r in sorted(D['flags'], key=lambda r: int(r['start'])):
+        flags_of[r['polity_id']].append(r)
+    def image_of(cf):
+        """Local rendering (media/<name>) once fetch_media.py has recorded a free licence; else None (the site shows the
+        neutral placeholder, standards §7c D12)."""
+        m = med.get(cf)
+        return f'media/{media_filename(cf, m["mime"])}' if m and m['licence'] in ('public_domain', 'cc0', 'cc_by', 'cc_by_sa') else None
+    def flag_json(r):
+        return slim({'start': int(r['start']), 'end': yr(r['end']), 'start_precision': r['start_precision'],
+                     'end_precision': r['end_precision'], 'file': r['commons_file'], 'image': image_of(r['commons_file']),
+                     'name_en': r['name_en'], 'name_zh': r['name_zh'], 'evidence': r['evidence'],
+                     'primary': r['is_primary'] == 'true', 'certainty': r['certainty'], 'source': r['source'],
+                     'note_en': r['note_en'], 'note_zh': r['note_zh']})
+    def flags_in(pid, s0, s1):
+        """Flags in use during [s0, s1] (a phase), in order."""
+        return [r['commons_file'] for r in flags_of[pid]
+                if int(r['start']) <= s1 and (yr(r['end']) or present) >= s0] or None
+    media_out = {}
+    for cf in sorted({r['commons_file'] for r in D['flags']}):
+        m = med.get(cf)
+        if m and image_of(cf):
+            media_out[cf] = slim({'image': image_of(cf), 'licence': m['licence'], 'licence_name': m['licence_name'],
+                                  'licence_url': m['licence_url'], 'author': m['author'], 'credit': m['credit'],
+                                  'attribution_required': m['attribution_required'] == 'true', 'page': commons_url(cf),
+                                  'width': num(m['width']) if m['width'] else None, 'height': num(m['height']) if m['height'] else None})
 
     os.makedirs(out, exist_ok=True)
     pdir = os.path.join(out, 'polity')
@@ -164,6 +351,8 @@ def main():
         timeline = collections.defaultdict(list)
         for r in attrs[pid]:
             row = slim({'value': r['value_id'], 'role': r['role'], 'start': yr(r['start']), 'end': yr(r['end']),
+                        'start_precision': r['start_precision'], 'end_precision': r['end_precision'],
+                        'share_pct': num(r['share_pct']) if r['share_pct'] else None, 'share_year': yr(r['share_year']),
                         'primary': r['is_primary'] == 'true', 'certainty': r['certainty'], 'source': r['source'],
                         'note_en': r['note_en'], 'note_zh': r['note_zh']})
             timeline[r['attribute']].append(row)
@@ -179,7 +368,10 @@ def main():
             ph_rows.append(slim({'id': ph['phase_id'], 'name_en': ph['name_en'], 'name_zh': ph['name_zh'],
                                  'start': int(ph['start']), 'end': yr(ph['end']), 'score': sc, 'score_source': how,
                                  'grades': {d: g[d] for d in DIMS} if g else None,
+                                 'why': why_of(ph['phase_id'], g, age_at(pid, yr(ph['end']) or present)) if g else None,
                                  'measures': measures_of(ph['phase_id']),
+                                 'marked_by': marked_by(pid, 'phase', int(ph['start'])),          # v1.8: stored boundary event
+                                 'flags': flags_in(pid, int(ph['start']), yr(ph['end']) or present),   # v1.9
                                  'note_en': ph['note_en'], 'note_zh': ph['note_zh']}))
             ph_index.append([int(ph['start']), yr(ph['end']), sc])
         if phase_grades:          # §9.2 envelope over graded phases
@@ -191,7 +383,7 @@ def main():
             grade_basis = 'legacy' if pr else None
         overall = score(grades) if grades else None
         peak = max((x['score'] for x in ph_rows if x.get('score') is not None), default=None)
-        m = measures_of(pid) or {}
+        m = polity_measures(pid) or {}
         lab_en, lab_zh = label(p, 'en'), label(p, 'zh')
         countries = p['present_day_codes'].split(';') if p['present_day_codes'] else []
 
@@ -204,9 +396,15 @@ def main():
             'area': m.get('area_kkm2'), 'pop': m.get('population_m'),
             'grades': grades, 'overall': overall, 'peak': peak,
             'phases': ph_index,
+            'flag': next((image_of(r['commons_file']) for r in flags_of[pid] if r['is_primary'] == 'true'), None),   # v1.9
+            'flags': [[int(r['start']), yr(r['end']), image_of(r['commons_file'])] for r in flags_of[pid]] or None,
         }))
 
-        used_sources = {s for rows in (sp, attrs[pid], rulers[pid], names[pid], memberships[pid]) for r in rows for s in r.get('source', '').split(';') if s}
+        used_sources = {s for rows in (sp, attrs[pid], rulers[pid], names[pid], memberships[pid],
+                                       [ev[x['event_id']] for x in pol_links[pid]], flags_of[pid]) for r in rows for s in r.get('source', '').split(';') if s}
+        for sc in [pid] + [ph['phase_id'] for ph in phases[pid]]:            # v1.7: per-value measure sources
+            if sc in meas:
+                used_sources |= {s for c in ('area_source', 'population_source') for s in meas[sc][c].split(';') if s}
         record = slim({
             'id': pid, 'label_en': lab_en, 'label_zh': lab_zh,
             'name_en': p['name_en'], 'name_zh': p['name_zh'], 'qualifier_en': p['qualifier_en'], 'qualifier_zh': p['qualifier_zh'],
@@ -216,6 +414,7 @@ def main():
                             'note_en': s['note_en'], 'note_zh': s['note_zh']}) for s in sp],
             'region': p['region_id'], 'region2': p['region2_id'], 'countries': countries,
             'founder_en': p['founder_en'], 'founder_zh': p['founder_zh'], 'evidence_tier': p['evidence_tier'],
+            'wikidata': p['wikidata'], 'enwiki': p['enwiki'],                        # v1.11 (S84)
             'note_en': p['note_en'], 'note_zh': p['note_zh'],
             'lineage': slim({'id': p['lineage_id'], 'name_en': lineages[p['lineage_id']]['name_en'],
                              'name_zh': lineages[p['lineage_id']]['name_zh'],
@@ -249,6 +448,10 @@ def main():
                                 'certainty': r['certainty'], 'note_en': r['note_en'], 'note_zh': r['note_zh']}) for r in rel_out[pid]]
                          + [slim({'type': r['type'], 'from': r['from_id'], 'start': yr(r['start']), 'end': yr(r['end']),
                                   'certainty': r['certainty'], 'note_en': r['note_en'], 'note_zh': r['note_zh']}) for r in rel_in[pid]],
+            'timeline': timeline_of(pid),
+            'flags': [flag_json(r) for r in flags_of[pid]] or None,                  # v1.9 (S79; standards §7c)
+            'cliopatria': [slim({'name': r['cliopatria_name'], 'relation': r['relation'], 'wikidata': r['wikidata'],
+                                 'release': r['release']}) for r in crosswalk[pid]] or None,   # v1.10 (S82; Stage 6 crosswalk)
             'sources': {s: slim(sources[s]) for s in sorted(used_sources) if s in sources},
         })
         with open(os.path.join(pdir, f'{pid}.json'), 'w', encoding='utf-8', newline='\n') as f:
@@ -260,10 +463,39 @@ def main():
     dump('index.json', index)
     dump('vocab.json', vocab)
     dump('unions.json', unions_out)
+    admins = {a_['admin_id']: slim({'name_en': a_['name_en'], 'name_zh': a_['name_zh'], 'type': a_['type'], 'start': int(a_['start']),
+                                    'end': yr(a_['end']), 'start_precision': a_['start_precision'], 'end_precision': a_['end_precision'],
+                                    'admin': [q for q in a_['admin_polity_ids'].split(';') if q], 'counted_to': a_['admin_polity_ids'].split(';')[0] or None
+                                    if a_['type'] in ADMIN_COUNTED else None, 'native': a_['native_polity_id'],
+                                    'countries': a_['present_day_codes'].split(';') if a_['present_day_codes'] else None,
+                                    'wikidata': a_['wikidata'], 'certainty': a_['certainty'], 'source': a_['source'],
+                                    'note_en': a_['note_en'], 'note_zh': a_['note_zh']}) for a_ in D['administrations']}
+    dump('administrations.json', admins)        # v1.7 (S73): non-polity territories for the Stage 6 map layer
+    dump('events.json', events_out)
+    # ---------- exclusions.json (schema v1.10; S81 D3): screened-out candidates + polities removed since Stage 2 ----------
+    removed_label = {}
+    logp = os.path.join(repo, 'changes/log.csv')
+    if os.path.exists(logp):
+        for r in read(repo, 'changes/log.csv'):
+            if r['op'] == 'remove_polity' and ' removed.' in r['detail']:
+                removed_label[r['ids']] = r['detail'].split(' removed.')[0]
+    excl = [slim({'id': x['exclusion_id'], 'name_en': x['name_en'], 'name_zh': x['name_zh'], 'start': int(x['start']),
+                  'end': yr(x['end']), 'start_precision': x['start_precision'], 'end_precision': x['end_precision'],
+                  'region': x['region_id'], 'outcome': x['outcome'], 'related': x['related_polity_id'],
+                  'reason_en': x['reason_en'], 'reason_zh': x['reason_zh'], 'source': x['source']}) for x in D['exclusions']]
+    excl += [slim({'id': r['id'], 'name_en': removed_label.get(r['id'], ''), 'outcome': 'removed', 'reason_en': r['reason_en'],
+                   'reason_zh': r['reason_zh'], 'session': r['session']})
+             for r in D['retired_ids'] if r['id'].startswith('P') and not r['replaced_by']]
+    dump('exclusions.json', excl)
+    dump('media.json', media_out)               # v1.9 (S79): flag images and their credits             # v1.8 (S77): stored events with their polity links
     meta = {'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'present_year': present,
-            'schema_version': SCHEMA_VERSION, 'standards_version': STANDARDS_VERSION,
+            'schema_version': SCHEMA_VERSION, 'standards_version': STANDARDS_VERSION, 'rubric_version': RUBRIC_VERSION,
             'counts': {'polities': len(pol), 'phases': len(D['phases']), 'rulers': len(D['rulers']),
-                                                                         'unions': len(union_rows)}}
+                                                                         'unions': len(union_rows), 'administrations': len(admins),
+                                                                         'events': len(events_out), 'flags': len(D['flags']),
+                                                                         'flag_images': len(media_out),
+                                                                         'exclusions': len(D['exclusions']),
+                                                                         'crosswalk_cliopatria': len(D['crosswalk_cliopatria'])}}
     dump('meta.json', meta)
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(out) for f in fs)
     print(f'Built {out}: index.json ({len(index)} polities), unions.json ({len(union_rows)}), vocab.json, meta.json, {len(pol)} polity files; '

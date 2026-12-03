@@ -1,0 +1,36 @@
+id,en,zh,parent,note_en,note_zh,level
+evt.annexation,Annexation,吞并,evt.territorial,Annexation of a territory or polity,吞并领土或政权,type
+evt.assassination,Assassination,刺杀,evt.political,Killing of a ruler or leading figure for political ends,出于政治目的杀害君主或要人,type
+evt.battle,Battle,战役,evt.military,A single battle,单次战役,type
+evt.civil_war,Civil war,内战,evt.political,War between organised parties within one polity,同一政权内有组织各方之间的战争,type
+evt.congress,Congress or summit,会议,evt.diplomatic,"Congress, conference or summit of polities",各国会议、会谈或峰会,type
+evt.constitution,Constitution or fundamental law,宪法或根本法,evt.constitutional,"A constitution, charter or fundamental law",宪法、宪章或根本法,type
+evt.constitutional,Constitutional and legal,制度与法律,,,,family
+evt.conversion,Conversion,改宗,evt.religious_cultural,Conversion of the ruler or adoption of a state religion,君主改宗或确立国教,type
+evt.coup,Coup,政变,evt.political,Seizure of power by a small group inside the state (including palace coups and depositions),国家内部少数人夺取政权（含宫廷政变与废黜）,type
+evt.diplomatic,Diplomatic,外交,,,,family
+evt.disaster,Disaster,灾害,,,,family
+evt.economic,Economic,经济,,,,family
+evt.economic_crisis,Economic or financial crisis,经济或金融危机,evt.economic,"A financial crash, currency collapse or depression with a recorded effect on the polity",对政权有记录影响之金融崩溃、货币崩溃或萧条,type
+evt.election,Election or referendum,选举或公投,evt.political,A national election or referendum that changed or decided a stored fact or a phase (E2–E3),改变或决定所存事实或阶段之全国选举或公投（E2—E3）,type
+evt.epidemic,Epidemic,瘟疫,evt.disaster,Epidemic (E4: with a recorded effect),瘟疫（E4：须有记录的影响）,type
+evt.famine,Famine,饥荒,evt.disaster,Famine (E4: with a recorded effect),饥荒（E4：须有记录的影响）,type
+evt.independence,Independence,独立,evt.territorial,Declaration or achievement of independence,宣布或取得独立,type
+evt.invasion,Invasion or conquest,入侵或征服,evt.military,"Invasion, attempted invasion or conquest",入侵、未遂入侵或征服,type
+evt.mass_atrocity,Genocide or mass atrocity,种族灭绝或大规模暴行,evt.political,"Genocide, mass killing, mass expulsion or deportation carried out by a state or its forces",国家或其武装所为之种族灭绝、大规模屠杀、大规模驱逐或强制迁移,type
+evt.military,Military,军事,,,,family
+evt.natural_disaster,Natural disaster,自然灾害,evt.disaster,"Earthquake, flood, eruption (E4: with a recorded effect)",地震、洪水、火山喷发（E4：须有记录的影响）,type
+evt.partition,Partition,分割,evt.territorial,Division of a polity or territory,政权或领土的分割,type
+evt.political,Political,政治,,,,family
+evt.reform,Reform,改革,evt.constitutional,"Administrative, legal, fiscal, military or social reform",行政、法律、财政、军事或社会改革,type
+evt.religious,"Religious council, schism or reform",宗教会议、分裂或改革,evt.religious_cultural,"Council, schism or religious reform with a state role",国家参与的宗教会议、分裂或宗教改革,type
+evt.religious_cultural,Religious and cultural,宗教与文化,,,,family
+evt.restoration,Restoration,复辟,evt.political,Return of a former regime or ruling house (S76 §5),旧政权或旧王室复位（S76 §5）,type
+evt.revolt,Revolt or rebellion,起义或叛乱,evt.political,Armed rising against the government that did not become a civil war,反抗政府的武装起事，未发展为内战,type
+evt.revolution,Revolution,革命,evt.political,Overthrow of a regime or order by a broad movement,由广泛运动推翻政权或秩序,type
+evt.siege,Siege,围城,evt.military,A siege,围城战,type
+evt.succession,Succession conflict,继承危机,evt.political,Contested succession or regency crisis without a full civil war,王位继承之争或摄政危机，未成全面内战,type
+evt.territorial,Territorial,领土,,,,family
+evt.treaty,Treaty or peace,条约或和约,evt.diplomatic,"Treaty, peace or alliance",条约、和约或同盟,type
+evt.unification,Unification,统一,evt.territorial,Union of polities into one,多个政权合而为一,type
+evt.war,War,战争,evt.military,War between polities (a campaign series with a name of its own),政权之间的战争（有专名的系列战事）,type

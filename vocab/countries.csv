@@ -1,6 +1,8 @@
 id,en,zh,parent,is_current,note_en,note_zh
+ABW,Aruba,阿鲁巴,,true,Constituent country of the Kingdom of the Netherlands (ISO 3166 ABW),荷兰王国之构成国（ISO 3166 ABW）
 AFG,Afghanistan,阿富汗,,true,,
 AGO,Angola,安哥拉,,true,,
+AIA,Anguilla,安圭拉,,true,British Overseas Territory (ISO 3166 AIA),英国海外领土（ISO 3166 AIA）
 ALB,Albania,阿尔巴尼亚,,true,,
 AND,Andorra,安道尔,,true,,
 ARE,United Arab Emirates,阿拉伯联合酋长国,,true,,
@@ -13,14 +15,17 @@ AZE,Azerbaijan,阿塞拜疆,,true,,
 BDI,Burundi,布隆迪,,true,,
 BEL,Belgium,比利时,,true,,
 BEN,Benin,贝宁,,true,,
+BES,Caribbean Netherlands,荷兰加勒比区,,true,"Bonaire, Sint Eustatius and Saba, special municipalities of the Netherlands (ISO 3166 BES)",博奈尔、圣尤斯特歇斯与萨巴，荷兰之特别市（ISO 3166 BES）
 BFA,Burkina Faso,布基纳法索,,true,,
 BGD,Bangladesh,孟加拉国,,true,,
 BGR,Bulgaria,保加利亚,,true,,
 BHR,Bahrain,巴林,,true,,
 BHS,Bahamas,巴哈马,,true,,
 BIH,Bosnia and Herzegovina,波斯尼亚和黑塞哥维那,,true,,
+BLM,Saint Barthélemy,圣巴泰勒米,,true,Overseas collectivity of France (ISO 3166 BLM),法国海外集体（ISO 3166 BLM）
 BLR,Belarus,白俄罗斯,,true,,
 BLZ,Belize,伯利兹,,true,,
+BMU,Bermuda,百慕大,,true,British Overseas Territory (ISO 3166 BMU),英国海外领土（ISO 3166 BMU）
 BOL,Bolivia,玻利维亚,,true,,
 BRA,Brazil,巴西,,true,,
 BRB,Barbados,巴巴多斯,,true,,
@@ -42,6 +47,8 @@ COM,Comoros,科摩罗,,true,,
 CPV,Cabo Verde,佛得角,,true,,
 CRI,Costa Rica,哥斯达黎加,,true,,
 CUB,Cuba,古巴,,true,,
+CUW,Curaçao,库拉索,,true,Constituent country of the Kingdom of the Netherlands (ISO 3166 CUW),荷兰王国之构成国（ISO 3166 CUW）
+CYM,Cayman Islands,开曼群岛,,true,British Overseas Territory (ISO 3166 CYM),英国海外领土（ISO 3166 CYM）
 CYP,Cyprus,塞浦路斯,,true,,
 CZE,Czechia,捷克,,true,,
 DEU,Germany,德国,,true,,
@@ -59,13 +66,16 @@ EST,Estonia,爱沙尼亚,,true,,
 ETH,Ethiopia,埃塞俄比亚,,true,,
 FIN,Finland,芬兰,,true,,
 FJI,Fiji,斐济,,true,,
+FLK,Falkland Islands,福克兰群岛（马尔维纳斯群岛）,,true,"British overseas territory (ISO 3166 FLK), claimed by Argentina as the Islas Malvinas",英国海外领地（ISO 3166 FLK），阿根廷称马尔维纳斯群岛并主张主权
 FRA,France,法国,,true,,
 FSM,Micronesia,密克罗尼西亚联邦,,true,,
 GAB,Gabon,加蓬,,true,,
 GBR,United Kingdom,英国,,true,,
 GEO,Georgia,格鲁吉亚,,true,,
 GHA,Ghana,加纳,,true,,
+GIB,Gibraltar,直布罗陀,,true,British overseas territory (ISO 3166 GIB),英国海外领地（ISO 3166 GIB）
 GIN,Guinea,几内亚,,true,,
+GLP,Guadeloupe,瓜德罗普,,true,Overseas department and region of France (ISO 3166 GLP),法国海外省与大区（ISO 3166 GLP）
 GMB,Gambia,冈比亚,,true,,
 GNB,Guinea-Bissau,几内亚比绍,,true,,
 GNQ,Equatorial Guinea,赤道几内亚,,true,,
@@ -108,6 +118,7 @@ LSO,Lesotho,莱索托,,true,,
 LTU,Lithuania,立陶宛,,true,,
 LUX,Luxembourg,卢森堡,,true,,
 LVA,Latvia,拉脱维亚,,true,,
+MAF,Saint Martin,法属圣马丁,,true,Overseas collectivity of France (ISO 3166 MAF),法国海外集体（ISO 3166 MAF）
 MAR,Morocco,摩洛哥,,true,,
 MCO,Monaco,摩纳哥,,true,,
 MDA,Moldova,摩尔多瓦,,true,,
@@ -123,6 +134,8 @@ MNE,Montenegro,黑山,,true,,
 MNG,Mongolia,蒙古,,true,,
 MOZ,Mozambique,莫桑比克,,true,,
 MRT,Mauritania,毛里塔尼亚,,true,,
+MSR,Montserrat,蒙特塞拉特,,true,British Overseas Territory (ISO 3166 MSR),英国海外领土（ISO 3166 MSR）
+MTQ,Martinique,马提尼克,,true,Overseas department and region of France (ISO 3166 MTQ),法国海外省与大区（ISO 3166 MTQ）
 MUS,Mauritius,毛里求斯,,true,,
 MWI,Malawi,马拉维,,true,,
 MYS,Malaysia,马来西亚,,true,,
@@ -144,6 +157,7 @@ PHL,Philippines,菲律宾,,true,,
 PLW,Palau,帕劳,,true,,
 PNG,Papua New Guinea,巴布亚新几内亚,,true,,
 POL,Poland,波兰,,true,,
+PRI,Puerto Rico,波多黎各,,true,"Unincorporated territory of the United States (ISO 3166 PRI), a Commonwealth since 1952",美国之非建制领土（ISO 3166 PRI），1952年起为自由联邦
 PRK,North Korea,朝鲜,,true,,
 PRT,Portugal,葡萄牙,,true,,
 PRY,Paraguay,巴拉圭,,true,,
@@ -161,6 +175,7 @@ SLE,Sierra Leone,塞拉利昂,,true,,
 SLV,El Salvador,萨尔瓦多,,true,,
 SMR,San Marino,圣马力诺,,true,,
 SOM,Somalia,索马里,,true,,
+SPM,Saint Pierre and Miquelon,圣皮埃尔和密克隆,,true,French overseas collectivity (ISO 3166 SPM),法国海外集体（ISO 3166 SPM）
 SRB,Serbia,塞尔维亚,,true,,
 SSD,South Sudan,南苏丹,,true,,
 STP,Sao Tome and Principe,圣多美和普林西比,,true,,
@@ -169,8 +184,10 @@ SVK,Slovakia,斯洛伐克,,true,,
 SVN,Slovenia,斯洛文尼亚,,true,,
 SWE,Sweden,瑞典,,true,,
 SWZ,Eswatini,斯威士兰,,true,,
+SXM,Sint Maarten,荷属圣马丁,,true,Constituent country of the Kingdom of the Netherlands (ISO 3166 SXM),荷兰王国之构成国（ISO 3166 SXM）
 SYC,Seychelles,塞舌尔,,true,,
 SYR,Syria,叙利亚,,true,,
+TCA,Turks and Caicos Islands,特克斯和凯科斯群岛,,true,British Overseas Territory (ISO 3166 TCA),英国海外领土（ISO 3166 TCA）
 TCD,Chad,乍得,,true,,
 TGO,Togo,多哥,,true,,
 THA,Thailand,泰国,,true,,
@@ -182,6 +199,7 @@ TTO,Trinidad and Tobago,特立尼达和多巴哥,,true,,
 TUN,Tunisia,突尼斯,,true,,
 TUR,Türkiye,土耳其,,true,,
 TUV,Tuvalu,图瓦卢,,true,,
+TWN,Taiwan,台湾,,true,"ISO 3166-1 code, used as a geographic unit like XKX, PSE and ESH (standards v1.30 §8, S74 D5): present-day codes describe geography, not a view on sovereignty.",ISO 3166-1代码，与XKX、PSE、ESH同作地理单元使用（标准 v1.30 §8，S74 D5）：今国代码表示今日地理范围，不表示对主权的立场。
 TZA,Tanzania,坦桑尼亚,,true,,
 UGA,Uganda,乌干达,,true,,
 UKR,Ukraine,乌克兰,,true,,
@@ -191,6 +209,8 @@ UZB,Uzbekistan,乌兹别克斯坦,,true,,
 VAT,Vatican City,梵蒂冈,,true,,
 VCT,Saint Vincent and the Grenadines,圣文森特和格林纳丁斯,,true,,
 VEN,Venezuela,委内瑞拉,,true,,
+VGB,British Virgin Islands,英属维尔京群岛,,true,British Overseas Territory (ISO 3166 VGB),英国海外领土（ISO 3166 VGB）
+VIR,United States Virgin Islands,美属维尔京群岛,,true,Unincorporated territory of the United States (ISO 3166 VIR),美国之非建制领土（ISO 3166 VIR）
 VNM,Vietnam,越南,,true,,
 VUT,Vanuatu,瓦努阿图,,true,,
 WSM,Samoa,萨摩亚,,true,,

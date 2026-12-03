@@ -1,4 +1,4 @@
-"""Export the editing workbook to the canonical CSVs (schema v1.1), then run the validator.
+"""Export the editing workbook to the canonical CSVs (schema v1.9), then run the validator.
 
 Usage (from the repo root):
     pip install openpyxl
@@ -18,8 +18,8 @@ from validate import SPEC            # single source of truth for files and colu
 
 WORKBOOK = 'workbook/historical_polities.xlsx'
 NUMERIC = {'start', 'end', 'span_no', 'area_kkm2', 'area_year', 'population_m', 'population_year',
-           'legacy_score', 'sort', 'lat', 'lon'}
-ATTR_ORDER = {'ethnic_group': 0, 'language': 1, 'religion': 2, 'capital': 3, 'government_type': 4}
+           'legacy_score', 'sort', 'lat', 'lon', 'share_pct', 'share_year', 'start_month', 'start_day', 'width', 'height'}
+ATTR_ORDER = {'ethnic_group': 0, 'language': 1, 'religion': 2, 'ideology': 3, 'capital': 4, 'government_type': 5}
 
 def _int(v):
     try:
@@ -42,6 +42,13 @@ SORT = {  # CSV path -> key(row)
     'data/rulers.csv': lambda r: r['ruler_id'],
     'data/sources.csv': lambda r: r['source_id'],
     'data/retired_ids.csv': lambda r: r['id'],
+    'data/administrations.csv': lambda r: r['admin_id'],
+    'data/events.csv': lambda r: r['event_id'],                                        # v1.8 (S77)
+    'data/event_polities.csv': lambda r: (r['event_id'], r['polity_id']),
+    'data/flags.csv': lambda r: (r['polity_id'], _int(r['start'])),                     # v1.9 (S79)
+    'data/media.csv': lambda r: r['commons_file'],
+    'data/exclusions.csv': lambda r: r['exclusion_id'],                                # v1.10 (S82)
+    'data/crosswalk_cliopatria.csv': lambda r: (r['polity_id'], r['cliopatria_name']),
     'vocab/enums.csv': lambda r: (r['field'], _int(r['sort'])),
 }
 

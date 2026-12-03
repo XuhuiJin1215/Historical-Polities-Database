@@ -30,20 +30,30 @@ HEAD_FILL = PatternFill('solid', fgColor='305496')
 HELP_HEAD_FILL = PatternFill('solid', fgColor='808080')
 HELP_FILL = PatternFill('solid', fgColor='EDEDED')
 SHEET_ORDER = ['polities', 'spans', 'phases', 'measures', 'ratings', 'polity_attributes', 'rulers', 'polity_names',
-               'relations', 'lineages', 'unions', 'union_members', 'sources', 'retired_ids']
+               'relations', 'lineages', 'unions', 'union_members', 'administrations', 'events', 'event_polities', 'flags', 'media',
+               'exclusions', 'crosswalk_cliopatria', 'sources', 'retired_ids']
 GRADES = ['S', 'A', 'B', 'C', 'D']
 ENUM_LISTS = {  # name of the hidden list -> values (from the validator, so they always agree)
     'precision': sorted(ENUM['precision']), 'certainty': ['certain', 'probable', 'disputed'],
     'evidence_tier': ['A', 'B', 'C'], 'name_type': ['official', 'conventional', 'historiographic', 'alternative'],
     'relation_type': sorted(ENUM['relation_type']), 'attribute': list(ATTR_VOCAB),
-    'attribute_role': ['ruling', 'majority', 'official', 'seat', 'secondary', 'symbolic'],
+    'attribute_role': ['official', 'ruling', 'liturgical', 'seat', 'secondary', 'predominant', 'majority', 'major', 'minor',
+                       'small', 'minimal', 'symbolic'],   # v1.6 (S71); symbolic = legacy capital rows
+    'vocab_level': ['family', 'tradition', 'branch', 'school', 'language', 'stage', 'grouping', 'people', 'type'],
     'ruler_role': sorted(ENUM['ruler_role']), 'rating_method': ['legacy', 'manual', 'ai_assisted'],
     'gender': ['m', 'f', 'n'], 'bool': ['true', 'false'], 'grade': GRADES,
+    'measure_method': ['census', 'published', 'gis', 'derived', 'estimate', 'legacy'],                 # v1.7 (S73)
+    'admin_type': ['colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium',
+                   'military_occupation', 'occupation_zone', 'international_administration', 'client_state'],
+    'event_role': ['party', 'affected'], 'event_marks': ['start', 'end', 'phase'],                     # v1.8 (S77)
+    'flag_evidence': ['official', 'attested', 'depicted'],                                            # v1.9 (S79)
+    'licence': ['public_domain', 'cc0', 'cc_by', 'cc_by_sa', 'other'],
+    'exclusion_outcome': sorted(ENUM['exclusion_outcome']), 'crosswalk_relation': ['same', 'part', 'contains', 'composite'],   # v1.10
 }
 VOCAB_SHEETS = {  # list name -> sheet holding the ids in column A
     'regions': 'vocab_regions', 'countries': 'vocab_countries', 'ethnic_groups': 'vocab_ethnic_groups',
-    'languages': 'vocab_languages', 'religions': 'vocab_religions', 'places': 'vocab_places',
-    'government_types': 'vocab_government_types', 'titles': 'vocab_titles',
+    'languages': 'vocab_languages', 'religions': 'vocab_religions', 'ideologies': 'vocab_ideologies', 'places': 'vocab_places',
+    'government_types': 'vocab_government_types', 'titles': 'vocab_titles', 'event_types': 'vocab_event_types', 'events': 'events', 'media': 'media',
     'polities': 'polities', 'lineages': 'lineages', 'unions': 'unions', 'sources': 'sources',
 }
 # column -> (list name, strict?)   strict=False lets a value outside the list through with a warning (e.g. "enwiki;zhwiki")
@@ -60,9 +70,25 @@ DROPDOWNS = {
     'polity_names': {'polity_id': ('polities', 1), 'name_type': ('name_type', 1)},
     'relations': {'from_id': ('polities', 1), 'to_id': ('polities', 1), 'type': ('relation_type', 1)},
     'union_members': {'union_id': ('unions', 1), 'polity_id': ('polities', 1)},
+    'measures': {'area_method': ('measure_method', 1), 'population_method': ('measure_method', 1),
+                 'area_certainty': ('certainty', 1), 'population_certainty': ('certainty', 1),
+                 'area_source': ('sources', 0), 'population_source': ('sources', 0)},          # v1.7 (S73)
+    'administrations': {'type': ('admin_type', 1), 'native_polity_id': ('polities', 1), 'admin_polity_ids': ('polities', 0)},
+    'events': {'type': ('event_types', 1), 'place_id': ('places', 1)},                                  # v1.8 (S77)
+    'event_polities': {'event_id': ('events', 1), 'polity_id': ('polities', 1), 'role': ('event_role', 1),
+                       'marks': ('event_marks', 1)},
+    'vocab_event_types': {'level': ('vocab_level', 1)},
+    'flags': {'polity_id': ('polities', 1), 'evidence': ('flag_evidence', 1), 'is_primary': ('bool', 1),
+              'commons_file': ('media', 0)},                                                       # v1.9 (S79)
+    'media': {'licence': ('licence', 1), 'attribution_required': ('bool', 1)},
+    'exclusions': {'region_id': ('regions', 1), 'outcome': ('exclusion_outcome', 1), 'related_polity_id': ('polities', 0)},   # v1.10
+    'crosswalk_cliopatria': {'polity_id': ('polities', 1), 'relation': ('crosswalk_relation', 1)},
     'vocab_places': {'country': ('countries', 1)},
     'vocab_titles': {'gender': ('gender', 1)},
     'vocab_countries': {'is_current': ('bool', 1)},
+    'vocab_religions': {'level': ('vocab_level', 1), 'parent': ('religions', 1)},
+    'vocab_languages': {'level': ('vocab_level', 1), 'parent': ('languages', 1)},
+    'vocab_ethnic_groups': {'level': ('vocab_level', 1), 'parent': ('ethnic_groups', 1)},
 }
 COMMON = {'start_precision': ('precision', 1), 'end_precision': ('precision', 1), 'certainty': ('certainty', 1),
           'source': ('sources', 0)}
@@ -77,6 +103,12 @@ HELPERS = {
     'polity_names': {'polity_id': ('_polity', 'polities')},
     'relations': {'from_id': ('_from', 'polities'), 'to_id': ('_to', 'polities')},
     'union_members': {'polity_id': ('_polity', 'polities')},
+    'administrations': {'native_polity_id': ('_native', 'polities')},
+    'events': {'type': ('_type', 'event_types')},
+    'event_polities': {'event_id': ('_event', 'events'), 'polity_id': ('_polity', 'polities')},
+    'flags': {'polity_id': ('_polity', 'polities')},
+    'exclusions': {'related_polity_id': ('_related', 'polities')},                                  # v1.10
+    'crosswalk_cliopatria': {'polity_id': ('_polity', 'polities')},
     'polities': {'region_id': ('_region', 'regions')},
 }
 
@@ -92,6 +124,8 @@ def build_labels(repo):
     L = {'polities': {r['polity_id']: pl(r) for r in rows('data/polities.csv')},
          'titles': {t['id']: f"{t['en']} / {t['zh']}" for t in rows('vocab/titles.csv')},
          'regions': {t['id']: f"{t['en']} / {t['zh']}" for t in rows('vocab/regions.csv')},
+         'event_types': {t['id']: f"{t['en']} / {t['zh']}" for t in rows('vocab/event_types.csv')},
+         'events': {r['event_id']: f"{r['name_en']} / {r['name_zh']} ({r['start']})" for r in rows('data/events.csv')},
          'attribute_values': {}}
     for v in ATTR_VOCAB.values():
         L['attribute_values'].update({t['id']: f"{t['en']} / {t['zh']}" for t in rows(f'vocab/{v}.csv')})
