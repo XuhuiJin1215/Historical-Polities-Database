@@ -1,5 +1,5 @@
-# DRAFT (S386 D8) — copy to repo/.github/workflows/pages.yml yourself (.github is protected from remote writes).
-# Then on GitHub: Settings → Pages → Source: "GitHub Actions".
+# Builds and deploys the site (S386 D8). On GitHub: Settings → Pages → Source: "GitHub Actions".
+# Actions on the Node 24 runtime (S518): checkout v6, setup-python v6, upload-pages-artifact v5, deploy-pages v5.
 name: Deploy site
 on:
   push:
@@ -16,15 +16,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       # build.py refuses to build when the validator reports errors
       - run: python scripts/build.py --out site/data
       # flag images (S386 D7 a): committed under media/ in the repository, copied next to the site
       - run: if [ -d media ]; then cp -r media site/media; fi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
   deploy:
@@ -35,4 +35,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

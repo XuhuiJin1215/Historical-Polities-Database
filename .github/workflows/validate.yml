@@ -1,5 +1,6 @@
-# Runs the data validator (scripts/validate.py, schema §4 checks V1–V47) on every push and pull request
-# that touches the data. A red ✗ on the commit means at least one error; warnings don't fail the run.
+# Runs the data validator (scripts/validate.py, schema §4 checks V1–V53) on every push and pull request
+# that touches the data. With --strict a red ✗ means an error or a warning not listed in docs/accepted-warnings.csv.
+# Actions on the Node 24 runtime (S518): checkout v6, setup-python v6.
 name: Validate data
 
 on:
@@ -13,8 +14,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Validate
