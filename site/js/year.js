@@ -1,6 +1,6 @@
 // Query by Year: every polity that existed in a given year, with that year's name, phase, grades, rulers and status (S386; S387)
 import { S, t, CONTINENTS, inRegions, regionPicker, wireRegionPicker, contId, L, route, core, load, esc, fr, fy, term, en, timeScale, gstrip, gradeTiles, scoreBlock, svgEl, tip,
-         avatar, nameHtml, plink, scrub, PRESENT, endOf, replaceHash } from './app.js';
+         avatar, nameHtml, plink, PRESENT, endOf, replaceHash } from './app.js';
 import { evKind } from './polity.js';
 
 const Q = { group: 'score', regions: new Set(), q: '', open: new Set() };      // one ranking by phase score is the default (S387)
@@ -155,6 +155,7 @@ route(/^\/year(?:\/(-?\d+))?$/, async (m, main, live) => {
       <label class="fld grow"><input type="search" id="yq" value="${esc(Q.q)}" placeholder="${t('f.find.ph')}" aria-label="${t('f.find.ph')}"></label>
       <button class="btn ghost" id="xall">${t('y.expand')}</button><button class="btn ghost" id="call">${t('y.collapse')}</button>
     </div>
+    <p class="faint small qy-note">${t('y.note')}</p>
     <div class="qy-grid"><div id="list"></div><aside class="side" id="side"></aside></div></div>`;
   const inp = main.querySelector('#yr'), list = main.querySelector('#list'), side = main.querySelector('#side');
   let rows = [];

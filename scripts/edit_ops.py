@@ -20,9 +20,12 @@ import csv, collections, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from validate import SPEC, grade, era_years, DUR_T, DIMS, ATTR_VOCAB     # single source of truth
+from validate import DISPLAY_TEXT, PLAIN_TEXT, code_hits, display_key, row_key     # S445 (standards v1.69 §8); PLAIN_TEXT S450
 from export import SORT
+import changelog                                                       # S449: the change log in parts
+import zh_names                                                        # S452: Chinese name form rules (V52)
 
-LOG = 'changes/log.csv'
+LOG = 'changes/log-*.csv'   # in parts from S449 (schema v1.22): scripts/changelog.py
 LOG_COLS = ['session', 'seq', 'op', 'ids', 'detail', 'source']
 GRADE_RANK = {g: i for i, g in enumerate('DCBAS')}
 KEEP = object()      # sentinel: leave a field unchanged
@@ -51,14 +54,29 @@ class Data:
             for row in self.t[_name(path)]:          # columns added by a schema amendment start empty
                 for c in self.cols[_name(path)]:
                     row.setdefault(c, '')
+        # the log in parts (S449): frozen parts are read, only the live (last) part is written
+        self._log_parts = changelog.parts(repo)
+        self._live_log = changelog.live_part(repo)
         self.log = []
-        lp = os.path.join(repo, LOG)
-        if os.path.exists(lp):
-            with open(lp, encoding='utf-8', newline='') as f:
-                self.log = list(csv.DictReader(f))
+        for lp in self._log_parts:
+            if lp != self._live_log:
+                self.log += changelog.read_part(lp)
+        self._n_frozen = len(self.log)
+        self._frozen_sig = hash(tuple(tuple(r.values()) for r in self.log))
+        if os.path.exists(self._live_log):
+            self.log += changelog.read_part(self._live_log)
         self.seq = sum(1 for r in self.log if r['session'] == session)
         self.today = datetime.date.today().year
         self.messages = []           # things the operator should look at (printed by save())
+        # displayed texts as loaded: save() refuses new text with a working code (standards v1.69 §8, S444 D9 a)
+        self._orig_text = {(_name(p), b, l): {r.get(f'{b}_{l}', '') for r in self.t[_name(p)]}
+                           for p, bases in DISPLAY_TEXT.items() if _name(p) in self.t for b in bases for l in ('en', 'zh')}
+        self._orig_plain = {(_name(p), c): {r.get(c, '') for r in self.t[_name(p)]}
+                            for p, cols in PLAIN_TEXT.items() if _name(p) in self.t for c in cols}     # S450 D2 a: citations
+        self._orig_zh = {(_name(p), c): {r.get(c, '') for r in self.t[_name(p)]}
+                         for p, cols in zh_names.ZH_NAME_COLS.items() if _name(p) in self.t for c in cols}   # S452: V52 guard
+        self._orig_note = {(_name(p), c): {r.get(c, '') for r in self.t[_name(p)]}
+                           for p, cols in zh_names.V53_SCOPE.items() if _name(p) in self.t for c in cols}     # S457: V53 guard
 
     # ------------------------------------------------------------ basics
     def _note(self, op, ids, detail, source=''):
@@ -192,6 +210,19 @@ class Data:
         self.t['sources'].append({'source_id': source_id, 'citation': citation, 'url': url, 'accessed': accessed, 'note': note})
         self._touch('sources')
         self._note('add_source', source_id, citation)
+
+    def set_citation(self, source_id, citation, *, reason):
+        """Change a source's citation (shown in each polity's Sources list; S450). The log keeps the old text; save() refuses a
+        new citation with a working code (V48)."""
+        rows = [r for r in self.t['sources'] if r['source_id'] == source_id]
+        if len(rows) != 1:
+            raise EditError(f'set_citation: {source_id}: {len(rows)} rows match')
+        r = rows[0]
+        if r['citation'] == citation:
+            return
+        old, r['citation'] = r['citation'], citation
+        self._touch('sources')
+        self._note('set_citation', source_id, f'data/sources.csv citation was: {old}' + (f'. {reason}' if reason else ''))
 
     # ------------------------------------------------------------ vocabularies
     def add_term(self, vocab, *, source, **fields):
@@ -892,7 +923,8 @@ class Data:
         self._note('set_ruler' if ch else 'verify_ruler', rid, f'{r["name_en"]}: ' + ('; '.join(ch) or 'confirmed') + (f'. {reason}' if reason else ''), source)
 
     def add_ruler(self, polity_id, *, role, title_id, name_en, name_zh, start='', end='', source, reason='', **fields):
-        """Add a ruler row (next free ruler ID). Other columns (precision, is_acting, certainty, notes) via keywords."""
+        """Add a ruler row (next free ruler ID). Other columns (precision, is_acting, certainty, notes) via keywords.
+        S448 (standards v1.70 A.1): the remark goes to note_en/note_zh, the citation to source_note_en/source_note_zh."""
         self._need(source, 'add_ruler'); self._check_sources(source); self.polity(polity_id)
         rid = self.next_ruler_id()
         row = {c: '' for c in self.cols['rulers']}
@@ -1430,7 +1462,7 @@ class Data:
             tot += era_years(a, min(b, end_year)) - 1
         return tot
 
-    def set_rating(self, scope, *, source, rubric_version='3.2', prompt_version='rating-v1', method='ai_assisted',
+    def set_rating(self, scope, *, source, rubric_version='4.7', prompt_version='rating-v1', method='ai_assisted',
                    rated_on='', **fields):
         """Create or replace the ratings row of a phase under rubric v2 (standards §9). Duration, Area and Population are
         computed from the data (age at phase end; the phase's measures row), so V15 holds by construction; the six
@@ -1483,7 +1515,90 @@ class Data:
         self._note('delete_row', f'{from_id}->{to_id}', f'relations {json.dumps(r, ensure_ascii=False)}. {reason}', source)
 
     # ------------------------------------------------------------ save
+    # ------------------------------------------------------------ displayed texts (S445; standards v1.69 §8)
+    def set_text(self, path, key, base, *, en=KEEP, zh=KEEP, reason, source=''):
+        """Change a displayed text (a note, reason or rating line) and nothing else. `path` as in validate.DISPLAY_TEXT
+        ('data/spans.csv'), `key` the row key of validate.row_key ((polity_id, span_no) for spans; (ruler_id,) for rulers),
+        `base` the column without its language ('note', 'reason', 'soc_why'). The log keeps the old text."""
+        if base not in DISPLAY_TEXT.get(path, []):
+            raise EditError(f'set_text: {base} is not a displayed text of {path}')
+        name = _name(path)
+        rows = [r for r in self.t[name] if row_key(path, r) == tuple(key)]
+        if len(rows) != 1:
+            raise EditError(f'set_text: {path} {key}: {len(rows)} rows match')
+        r = rows[0]
+        for lang, v in (('en', en), ('zh', zh)):
+            if v is KEEP or r[f'{base}_{lang}'] == v:
+                continue
+            old, r[f'{base}_{lang}'] = r[f'{base}_{lang}'], v
+            self._touch(name)
+            self._note('set_text', display_key(path, r), f'{path} {base}_{lang} was: {old or "∅"}' + (f'. {reason}' if reason else ''),
+                       source)
+
+    def _text_guard(self):
+        """Refuse to save a new displayed text that carries a working code (V48), unless accepted in docs/accepted-warnings.csv, and new
+        Chinese name text that fails the form rules of V52 (S452)."""
+        acc = set()
+        ap = os.path.join(self.repo, 'docs', 'accepted-warnings.csv')
+        if os.path.exists(ap):
+            with open(ap, encoding='utf-8', newline='') as f:
+                acc = {(r['id'], r['match']) for r in csv.DictReader(f) if r['check'] == 'V48'}
+        bad = []
+        for p, bases in DISPLAY_TEXT.items():
+            name = _name(p)
+            if name not in self.dirty:
+                continue
+            for r in self.t[name]:
+                for b in bases:
+                    for l in ('en', 'zh'):
+                        v = r.get(f'{b}_{l}', '')
+                        if not v or v in self._orig_text.get((name, b, l), ()):
+                            continue
+                        hits = [h for h in dict.fromkeys(code_hits(v)) if (display_key(p, r), h) not in acc]
+                        if hits:
+                            bad.append(f'{p} {display_key(p, r)} {b}_{l}: {", ".join(hits)}')
+        for p, cols in PLAIN_TEXT.items():                 # source citations (S450 D2 a)
+            name = _name(p)
+            if name not in self.dirty:
+                continue
+            for r in self.t[name]:
+                for c in cols:
+                    v = r.get(c, '')
+                    if not v or v in self._orig_plain.get((name, c), ()):
+                        continue
+                    hits = [h for h in dict.fromkeys(code_hits(v)) if (display_key(p, r), h) not in acc]
+                    if hits:
+                        bad.append(f'{p} {display_key(p, r)} {c}: {", ".join(hits)}')
+        for p, cols in zh_names.ZH_NAME_COLS.items():      # Chinese names and labels (V52, standards v1.72 §8; S452)
+            name = _name(p)
+            if name not in self.dirty:
+                continue
+            for r in self.t[name]:
+                for c in cols:
+                    v = r.get(c, '')
+                    if not v or v in self._orig_zh.get((name, c), ()):
+                        continue
+                    f = zh_names.faults(v)
+                    if f:
+                        bad.append(f'{p} {display_key(p, r)} {c} {v!r}: {"; ".join(f)} (standards v1.72 §8)')
+        for p, cols in zh_names.V53_SCOPE.items():         # Chinese notes (V53, standards v1.76 §8 rule 9 N4; S457)
+            name = _name(p)
+            if name not in self.dirty:
+                continue
+            for r in self.t[name]:
+                for c in cols:
+                    v = r.get(c, '')
+                    if not v or v in self._orig_note.get((name, c), ()):
+                        continue
+                    f = zh_names.note_faults(v)
+                    if f:
+                        bad.append(f'{p} {display_key(p, r)} {c}: {"; ".join(f)} (standards v1.76 §8 rule 9)')
+        if bad:
+            raise EditError(f'{len(bad)} new text(s) refused: working codes (standards v1.69 §8; the trace goes to the log, '
+                            'the report and ratings.note), Chinese name form (V52) or Chinese note form (V53): ' + '; '.join(bad[:10]) + (' …' if len(bad) > 10 else ''))
+
     def save(self):
+        self._text_guard()
         for name in sorted(self.dirty - {'_log', '_requests'}):
             path = (f'data/{name}.csv' if '/' not in name else f'{name}.csv')
             rows = self.t[name]
@@ -1503,12 +1618,10 @@ class Data:
                 w.writeheader(); w.writerows(self._requests)
             print(f'  wrote {self.REQUESTS} ({len(self._requests)} requests)')
         if '_log' in self.dirty:
-            lp = os.path.join(self.repo, LOG)
-            os.makedirs(os.path.dirname(lp), exist_ok=True)
-            with open(lp, 'w', encoding='utf-8', newline='') as f:
-                w = csv.DictWriter(f, fieldnames=LOG_COLS, lineterminator='\n')
-                w.writeheader(); w.writerows(self.log)
-            print(f'  wrote {LOG} ({len(self.log)} rows, {self.seq} from {self.session})')
+            if hash(tuple(tuple(r.values()) for r in self.log[:self._n_frozen])) != self._frozen_sig:
+                raise EditError('a frozen part of the change log would change; only the live part is written (S449 D2)')
+            changelog.write_part(self._live_log, self.log[self._n_frozen:])
+            print(f'  wrote {os.path.relpath(self._live_log, self.repo)} ({len(self.log) - self._n_frozen} rows, {self.seq} from {self.session})')
         self.dirty.clear()
         if self.messages:
             print(f'\n{len(self.messages)} item(s) to review:')

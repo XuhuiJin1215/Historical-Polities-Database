@@ -144,7 +144,7 @@ function legend() {
 
 route(/^\/$/, async (m, main, live) => {
   const { index, vocab } = await core();
-  main.innerHTML = `<div class="page wide">${filterBar(vocab, 'chart')}<div class="ov-sub">${legend()}<p class="hint-scroll">${t('hint.scroll')}</p></div><div class="stream-wrap" id="stream"></div></div>`;
+  main.innerHTML = `<div class="page wide">${filterBar(vocab, 'chart')}<div class="ov-sub">${legend()}<p class="hint-scroll">${t('hint.scroll')}</p></div><div class="stream-wrap" id="stream" tabindex="0" role="region" aria-label="${t('ov.chart.aria')}"></div></div>`;
   const host = main.querySelector('#stream');
   const render = () => { const n = drawStream(host, index, vocab); main.querySelector('#f-count').textContent = t('f.count', n); };
   wireFilters(main, render);

@@ -11,7 +11,9 @@ and Query by Year for every year. Each difference is explained by the Stage 2 se
 polity in `changes/log.csv` (S11–); a difference with no such entry is reported as UNEXPLAINED unless it is one of
 the Stage 1 kinds agreed in S05–S10 (label fixes, one year less for BCE→CE spans).
 """
-import argparse, collections, csv, json, os, re, unicodedata
+import argparse, collections, csv, json, os, re, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import changelog                              # S449: the change log in parts (an old checkout's log.csv too)
 
 def clean(s):
     s = unicodedata.normalize('NFC', s or '').replace('‑', '-').replace(' ', ' ')
@@ -43,7 +45,7 @@ def main():
                        'add_gap', 'join_spans', 'add_span', 'merge', 'split', 'add_polity', 'add_phase'},
            'codes': {'set_polity', 'codes', 'merge', 'split', 'add_polity'}}
     sessions = collections.defaultdict(lambda: collections.defaultdict(set))   # pid -> op -> sessions
-    for r in read(os.path.join(a.repo, 'changes/log.csv')):
+    for r in changelog.read_all(a.repo):
         if r['op'].startswith('verify'):
             continue
         for pid in set(PID.findall(r['ids'] + ' ' + r['detail'])):

@@ -1,12 +1,15 @@
-"""Validator for the Historical Polities v2 data (schema v1.15, §4 checks V1–V47; V44 narrowed in S126; V46 added in S138b; V47 and
-docs/accepted-warnings.csv added in S367).
+"""Validator for the Historical Polities v2 data (schema v1.23, §4 checks V1–V53 (V49, V50 in S448; V51 in S449; V48 extended and V48, V50 errors in S450; V52 in S452; V53 in S457); V44 narrowed in S126; V46 added in S138b; V47 and
+docs/accepted-warnings.csv added in S367; V48 and V29 through the accepted-warnings list in S445).
 
 Standard library only, so it runs anywhere (locally and in GitHub Actions).
 Usage:  python scripts/validate.py [--repo .] [--max 20] [--strict] [--show-accepted]
-Exit code 1 if there are errors (or open warnings with --strict). Warnings listed in docs/accepted-warnings.csv (check, id, match,
+Exit code 1 if there are errors (or open warnings with --strict). V48 and V50 are errors from the M1g close (S450 D3 a). Warnings listed in docs/accepted-warnings.csv (check, id, match,
 reason, session) are counted as accepted and not shown, unless --show-accepted (schema v1.15 §4.1, S366 D2 a).
 """
 import math, argparse, csv, collections, datetime, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import changelog                                     # S449: the change log in parts
+import zh_names                                      # S452: Chinese name form rules (V52)
 
 # ---------------------------------------------------------------- specification
 REQ, OPT = True, False
@@ -57,11 +60,87 @@ SPEC = {  # file -> [(column, required)]
     'data/rulers.csv': [('ruler_id', REQ), ('polity_id', REQ), ('role', REQ), ('title_id', REQ), ('name_en', REQ), ('name_zh', REQ),
         ('alt_name_en', OPT), ('alt_name_zh', OPT),
         ('start', OPT), ('end', OPT), ('start_precision', OPT), ('end_precision', OPT), ('is_acting', REQ), ('certainty', OPT),
-        ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
+        ('source', OPT), ('note_en', OPT), ('note_zh', OPT), ('source_note_en', OPT), ('source_note_zh', OPT)],   # v1.18 (S445)
     'data/sources.csv': [('source_id', REQ), ('citation', REQ), ('url', OPT), ('accessed', OPT), ('note', OPT)],
     'data/retired_ids.csv': [('id', REQ), ('replaced_by', OPT), ('reason_en', OPT), ('reason_zh', OPT), ('session', OPT)],
 }
 VBASE = [('id', REQ), ('en', REQ), ('zh', REQ), ('parent', OPT), ('note_en', OPT), ('note_zh', OPT)]
+
+# ---------------------------------------------------------------- displayed texts (schema v1.18 §4, standards v1.69 §8; S444 D1, D9)
+# Text columns the website shows (each base has _en and _zh). They carry no working codes: sessions, batches, decisions,
+# screening numbers, rule references, versions or internal IDs (V48; edit_ops refuses new ones at save()). The trace of a change
+# stays in changes/log.csv, the session reports and ratings.note (not shown).
+DISPLAY_TEXT = {
+    'data/polities.csv': ['note'], 'data/spans.csv': ['note'], 'data/polity_names.csv': ['note'], 'data/lineages.csv': ['note'],
+    'data/unions.csv': ['note'], 'data/union_members.csv': ['note'], 'data/relations.csv': ['note'],
+    'data/polity_attributes.csv': ['note'], 'data/measures.csv': ['note'], 'data/phases.csv': ['note'],
+    'data/rulers.csv': ['note', 'source_note'], 'data/events.csv': ['note'], 'data/event_polities.csv': ['note'],
+    'data/flags.csv': ['note'], 'data/administrations.csv': ['note'], 'data/exclusions.csv': ['reason'],
+    'data/retired_ids.csv': ['reason'],
+    'data/ratings.csv': [f'{d}_why' for d in ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')],
+}
+for _v in ('countries', 'enums', 'ethnic_groups', 'event_types', 'government_types', 'ideologies', 'languages', 'places', 'regions',
+           'religions', 'titles'):
+    DISPLAY_TEXT[f'vocab/{_v}.csv'] = ['note']
+_B, _E = r"(?<![A-Za-z0-9_\-.])", r"(?![A-Za-z0-9_\-])"      # ASCII bounds: a code may touch Chinese characters; "/" is no bound (S447: "T2/V1")
+CODE_RX = re.compile("|".join([
+    r"(?<![A-Za-z0-9_])S3-[A-Z]\d+(?:-[A-Za-z0-9]+)*",            # batch (S3-G05-B4; ASCII bound from S450: after a Chinese character too)
+    _B + r"S\d{2,3}[a-z]?" + _E,                                   # session (S385, S262a)
+    _B + r"M1[a-i](?:-\d+)?" + _E,                                 # stage (M1g, M1f-3)
+    _B + r"D\d{1,2}(?: ?[a-c])?" + _E,                             # decision (D6 a)
+    _B + r"(?:[GIRTFVWCQ]\d{1,2}|Ph\d)[a-e]?(?:\.\d+)*" + _E,      # rule codes (G9.2, I1, R3, T1, F3, V29, W10, C11a, Q2, Ph2b)
+    _B + r"T-C\d" + _E,                                            # tier-C tests
+    _B + r"C\d{3}" + _E,                                           # screening number (C137)
+    r"§\s?\d+[a-z]?(?:\.\d+[a-z]?)*",                              # standards or rubric section (§3.3a)
+    r"(?<!Cliopatria )" + _B + r"v\d\.\d+" + _E, r"\brubric \d\.\d",  # versions (not the Cliopatria release)
+    _B + r"[PXUAEL]\d{4,5}(?:-\d{2})?" + _E,                       # internal IDs
+    _B + r"i\d(?:_[tv]\d)?" + _E, r"\bnon_polity\b",                 # exclusion outcome codes (i1, i2_t1, non_polity)
+    r"(?i:\bscreening\b)", r"筛选|筛查", r"(?i:\bedit_ops\b|accepted-warnings)",
+    # S447 (S446 D4 a, S447 D5 a): working words that are not codes
+    r"`[A-Za-z_][A-Za-z0-9_]*`",                                   # backticked field names (`enwiki`, `restoration_of`)
+    _B + r"B\d{1,2}[a-z]?" + _E,                                   # bare batch codes (B7a, 于B7a)
+    r"\bStages? \d\b", r"第[一二三四五六\d]阶段(?=收尾|批次|之读法|保留|S\d|名单|清单|候选|[）：，])",   # project stages (not 第二阶段 = a phase)
+    r"(?i:\b(?:un)?screened\b|calibration list|\bbatch(?:es)?\b|\bthis session\b)", r"批次|校准名单",
+    # S448 (S448 D7 a): Appendix A references, vocabulary IDs, bare field names, an empty section sign
+    r"(?<![A-Za-z0-9_.])A\.\d{1,2}(?![A-Za-z0-9_])", r"(?<![A-Za-z0-9_.])(?:gov|title|rel|lang|eth|place|ideo|evt|region)\.[a-z][a-z_0-9]{2,}",
+    r"(?<![A-Za-z0-9_./:-])(?:date_check|restoration_of|split_from|succeeded_by|rival_claimant|effective_ruler|vassal_of|member_of)(?![A-Za-z0-9_.])",
+    r"[（(]§[)）]",
+    # S450 (S450 D1, D3 a): method references by name, ladder era codes, numbered rules, file names, unit keys, earlier values
+    r"\(A test\b|\bA test,|A的检验", r"\b(?:the|a) rung\b|\brung\)|\bthe ladder\b|\bladder's\b|\(ladder\)",
+    r"依阶梯|（阶梯|阶梯[）之；]|E\d{2}阶梯|[A-Za-z一-龥]{1,4}阶梯）",
+    r"(?i:\brubric\b)|评级锚点|评分基准|评分锚定|标尺锚点|同锚点",
+    _B + r"E(?:0[1-9]|1[0-2])" + r"(?![0-9A-Za-z])",
+    r"\b(?:restoration|evidence test) rule [a-z]?\d\b|\(rule \d\b|, rule \d\b|\bunder rule \d\b|\bcase note\b|规则 ?[a-z]?\d(?![\d年])",
+    r"(?<![\w/])[a-z_]+\.(?:csv|py|json|md)\b|\bnotes/(?:review|scripts|sessions)/",
+    r"(?<![A-Za-z0-9])[A-Z][a-z]+_(?:[A-Z][a-z]*|core|north|plus|land|domain)(?![A-Za-z0-9_]|\.html?\b|_)",
+    r"Previous value: (?:gis|estimate|derived)\b|原值：(?:gis|estimate|derived)\b",
+]))
+# Displayed texts in a single language column (S450 D2 a): the source citations shown in each polity's Sources list.
+PLAIN_TEXT = {'data/sources.csv': ['citation']}
+# V50 (S448 D10 a): database source names in a ruler's remark (they belong in the source note)
+CITE_RX = re.compile(r"\b(?:en|zh|ru|de|fr|es|it|ja|pt|pl|tr|ar|fa|id|nl|sv|no|da|fi|cs|hu|ko|vi|th|he|el|uk|ro|bg|sr|hr|ca|eu|gl|la|ms|hi|bn|ta|te|ur)wiki\b|WorldStatesmen|英文维基|中文维基|俄文维基|世界政要")
+PROMOTE = {'V48', 'V50'}     # errors from the M1g close (S450 D3 a; transitional warnings S445–S449); a reviewed false hit is still an accepted row
+
+def code_hits(text):
+    """The working codes in a displayed text (V48)."""
+    return [m.group(0) for m in CODE_RX.finditer(text or '')]
+
+ROW_KEY = {   # columns that identify a row of a displayed table (set_text, S445)
+    'data/spans.csv': ('polity_id', 'span_no'), 'data/polity_names.csv': ('polity_id', 'name_type', 'name_en', 'name_zh', 'start'),
+    'data/relations.csv': ('from_id', 'to_id', 'type', 'start'),
+    'data/polity_attributes.csv': ('polity_id', 'attribute', 'value_id', 'role', 'start'),
+    'data/union_members.csv': ('union_id', 'polity_id', 'start'), 'data/flags.csv': ('polity_id', 'start'),
+    'data/event_polities.csv': ('event_id', 'polity_id', 'role'), 'vocab/enums.csv': ('field', 'value'),
+}
+def row_key(path, r):
+    return tuple(r[c] for c in ROW_KEY[path]) if path in ROW_KEY else (r[next(iter(r))],)
+
+def display_key(path, r):
+    """The ID that V48 messages and accepted-warnings rows use for a row of a displayed table."""
+    if path == 'data/spans.csv': return f"{r['polity_id']}#{r['span_no']}"
+    if path == 'data/event_polities.csv': return f"{r['event_id']}/{r['polity_id']}"
+    first = next(iter(r))
+    return r[first]
 VOCAB = {  # file -> (id prefix, extra columns)
     'regions': ('reg.', [('sort', OPT)]),
     'countries': ('', [('is_current', REQ)]),
@@ -642,12 +721,15 @@ def main():
                 'add_event', 'set_event', 'link_event',                   # v1.8 (S77)
                 'add_flag', 'set_flag',                                   # v1.9 (S79)
                 'add_exclusion', 'set_exclusion'}                         # v1.10 (S82)  # rename_ruler with a source is logged but not required to have one
-    logp = os.path.join(a.repo, 'changes/log.csv')
-    if os.path.exists(logp):
+    for logp in changelog.parts(a.repo):                         # the log in parts from S449 (schema v1.22)
+        rel = os.path.relpath(logp, a.repo).replace(os.sep, '/')
         with open(logp, encoding='utf-8', newline='') as fh:
             for i, r in enumerate(csv.DictReader(fh), start=2):
                 if r.get('op') in FACT_OPS and not r.get('source'):
-                    R.err('V17', f'changes/log.csv:{i} {r["op"]} {r["ids"]} has no source (standards §10)')
+                    R.err('V17', f'{rel}:{i} {r["op"]} {r["ids"]} has no source (standards §10)')
+        mb = os.path.getsize(logp) / 1e6
+        if mb > changelog.LIMIT_MB:                              # V51 (S449 D3): GitHub refuses files over 100 MB
+            R.warn('V51', f'{rel} is {mb:.1f} MB (over {changelog.LIMIT_MB} MB): start a new live part with changelog.new_part()')
     src_keys = {r['source_id'] for r in D('sources')}
     for f in ('spans', 'rulers', 'polity_names', 'relations', 'polity_attributes', 'measures', 'administrations', 'events', 'flags', 'exclusions'):
         for i, r in enumerate(D(f), start=2):
@@ -881,7 +963,7 @@ def main():
             continue
         owner = sid.split('-')[0]
         k = (r['area_kkm2'], r['population_m'])
-        if k in seen and seen[k].split('-')[0] != owner and not any('V29: checked' in m_by[x]['note_en'] for x in (sid, seen[k])):   # S249 D3 a
+        if k in seen and seen[k].split('-')[0] != owner:   # S249 D3 a; reviewed pairs are accepted-warnings rows (S445, S444 D5 a)
             R.warn('V29', f'{sid} has the same area and population as {seen[k]} ({k[0]} thousand km², {k[1]} million): copied?')
         seen.setdefault(k, sid)
 
@@ -1267,6 +1349,65 @@ def main():
         R.warn('V47', f'{p} and {q}: same {", ".join(sorted(cols))} in regions {pol[p]["region_id"]} and {pol[q]["region_id"]} '
                       f'with overlapping spans; one polity entered twice?')
 
+    # ---------- V48: working codes in displayed texts (schema v1.18–v1.20, standards v1.69 §8; S444 D9 a, S445, S447) ----------
+    # Reported as a warning so that a reviewed false hit (a code-like name such as a model number) can be an accepted-warnings
+    # row (id = the row's ID, match = the code); what is not accepted becomes an error (PROMOTE, S450 D3 a).
+    for f, bases in DISPLAY_TEXT.items():
+        for i, r in enumerate(T.get(f, []), start=2):
+            for b in bases:
+                for lang in ('en', 'zh'):
+                    hits = code_hits(r.get(f'{b}_{lang}'))
+                    if hits:
+                        R.warn('V48', f'{f}:{i} {display_key(f, r)} {b}_{lang}: working code ' + ', '.join(dict.fromkeys(hits))
+                                      + ' in a displayed text (standards v1.69 §8)')
+
+    # The labels of vocab/enums.csv (e.g. the not-included outcomes) are displayed texts too (S446 D8 a).
+    for i, r in enumerate(T.get('vocab/enums.csv', []), start=2):
+        for lang in ('en', 'zh'):
+            hits = code_hits(r.get(lang))
+            if hits:
+                R.warn('V48', f'vocab/enums.csv:{i} {r.get("field")}.{r.get("value")} {lang}: working code '
+                              + ', '.join(dict.fromkeys(hits)) + ' in a displayed label (standards v1.69 §8)')
+    # Source citations (one language; S450 D2 a).
+    for f, cols in PLAIN_TEXT.items():
+        for i, r in enumerate(T.get(f, []), start=2):
+            for c in cols:
+                hits = code_hits(r.get(c))
+                if hits:
+                    R.warn('V48', f'{f}:{i} {display_key(f, r)} {c}: working code ' + ', '.join(dict.fromkeys(hits))
+                                  + ' in a displayed text (standards v1.71 §8)')
+
+    # ---------- V49, V50: ruler remark and source note (schema v1.21; S448 D10 a) ----------
+    for i, r in enumerate(T.get('data/rulers.csv', []), start=2):
+        for b in ('note', 'source_note'):
+            if bool((r.get(f'{b}_en') or '').strip()) != bool((r.get(f'{b}_zh') or '').strip()):
+                R.err('V49', f'data/rulers.csv:{i} {r.get("ruler_id")}: {b}_en and {b}_zh must both be filled or both empty')
+        for lang in ('en', 'zh'):
+            m = CITE_RX.search(r.get(f'note_{lang}') or '')
+            if m:
+                R.warn('V50', f'data/rulers.csv:{i} {r.get("ruler_id")} note_{lang}: source name {m.group(0)} in the remark '
+                              '(it belongs in source_note; standards v1.70 A.1)')
+
+    # ---------- V52: form of Chinese names and labels (standards v1.72 §8; S451 D4, D11 a; S452) ----------
+    # A warning during M1h, an error at the M1h close; reported for the tables already read (zh_names.V52_SCOPE), and edit_ops
+    # refuses new text that fails it in any Chinese name column. A reviewed exception is an accepted-warnings row (match = the fault).
+    for f, cols in zh_names.V52_SCOPE.items():
+        for i, r in enumerate(T.get(f, []), start=2):
+            for c in cols:
+                for fault in zh_names.faults(r.get(c, '')):
+                    key = (f"{r['field']}.{r['value']}" if f == 'vocab/enums.csv' else
+                           f"{r['polity_id']}@{r['start']}" if f == 'data/flags.csv' else display_key(f, r))
+                    R.warn('V52', f'{f}:{i} {key} {c} {r.get(c, "")!r}: {fault}')
+
+    # ---------- V53: form of displayed Chinese notes (standards v1.76 §8 rule 9 N4; S456 D5, D11 a; S457) ----------
+    # A warning during M1h, an error at the M1h close; reported for the note columns already read (zh_names.V53_SCOPE), and
+    # edit_ops refuses new text that fails it there. A reviewed exception is an accepted-warnings row (match = the fault).
+    for f, cols in zh_names.V53_SCOPE.items():
+        for i, r in enumerate(T.get(f, []), start=2):
+            for c in cols:
+                for fault in zh_names.note_faults(r.get(c, '')):
+                    R.warn('V53', f'{f}:{i} {display_key(f, r)} {c}: {fault}')
+
     # ---------- accepted warnings (schema v1.15 §4.1; S366 D2 a, S367) ----------
     acc_path = os.path.join(a.repo, 'docs/accepted-warnings.csv')
     accepted = collections.defaultdict(list)     # check -> messages accepted
@@ -1282,8 +1423,8 @@ def main():
             R.err('V1', f'docs/accepted-warnings.csv: header must be {ACC_COLS}')
         seen_acc = set()
         for i, r in enumerate(csv.DictReader(lines), start=2):
-            if not re.fullmatch(r'V\d+', r.get('check') or '') or not (1 <= int(r['check'][1:]) <= 47):
-                R.err('V1', f'docs/accepted-warnings.csv:{i} check {r.get("check")!r} is not V1–V47'); continue
+            if not re.fullmatch(r'V\d+', r.get('check') or '') or not (1 <= int(r["check"][1:]) <= 53):
+                R.err('V1', f'docs/accepted-warnings.csv:{i} check {r.get("check")!r} is not V1–V53'); continue
             if not r.get('id') or not r.get('reason') or not re.fullmatch(r'S\d+[a-z]?', r.get('session') or ''):
                 R.err('V1', f'docs/accepted-warnings.csv:{i}: id, reason and session (like S367) are required'); continue
             k = (r['check'], r['id'], r['match'])
@@ -1303,6 +1444,8 @@ def main():
             else:
                 keep.append(m)
         R.items[(c, lvl)] = keep
+    for c in PROMOTE:                                  # S450 D3 a: what is not accepted is an error
+        R.items[(c, 'error')] = R.items.get((c, 'error'), []) + R.items.pop((c, 'warning'), [])
     for i, r, _, n in acc_rows:
         if n == 0:
             R.warn(r['check'], f'docs/accepted-warnings.csv:{i} {r["id"]}: accepted warning no longer raised; remove the row')
@@ -1310,11 +1453,12 @@ def main():
     # ---------- report ----------
     checks = sorted({c for c, _ in R.items}, key=lambda c: int(c[1:]))
     print(f'Historical Polities v2 validator · {len(pol)} polities, {len(D("phases"))} phases, {len(D("rulers"))} rulers · present = {today}')
-    for c in ['V%d' % n for n in range(1, 48)]:
+    for c in ['V%d' % n for n in range(1, 54)]:
         e, w = R.items.get((c, 'error'), []), R.items.get((c, 'warning'), [])
         acc = accepted.get(c, [])
         status = 'FAIL' if e else ('warn' if w else 'ok')
-        print(f'{c:>4} {status:<4} errors {len(e):>5}  warnings {len(w):>5}' + (f'  accepted {len(acc):>5}' if acc else ''))
+        print(f'{c:>4} {status:<4} errors {len(e):>5}  warnings {len(w):>5}' + (f'  accepted {len(acc):>5}' if acc else '')
+              )
         shown = e + w + (acc if a.show_accepted else [])
         for m in shown[:a.max]:
             print(f'       - {m}')
@@ -1322,7 +1466,8 @@ def main():
             print(f'       … {len(shown) - a.max} more')
     ne, nw = R.count('error'), R.count('warning')
     na = sum(len(v) for v in accepted.values())
-    print(f'Total: {ne} errors, {nw} warnings' + (f' ({na} more accepted in docs/accepted-warnings.csv)' if na else ''))
+    print(f'Total: {ne} errors, {nw} warnings'
+          + (f' ({na} more accepted in docs/accepted-warnings.csv)' if na else ''))
     sys.exit(1 if ne or (a.strict and nw) else 0)
 
 if __name__ == '__main__':

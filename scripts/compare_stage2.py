@@ -15,6 +15,8 @@ Ratings are not compared cell by cell: Stage 2 kept one legacy rating per polity
 (rubric v2.1 → v3.2); the check is that every phase has a rating row written by a Stage 3 session.
 """
 import argparse, collections, csv, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import changelog                              # S449: the change log in parts (an old checkout's log.csv too)
 
 csv.field_size_limit(10 ** 9)
 PID = re.compile(r'P\d{5}')
@@ -61,9 +63,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stage2', required=True); ap.add_argument('--repo', default='.'); ap.add_argument('--out', default='')
     a = ap.parse_args()
-    s2_sessions = {r['session'] for r in read(os.path.join(a.stage2, 'changes/log.csv'))}
+    s2_sessions = {r['session'] for r in changelog.read_all(a.stage2)}
     ops = collections.defaultdict(lambda: collections.defaultdict(set))       # pid -> op -> Stage 3 sessions
-    for r in read(os.path.join(a.repo, 'changes/log.csv')):
+    for r in changelog.read_all(a.repo):
         if r['session'] in s2_sessions or r['op'].startswith('verify'):
             continue
         op = r['op']

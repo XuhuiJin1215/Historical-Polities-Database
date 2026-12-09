@@ -17,6 +17,7 @@ route(/^\/about$/, async () => {
       ${DIMS.map(d => `<tr><td>${esc(en('dimension', d))}</td><td class="r num">×${WEIGHT[d]}</td></tr>`).join('')}</tbody></table>
     <div class="scale">${['S', 'A', 'B', 'C', 'D'].map(g => `<div>${gchip(g)} <span class="num">${{ S: 5, A: 4, B: 3, C: 2, D: 1 }[g]}</span><br>${t('ab.g.' + g)}</div>`).join('')}</div>
     <p>${t('ab.score')}</p>
+    <p>${t('ab.size')}</p>
     <h2>${t('ab.inc')}</h2><p>${t('ab.inc.p', fmtNum(c.exclusions, 0))}</p>
     <h2>${t('ab.data')}</h2>
     <dl class="kv"><dt>${t('ab.n.pol')}</dt><dd>${fmtNum(c.polities, 0)}</dd><dt>${t('ab.n.ph')}</dt><dd>${fmtNum(c.phases, 0)}</dd>

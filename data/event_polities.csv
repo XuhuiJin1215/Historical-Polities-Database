@@ -41,14 +41,14 @@ E00019,P00067,party,phase,,
 E00019,P00094,party,start,,
 E00019,P00095,party,start,,
 E00019,P00096,party,start,,
-E00020,P00060,party,,,
+E00020,P00060,party,phase,,
 E00020,P00067,affected,end,,
 E00021,P00050,party,phase,,
 E00022,P00044,party,,,
 E00022,P00046,party,,Fought on the side of Chu,从楚而战
 E00022,P00050,party,,,
-E00022,P00051,affected,phase,Jin took Cao and captured Duke Gong before the battle,战前晋入曹，执曹共公
-E00022,P00052,affected,,Jin occupied Wey and drove out Duke Cheng,晋取卫，卫成公出奔
+E00022,P00051,affected,phase,Jin took Cao and captured Duke Gong before the battle,战前晋入曹，俘获曹共公
+E00022,P00052,affected,,Jin occupied Wey and drove out Duke Cheng,晋攻取卫国，卫成公出逃
 E00022,P00053,party,,Jin went to war to relieve Song from Chu's siege,晋为救宋而战
 E00023,P00050,party,phase,,
 E00024,P00050,party,phase,,
@@ -79,15 +79,15 @@ E00033,P00096,affected,end,,
 E00034,P00044,party,start,,
 E00035,P00044,affected,end,,
 E00035,P00095,affected,,Zhao was split into Dai (Zhao Xie) and Changshan (Zhang Er),赵分为代（赵歇）与常山（张耳）
-E00035,P00096,affected,,Wei Bao was moved to Pingyang as King of Western Wei,魏豹徙平阳为西魏王
+E00035,P00096,affected,,Wei Bao was moved to Pingyang as King of Western Wei,魏豹被迁往平阳，为西魏王
 E00035,P00121,party,start,,
-E00035,P01438,affected,,Xiang Yu moved Han Guang to Liaodong and gave Yan to Zang Tu,项羽徙韩广于辽东，以燕封臧荼
+E00035,P01438,affected,,Xiang Yu moved Han Guang to Liaodong and gave Yan to Zang Tu,项羽迁韩广至辽东，改封臧荼为燕王
 E00036,P00044,party,,,
 E00036,P00060,party,,,
 E00036,P00095,party,,Zhao Xie and Zhang Er were besieged in Julu,赵歇、张耳被围于巨鹿
 E00037,P00060,party,phase,,
 E00038,P00060,party,phase,,
-E00038,P01444,party,end,Qin turned on its ally after conquering Shu and captured the Ba king,秦灭蜀后转攻其盟友，执巴王
+E00038,P01444,party,end,Qin turned on its ally after conquering Shu and captured the Ba king,秦灭蜀后转攻其盟友，俘获巴王
 E00038,P01445,party,end,The twelfth Kaiming king was defeated and killed at Wuyang,开明十二世兵败，死于武阳
 E00039,P00060,party,,,
 E00039,P00095,party,phase,,
@@ -95,7 +95,7 @@ E00040,P00060,party,,,
 E00041,P00060,party,,,
 E00041,P01438,affected,,The rising that let Han Guang take Yan,韩广借此起事而得燕地
 E00042,P00060,party,end,,
-E00042,P00121,party,,Xiang Yu sacked Xianyang and killed Ziying,项羽屠咸阳，杀子婴
+E00042,P00121,party,,Xiang Yu sacked Xianyang and killed Ziying,项羽屠戮咸阳，杀子婴
 E00042,P00124,party,,,
 E00043,P00049,party,phase,,
 E00044,P00045,party,,,
@@ -302,18 +302,18 @@ E00154,P00107,affected,end,,
 E00155,P00107,party,start,,
 E00156,P00107,party,,,
 E00156,P00124,party,,,
-E00156,P01449,party,end,After the siege the king moved his people into Han territory,被围之后，东瓯王举国内徙
+E00156,P01449,party,end,After the siege the king moved his people into Han territory,被围之后，东瓯王举国内迁
 E00157,P00107,party,phase,,
 E00157,P00124,party,,,
 E00158,P00107,party,end,,
 E00158,P00124,party,,,
 E00159,P00120,affected,,,
 E00160,P00120,party,,,
-E00160,P01454,party,end,Modu destroyed the Donghu king and took his people and herds,冒顿灭东胡王，虏其民众畜产
+E00160,P01454,party,end,Modu destroyed the Donghu king and took his people and herds,冒顿灭东胡王，俘虏其民众与牲畜
 E00161,P00120,party,,,
 E00161,P01773,affected,,,
 E00162,P00127,party,start,,
-E00162,P01446,party,end,King Jun was driven out by Wiman and fled south,准王为卫满所逐，南奔
+E00162,P01446,party,end,King Jun was driven out by Wiman and fled south,准王被卫满驱逐，向南出逃
 E00163,P00124,party,,,
 E00163,P00127,affected,,,
 E00164,P00124,party,,,
@@ -385,7 +385,7 @@ E00198,P00156,party,,,
 E00199,P00154,party,,,
 E00199,P00156,party,phase,,
 E00200,P00154,party,,,
-E00200,P01453,party,end,Sima Yi took Xiangping and killed Gongsun Yuan,司马懿攻拔襄平，斩公孙渊
+E00200,P01453,party,end,Sima Yi took Xiangping and killed Gongsun Yuan,司马懿攻克襄平，斩杀公孙渊
 E00201,P00157,party,,,
 E00202,P00154,party,phase,,
 E00203,P00154,party,,,
@@ -454,7 +454,7 @@ E00239,P00164,party,phase,,
 E00239,P00202,party,end,,
 E00240,P00164,affected,,,
 E00240,P00190,party,,,
-E00240,P01473,affected,phase,"Muliyan entered Khotan, killed its king and held it; tens of thousands died",慕利延西入于阗，杀其王，据其地，死者数万人
+E00240,P01473,affected,phase,"Muliyan entered Khotan, killed its king and held it; tens of thousands died",慕利延西入于阗，杀其王，占据其地，死者数万人
 E00241,P00164,party,end,,
 E00241,P00262,party,,,
 E00242,P00164,party,phase,,
@@ -558,7 +558,7 @@ E00295,P00200,party,phase,,
 E00296,P00208,party,,,
 E00296,P01362,affected,,,
 E00297,P00200,party,,,
-E00297,P01475,affected,,Juqu Wuhui took Shanshan on his way west; King Bilong fled to Qiemo,沮渠无讳西行据鄯善，王比龙奔且末
+E00297,P01475,affected,,Juqu Wuhui took Shanshan on his way west; King Bilong fled to Qiemo,沮渠无讳西行据鄯善，王比龙逃往且末
 E00298,P00190,party,,,
 E00298,P01362,party,end,,
 E00299,P00190,party,,,
@@ -651,7 +651,7 @@ E00352,P00263,party,,,
 E00352,P00266,party,,,
 E00353,P00263,party,end,,
 E00353,P00266,party,,,
-E00353,P01495,party,,The Xueyantuo were Tang's allies against Illig and took over the steppe north of the Gobi,薛延陀与唐共击颉利，尽有漠北
+E00353,P01495,party,,The Xueyantuo were Tang's allies against Illig and took over the steppe north of the Gobi,薛延陀与唐朝共同攻击颉利，占有漠北草原
 E00354,P00219,party,start,,
 E00355,P00219,party,phase,,
 E00356,P00219,party,phase,,
@@ -682,8 +682,8 @@ E00369,P00266,party,phase,,
 E00369,P00270,party,,,
 E00369,P00308,party,,,
 E00369,P00315,party,,,
-E00369,P01499,party,,The Hebei circuits were formed from the surrendered Yan generals,河北诸镇出自降唐之燕将
-E00369,P01509,affected,start,The rebellion ended the Fanyang command's hold over the Xi kings,安史之乱终止范阳对奚王之控制
+E00369,P01499,party,,The Hebei circuits were formed from the surrendered Yan generals,河北诸镇出自降唐的燕将
+E00369,P01509,affected,start,The rebellion ended the Fanyang command's hold over the Xi kings,安史之乱终止了范阳对奚王的控制
 E00369,P01784,party,,,
 E00370,P00315,party,start,,
 E00371,P00266,party,phase,,
@@ -693,7 +693,7 @@ E00372,P00266,affected,,,
 E00373,P00266,party,,,
 E00374,P00266,party,,,
 E00375,P00266,party,,,
-E00375,P01503,affected,end,Li Su took Caizhou and captured Wu Yuanji (817),李愬入蔡州，擒吴元济（817年）
+E00375,P01503,affected,end,Li Su took Caizhou and captured Wu Yuanji (817),李愬入蔡州，擒获吴元济（817年）
 E00376,P00265,party,,,
 E00376,P00266,party,,,
 E00377,P00266,party,phase,,
@@ -756,7 +756,7 @@ E00413,P00308,party,,,
 E00414,P00308,party,,,
 E00415,P00296,party,start,,
 E00415,P00308,party,end,,
-E00415,P01497,affected,,The Uyghur collapse ended Uyghur overlordship over the Khitan,回鹘破亡，契丹脱离其羁属
+E00415,P01497,affected,,The Uyghur collapse ended Uyghur overlordship over the Khitan,回鹘败亡，契丹脱离其羁属
 E00416,P00340,party,start,,
 E00416,P00345,affected,,,
 E00417,P00340,party,,,
@@ -797,7 +797,7 @@ E00440,P00375,party,,,
 E00441,P00379,party,,,
 E00441,P00386,party,,,
 E00441,P00395,party,,,
-E00441,P01510,party,,Wang Chuzhi sent five thousand men with Jin,王处直以兵五千从晋
+E00441,P01510,party,,Wang Chuzhi sent five thousand men with Jin,王处直率兵五千追随晋
 E00442,P00366,party,,,
 E00443,P00379,affected,,,
 E00443,P00396,party,start,,
@@ -866,7 +866,7 @@ E00482,P00390,party,,,
 E00482,P00423,party,start,,
 E00483,P00381,party,end,,
 E00483,P00410,party,,,
-E00483,P01513,affected,start,Liu Yan refused Southern Tang's summons after the fall of Changsha,长沙既下，刘言拒南唐之召
+E00483,P01513,affected,start,Liu Yan refused Southern Tang's summons after the fall of Changsha,长沙陷落后，刘言拒绝南唐的征召
 E00484,P00390,party,,,
 E00484,P00422,party,,,
 E00484,P00423,party,,,
@@ -895,7 +895,7 @@ E00496,P00390,party,,,
 E00496,P00423,party,end,,
 E00496,P00426,party,,,
 E00497,P00390,party,start,,
-E00497,P01497,affected,end,Abaoji replaced the Yaonian lineage,阿保机代遥辇氏
+E00497,P01497,affected,end,Abaoji replaced the Yaonian lineage,阿保机取代遥辇氏
 E00498,P00390,party,,,
 E00499,P00390,party,phase,,
 E00500,P00390,party,,,
@@ -1245,7 +1245,7 @@ E00688,P00831,party,,,
 E00689,P00826,party,phase,,
 E00690,P00826,party,,,
 E00690,P00831,party,,,
-E00690,P01539,party,start,Wu Sangui's rising as King of Zhou began the revolt,吴三桂称周王起兵，三藩之乱始
+E00690,P01539,party,start,Wu Sangui's rising as King of Zhou began the revolt,吴三桂称周王起兵，三藩之乱由此开始
 E00690,P01543,party,start,Geng Jingzhong joined the revolt (1674),耿精忠响应三藩之乱（1674年）
 E00691,P00826,party,end,,
 E00691,P00831,party,phase,,
@@ -1265,10 +1265,10 @@ E00702,P00831,party,,,
 E00703,P00831,party,phase,,
 E00704,P00831,party,,,
 E00704,P01541,party,start,Yettishar arose in the Muslim risings of 1864–1865,哲德沙尔起于1864—1865年回民起事
-E00704,P01549,party,start,Its rising of 1864,1864年之起事
-E00704,P01550,party,start,Its rising of 1864,1864年之起事
-E00704,P01551,party,start,Its rising of 1864,1864年之起事
-E00704,P01552,party,start,Its rising of 1864,1864年之起事
+E00704,P01549,party,start,Its rising of 1864,1864年的起事
+E00704,P01550,party,start,Its rising of 1864,1864年的起事
+E00704,P01551,party,start,Its rising of 1864,1864年的起事
+E00704,P01552,party,start,Its rising of 1864,1864年的起事
 E00704,P01561,party,,,
 E00704,P01562,party,start,,
 E00704,P01563,party,,,
@@ -1333,7 +1333,7 @@ E00739,P01062,party,phase,,
 E00740,P01062,party,,,
 E00741,P01062,party,,,
 E00742,P01062,party,,,
-E00742,P01542,party,,Led to the talks on a second united front,促成第二次国共合作之谈判
+E00742,P01542,party,,Led to the talks on a second united front,促成第二次国共合作的谈判
 E00743,P01062,party,,,
 E00744,P01062,party,end,,
 E00744,P01138,party,start,,
@@ -3172,7 +3172,7 @@ E01695,P00087,party,,,
 E01696,P00087,party,phase,,
 E01697,P00087,party,end,,
 E01697,P00092,party,start,,
-E01698,P00034,affected,end,Cliopatria places Cedī inside Śiśunāga's realm after the conquest of Avanti (no source dates its fall),Cliopatria将车底置于悉输那伽征服阿槃提后之疆域内（无确切年代记载）
+E01698,P00034,affected,end,Cliopatria places Cedī inside Śiśunāga's realm after the conquest of Avanti (no source dates its fall),Cliopatria将车底置于悉输那伽征服阿槃提后的疆域内（无确切年代记载）
 E01698,P00075,party,end,,
 E01698,P00092,party,,,
 E01699,P00075,party,,,
@@ -4894,7 +4894,7 @@ E02589,P00586,party,start,,
 E02590,P00586,party,,,
 E02590,P00598,party,,,
 E02591,P00586,party,,,
-E02591,P01960,party,,The Sarbadars under Mas'ud and Hasan Juri were beaten; Hasan Juri was killed.,马苏德与哈桑·朱里所率萨尔巴达尔败，哈桑·朱里被杀。
+E02591,P01960,party,,The Sarbadars under Mas'ud and Hasan Juri were beaten; Hasan Juri was killed.,马苏德与哈桑·朱里所率萨尔巴达尔军战败，哈桑·朱里被杀。
 E02592,P00586,affected,end,,
 E02592,P00666,party,,,
 E02593,P00574,party,,,
@@ -4923,20 +4923,20 @@ E02606,P00573,party,,,
 E02606,P00666,party,,,
 E02607,P00573,party,,,
 E02607,P00666,party,,,
-E02608,P00591,affected,start,Timur restored the beylik after the battle.,战后帖木儿复其国。
-E02608,P00599,affected,start,Timur restored the beylik after the battle.,战后帖木儿复其国。
-E02608,P00614,affected,phase,Timur restored Isfendiyar to Kastamonu.,帖木儿复伊斯芬迪亚尔于卡斯塔莫努。
+E02608,P00591,affected,start,Timur restored the beylik after the battle.,战后帖木儿恢复其国。
+E02608,P00599,affected,start,Timur restored the beylik after the battle.,战后帖木儿恢复其国。
+E02608,P00614,affected,phase,Timur restored Isfendiyar to Kastamonu.,帖木儿让伊斯芬迪亚尔在卡斯塔莫努复位。
 E02608,P00621,party,,,
-E02608,P00622,affected,start,Timur restored the beylik after the battle.,战后帖木儿复其国。
-E02608,P00625,affected,start,Timur restored the beylik after the battle.,战后帖木儿复其国。
-E02608,P00632,affected,start,Timur restored the beylik after the battle.,战后帖木儿复其国。
+E02608,P00622,affected,start,Timur restored the beylik after the battle.,战后帖木儿恢复其国。
+E02608,P00625,affected,start,Timur restored the beylik after the battle.,战后帖木儿恢复其国。
+E02608,P00632,affected,start,Timur restored the beylik after the battle.,战后帖木儿恢复该侯国。
 E02608,P00650,party,,Mutahharten joined Timur's campaign.,穆塔哈尔滕随帖木儿出征。
 E02608,P00666,party,,,
-E02608,P00669,party,start,Stefan Lazarević fought for Bayezid; he returned as despot,斯特凡·拉扎列维奇为巴耶塞特作战；返国时为专制君主
+E02608,P00669,party,start,Stefan Lazarević fought for Bayezid; he returned as despot,斯特凡·拉扎列维奇为巴耶济德作战；返国时为专制君主
 E02608,P00674,party,,Qara Osman fought for Timur and received Diyar Bakr.,卡拉·奥斯曼为帖木儿而战，受封迪亚巴克尔。
-E02608,P01954,affected,start,Timur restored the beylik after the battle.,战后帖木儿复其国。
+E02608,P01954,affected,start,Timur restored the beylik after the battle.,战后帖木儿恢复其国。
 E02608,P01955,affected,phase,Hacı Emir II ruled on his own after the battle.,战后哈吉·埃米尔二世自立。
-E02608,P01956,affected,start,Mahmud ruled again after the battle.,战后马哈茂德复治。
+E02608,P01956,affected,start,Mahmud ruled again after the battle.,战后马哈茂德恢复统治
 E02609,P00666,party,,,
 E02610,P00666,affected,,,
 E02611,P00666,party,,,
@@ -5581,7 +5581,7 @@ E02898,P00106,party,,,
 E02898,P00111,party,,,
 E02899,P00089,party,,,
 E02899,P00106,party,phase,,
-E02899,P00111,party,,Eumenes II received most of Seleucid Asia Minor,欧迈尼斯二世得塞琉古小亚细亚之大部
+E02899,P00111,party,,Eumenes II received most of Seleucid Asia Minor,欧迈尼斯二世获得塞琉古在小亚细亚的大部分领土
 E02899,P00113,affected,,,
 E02899,P00137,affected,,,
 E02899,P02116,party,phase,,
@@ -5592,7 +5592,7 @@ E02901,P01883,party,start,,
 E02901,P02116,affected,phase,,
 E02902,P00106,affected,phase,,
 E02902,P00116,party,,,
-E02902,P01886,party,,Hyspaosines held the Gulf province on his own as Babylonia fell,巴比伦尼亚陷落之际许斯帕奥西内斯自据海湾之省
+E02902,P01886,party,,Hyspaosines held the Gulf province on his own as Babylonia fell,巴比伦尼亚陷落之际，许斯帕奥西内斯自行占据海湾行省
 E02903,P00104,affected,phase,,
 E02903,P00106,affected,,,
 E02903,P00116,party,,,
@@ -5618,7 +5618,7 @@ E02912,P01883,party,,,
 E02913,P00089,party,,,
 E02913,P01883,affected,phase,,
 E02914,P00104,affected,phase,,
-E02914,P00116,party,,The Parthians destroyed Antony's siege train and harried his retreat,帕提亚毁安东尼之攻城器械并袭扰其退军
+E02914,P00116,party,,The Parthians destroyed Antony's siege train and harried his retreat,安息毁安东尼的攻城器械并袭扰其退军
 E02914,P00137,party,,,
 E02915,P00137,affected,end,,
 E02916,P00089,party,,,
@@ -6134,9 +6134,9 @@ E03164,P00590,party,,,
 E03165,P00176,party,phase,,
 E03165,P00297,party,,Venice led the Fourth Crusade's fleet under Enrico Dandolo,威尼斯在恩里科·丹多洛率领下为第四次十字军提供舰队
 E03165,P00559,party,start,,
-E03165,P02181,party,,Boniface I of Montferrat led the Fourth Crusade and took Thessalonica as a kingdom,蒙费拉托之卜尼法斯一世统率第四次十字军，以塞萨洛尼基为王国
-E03165,P02185,party,start,Boniface of Montferrat took Thessalonica as his kingdom after the conquest of Constantinople,攻陷君士坦丁堡后蒙费拉托的博尼法斯取塞萨洛尼基为其王国
-E03165,P02186,affected,start,Rhodes held by an independent ruler at the time of the crusade,十字军时罗得岛为独立统治者所据
+E03165,P02181,party,,Boniface I of Montferrat led the Fourth Crusade and took Thessalonica as a kingdom,蒙费拉托的卜尼法斯一世统率第四次十字军，取得塞萨洛尼基并建立王国
+E03165,P02185,party,start,Boniface of Montferrat took Thessalonica as his kingdom after the conquest of Constantinople,攻陷君士坦丁堡后，蒙费拉托的卜尼法斯取得塞萨洛尼基，建立其王国
+E03165,P02186,affected,start,Rhodes held by an independent ruler at the time of the crusade,十字军时罗得岛被独立统治者占据
 E03166,P00545,party,,,
 E03166,P00559,affected,,,
 E03167,P00559,affected,phase,,
@@ -6415,7 +6415,7 @@ E03305,P00607,affected,end,,
 E03305,P00624,affected,end,,
 E03305,P00632,affected,end,,
 E03306,P00625,affected,,,
-E03306,P00787,party,,The Hospitallers joined the naval league that took Smyrna (1344),医院骑士团加入攻取士麦那之海上同盟（1344年）
+E03306,P00787,party,,The Hospitallers joined the naval league that took Smyrna (1344),医院骑士团加入攻取士麦那的海上同盟（1344年）
 E03307,P00617,affected,end,,
 E03307,P00621,party,,,
 E03308,P00548,party,,,
@@ -6729,14 +6729,14 @@ E03437,P00621,party,,,
 E03438,P00533,party,,Tvrtko I sent troops under Vlatko Vuković,特夫尔特科一世遣弗拉特科·武科维奇率军参战
 E03438,P00621,party,,,
 E03438,P00669,party,,Prince Lazar led the Serbian army and was killed,拉扎尔公爵率塞尔维亚军并战死
-E03438,P00670,party,start,Vuk Branković fought at Kosovo and was the strongest Serbian lord after it,武克·布兰科维奇参战，战后为最强之塞尔维亚领主
+E03438,P00670,party,start,Vuk Branković fought at Kosovo and was the strongest Serbian lord after it,武克·布兰科维奇参战，战后成为最强大的塞尔维亚领主
 E03438,P02205,party,,Teodor II Muzaka fought and was killed,特奥多尔二世·穆扎卡参战阵亡
 E03439,P00367,party,,,
 E03439,P00621,party,,,
 E03439,P00633,party,,Mircea the Elder fought with the crusaders,老米尔恰随十字军参战
-E03439,P00670,affected,end,Bayezid took Vuk Branković's lands for his part in the crusade,巴耶塞特因武克·布兰科维奇参与十字军而夺其领地
+E03439,P00670,affected,end,Bayezid took Vuk Branković's lands for his part in the crusade,巴耶济德因武克·布兰科维奇参与十字军而夺取其领地
 E03439,P00787,party,,Grand Master Philibert de Naillac fought in the crusade,大团长菲利贝尔·德纳亚克参加十字军
-E03439,P02200,party,end,Ivan Sratsimir joined Sigismund's crusade; Bayezid took Vidin after the battle,伊万·斯拉齐米尔加入西吉斯蒙德之十字军；战后巴耶塞特取维丁
+E03439,P02200,party,end,Ivan Sratsimir joined Sigismund's crusade; Bayezid took Vidin after the battle,伊万·斯拉齐米尔加入西吉斯蒙德的十字军；战后巴耶济德夺取维丁
 E03441,P00367,party,,,
 E03441,P00621,party,,,
 E03441,P00633,party,,A Wallachian contingent under Mircea II fought at Varna,米尔恰二世率瓦拉几亚分队参加瓦尔纳之战
@@ -6744,33 +6744,33 @@ E03441,P02040,party,,,
 E03442,P00176,party,end,,
 E03442,P00297,affected,,The Venetian quarter and fleet fought in the defence; the bailo was executed,威尼斯商区与舰队参与守城；威尼斯驻节官被处决
 E03442,P00621,party,,,
-E03442,P00669,party,,Đurađ Branković sent troops to Mehmed II as an Ottoman vassal,久拉吉·布兰科维奇以奥斯曼藩属遣军助穆罕默德二世
-E03442,P02197,affected,start,The despots of the Morea survived the empire as Ottoman tributaries,摩里亚专制君主以奥斯曼纳贡者身份于帝国灭亡后存续
+E03442,P00669,party,,Đurađ Branković sent troops to Mehmed II as an Ottoman vassal,久拉吉·布兰科维奇以奥斯曼藩属的身份派兵协助穆罕默德二世
+E03442,P02197,affected,start,The despots of the Morea survived the empire as Ottoman tributaries,帝国灭亡后，摩里亚专制君主以向奥斯曼纳贡的身份存续
 E03443,P00590,affected,end,,
 E03443,P00621,party,,,
 E03444,P00355,party,phase,,
 E03444,P00367,party,phase,,
 E03444,P00621,party,,,
-E03444,P00660,affected,phase,Mohács ended the Hungarian protection of Ragusa,莫哈奇之战终结匈牙利对拉古萨之保护
+E03444,P00660,affected,phase,Mohács ended the Hungarian protection of Ragusa,莫哈奇之战终结匈牙利对拉古萨的保护
 E03444,P00726,party,phase,,
 E03445,P00297,party,,,
-E03445,P00521,party,,Sicilian galleys in the Holy League fleet,神圣同盟舰队中之西西里桨帆船
-E03445,P00579,party,,The Holy League fleet under Don John of Austria,奥地利的唐胡安统率之神圣同盟舰队
+E03445,P00521,party,,Sicilian galleys in the Holy League fleet,神圣同盟舰队中的西西里桨帆船
+E03445,P00579,party,,The Holy League fleet under Don John of Austria,奥地利的唐胡安统率的神圣同盟舰队
 E03445,P00621,party,,,
 E03445,P00787,party,,The order's galleys fought in the Holy League's fleet,修会桨帆舰参加神圣同盟舰队作战
-E03445,P00788,party,,The galleys of the Order of Saint Stephen in the Holy League fleet,神圣同盟舰队中之圣斯德望骑士团桨帆船
-E03445,P01424,party,,Neapolitan galleys in the Holy League fleet,神圣同盟舰队中之那不勒斯桨帆船
+E03445,P00788,party,,The galleys of the Order of Saint Stephen in the Holy League fleet,神圣同盟舰队中的圣斯德望骑士团桨帆船
+E03445,P01424,party,,Neapolitan galleys in the Holy League fleet,神圣同盟舰队中的那不勒斯桨帆船
 E03446,P00367,party,,,
 E03446,P00621,party,phase,,
-E03446,P00633,party,,Șerban Cantacuzino's Wallachians served in the Ottoman camp,谢尔班·坎塔库济诺之瓦拉几亚军于奥斯曼营中效力
-E03446,P00646,party,,Gheorghe Duca's Moldavians served in the Ottoman army,格奥尔基·杜卡之摩尔达维亚军于奥斯曼军中效力
+E03446,P00633,party,,Șerban Cantacuzino's Wallachians served in the Ottoman camp,谢尔班·坎塔库济诺的瓦拉几亚军在奥斯曼营中效力
+E03446,P00646,party,,Gheorghe Duca's Moldavians served in the Ottoman army,格奥尔基·杜卡的摩尔达维亚军在奥斯曼军中效力
 E03446,P00726,party,,,
 E03446,P00804,party,,,
-E03446,P02213,party,,Apafi's Transylvanians guarded the Ottoman bridges,阿保菲之特兰西瓦尼亚军为奥斯曼守桥
+E03446,P02213,party,,Apafi's Transylvanians guarded the Ottoman bridges,阿保菲的特兰西瓦尼亚军为奥斯曼守桥
 E03447,P00297,party,,,
 E03447,P00367,party,,,
 E03447,P00621,party,,,
-E03447,P00660,affected,,Ragusa ceded Neum and Sutorina to the Ottomans to keep Venice off its borders,拉古萨割内乌姆与苏托里纳予奥斯曼，使威尼斯不得与之接壤
+E03447,P00660,affected,,Ragusa ceded Neum and Sutorina to the Ottomans to keep Venice off its borders,拉古萨将内乌姆与苏托里纳割让给奥斯曼，使威尼斯领土不与其接壤
 E03447,P00718,affected,phase,,
 E03447,P00726,party,phase,,
 E03448,P00600,party,,,
@@ -6921,7 +6921,7 @@ E03518,P01089,party,,,
 E03519,P01089,party,,,
 E03520,P01089,party,,,
 E03520,P01171,affected,phase,,
-E03520,P01246,affected,phase,The junta's coup against Makarios and the Turkish invasion brought down the Greek junta (24 July 1974),军政府针对马卡里奥斯之政变与土耳其入侵导致希腊军政府倒台（1974年7月24日）
+E03520,P01246,affected,phase,The junta's coup against Makarios and the Turkish invasion brought down the Greek junta (24 July 1974),军政府针对马卡里奥斯的政变与土耳其入侵导致希腊军政府倒台（1974年7月24日）
 E03521,P01089,party,,,
 E03522,P01089,party,phase,,
 E03523,P01089,party,,,
@@ -7887,11 +7887,11 @@ E04047,P00339,party,,,
 E04047,P00355,party,,,
 E04047,P00409,party,,,
 E04047,P00432,party,,,
-E04047,P00579,party,,Spain fought for the Habsburgs until the Peace of the Pyrenees,西班牙为哈布斯堡而战至比利牛斯和约
+E04047,P00579,party,,Spain fought for the Habsburgs until the Peace of the Pyrenees,西班牙为哈布斯堡而战至《比利牛斯条约》
 E04047,P00659,party,,,
 E04047,P00726,party,phase,,
 E04047,P00788,party,,Tuscan troops on the imperial side from 1631,1631年起托斯卡纳军站在帝国一方
-E04047,P00793,party,,Odoardo Farnese's war against Spain (1635–1637),奥多阿尔多·法尔内塞对西班牙之战（1635—1637年）
+E04047,P00793,party,,Odoardo Farnese's war against Spain (1635–1637),奥多阿尔多·法尔内塞对西班牙的战争（1635—1637年）
 E04047,P00812,party,,,
 E04047,P00823,party,,,
 E04047,P01436,party,,,
@@ -7902,11 +7902,11 @@ E04047,P02055,party,,,
 E04047,P02093,party,,,
 E04047,P02096,party,,,
 E04047,P02097,party,,,
-E04047,P02213,party,,"Gabriel Bethlen and George I Rákóczi fought the Habsburgs (1619–1626, 1644–1645)",拜特伦·加博尔与拉科齐·久尔吉一世与哈布斯堡作战（1619—1626年，1644—1645年）
-E04047,P02217,party,,Milan the base of the Spanish Road and the Valtellina wars,米兰为西班牙之路与瓦尔泰利纳战争之基地
+E04047,P02213,party,,"Gabriel Bethlen and George I Rákóczi fought the Habsburgs (1619–1626, 1644–1645)",拜特伦·加博尔与拉科齐·久尔吉一世同哈布斯堡作战（1619—1626年，1644—1645年）
+E04047,P02217,party,,Milan the base of the Spanish Road and the Valtellina wars,米兰是西班牙之路与瓦尔泰利纳战争的基地
 E04048,P00409,party,,,
 E04048,P00432,party,,,
-E04049,P00317,affected,phase,Innocent X's protest (Zelo domus Dei) against the peace,依诺森十世反对和约之抗议（《圣殿之热忱》）
+E04049,P00317,affected,phase,Innocent X's protest (Zelo domus Dei) against the peace,依诺森十世反对和约的抗议（《圣殿之热忱》）
 E04049,P00338,party,phase,,
 E04049,P00339,party,,,
 E04049,P00432,party,,,
@@ -8057,7 +8057,7 @@ E04114,P02038,party,,,
 E04114,P02039,party,end,,
 E04115,P00317,party,phase,Calixtus II and Henry V ended the Investiture Controversy,卡利克斯图斯二世与亨利五世结束叙任权斗争
 E04115,P00338,party,,,
-E04115,P02180,affected,phase,Canonical election of the patriarchs replaced imperial investiture with the ring and staff,宗主教改依教规选举，取代皇帝以权戒与权杖之授职
+E04115,P02180,affected,phase,Canonical election of the patriarchs replaced imperial investiture with the ring and staff,宗主教改依教规选举，取代皇帝以权戒与权杖授职的做法
 E04116,P00338,party,,,
 E04116,P02038,party,,,
 E04117,P00338,party,,,
@@ -8093,13 +8093,13 @@ E04127,P00355,party,,,
 E04127,P00367,party,,,
 E04127,P00579,party,,Spain fought in Italy against Austria,西班牙于意大利对抗奥地利
 E04127,P00659,party,,,
-E04127,P00702,party,,Charles Emmanuel III fought for Maria Theresa and gained Vigevano and Angera (1748),卡洛·埃马努埃莱三世为玛丽亚·特蕾莎作战，得维杰瓦诺与安杰拉（1748年）
+E04127,P00702,party,,Charles Emmanuel III fought for Maria Theresa and gained Vigevano and Angera (1748),卡洛·埃马努埃莱三世为玛丽亚·特蕾西娅作战，得维杰瓦诺与安杰拉（1748年）
 E04127,P00726,party,phase,,
 E04127,P00780,party,phase,,
 E04127,P00812,party,,,
 E04127,P00823,party,phase,,
 E04127,P00877,party,,"Naples on the Spanish side (Velletri, 1744)",那不勒斯站在西班牙一方（韦莱特里，1744年）
-E04127,P02217,party,,Milan occupied by the Spanish (1745–1746) and recovered,米兰为西班牙所占（1745—1746年）后收复
+E04127,P02217,party,,Milan occupied by the Spanish (1745–1746) and recovered,米兰被西班牙占领（1745—1746年）后收复
 E04128,P00430,party,,,
 E04129,P00338,party,,,
 E04129,P00430,party,,,
@@ -8314,7 +8314,7 @@ E04222,P00726,party,,,
 E04222,P00780,party,,,
 E04223,P00600,party,,,
 E04223,P00659,party,,,
-E04223,P00660,affected,,Tilsit confirmed France in Dalmatia and Kotor,提尔西特条约确认法国据有达尔马提亚与科托尔
+E04223,P00660,affected,,Tilsit confirmed France in Dalmatia and Kotor,《提尔西特条约》确认法国据有达尔马提亚与科托尔
 E04223,P00780,party,phase,,
 E04223,P00920,party,,,
 E04224,P00600,party,,,
@@ -8327,13 +8327,13 @@ E04224,P00920,party,,,
 E04224,P02060,party,start,,
 E04225,P00317,party,start,The Legations returned to the pope (1815),诸使节区归还教宗（1815年）
 E04225,P00600,party,,,
-E04225,P00606,affected,,The former status of Andorra was confirmed by the settlement of 1814,1814年之安排确认安道尔原有地位
+E04225,P00606,affected,,The former status of Andorra was confirmed by the settlement of 1814,1814年的安排确认安道尔原有地位
 E04225,P00659,party,start,,
-E04225,P00702,party,,The congress confirmed the restoration and added Genoa,会议确认复辟并增予热那亚
+E04225,P00702,party,,The congress confirmed the restoration and added Genoa,会议确认复辟，并将热那亚并入其领土
 E04225,P00725,affected,,The congress confirmed Francis IV in Modena and Reggio,会议确认弗朗切斯科四世据有摩德纳与雷焦
 E04225,P00726,party,phase,,
 E04225,P00780,party,,,
-E04225,P00788,affected,,"Piombino, Elba and the Presidi added to Tuscany",皮翁比诺、厄尔巴与驻军国增予托斯卡纳
+E04225,P00788,affected,,"Piombino, Elba and the Presidi added to Tuscany",皮翁比诺、厄尔巴与驻军国并入托斯卡纳
 E04225,P00852,party,,,
 E04225,P00859,party,,,
 E04225,P00870,party,,Genoa added to the Kingdom of Sardinia,热那亚并入撒丁王国
@@ -8406,17 +8406,17 @@ E04249,P00528,party,,Portugal joined the Grand Alliance (1703),葡萄牙加入�
 E04249,P00539,party,,The realms recognised Charles III (1705–1714),诸王国承认卡洛斯三世（1705—1714年）
 E04249,P00579,party,,Philip V against the Habsburg claimant,腓力五世对抗哈布斯堡王位主张者
 E04249,P00702,party,,Savoy changed sides to the Grand Alliance (1703),萨伏依转投大同盟（1703年）
-E04249,P00725,affected,,Modena occupied by the French (1702–1706),摩德纳为法国所占（1702—1706年）
+E04249,P00725,affected,,Modena occupied by the French (1702–1706),摩德纳被法国占领（1702—1706年）
 E04249,P00726,party,,,
 E04249,P00812,party,,,
 E04249,P00823,party,,,
 E04249,P00859,party,,,
-E04249,P01424,party,phase,Naples taken for the Habsburg claimant (1707),那不勒斯为哈布斯堡王位主张者所取（1707年）
+E04249,P01424,party,phase,Naples taken for the Habsburg claimant (1707),那不勒斯被哈布斯堡王位主张者攻取（1707年）
 E04249,P02095,affected,,,
 E04249,P02097,affected,,,
-E04249,P02183,party,,Ferdinand Charles sided with France and lost his duchy,费迪南多·卡洛站在法国一方并失其公国
-E04249,P02214,party,,Sardinia taken for the Habsburg claimant (1708),撒丁为哈布斯堡王位主张者所取（1708年）
-E04249,P02217,party,phase,Milan held for Philip V until Prince Eugene took it for the Habsburg claimant (1706),米兰为腓力五世而守，至欧根亲王为哈布斯堡王位主张者取之（1706年）
+E04249,P02183,party,,Ferdinand Charles sided with France and lost his duchy,斐迪南·卡洛站在法国一方，失去其公国
+E04249,P02214,party,,Sardinia taken for the Habsburg claimant (1708),撒丁被哈布斯堡王位主张者攻取（1708年）
+E04249,P02217,party,phase,Milan held for Philip V until Prince Eugene took it for the Habsburg claimant (1706),米兰为腓力五世而守，至欧根亲王为哈布斯堡王位主张者夺取米兰（1706年）
 E04250,P00726,party,phase,,
 E04251,P00367,party,,,
 E04251,P00726,party,phase,,
@@ -8501,7 +8501,7 @@ E04297,P01073,party,start,,
 E04298,P00600,party,,,
 E04298,P00621,party,,,
 E04298,P00953,affected,,,
-E04298,P01011,party,phase,"Montenegro's independence recognised, with Podgorica, Nikšić and Bar",承认黑山独立，并得波德戈里察、尼克希奇与巴尔
+E04298,P01011,party,phase,"Montenegro's independence recognised, with Podgorica, Nikšić and Bar",承认黑山独立，并获得波德戈里察、尼克希奇与巴尔
 E04298,P01027,party,phase,The Congress recognised Romania's independence and gave it Northern Dobruja for southern Bessarabia (13 July 1878),会议承认罗马尼亚独立，以北多布罗加换取南比萨拉比亚（1878年7月13日）
 E04298,P01028,party,phase,,
 E04298,P01035,party,,,
@@ -8968,7 +8968,7 @@ E04542,P00338,party,,,
 E04542,P00339,party,,,
 E04542,P02095,party,start,,
 E04543,P00339,party,,,
-E04543,P00788,affected,phase,Francis Stephen received Tuscany,弗朗索瓦·艾蒂安得托斯卡纳
+E04543,P00788,affected,phase,Francis Stephen received Tuscany,弗朗索瓦·艾蒂安获得托斯卡纳
 E04543,P02095,affected,end,,
 E04544,P02097,affected,,,
 E04545,P00339,party,,,
@@ -8986,7 +8986,7 @@ E04552,P02097,party,,,
 E04553,P00812,party,,,
 E04553,P02097,party,,,
 E04554,P00339,party,,,
-E04554,P00539,affected,,Roussillon and northern Cerdanya ceded to France,鲁西永与塞尔达尼亚北部割予法国
+E04554,P00539,affected,,Roussillon and northern Cerdanya ceded to France,鲁西永与塞尔达尼亚北部割让给法国
 E04554,P00579,party,,,
 E04554,P02097,affected,,,
 E04555,P00339,party,,,
@@ -8996,13 +8996,13 @@ E04556,P00339,party,,,
 E04556,P00812,party,,,
 E04556,P02097,affected,,,
 E04557,P00339,party,,,
-E04557,P00521,affected,end,Sicily ceded to Savoy,西西里割予萨伏依
+E04557,P00521,affected,end,Sicily ceded to Savoy,西西里割让给萨伏依
 E04557,P00579,party,,"Spain gave up its European dependencies, Gibraltar and Minorca",西班牙放弃欧洲属地、直布罗陀与梅诺卡
-E04557,P00702,party,phase,Victor Amadeus II received Sicily with the royal title (1713),维托里奥·阿梅代奥二世获西西里与王号（1713年）
+E04557,P00702,party,phase,Victor Amadeus II received Sicily with the royal title (1713),维托里奥·阿梅代奥二世获得西西里与国王称号（1713年）
 E04557,P00812,party,phase,,
-E04557,P00867,party,start,Sicily given to Victor Amadeus II,西西里予维托里奥·阿梅迪奥二世
-E04557,P01424,affected,,Naples and Sardinia assigned to Charles VI,那不勒斯与撒丁归查理六世
-E04557,P02214,affected,,Sardinia assigned to Charles VI,撒丁归查理六世
+E04557,P00867,party,start,Sicily given to Victor Amadeus II,西西里划归维托里奥·阿梅代奥二世
+E04557,P01424,affected,,Naples and Sardinia assigned to Charles VI,那不勒斯与撒丁划归查理六世
+E04557,P02214,affected,,Sardinia assigned to Charles VI,撒丁划归查理六世
 E04558,P00338,party,,,
 E04558,P00339,party,,,
 E04558,P00726,party,,,
@@ -9077,7 +9077,7 @@ E04593,P00904,party,end,,
 E04593,P00920,party,start,,
 E04594,P00726,party,,,
 E04594,P00920,party,,,
-E04594,P00923,party,,Venetia gained after Austerlitz,奥斯特利茨之战后得威尼西亚
+E04594,P00923,party,,Venetia gained after Austerlitz,奥斯特利茨之战后获得威尼西亚
 E04595,P00788,affected,start,The fall of Napoleon restored the grand duke,拿破仑倒台，大公复位
 E04595,P00920,party,end,,
 E04595,P00949,party,start,,
@@ -9092,7 +9092,7 @@ E04599,P01001,party,start,,
 E04600,P01001,party,phase,,
 E04601,P01001,party,end,,
 E04601,P01008,party,start,,
-E04602,P00870,party,,Savoy and Nice ceded to France (1860),萨伏依与尼斯割予法国（1860年）
+E04602,P00870,party,,Savoy and Nice ceded to France (1860),萨伏依与尼斯割让给法国（1860年）
 E04602,P01008,party,phase,,
 E04603,P01008,party,phase,,
 E04604,P01008,party,end,,
@@ -9111,7 +9111,7 @@ E04611,P00950,affected,,,
 E04611,P00974,affected,,,
 E04611,P01033,party,,,
 E04611,P01073,party,,,
-E04612,P00870,party,,The Italian armistice with France followed (24 June 1940),意法停战随之（1940年6月24日）
+E04612,P00870,party,,The Italian armistice with France followed (24 June 1940),意大利随后与法国停战（1940年6月24日）
 E04612,P01033,party,,,
 E04612,P01073,party,,,
 E04613,P01033,party,end,,
@@ -9141,11 +9141,11 @@ E04626,P00859,party,,,
 E04626,P00950,party,,,
 E04626,P00954,party,,,
 E04626,P00974,party,,,
-E04626,P01059,party,,A signatory of the treaty on European Union,欧洲联盟条约签字国
-E04626,P01120,party,,A signatory of the treaty on European Union,欧洲联盟条约签字国
+E04626,P01059,party,,A signatory of the treaty on European Union,《欧洲联盟条约》签字国
+E04626,P01120,party,,A signatory of the treaty on European Union,《欧洲联盟条约》签字国
 E04626,P01157,party,,,
-E04626,P01246,party,,A signatory of the treaty on European Union,欧洲联盟条约签字国
-E04626,P01257,party,,A signatory of the treaty on European Union,欧洲联盟条约签字国
+E04626,P01246,party,,A signatory of the treaty on European Union,《欧洲联盟条约》签字国
+E04626,P01257,party,,A signatory of the treaty on European Union,《欧洲联盟条约》签字国
 E04627,P00525,party,phase,,
 E04628,P00525,affected,phase,,
 E04628,P00589,party,phase,,
@@ -9388,17 +9388,17 @@ E04768,P00176,party,,,
 E04769,P00176,party,,,
 E04769,P00293,party,,,
 E04770,P00176,party,,,
-E04770,P00317,party,,Leo IX's legates excommunicated the patriarch,良九世之使节绝罚宗主教
+E04770,P00317,party,,Leo IX's legates excommunicated the patriarch,良九世的使节绝罚宗主教
 E04771,P00176,party,,,
 E04772,P00176,affected,,,
 E04772,P00621,party,,,
 E04773,P00176,party,,,
 E04773,P00621,party,,,
-E04773,P00669,party,,Stefan Lazarević was a party to the treaty with Süleyman Çelebi,斯特凡·拉扎列维奇为与苏莱曼·切莱比所订条约之一方
-E04773,P00787,party,,The Knights of Rhodes were a party to the treaty with Süleyman Çelebi,罗得骑士团为与苏莱曼·切莱比所订条约之一方
-E04773,P02190,party,,The duke of Naxos was a party to the treaty,纳克索斯公爵为条约之一方
+E04773,P00669,party,,Stefan Lazarević was a party to the treaty with Süleyman Çelebi,斯特凡·拉扎列维奇是与苏莱曼·切莱比所订条约的一方
+E04773,P00787,party,,The Knights of Rhodes were a party to the treaty with Süleyman Çelebi,罗得骑士团是与苏莱曼·切莱比所订条约的一方
+E04773,P02190,party,,The duke of Naxos was a party to the treaty,纳克索斯公爵是条约的一方
 E04774,P00176,party,,,
-E04774,P00725,party,,The council opened at Ferrara under Niccolò III (1438) before moving to Florence,大公会议于尼科洛三世治下在费拉拉召开（1438年），后移至佛罗伦萨
+E04774,P00725,party,,The council opened at Ferrara under Niccolò III (1438) before moving to Florence,大公会议在尼科洛三世统治下的费拉拉召开（1438年），后迁至佛罗伦萨
 E04775,P00204,party,phase,,
 E04775,P00207,party,,,
 E04776,P00204,party,phase,,
@@ -9433,7 +9433,7 @@ E04792,P00176,affected,,,
 E04792,P00257,party,,,
 E04793,P00225,party,,,
 E04793,P00257,party,end,,
-E04793,P00317,affected,,Charlemagne's conquest confirmed the donation (774),查理曼之征服确认献土（774年）
+E04793,P00317,affected,,Charlemagne's conquest confirmed the donation (774),查理曼的征服确认了丕平献土（774年）
 E04794,P00257,party,,,
 E04794,P00258,affected,end,,
 E04794,P00260,affected,,,
@@ -9506,7 +9506,7 @@ E04830,P02131,affected,end,,
 E04831,P02132,party,start,,
 E04832,P00287,party,start,,
 E04833,P00287,party,,,
-E04833,P00317,party,,Leo IV's fleet of the southern cities defeated the Saracens,良四世与南方诸城舰队击败撒拉森人
+E04833,P00317,party,,Leo IV's fleet of the southern cities defeated the Saracens,良四世与南方诸城的舰队击败萨拉森人
 E04833,P02132,party,,,
 E04834,P00287,affected,,,
 E04834,P02134,party,start,,
@@ -9619,7 +9619,7 @@ E04884,P00489,party,phase,,
 E04885,P00489,party,phase,,
 E04885,P02136,affected,end,,
 E04886,P00489,party,end,,
-E04886,P00521,party,start,The royal title and the start of the kingdom,王号与王国之始
+E04886,P00521,party,start,The royal title and the start of the kingdom,国王称号与王国的开端
 E04887,P00176,affected,,,
 E04887,P02133,party,start,,
 E04888,P00286,affected,,,
@@ -9791,7 +9791,7 @@ E04963,P00539,party,,,
 E04963,P02140,party,,,
 E04964,P00339,party,,,
 E04964,P00539,party,,,
-E04964,P00609,party,,Charles of Anjou's ally Philip III of France invaded Catalonia,安茹之查理之盟友法王腓力三世入侵加泰罗尼亚
+E04964,P00609,party,,Charles of Anjou's ally Philip III of France invaded Catalonia,安茹的查理的盟友法王腓力三世入侵加泰罗尼亚
 E04964,P02138,affected,,,
 E04965,P02146,party,,,
 E04966,P00539,party,,,
@@ -9988,26 +9988,26 @@ E05036,P00176,party,,,
 E05036,P00297,party,phase,,
 E05037,P00297,party,phase,,
 E05038,P00297,party,,,
-E05038,P00317,party,,Frederick I recognised Alexander III and the papal rights over Rome,腓特烈一世承认亚历山大三世及教廷对罗马之权利
+E05038,P00317,party,,Frederick I recognised Alexander III and the papal rights over Rome,腓特烈一世承认亚历山大三世及教廷对罗马的权利
 E05038,P00338,party,,,
 E05039,P00297,party,,,
-E05040,P00297,party,,,
+E05040,P00297,party,phase,The Peace of Turin (1381) ended a period of the Stato da Màr and the wars with Genoa.,《都灵和约》（1381年）结束了海上领地与对热那亚诸战的一个时期。
 E05040,P00367,party,,,
 E05040,P00502,party,,,
 E05040,P02178,party,,Francesco I da Carrara fought beside Genoa and Hungary against Venice,弗朗切斯科一世·达卡拉拉与热那亚及匈牙利并肩对威尼斯作战
-E05040,P02180,party,,"Patriarch Marquard sided with Genoa, Padua and Hungary against Venice",宗主教马夸德与热那亚、帕多瓦及匈牙利同盟对抗威尼斯
+E05040,P02180,party,,"Patriarch Marquard sided with Genoa, Padua and Hungary against Venice",宗主教马夸德与热那亚、帕多瓦及匈牙利结盟对抗威尼斯
 E05041,P00297,party,phase,,
 E05041,P00339,party,,,
 E05041,P00725,party,,Alfonso I fought for the League of Cambrai against Venice,阿方索一世为康布雷同盟对威尼斯作战
-E05041,P02183,party,,Francesco II Gonzaga fought for the League of Cambrai and was captured by the Venetians (1509),弗朗切斯科二世·贡扎加为康布雷同盟作战并为威尼斯人所俘（1509年）
+E05041,P02183,party,,Francesco II Gonzaga fought for the League of Cambrai and was captured by the Venetians (1509),弗朗切斯科二世·贡扎加为康布雷同盟作战并被威尼斯人俘虏（1509年）
 E05042,P00297,party,phase,,
 E05042,P00621,party,,,
 E05043,P00297,party,phase,,
 E05043,P00621,party,,,
-E05043,P00787,party,,The order's galleys and knights helped defend Candia,修会之桨帆舰与骑士助守坎迪亚
+E05043,P00787,party,,The order's galleys and knights helped defend Candia,修会的桨帆船与骑士协助守卫坎迪亚
 E05044,P00297,party,,,
 E05044,P00621,party,,,
-E05044,P00787,party,,The order's galleys served with the Venetian fleet in the Morea,修会桨帆舰随威尼斯舰队征战摩里亚
+E05044,P00787,party,,The order's galleys served with the Venetian fleet in the Morea,修会的桨帆船随威尼斯舰队征战摩里亚
 E05045,P00297,party,phase,,
 E05045,P00621,party,,,
 E05045,P00726,party,,,
@@ -10050,17 +10050,17 @@ E05065,P00539,party,,,
 E05066,P00441,affected,,,
 E05066,P00484,party,,,
 E05066,P00539,party,,,
-E05066,P02214,party,start,The kingdom's conquest from Pisa,自比萨征服之王国
+E05066,P02214,party,start,The kingdom's conquest from Pisa,从比萨手中征服而来的王国
 E05067,P00484,party,phase,,
 E05067,P00539,party,,,
-E05067,P02214,party,phase,The wars with Arborea,对阿尔博雷亚之战
+E05067,P02214,party,phase,The wars with Arborea,对阿尔博雷亚的战争
 E05068,P00484,party,,,
 E05069,P00484,party,phase,,
 E05069,P00539,party,,,
-E05069,P02214,party,,Martin the Younger's victory,小马丁之胜
+E05069,P02214,party,,Martin the Younger's victory,小马丁的胜利
 E05070,P00484,affected,end,,
 E05070,P00539,party,,,
-E05070,P02214,party,,Arborea's lands joined the kingdom,阿尔博雷亚之地并入王国
+E05070,P02214,party,,Arborea's lands joined the kingdom,阿尔博雷亚的土地并入王国
 E05071,P00502,party,start,,
 E05072,P00502,party,phase,,
 E05073,P00502,party,phase,,
@@ -10148,8 +10148,8 @@ E05127,P00509,party,phase,,
 E05128,P00297,party,,,
 E05128,P00509,party,,,
 E05128,P00685,party,,,
-E05128,P00725,party,,Borso d'Este joined the general peace of Italy,博尔索·德·埃斯特加入意大利普遍和约
-E05128,P02183,party,,Ludovico III Gonzaga joined the general peace of Italy,卢多维科三世·贡扎加加入意大利普遍和约
+E05128,P00725,party,,Borso d'Este joined the general peace of Italy,博尔索·德·埃斯特加入意大利全面和约
+E05128,P02183,party,,Ludovico III Gonzaga joined the general peace of Italy,卢多维科三世·贡扎加加入意大利全面和约
 E05129,P00509,party,,,
 E05130,P00509,party,phase,,
 E05131,P00509,party,phase,,
@@ -10171,9 +10171,9 @@ E05144,P00517,party,phase,,
 E05144,P00788,party,,,
 E05145,P00517,affected,end,,
 E05145,P00788,party,,,
-E05146,P00317,party,,Clement VII crowned Charles V at Bologna,克莱门特七世于博洛尼亚为查理五世加冕
-E05146,P00615,affected,start,The end of the F1 period of the communes: San Marino tested singly from 1530 (S250 R1 b),诸公社F1时期结束：圣马力诺自1530年起单独检验（S250 R1 b）
-E05146,P00685,party,,Francesco II Sforza reinstated,弗朗切斯科二世·斯福尔扎复立
+E05146,P00317,party,,Clement VII crowned Charles V at Bologna,克莱门特七世在博洛尼亚为查理五世加冕
+E05146,P00615,affected,start,The end of the period of the communes,诸公社时代结束
+E05146,P00685,party,,Francesco II Sforza reinstated,弗朗切斯科二世·斯福尔扎复位
 E05146,P01422,party,start,,
 E05147,P01422,party,phase,,
 E05148,P01422,party,phase,,
@@ -10251,18 +10251,18 @@ E05199,P00339,party,,,
 E05199,P00702,party,,,
 E05200,P00702,party,phase,,
 E05201,P00702,party,,,
-E05201,P02183,party,,The war over the Nevers succession in Mantua and Montferrat,围绕曼托瓦与蒙费拉托讷韦尔继承之战争
-E05201,P02217,party,,Spanish Milan besieged Casale,西属米兰围卡萨莱
+E05201,P02183,party,,The war over the Nevers succession in Mantua and Montferrat,围绕曼托瓦与蒙费拉托的讷韦尔继承问题进行的战争
+E05201,P02217,party,,Spanish Milan besieged Casale,西班牙统治的米兰围攻卡萨莱
 E05202,P00702,party,,,
 E05203,P00339,party,,,
 E05203,P00702,party,,,
 E05204,P00339,party,,,
 E05204,P00702,party,,,
-E05204,P02217,affected,phase,The victory opened Milan to Prince Eugene,此胜为欧根亲王打开米兰
+E05204,P02217,affected,phase,The victory opened Milan to Prince Eugene,这场胜利为欧根亲王打开了通往米兰的道路
 E05205,P00702,party,,,
-E05205,P00867,affected,end,Sicily exchanged for Sardinia,以西西里换撒丁
-E05205,P02214,affected,end,Sardinia given to Victor Amadeus II,撒丁予维托里奥·阿梅迪奥二世
-E05205,P02215,party,start,Sicily given to Charles VI,西西里予查理六世
+E05205,P00867,affected,end,Sicily exchanged for Sardinia,以西西里换取撒丁
+E05205,P02214,affected,end,Sardinia given to Victor Amadeus II,撒丁划归维托里奥·阿梅代奥二世
+E05205,P02215,party,start,Sicily given to Charles VI,西西里划归查理六世
 E05206,P00339,party,,,
 E05206,P00702,party,,,
 E05207,P00702,party,phase,,
@@ -10273,11 +10273,11 @@ E05209,P00904,party,,,
 E05210,P00702,party,end,,
 E05210,P00904,party,,,
 E05211,P00702,party,start,,
-E05211,P00870,party,phase,The court returned from Cagliari to Turin,宫廷自卡利亚里返回都灵
+E05211,P00870,party,phase,The court returned from Cagliari to Turin,宫廷从卡利亚里返回都灵
 E05212,P00702,party,end,,
 E05212,P00870,party,phase,The mainland states merged into the kingdom,大陆诸邦并入王国
 E05213,P02179,party,start,,
-E05214,P00317,party,,Gregory VII absolved Henry IV at Canossa,格里高利七世于卡诺莎赦免亨利四世
+E05214,P00317,party,,Gregory VII absolved Henry IV at Canossa,格里高利七世在卡诺莎赦免亨利四世
 E05214,P02179,party,,,
 E05215,P00338,party,,,
 E05215,P02179,party,phase,,
@@ -10386,7 +10386,7 @@ E05290,P00719,affected,end,,
 E05291,P00719,party,start,,
 E05292,P00719,party,phase,,
 E05293,P00317,party,,,
-E05293,P00615,affected,,San Marino passed from the protection of Urbino to that of the popes (formalised 1631),圣马力诺由乌尔比诺之保护转归教宗保护（1631年正式化）
+E05293,P00615,affected,,San Marino passed from the protection of Urbino to that of the popes (formalised 1631),圣马力诺由乌尔比诺保护转归教宗保护（1631年正式确定）
 E05293,P00719,affected,end,,
 E05294,P00317,party,,,
 E05294,P02184,party,start,,
@@ -10449,7 +10449,7 @@ E05332,P00297,party,,,
 E05332,P02188,party,,,
 E05332,P02189,party,,,
 E05333,P00176,party,,,
-E05333,P00497,party,,Serbian troops fought with Epirus and Achaea against Nicaea,塞尔维亚军与伊庇鲁斯及亚该亚共抗尼西亚
+E05333,P00497,party,,Serbian troops fought with Epirus and Achaea against Nicaea,塞尔维亚军与伊庇鲁斯及亚该亚一同对抗尼西亚
 E05333,P02187,party,,,
 E05333,P02188,party,phase,,
 E05334,P00609,party,,,
@@ -10472,9 +10472,9 @@ E05343,P00497,affected,,,
 E05343,P02187,party,start,,
 E05344,P02194,party,start,,
 E05345,P02187,affected,end,,
-E05345,P02206,party,,Karl Thopia led the Albanians (enwiki),卡尔·托皮亚率阿尔巴尼亚人（英文维基）
-E05345,P02207,party,start,Pjetër Losha led the Albanian clans,佩特·洛沙率阿尔巴尼亚诸氏族
-E05345,P02208,party,start,Gjin Bua Shpata fought with the Albanian clans,金·布阿·什帕塔与阿尔巴尼亚诸氏族共战
+E05345,P02206,party,,Karl Thopia led the Albanians (English Wikipedia),卡尔·托皮亚率领阿尔巴尼亚人（英文维基）
+E05345,P02207,party,start,Pjetër Losha led the Albanian clans,佩特·洛沙率领阿尔巴尼亚诸氏族
+E05345,P02208,party,start,Gjin Bua Shpata fought with the Albanian clans,金·布阿·什帕塔与阿尔巴尼亚诸氏族并肩作战
 E05346,P02195,party,start,,
 E05347,P02188,party,phase,,
 E05348,P02193,affected,,,
@@ -10512,7 +10512,7 @@ E05363,P00787,party,start,,
 E05364,P00297,affected,,,
 E05364,P00621,party,,,
 E05364,P02190,affected,phase,,
-E05365,P00521,party,,The viceroy García de Toledo brought the relief force,总督加西亚·德托莱多率援军
+E05365,P00521,party,,The viceroy García de Toledo brought the relief force,总督加西亚·德托莱多率领援军
 E05365,P00621,party,,,
 E05365,P00787,party,phase,,
 E05366,P00621,party,,,
@@ -10563,7 +10563,7 @@ E05388,P00669,party,,,
 E05389,P00621,party,,,
 E05389,P02201,party,,,
 E05389,P02204,party,phase,"Balša II, lord of Valona, was killed",发罗拉领主巴尔沙二世阵亡
-E05389,P02206,party,,Karl Thopia called in the Ottomans and recovered Durrës,卡尔·托皮亚召奥斯曼并收复都拉斯
+E05389,P02206,party,,Karl Thopia called in the Ottomans and recovered Durrës,卡尔·托皮亚招来奥斯曼人，并收复都拉斯
 E05390,P00621,party,,,
 E05390,P00669,party,,,
 E05391,P00545,affected,,,
@@ -10586,8 +10586,8 @@ E05398,P00367,party,,,
 E05398,P00621,party,,,
 E05398,P00633,party,,Vlad II Dracul and his son Mircea joined the crusade,弗拉德二世·德古拉与其子米尔恰参加十字军
 E05398,P00669,party,,,
-E05398,P02210,party,start,Skanderbeg deserted the Ottoman army at Niš during the crusade,斯坎德培于十字军期间在尼什脱离奥斯曼军
-E05398,P02211,party,start,Gjergj Arianiti rose against the Ottomans in August 1443,久尔吉·阿里亚尼蒂于1443年8月起事反奥斯曼
+E05398,P02210,party,start,Skanderbeg deserted the Ottoman army at Niš during the crusade,斯坎德培在十字军期间于尼什脱离奥斯曼军
+E05398,P02211,party,start,Gjergj Arianiti rose against the Ottomans in August 1443,久尔吉·阿里亚尼蒂于1443年8月起事反抗奥斯曼
 E05399,P00367,party,,,
 E05399,P00621,party,,,
 E05399,P00669,party,start,,
@@ -10604,7 +10604,7 @@ E05403,P02202,affected,,,
 E05404,P00297,party,,,
 E05404,P00621,party,,,
 E05404,P02203,party,,,
-E05404,P02212,party,end,Lekë Dukagjini fought for Venice; the fall of Shkodër ended the resistance,莱卡·杜卡吉尼为威尼斯作战；斯库台陷落终结抵抗
+E05404,P02212,party,end,Lekë Dukagjini fought for Venice; the fall of Shkodër ended the resistance,莱卡·杜卡吉尼为威尼斯作战；斯库台陷落使抵抗告终
 E05405,P00621,party,,,
 E05405,P02202,affected,end,,
 E05406,P00547,party,,,
@@ -10840,7 +10840,7 @@ E05530,P00579,party,phase,,
 E05531,P00579,party,,,
 E05532,P00579,party,,,
 E05532,P01036,party,,,
-E05532,P01037,party,,The war ended with the fall of Estella and Carlos VII's flight (February 1876),埃斯特利亚陷落、卡洛斯七世出逃（1876年2月）而战争结束
+E05532,P01037,party,,The war ended with the fall of Estella and Carlos VII's flight (February 1876),埃斯特利亚陷落、卡洛斯七世出逃（1876年2月），战争结束
 E05533,P00579,affected,end,,
 E05533,P01036,party,,,
 E05534,P00339,party,,,
@@ -10852,9 +10852,9 @@ E05537,P00539,affected,,,
 E05537,P00605,party,start,,
 E05538,P00539,party,,,
 E05538,P00605,party,phase,,
-E05539,P00521,party,start,The rising that restored the kingdom on the island (span 2),于岛上复建王国之起事（第二时段）
+E05539,P00521,party,start,The rising that restored the kingdom on the island,在岛上重建王国的起事
 E05539,P00539,party,,,
-E05539,P00609,affected,phase,Charles I lost the island,查理一世失岛
+E05539,P00609,affected,phase,Charles I lost the island,查理一世失去西西里岛
 E05540,P00539,party,,,
 E05540,P00609,party,,,
 E05541,P00539,party,,,
@@ -10883,10 +10883,10 @@ E05551,P00609,party,start,,
 E05552,P00609,party,,,
 E05553,P00521,party,phase,,
 E05553,P00609,party,,,
-E05554,P00317,affected,,The plague in the papal lands and at Avignon,教宗领地与阿维尼翁之瘟疫
+E05554,P00317,affected,,The plague in the papal lands and at Avignon,瘟疫在教宗领地与阿维尼翁流行
 E05554,P00521,affected,,,
 E05554,P00609,affected,,,
-E05555,P00317,party,phase,The double election of Urban VI and Clement VII,乌尔班六世与克莱门特七世之双重选举
+E05555,P00317,party,phase,The double election of Urban VI and Clement VII,乌尔班六世与克莱门特七世的双重选举
 E05555,P00609,party,,,
 E05556,P00609,party,phase,,
 E05557,P00502,party,,,
@@ -10939,18 +10939,18 @@ E05576,P02214,party,,,
 E05577,P00339,party,,,
 E05577,P00579,party,,,
 E05577,P00726,party,,,
-E05577,P00793,affected,,Parma assigned to the Habsburgs by the preliminaries (1735),预备条约以帕尔马归哈布斯堡家族（1735年）
+E05577,P00793,affected,,Parma assigned to the Habsburgs by the preliminaries (1735),预备条约将帕尔马划归哈布斯堡家族（1735年）
 E05577,P00877,party,start,Charles of Bourbon's conquest of Naples,波旁的卡洛斯征服那不勒斯
 E05577,P00878,party,start,Charles of Bourbon's conquest of Sicily,波旁的卡洛斯征服西西里
 E05577,P01424,party,,,
 E05577,P02215,party,,,
-E05577,P02217,affected,end,The Franco-Sardinian occupation of Milan (1733),法国—撒丁占领米兰（1733年）
+E05577,P02217,affected,end,The Franco-Sardinian occupation of Milan (1733),法国与撒丁占领米兰（1733年）
 E05578,P00579,party,,,
-E05578,P00877,party,,Montemar's victory for Charles of Bourbon,蒙特马尔为波旁的卡洛斯之胜
+E05578,P00877,party,,Montemar's victory for Charles of Bourbon,蒙特马尔为波旁的卡洛斯赢得的胜利
 E05578,P01424,party,,,
 E05579,P00579,party,,,
-E05579,P00877,party,start,The kingdom of Charles VII,查理七世之王国
-E05579,P00878,party,start,The kingdom of Charles V of Sicily,西西里查理五世之王国
+E05579,P00877,party,start,The kingdom of Charles VII,查理七世的王国
+E05579,P00878,party,start,The kingdom of Charles V of Sicily,西西里的查理五世的王国
 E05579,P01424,affected,end,,
 E05579,P02215,affected,end,,
 E05580,P00339,party,,,
@@ -11050,14 +11050,14 @@ E05609,P00317,party,,,
 E05609,P00725,party,,,
 E05609,P00788,party,phase,,
 E05609,P00870,party,,,
-E05609,P00943,affected,,The revolution in Parma,帕尔马之革命
+E05609,P00943,affected,,The revolution in Parma,帕尔马的革命
 E05609,P00956,party,,,
 E05609,P02219,party,start,The Venetian rising (March 1848),威尼斯起义（1848年3月）
 E05610,P00317,affected,,The Romagna rose and joined Sardinia (1859–1860),罗马涅起事并归附撒丁（1859—1860年）
 E05610,P00725,affected,,,
 E05610,P00726,party,,,
 E05610,P00788,affected,end,,
-E05610,P00870,party,,Lombardy gained (1859),得伦巴第（1859年）
+E05610,P00870,party,,Lombardy gained (1859),获得伦巴第（1859年）
 E05610,P00943,affected,end,The regent left Parma (June 1859),摄政离开帕尔马（1859年6月）
 E05611,P00907,party,start,,
 E05612,P00907,affected,end,,
@@ -11099,7 +11099,7 @@ E05628,P00956,affected,end,,
 E05629,P00870,party,phase,,
 E05630,P00726,party,,,
 E05630,P00870,party,,,
-E05631,P00317,affected,end,The end of the Papal States,教宗国之终
+E05631,P00317,affected,end,The end of the Papal States,教宗国的终结
 E05631,P00870,party,,,
 E05632,P00870,party,phase,,
 E05633,P00602,party,,,
@@ -11263,9 +11263,9 @@ E05756,P00979,party,,,
 E05757,P00979,party,,,
 E05758,P00953,party,,"Serbia took Kosovo, the Sanjak and Vardar Macedonia",塞尔维亚取得科索沃、桑贾克与瓦尔达尔马其顿
 E05758,P00979,party,phase,,
-E05758,P01011,party,,Montenegro besieged Scutari and gained part of the Sanjak and Metohija,黑山围斯库台，取得桑贾克与梅托希亚之部分
-E05758,P01027,party,,Romania entered the Second Balkan War against Bulgaria (July 1913),罗马尼亚参加对保加利亚之第二次巴尔干战争（1913年7月）
-E05758,P01040,party,,Bulgaria fought in the First Balkan War and lost the Second (1912–1913),保加利亚参加第一次巴尔干战争，并于第二次战败（1912—1913年）
+E05758,P01011,party,,Montenegro besieged Scutari and gained part of the Sanjak and Metohija,黑山围攻斯库台，获得桑贾克与梅托希亚的一部分
+E05758,P01027,party,,Romania entered the Second Balkan War against Bulgaria (July 1913),罗马尼亚参加对保加利亚的第二次巴尔干战争（1913年7月）
+E05758,P01040,party,,Bulgaria fought in the First Balkan War and lost the Second (1912–1913),保加利亚参加第一次巴尔干战争，在第二次巴尔干战争中战败（1912—1913年）
 E05758,P01065,affected,start,Independence was proclaimed while the Balkan armies occupied Albanian lands (November 1912),巴尔干诸国军队占领阿尔巴尼亚土地之际宣布独立（1912年11月）
 E05759,P00979,party,,,
 E05760,P00953,party,,A signatory; Vardar Macedonia confirmed to Serbia,签字国；确认瓦尔达尔马其顿归塞尔维亚
@@ -11484,7 +11484,7 @@ E05903,P01027,party,phase,,
 E05904,P01027,affected,,,
 E05904,P01087,party,,,
 E05905,P01027,affected,,,
-E05905,P01040,party,,Germany backed Bulgaria's claim to Southern Dobruja in the same weeks,德国同期支持保加利亚对南多布罗加之要求
+E05905,P01040,party,,Germany backed Bulgaria's claim to Southern Dobruja in the same weeks,同一时期，德国支持保加利亚对南多布罗加的要求
 E05905,P01073,party,,,
 E05905,P01083,party,,,
 E05906,P01027,party,,,
@@ -11989,7 +11989,7 @@ E06196,P00740,affected,,,
 E06196,P00766,party,phase,,
 E06197,P00528,affected,,,
 E06197,P00766,party,,,
-E06198,P00698,affected,start,The fall of Songhai ended its rule over Aïr,桑海覆亡终结其对阿伊尔之统治
+E06198,P00698,affected,start,The fall of Songhai ended its rule over Aïr,桑海覆亡，终结了其对阿伊尔的统治
 E06198,P00731,affected,end,,
 E06198,P00766,party,,,
 E06199,P00766,party,phase,,
@@ -11997,7 +11997,7 @@ E06200,P00579,party,,,
 E06200,P00766,affected,,,
 E06201,P00766,affected,,,
 E06202,P00766,affected,end,,
-E06202,P02261,affected,phase,"The khutba passed to the Alaouites, who received the Arma's allegiance in 1671",聚礼宣讲改奉阿拉维，1671年受阿尔马人之效忠
+E06202,P02261,affected,phase,"The khutba passed to the Alaouites, who received the Arma's allegiance in 1671",聚礼宣讲改奉阿拉维王朝，阿尔马人于1671年表示效忠
 E06203,P00766,affected,,,
 E06203,P00832,party,start,,
 E06204,P00766,affected,,,
@@ -12196,7 +12196,7 @@ E06308,P00817,party,start,,
 E06309,P00817,party,,,
 E06309,P00830,party,,,
 E06310,P00817,party,start,,
-E06310,P02326,affected,phase,Ali Dinar's restored Darfur claimed the frontier states; the Masalit wars with Darfur began,阿里·迪纳尔复建之达尔富尔主张对边境诸国之宗主权；马萨利特与达尔富尔之战由此开始
+E06310,P02326,affected,phase,Ali Dinar's restored Darfur claimed the frontier states; the Masalit wars with Darfur began,阿里·迪纳尔复建的达尔富尔主张对边境诸国的宗主权；马萨利特人与达尔富尔的战争由此开始
 E06311,P00817,affected,end,,
 E06311,P00859,party,,,
 E06312,P00693,affected,phase,,
@@ -12503,7 +12503,7 @@ E06514,P00661,affected,end,,
 E06515,P02268,party,start,,
 E06516,P02268,party,phase,,
 E06517,P00754,affected,,,
-E06517,P02309,party,start,Maba's jihad began with the conquest of Badibu (1861),马巴之圣战始于征服巴迪布（1861年）
+E06517,P02309,party,start,Maba's jihad began with the conquest of Badibu (1861),马巴的圣战从征服巴迪布（1861年）开始
 E06518,P00754,party,phase,,
 E06519,P00754,party,,,
 E06519,P02268,party,,,
@@ -12536,7 +12536,7 @@ E06536,P00875,party,,,
 E06537,P00790,party,phase,,
 E06538,P00790,affected,end,,
 E06538,P00875,party,,,
-E06538,P02312,party,start,Alfa Molo's victory at Kansala founded Fuladu,阿尔法·莫洛于坎萨拉之胜利奠定富拉杜
+E06538,P02312,party,start,Alfa Molo's victory at Kansala founded Fuladu,阿尔法·莫洛在坎萨拉获胜，由此建立富拉杜
 E06539,P00833,party,phase,,
 E06540,P00833,party,,,
 E06540,P02270,party,,,
@@ -12618,13 +12618,13 @@ E06597,P00822,affected,end,,
 E06597,P00857,party,start,,
 E06598,P00857,party,,,
 E06599,P00857,party,,,
-E06599,P02294,affected,phase,The start of Akyem's tribute to Asante,阿基姆向阿散蒂纳贡之始
+E06599,P02294,affected,phase,The start of Akyem's tribute to Asante,阿基姆开始向阿散蒂纳贡
 E06600,P00857,party,,,
 E06600,P02274,affected,phase,,
 E06601,P00857,party,,,
 E06601,P02271,affected,,,
 E06602,P00857,party,,,
-E06602,P02293,party,,The Fante defeated at Abora and Anomabo,芳蒂人于阿博拉与阿诺马布战败
+E06602,P02293,party,,The Fante defeated at Abora and Anomabo,芳蒂人在阿博拉与阿诺马布战败
 E06603,P00857,party,phase,,
 E06604,P00857,party,,,
 E06604,P02294,party,phase,Akyem under Dokuaa fought on the British side,阿基姆在多夸率领下站在英国一方
@@ -12683,8 +12683,8 @@ E06642,P02281,party,,,
 E06642,P02282,party,,,
 E06643,P00806,party,,,
 E06643,P02281,party,,,
-E06643,P02287,party,,Ijebu sided with the Egba and the Ekiti Parapo against Ibadan,伊杰布与埃格巴及埃基蒂联盟共抗伊巴丹
-E06643,P02288,party,start,The Ijesa under Ogedengbe at the head of the Ekiti Parapo,奥格登格贝率伊杰沙人统领埃基蒂联盟
+E06643,P02287,party,,Ijebu sided with the Egba and the Ekiti Parapo against Ibadan,伊杰布与埃格巴人、埃基蒂联盟结盟，共同对抗伊巴丹
+E06643,P02288,party,start,The Ijesa under Ogedengbe at the head of the Ekiti Parapo,伊杰沙人在奥格登格贝率领下统领埃基蒂联盟
 E06643,P02291,party,start,Akure joined the Ekiti Parapo (1877),阿库雷加入埃基蒂联盟（1877年）
 E06644,P02281,affected,end,,
 E06645,P00806,party,,,
@@ -13454,7 +13454,7 @@ E07159,P01014,party,,,
 E07160,P00859,party,,,
 E07160,P01014,affected,,,
 E07160,P01035,party,,,
-E07161,P00627,affected,,The treaty's Anglo-German line placed Buganda in the British sphere,该条约之英德分界将布干达划入英国势力范围
+E07161,P00627,affected,,The treaty's Anglo-German line placed Buganda in the British sphere,该条约划定的英德分界线将布干达划入英国势力范围
 E07161,P00859,party,,,
 E07161,P01014,affected,end,,
 E07161,P01035,party,,,
@@ -13509,7 +13509,7 @@ E07189,P00704,affected,phase,,
 E07190,P00704,affected,phase,,
 E07190,P02364,party,,,
 E07191,P00704,affected,end,,
-E07192,P00957,party,,Shaka's army against Soshangane (1828),恰卡之军攻索尚加内（1828年）
+E07192,P00957,party,,Shaka's army against Soshangane (1828),恰卡的军队进攻索尚加内（1828年）
 E07192,P00968,party,,,
 E07193,P00528,affected,,,
 E07193,P00968,party,,,

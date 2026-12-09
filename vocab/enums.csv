@@ -7,7 +7,7 @@ admin_type,leased_territory,Leased territory,租借地,5
 admin_type,condominium,Condominium,共管地,6
 admin_type,military_occupation,Military occupation,军事占领,7
 admin_type,occupation_zone,Occupation zone,占领区,8
-admin_type,international_administration,International administration,国际共管,9
+admin_type,international_administration,International administration,国际管理,9
 admin_type,client_state,Client or puppet state,附庸或傀儡政权,10
 attribute,ethnic_group,Ethnic group,民族,1
 attribute,language,Language,语言,2
@@ -15,7 +15,7 @@ attribute,religion,Religion,宗教,3
 attribute,capital,Capital,首都,4
 attribute,government_type,Government type,政体,5
 attribute,ideology,State ideology,国家意识形态,6
-attribute_role,ruling,Ruling (ruler or ruling house),统治者/统治家族,6
+attribute_role,ruling,Ruling (ruler or ruling house),统治者或统治家族,6
 attribute_role,majority,Majority (50–79%),多数（50—79%）,7
 attribute_role,official,Official,官方,8
 attribute_role,seat,Seat of government,政府驻地,9
@@ -23,17 +23,17 @@ attribute_role,secondary,Secondary capital,陪都,10
 attribute_role,symbolic,Principal capital (legacy),主要首都（旧数据）,11
 attribute_role,liturgical,Liturgical,礼拜用语,12
 attribute_role,predominant,Predominant (80% or more),绝大多数（80%以上）,13
-attribute_role,major,Major (20–49%),主要少数（20—49%）,14
+attribute_role,major,Major (20–49%),较大少数（20—49%）,14
 attribute_role,minor,Minor (10–19%),少数（10—19%）,15
-attribute_role,small,Small (5–9%),小众（5—9%）,16
+attribute_role,small,Small (5–9%),较小少数（5—9%）,16
 attribute_role,minimal,Under 5% (with a status),不足5%（具官方或统治地位）,17
 certainty,certain,Certain,确定,35
-certainty,probable,Probable,可能,36
+certainty,probable,Probable,很可能,36
 certainty,disputed,Disputed,有争议,37
 crosswalk_relation,same,Same entity,同一实体,1
-crosswalk_relation,part,Part of the Cliopatria entity,属于该Cliopatria实体的一部分,2
-crosswalk_relation,contains,Contains the Cliopatria entity,包含该Cliopatria实体,3
-crosswalk_relation,composite,Member of a Cliopatria composite,Cliopatria复合实体的成员,4
+crosswalk_relation,part,Part of the Cliopatria entity,为其一部分,2
+crosswalk_relation,contains,Contains the Cliopatria entity,包含该实体,3
+crosswalk_relation,composite,Member of a Cliopatria composite,复合实体的成员,4
 dimension,dur,Duration,存续时间,47
 dimension,area,Area,领土面积,48
 dimension,pop,Population,人口规模,49
@@ -49,18 +49,18 @@ event_marks,phase,Marks a phase boundary,标志阶段分界,3
 event_role,party,Party,参与方,1
 event_role,affected,Affected,受影响方,2
 evidence_tier,A,Documented,文献记载,38
-evidence_tier,B,Tradition-attested,传世文献,39
+evidence_tier,B,Tradition-attested,后世传述,39
 evidence_tier,C,Archaeologically inferred,考古推断,40
-exclusion_outcome,i1,Fails I1 (de facto independence),不符I1（事实独立）,1
-exclusion_outcome,i2_t1,Fails I2 T1 (foreign relations),不符I2 T1（对外关系）,2
-exclusion_outcome,i2_t2,Fails I2 T2 (government),不符I2 T2（政府）,3
-exclusion_outcome,i2_t3,Fails I2 T3 (created by a patron),不符I2 T3（扶植国家）,4
-exclusion_outcome,i3,Fails I3 (territorial control for about a year),不符I3（约一年的领土控制）,5
-exclusion_outcome,i4,Fails I4 (evidence),不符I4（证据）,6
-exclusion_outcome,i5_v1,Fails I5 V1 (own succession),不符I5 V1（自主继承）,7
-exclusion_outcome,i5_v2,Fails I5 V2 (own army and revenue),不符I5 V2（自有军队与财政）,8
-exclusion_outcome,i5_v3,Fails I5 V3 (own external action),不符I5 V3（自主对外行动）,9
-exclusion_outcome,filter,Below the significance filter (I6),未达显著性筛选（I6）,10
+exclusion_outcome,i1,Not independent,非事实独立,1
+exclusion_outcome,i2_t1,Foreign relations held by another state,对外关系受制于他国,2
+exclusion_outcome,i2_t2,Government under a foreign authority,政府受制于外国,3
+exclusion_outcome,i2_t3,A state made by a patron,扶植政权,4
+exclusion_outcome,i3,No territory held for about a year,约一年无实际领土,5
+exclusion_outcome,i4,Evidence too thin,证据不足,6
+exclusion_outcome,i5_v1,Ruler installed by an overlord,君主由宗主所立,7
+exclusion_outcome,i5_v2,No army or revenue of its own,无自有军队与财政,8
+exclusion_outcome,i5_v3,No wars or treaties of its own,无自主战和,9
+exclusion_outcome,filter,Below the significance filter,未达显著性门槛,10
 exclusion_outcome,non_polity,"Not a polity (culture, people, alliance, period)",非政权（文化、族群、同盟、时期）,11
 exclusion_outcome,defer,Deferred (sources insufficient),暂缓（资料不足）,12
 flag_evidence,official,Official (adopted by law or decree),官方（经法令或宪法确立）,1
@@ -89,16 +89,16 @@ precision,circa,Circa,约,32
 precision,decade,Decade,年代,33
 precision,century,Century,世纪,34
 precision,unknown,Unknown (rulers only),不详（仅限统治者）,35
-precision,floruit,Attested active (rulers only),在位期间之可考年份（仅限统治者）,36
+precision,floruit,Attested active (rulers only),有活动记载（仅限统治者）,36
 rating_method,legacy,Legacy,旧版,41
 rating_method,manual,Manual,人工,42
-rating_method,ai_assisted,AI-assisted,AI 辅助,43
-relation_type,succeeded_by,Succeeded by,继承者,20
-relation_type,restoration_of,Restoration of,复辟自,21
+rating_method,ai_assisted,AI-assisted,AI辅助,43
+relation_type,succeeded_by,Succeeded by,后继政权,20
+relation_type,restoration_of,Restoration of,恢复旧政权,21
 relation_type,split_from,Split from,分裂自,22
 relation_type,merged_into,Merged into,并入,23
 relation_type,vassal_of,Vassal of,藩属于,24
-relation_type,member_of,Member of,成员于,25
+relation_type,member_of,Member of,所属联盟,25
 relation_type,claims_succession_of,Claims succession of,自称继承,26
 ruler_role,monarch,Monarch,君主,12
 ruler_role,head_of_state,Head of state,国家元首,13
@@ -106,7 +106,7 @@ ruler_role,head_of_government,Head of government,政府首脑,14
 ruler_role,party_leader,Party leader,党的领导人,15
 ruler_role,governor_general,Governor-General,总督,16
 ruler_role,regent,Regent,摄政,17
-ruler_role,rival_claimant,Rival claimant,对立君主,18
+ruler_role,rival_claimant,Rival claimant,争位者,18
 ruler_role,effective_ruler,Effective leader,实际领导人,19
 vocab_level,family,Family,大类,1
 vocab_level,tradition,Tradition,宗教传统,2

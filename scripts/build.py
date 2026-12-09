@@ -25,11 +25,13 @@ Output:
 All computed values (start/end, durations, phase scores, Overall, peak phase score) exist only here, never in the CSVs.
 """
 import argparse, csv, collections, datetime, json, os, shutil, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import changelog                              # S449: the change log in parts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fetch_media import media_filename, commons_url      # v1.9: same local names as the fetch script
-SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.17', '1.68', '3.2'
+SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.25', '1.78', '4.7'
 ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}   # standards §7b
 METHOD_ZH = {'census': '普查', 'published': '文献', 'gis': '地图测算', 'derived': '推算', 'estimate': '估计'}
 DIMS = ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')
@@ -178,6 +180,8 @@ def main():
             return f'{km2 / 1e6:.1f} million km²', f'{km2 / 1e4:,.0f}万平方公里'
         if km2 >= 1e4:
             return f'{km2:,.0f} km²', f'{km2 / 1e4:.1f}万平方公里'.replace('.0万', '万')
+        if km2 < 10:                                    # micro-states (S477: Vatican 0.44 km², not "0 km²")
+            return f'{km2:.2g} km²', f'{km2:.2g}平方公里'
         return f'{km2:,.0f} km²', f'{km2:,.0f}平方公里'
 
     def fmt_pop(m):
@@ -185,6 +189,8 @@ def main():
             return f'{m:,.0f} million', ('%.2f' % (m / 100)).rstrip('0').rstrip('.') + '亿'
         if m >= 1:
             return f'{m:g} million', f'{m * 100:,.0f}万'
+        if m * 1e6 < 1e4:                               # under 10,000 people: 882人, not 0.0882万 (S516)
+            return f'{m * 1e6:,.0f}', f'{m * 1e6:,.0f}人'
         return f'{m * 1e6:,.0f}', f'{m * 100:g}万'
 
     def age_at(pid, end_year):
@@ -445,7 +451,9 @@ def main():
                              'start': yr(r['start']), 'end': yr(r['end']),
                              'start_precision': r['start_precision'], 'end_precision': r['end_precision'],
                              'acting': r['is_acting'] == 'true', 'certainty': r['certainty'], 'source': r['source'],
-                             'note_en': r['note_en'], 'note_zh': r['note_zh']}) for r in ruler_order(rulers[pid])],
+                             'note_en': r['note_en'], 'note_zh': r['note_zh'],      # the remark (S448)
+                             'source_note_en': r.get('source_note_en', ''), 'source_note_zh': r.get('source_note_zh', '')})
+                       for r in ruler_order(rulers[pid])],
             'names': [slim({'type': r['name_type'], 'name_en': r['name_en'], 'name_zh': r['name_zh'], 'start': yr(r['start']),
                             'end': yr(r['end']), 'source': r['source'], 'note_en': r['note_en'], 'note_zh': r['note_zh']})
                       for r in names[pid]],
@@ -511,9 +519,8 @@ def main():
     dump('events.json', events_out)
     # ---------- exclusions.json (schema v1.10; S81 D3): screened-out candidates + polities removed since Stage 2 ----------
     removed_label = {}
-    logp = os.path.join(repo, 'changes/log.csv')
-    if os.path.exists(logp):
-        for r in read(repo, 'changes/log.csv'):
+    for logp in changelog.parts(repo):            # the log in parts from S449 (schema v1.22)
+        for r in changelog.read_part(logp):
             if r['op'] == 'remove_polity' and ' removed.' in r['detail']:
                 removed_label[r['ids']] = r['detail'].split(' removed.')[0]
     excl = [slim({'id': x['exclusion_id'], 'name_en': x['name_en'], 'name_zh': x['name_zh'], 'start': int(x['start']),

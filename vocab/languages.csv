@@ -23,7 +23,7 @@ lang.anglo_norman,Anglo-Norman,盎格鲁-诺曼语,lang.romance,"The French of m
 lang.antiguan_creole,Antiguan and Barbudan Creole,安提瓜和巴布达克里奥尔语,,The English-based creole of Antigua and Barbuda,安提瓜和巴布达之英语基础克里奥尔语,language,aig,,Q3244184
 lang.antillean_creole,Antillean Creole,安的列斯克里奥尔语,,"The French-based creole (Kwéyòl) of Dominica, Saint Lucia, Martinique and Guadeloupe",多米尼克、圣卢西亚、马提尼克与瓜德罗普之法语基础克里奥尔语（Kwéyòl）,language,acf,,Q35022
 lang.arabic,Arabic,阿拉伯语,lang.semitic,ISO 639-3 macrolanguage (spoken varieties); the written standard is Standard Arabic,ISO 639-3宏语言（口语变体）；书面标准语为标准阿拉伯语,language,ara,,
-lang.aramaic,Aramaic,阿拉米语支,lang.semitic,,,branch,,aram1259,
+lang.aramaic,Aramaic,阿拉姆语支,lang.semitic,,,branch,,aram1259,
 lang.ardhamagadhi_prakrit,Ardhamagadhi Prakrit,半摩揭陀俗语,lang.indo_aryan,,,language,pka,,
 lang.argobba,Argobba,阿尔戈巴语,lang.semitic,,,language,agj,,Q29292
 lang.armenian,Armenian,亚美尼亚语,lang.indo_european,,,language,hye,nucl1235,
@@ -83,7 +83,7 @@ lang.chechen,Chechen,车臣语,lang.nakh_daghestanian,,,language,che,chec1245,
 lang.chewa,Chewa,切瓦语,lang.bantu,,,language,nya,nyan1308,
 lang.chinese,Chinese,汉语,lang.sinitic,ISO 639-3 macrolanguage,ISO 639-3宏语言,language,zho,,
 lang.church_slavonic,Church Slavonic (incl. Old Church Slavonic),教会斯拉夫语,lang.slavic,,,language,chu,chur1257,
-lang.classical_arabic,Standard Arabic (Classical and Modern),标准阿拉伯语（古典及现代）,lang.semitic,ISO 639-3 arb: the written standard (S70 D8: official rows),ISO 639-3 arb：书面标准语（S70 D8：用于官方语言行）,language,arb,stan1318,
+lang.classical_arabic,Standard Arabic (Classical and Modern),标准阿拉伯语（古典及现代）,lang.semitic,ISO 639-3 arb: the written standard (official rows),ISO 639-3 arb：书面标准语（用于官方语言行）,language,arb,stan1318,
 lang.classical_armenian,Classical Armenian,古典亚美尼亚语,lang.indo_european,,,language,xcl,clas1249,
 lang.classical_maya,Classic Maya (Epigraphic Mayan),古典玛雅语,lang.mayan,,,language,emy,epig1241,
 lang.classical_nahuatl,Classical Nahuatl,古典纳瓦特尔语,lang.uto_aztecan,,,language,nci,clas1250,
@@ -94,7 +94,7 @@ lang.coptic,Coptic,科普特语,lang.afro_asiatic,"The last stage of the Egyptia
 lang.corsican,Corsican,科西嘉语,lang.romance,The Italo-Romance language of Corsica; Tuscan Italian was the written language of the Corsican Republic,科西嘉之意大利—罗曼语；托斯卡纳意大利语为科西嘉共和国之书面语,language,cos,cors1242,Q33111
 lang.crimean_tatar,Crimean Tatar,克里米亚鞑靼语,lang.turkic,,,language,crh,crim1257,
 lang.cuman,Cuman (Kipchak),库曼语（钦察语）,lang.turkic,"The Kipchak Turkic language of the Pontic steppe (the Codex Cumanicus), the spoken and later chancery language of the Golden Horde",黑海草原之钦察突厥语（《库曼语汇编》），金帐汗国之通用语及后期文书语言,language,qwm,cuma1241,Q36789
-lang.cumbric,Cumbric,坎伯兰语,lang.celtic,,,language,xcb,,
+lang.cumbric,Cumbric,坎布里亚语,lang.celtic,,,language,xcb,,
 lang.cushitic,Cushitic,库希特语族,lang.afro_asiatic,,,branch,,cush1243,
 lang.czech,Czech,捷克语,lang.slavic,,,language,ces,czec1258,
 lang.dacian,Dacian,达契亚语,lang.indo_european,,,language,xdc,daci1234,
@@ -123,7 +123,7 @@ lang.elamite,Elamite,埃兰语,,Isolate; written in Linear Elamite and cuneiform
 lang.emilian,Emilian,艾米利亚语,lang.romance,"The Gallo-Italic Romance language of Emilia (Parma, Piacenza, Modena, Reggio)",艾米利亚之加洛—意大利罗曼语（帕尔马、皮亚琴察、摩德纳、雷焦）,language,egl,emil1241,Q1057898
 lang.english,English,英语,lang.germanic,,,language,eng,stan1293,
 lang.estonian,Estonian,爱沙尼亚语,lang.uralic,ISO 639-3 macrolanguage,ISO 639-3宏语言,language,est,,
-lang.eteocypriot,Eteocypriot,伊特拉塞浦路斯语,,"The pre-Greek language of Amathus, written in the Cypriot syllabary; unclassified",阿马苏斯之前希腊语言，以塞浦路斯音节文字书写；系属未定,language,ecy,,
+lang.eteocypriot,Eteocypriot,埃特奥塞浦路斯语,,"The pre-Greek language of Amathus, written in the Cypriot syllabary; unclassified",阿马苏斯之前希腊语言，以塞浦路斯音节文字书写；系属未定,language,ecy,,
 lang.ewe,Ewe,埃维语,lang.atlantic_congo,,,language,ewe,,Q30005
 lang.fang,Fang,芳语,lang.bantu,,,language,fan,,Q33484
 lang.fiji,Fijian,斐济语,lang.austronesian,,,language,fij,fiji1243,
@@ -142,7 +142,7 @@ lang.fur,Fur,富尔语,,"Nilo-Saharan language of the Fur of Jebel Marra, the la
 lang.fut,Bafut (Fut),巴富特语,lang.atlantic_congo,,,language,bfd,,Q34888
 lang.gagauz,Gagauz,加告兹语,lang.oghuz,,,language,gag,gaga1249,
 lang.galician_portuguese,Galician-Portuguese,加利西亚-葡萄牙语,lang.romance,"The medieval Romance of Galicia and northern Portugal, ancestor of Galician and Portuguese",加利西亚与葡萄牙北部之中世纪罗曼语，加利西亚语与葡萄牙语之祖,stage,,,Q1072111
-lang.gandhari,Gandhari,健驮逻语,lang.indo_aryan,,,language,pgd,gand1259,
+lang.gandhari,Gandhari,犍陀罗语,lang.indo_aryan,,,language,pgd,gand1259,
 lang.garhwali,Garhwali,加瓦尔语,lang.indo_aryan,,,language,gbm,garh1243,
 lang.gaulish,Gaulish,高卢语,lang.celtic,"The Continental Celtic language of Gaul, written in Greek and Latin letters",高卢之大陆凯尔特语，以希腊及拉丁字母书写,language,xtg,tran1289,
 lang.geez,Ge'ez,吉兹语,lang.semitic,,,language,gez,geez1241,
@@ -153,7 +153,7 @@ lang.germanic,Germanic,日耳曼语族,lang.indo_european,,,branch,,germ1287,
 lang.gilaki,Gilaki,吉拉基语,lang.iranian,,,language,glk,gila1241,
 lang.gilbertese,Gilbertese,基里巴斯语,lang.austronesian,,,language,gil,gilb1244,
 lang.gondi,Gondi,贡德语,lang.dravidian,The Dravidian language of the Gonds (macrolanguage; Glottolog Northwest Gondi),贡德人之达罗毗荼语（宏语言；Glottolog西北贡德语）,language,gon,nort3258,
-lang.gonga,Gonga (Kefoid),贡加语,lang.ta_ne_omotic,Language group; recode to a specific language in the batch if known,语言类群；如已知具体语言，于分区批次中改记,branch,,gong1256,
+lang.gonga,Gonga (Kefoid),贡加语,lang.ta_ne_omotic,Language group; a specific language is used where known,语言类群；如已知具体语言则改用之,branch,,gong1256,
 lang.gonja,Gonja,贡贾语,lang.atlantic_congo,,,language,gjn,,Q35267
 lang.gothic,Gothic,哥特语,lang.germanic,,,language,got,goth1244,
 lang.greek,Modern Greek,现代希腊语,lang.hellenic,ISO 639-3 ell (1453–),ISO 639-3 ell（1453年—）,language,ell,mode1248,
@@ -201,7 +201,7 @@ lang.itza,Itzaʼ,伊察语,lang.mayan,The Itzaʼ language of Petén (Yucatecan),
 lang.jamaican_maroon_creole,Jamaican Maroon Creole,牙买加逃奴克里奥尔语,,"The creole of the Maroon towns (Kromanti), with an Akan element",逃奴诸镇之克里奥尔语（克罗曼蒂语），含阿坎语成分,language,djk,,Q1093206
 lang.jamaican_patois,Jamaican Patois,牙买加克里奥尔语,,The English-based creole spoken by nearly all Jamaicans,几乎全体牙买加人所说之英语基础克里奥尔语,language,jam,,Q35939
 lang.japanese,Japanese,日语,lang.japonic,,,language,jpn,nucl1643,
-lang.japonic,Japonic,日本语系,,,,family,,japo1237,
+lang.japonic,Japonic,日琉语系,,,,family,,japo1237,
 lang.javanese,Javanese,爪哇语,lang.austronesian,,,language,jav,java1254,
 lang.jie,Jie (羯),羯语,,Language of the Jie (羯) of the Sixteen Kingdoms; no ISO 639-3 or Glottolog code (unattested). Not the Nilotic Jie,十六国时期羯人的语言；无ISO 639-3或Glottolog代码（无文献存世）。非尼罗语族的杰语,language,,,
 lang.jurchen,Jurchen,女真语,lang.tungusic,"Language of the Jin founders, written in the Jurchen script from 1119",金朝建立者之语言，1119年起以女真文书写,language,juc,jurc1239,Q56731
@@ -214,14 +214,14 @@ lang.kannada,Kannada,卡纳达语,lang.dravidian,,,language,kan,nucl1305,
 lang.kanuri,Kanuri,卡努里语,,ISO 639-3 macrolanguage (Saharan),ISO 639-3宏语言（撒哈拉语系）,language,kau,,
 lang.kaqchikel,Kaqchikel,卡克奇克尔语,lang.mayan,The Kaqchikel language (Mayan),卡克奇克尔语（玛雅语系）,language,,,Q35115
 lang.karakhanid,Karakhanid,喀喇汗语,lang.turkic,,,language,xqa,,
-lang.kartvelian,Kartvelian,南高加索语系,,,,family,,kart1248,
+lang.kartvelian,Kartvelian,卡特维尔语系,,,,family,,kart1248,
 lang.kashmiri,Kashmiri,克什米尔语,lang.indo_aryan,,,language,kas,kash1277,
 lang.kassonke,Kassonke,卡松克语,lang.mande,,,language,kao,,Q134603966
 lang.kazakh,Kazakh,哈萨克语,lang.turkic,,,language,kaz,kaza1248,
 lang.khazar,Khazar,可萨语,lang.turkic,The Turkic language of the Khazars (probably Oghur); no texts survive,可萨人之突厥语（或属乌古尔语支）；无文本存世,language,zkz,,
 lang.khitan,Khitan,契丹语,lang.mongolic_khitan,,,language,zkt,kita1247,
 lang.khmer,Khmer,高棉语,lang.austroasiatic,,,language,khm,cent1989,
-lang.khoekhoe,Khoekhoe (Nama-Damara),科伊科伊语（纳马—达马拉语）,,"The click language of the Nama and Damara, written by the missionaries from the 1820s",纳马与达马拉人之搭嘴音语言，传教士自19世纪20年代书写,language,,,Q13301
+lang.khoekhoe,Khoekhoe (Nama-Damara),科伊科伊语（纳马-达马拉语）,,"The click language of the Nama and Damara, written by the missionaries from the 1820s",纳马与达马拉人之搭嘴音语言，传教士自1820年代书写,language,,,Q13301
 lang.khotanese,Khotanese,于阗语,lang.iranian,"Saka language of Khotan, written in Brahmi from the 5th–6th century (Old, Middle and Late Khotanese); Glottolog code not checked",于阗之塞语，五至六世纪起以婆罗米文书写（古、中、晚期于阗语）；Glottolog代码未核,language,kho,,
 lang.khowar,Khowar,科瓦尔语,lang.indo_aryan,,,language,khw,khow1242,
 lang.khwarezmian,Khwarezmian,花剌子模语,lang.iranian,"The Eastern Iranian language of Khwarazm, written in a script derived from Aramaic",花剌子模之东伊朗语言，以源自阿拉米字母之文字书写,language,xco,,
@@ -230,7 +230,7 @@ lang.kimbu,Kimbu,金布语,lang.bantu,The Bantu language of Ukimbu,乌金布之�
 lang.kinyarwanda,Kinyarwanda,卢旺达语,lang.bantu,,,language,kin,kiny1244,
 lang.kirundi,Kirundi,基隆迪语,lang.bantu,,,language,run,rund1242,
 lang.kituba,Kituba,基图巴语,lang.bantu,,,language,ktu,,Q35746
-lang.kokborok,Kokborok,博罗克语,lang.sino_tibetan,,,language,trp,kokb1239,
+lang.kokborok,Kokborok,科克博罗克语,lang.sino_tibetan,,,language,trp,kokb1239,
 lang.kom_cameroon,Kom (Itangikom),科姆语,lang.atlantic_congo,,,language,bkm,,Q1656595
 lang.kongo,Kongo,刚果语,lang.bantu,ISO 639-3 macrolanguage,ISO 639-3宏语言,language,kon,,
 lang.konjo,Konjo,孔乔语,lang.bantu,The Bantu language of the Bakonzo (Lhukonzo),巴孔佐人之班图语言（卢孔佐语）,language,koo,,Q2361829
@@ -254,11 +254,11 @@ lang.latin,Latin,拉丁语,lang.italic,"ISO 639-3 lat covers Old, Classical, Lat
 lang.latvian,Latvian,拉脱维亚语,lang.indo_european,,,language,lav,latv1249,
 lang.ligurian,Ligurian (Genoese),利古里亚语（热那亚语）,lang.romance,"The Romance language of Genoa and the Ligurian Riviera, spoken beside Latin and later Tuscan Italian in the Republic's records",热那亚与利古里亚沿岸之罗曼语，与拉丁语及后来之托斯卡纳意大利语并见于共和国文书,language,lij,ligu1248,Q36106
 lang.lingala,Lingala,林加拉语,lang.bantu,,,language,lin,,Q36217
-lang.literary_chinese,Literary Chinese,文言文,lang.sinitic,Written standard of administration in China and the Sinosphere until the early 20th century (S70 D8: official rows),20世纪初以前中国及汉字文化圈的行政书面标准语（S70 D8：用于官方语言行）,language,lzh,lite1248,
+lang.literary_chinese,Literary Chinese,文言文,lang.sinitic,Written standard of administration in China and the Sinosphere until the early 20th century (official rows),20世纪初以前中国及汉字文化圈的行政书面标准语（用于官方语言行）,language,lzh,lite1248,
 lang.lithuanian,Lithuanian,立陶宛语,lang.indo_european,,,language,lit,lith1251,
 lang.lombard,Lombard,伦巴第语,lang.romance,The Gallo-Italic Romance language of Milan and Lombardy (not the Germanic language of the Lombards),米兰与伦巴第之加洛—意大利罗曼语（非伦巴底人之日耳曼语）,language,lmo,lomb1257,Q33754
 lang.lozi,Lozi,洛齐语,lang.bantu,,,language,loz,lozi1239,
-lang.luba_katanga,Luba-Katanga,卢巴-加丹加,lang.bantu,,,language,lub,luba1250,
+lang.luba_katanga,Luba-Katanga,卢巴-加丹加语,lang.bantu,,,language,lub,luba1250,
 lang.luganda,Luganda,卢干达语,lang.bantu,,,language,lug,gand1255,
 lang.lunda,Lunda,隆达语,lang.bantu,,,language,lun,lund1266,
 lang.luri,Luri,卢尔语,lang.iranian,"Northern and Southern Luri have separate ISO codes (lrc, luz)",北卢尔语与南卢尔语各有ISO代码（lrc、luz）,language,,,
@@ -313,12 +313,12 @@ lang.middle_english,Middle English,中古英语,lang.germanic,,,language,enm,mid
 lang.middle_high_german,Middle High German,中古高地德语,lang.germanic,,,language,gmh,midd1343,
 lang.middle_irish,Middle Irish,中古爱尔兰语,lang.celtic,The Gaelic of Ireland and Scotland from about 900 to 1200,约900至1200年爱尔兰与苏格兰之盖尔语,language,mga,midd1318,Q36116
 lang.middle_khmer,Middle Khmer,中古高棉语,lang.austroasiatic,,,language,xhm,midd1376,
-lang.middle_korean,Middle Korean,中世朝鲜语,lang.koreanic,,,language,okm,midd1372,
+lang.middle_korean,Middle Korean,中古朝鲜语,lang.koreanic,,,language,okm,midd1372,
 lang.middle_low_german,Middle Low German,中古低地德语,lang.germanic,The language of the Hanseatic towns and of the Livonian administration,汉萨诸城与立窝尼亚行政之语言,language,gml,midd1318,Q506286
 lang.middle_mongol,Middle Mongol,中古蒙古语,lang.mongolic,,,language,xng,midd1351,
 lang.middle_persian,Middle Persian (Pahlavi),中古波斯语,lang.iranian,,,language,pal,pahl1241,
 lang.middle_welsh,Middle Welsh,中古威尔士语,lang.celtic,,,language,wlm,midd1363,
-lang.min_chinese,Min Chinese,闽语,lang.sinitic,"Language group; recode to Min Nan, Min Dong etc. in the batch if known",语言类群；如已知，于分区批次中改记为闽南语、闽东语等,branch,,minn1248,
+lang.min_chinese,Min Chinese,闽语,lang.sinitic,"Language group; Min Nan, Min Dong etc. are used where known",语言类群；如已知则改用闽南语、闽东语等,branch,,minn1248,
 lang.minaic,Minaic,米奈语,lang.semitic,The Old South Arabian language of Ma'in,马因之古南阿拉伯语,language,inm,,
 lang.minangkabau,Minangkabau,米南佳保语,lang.austronesian,,,language,min,mina1268,
 lang.minoan,Minoan,米诺斯语,,The undeciphered language of Linear A and the Cretan hieroglyphs; unclassified,线形文字A与克里特象形文字所记之未释读语言；系属未明,language,,,
@@ -362,7 +362,7 @@ lang.nupe,Nupe,努佩语,lang.atlantic_congo,,,language,nup,nupe1254,
 lang.nyoro,Nyoro,尼奥罗语,lang.bantu,,,language,nyo,nyor1246,
 lang.odia,Odia,奥里亚语,lang.indo_aryan,,,language,ory,oriy1255,
 lang.oghuz,Oghuz,乌古斯语支,lang.turkic,,,branch,,oghu1243,
-lang.oghuz_turkic,Oghuz Turkic,乌古斯语,lang.turkic,Language group; prefer a specific language in the batch,语言类群；分区批次中宜改记具体语言,branch,,oghu1243,
+lang.oghuz_turkic,Oghuz Turkic,乌古斯语,lang.turkic,Language group; a specific language is used where known,语言类群；宜改用具体语言,branch,,oghu1243,
 lang.oirat,Oirat (Kalmyk-Oirat),瓦剌语,lang.mongolic,,,language,xal,kalm1243,
 lang.old_aramaic,Old Aramaic,古阿拉姆语,lang.aramaic,,,language,oar,olda1245,
 lang.old_burmese,Old Burmese,古缅甸语,lang.sino_tibetan,,,language,obr,oldb1235,
@@ -401,7 +401,7 @@ lang.ottoman_turkish,Ottoman Turkish (incl. Old Anatolian Turkish),奥斯曼土�
 lang.palauan,Palauan,帕劳语,lang.austronesian,,,language,pau,pala1344,
 lang.pali,Pali,巴利语,lang.indo_aryan,,,language,pli,pali1273,Q36727
 lang.palmyrene_aramaic,Palmyrene Aramaic,帕尔米拉阿拉姆语,lang.aramaic,The Aramaic of the Palmyrene inscriptions (1st century BCE – 3rd century CE),帕尔米拉铭文之阿拉姆语（前1世纪—3世纪）,language,,,
-lang.parthian,Parthian,安息语,lang.iranian,,,language,xpr,part1239,
+lang.parthian,Parthian,帕提亚语,lang.iranian,,,language,xpr,part1239,
 lang.pashto,Pashto,普什图语,lang.iranian,ISO 639-3 macrolanguage,ISO 639-3宏语言,language,pus,nucl1276,
 lang.persian,Persian,波斯语,lang.iranian,ISO 639-3 macrolanguage (incl. Classical Persian),ISO 639-3宏语言（含古典波斯语）,language,fas,,
 lang.philistine,Philistine,非利士语,,"The language of the Philistine cities, known from short inscriptions and names; unclassified (Iron Age texts are in a local Canaanite script); no ISO 639-3 or Glottolog code",非利士诸城之语言，仅从短铭与人名可知；未分类（铁器时代文本用本地迦南文字）；无ISO 639-3或Glottolog代码,language,,,Q2230924
@@ -412,7 +412,7 @@ lang.piedmontese,Piedmontese,皮埃蒙特语,lang.romance,The Gallo-Italic Roman
 lang.pijin,Pijin,皮京语,lang.germanic,,,language,pis,piji1239,
 lang.pnar,Pnar (Jaintia),普纳尔语（贾因蒂亚语）,lang.austroasiatic,,,language,pbv,pnar1238,
 lang.pohnpeian,Pohnpeian,波纳佩语,lang.austronesian,,,language,pon,pohn1238,
-lang.polabian,Polabian,易北斯拉夫语,lang.slavic,,,language,pox,pola1255,
+lang.polabian,Polabian,波拉布语,lang.slavic,,,language,pox,pola1255,
 lang.polish,Polish,波兰语,lang.slavic,,,language,pol,poli1260,
 lang.polynesian,Polynesian,波利尼西亚语支,lang.austronesian,,,branch,,poly1242,
 lang.pomeranian,Pomeranian (Kashubian),波美拉尼亚语（卡舒比语）,lang.slavic,,,language,csb,kash1274,
@@ -454,7 +454,7 @@ lang.serer,Serer,塞雷尔语,lang.atlantic_congo,,,language,srr,sere1260,
 lang.seychellois_creole,Seychellois Creole,塞舌尔克里奥尔语,lang.romance,,,language,crs,sese1246,
 lang.shambala,Shambala,尚巴拉语,lang.bantu,The Bantu language of the Usambara mountains,乌桑巴拉山区之班图语,language,,,Q3788739
 lang.shan,Shan,掸语,lang.tai_kadai,,,language,shn,shan1277,Q56482
-lang.shauraseni_prakrit,Shauraseni Prakrit,首罗犀那语,lang.indo_aryan,,,language,psu,saur1252,
+lang.shauraseni_prakrit,Shauraseni Prakrit,首罗犀那俗语,lang.indo_aryan,,,language,psu,saur1252,
 lang.shilluk,Shilluk,希卢克语,lang.nilotic,,,language,shk,shil1265,
 lang.shona,Shona,绍纳语,lang.bantu,,,language,sna,shon1251,
 lang.sicilian,Sicilian,西西里语,lang.romance,"The Romance language of Sicily, written in the chancery and parliament of the Aragonese kingdom from the 14th century",西西里之罗曼语，14世纪起用于阿拉贡治下王国之文书院与议会,language,scn,sici1248,Q33973
@@ -468,7 +468,7 @@ lang.slovak,Slovak,斯洛伐克语,lang.slavic,,,language,slk,slov1269,
 lang.slovene,Slovene,斯洛文尼亚语,lang.slavic,,,language,slv,slov1268,
 lang.sogdian,Sogdian,粟特语,lang.iranian,,,language,sog,sogd1245,
 lang.somali,Somali,索马里语,lang.cushitic,,,language,som,soma1255,
-lang.songhay,Songhay,桑海语,,Language family (Songhay); recode to a specific language in the batch if known,语系（桑海语系）；如已知具体语言，于分区批次中改记,branch,,song1307,
+lang.songhay,Songhay,桑海语,,Language family (Songhay); a specific language is used where known,语系（桑海语系）；如已知具体语言则改用之,branch,,song1307,
 lang.soninke,Soninke,索宁克语,lang.mande,,,language,snk,soni1259,
 lang.sotho,Sotho (Southern Sotho),索托语,lang.bantu,,,language,sot,sout2807,
 lang.southern_min,Min Nan,闽南语,lang.sinitic,,,language,nan,minn1241,
@@ -544,7 +544,7 @@ lang.xianbei,Xianbei,鲜卑语,,No ISO 639-3 or Glottolog code (unattested),无I
 lang.xiongnu,Xiongnu,匈奴语,,No ISO 639-3 or Glottolog code (unattested),无ISO 639-3或Glottolog代码（无文献存世）,language,,,
 lang.yaka,Yaka,亚卡语,lang.bantu,,,language,yaf,,Q35588
 lang.yaqui,Yaqui,雅基语,lang.uto_aztecan,The Cahitan language of the Yaqui,雅基人之卡伊塔语,language,yaq,,Q34191
-lang.yeke,Yeke,耶凯,lang.bantu,No ISO 639-3 or Glottolog code,无ISO 639-3或Glottolog代码,language,,,
+lang.yeke,Yeke,耶凯语,lang.bantu,No ISO 639-3 or Glottolog code,无ISO 639-3或Glottolog代码,language,,,
 lang.yemaek,Yemaek,濊貊语,,No ISO 639-3 or Glottolog code (unattested),无ISO 639-3或Glottolog代码（无文献存世）,language,,,
 lang.yoruba,Yoruba,约鲁巴语,lang.atlantic_congo,,,language,yor,yoru1245,
 lang.yucatec_maya,Yucatec Maya,尤卡坦玛雅语,lang.mayan,,,language,yua,yuca1254,

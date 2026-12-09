@@ -131,7 +131,7 @@ MLI,Mali,马里,,true,,
 MLT,Malta,马耳他,,true,,
 MMR,Myanmar,缅甸,,true,,
 MNE,Montenegro,黑山,,true,,
-MNG,Mongolia,蒙古,,true,,
+MNG,Mongolia,蒙古国,,true,,
 MOZ,Mozambique,莫桑比克,,true,,
 MRT,Mauritania,毛里塔尼亚,,true,,
 MSR,Montserrat,蒙特塞拉特,,true,British Overseas Territory (ISO 3166 MSR),英国海外领土（ISO 3166 MSR）
@@ -199,7 +199,7 @@ TTO,Trinidad and Tobago,特立尼达和多巴哥,,true,,
 TUN,Tunisia,突尼斯,,true,,
 TUR,Türkiye,土耳其,,true,,
 TUV,Tuvalu,图瓦卢,,true,,
-TWN,Taiwan,台湾,,true,"ISO 3166-1 code, used as a geographic unit like XKX, PSE and ESH (standards v1.30 §8, S74 D5): present-day codes describe geography, not a view on sovereignty.",ISO 3166-1代码，与XKX、PSE、ESH同作地理单元使用（标准 v1.30 §8，S74 D5）：今国代码表示今日地理范围，不表示对主权的立场。
+TWN,Taiwan,台湾,,true,"ISO 3166-1 code, used as a geographic unit like XKX, PSE and ESH: present-day codes describe geography, not a view on sovereignty.",ISO 3166-1代码，与XKX、PSE、ESH同作地理单元使用：今国代码表示今日地理范围，不表示对主权的立场。
 TZA,Tanzania,坦桑尼亚,,true,,
 UGA,Uganda,乌干达,,true,,
 UKR,Ukraine,乌克兰,,true,,

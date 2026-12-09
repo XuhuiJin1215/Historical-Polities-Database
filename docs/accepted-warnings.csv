@@ -1253,3 +1253,950 @@ V28,P01115-03,population 110 within,"hand review (C8): France and the French Uni
 V28,P01115-06,population 105.5 within,"hand review (C8): the census of 1946 and the empire; about 110 million in 1936; the stored 105.5 million decides the grade (threshold 100,000,000; S374 D5 a)",S374
 V28,P01275-09,population 93 within,"hand review (C8): the 2025 estimate of 92.4 million with a year of growth; the stored 93 million decides the grade (threshold 100,000,000; S374 D5 a)",S374
 V28,P02099-01,population 106 within,"hand review (C8): July 1940, before the rallies to Free France: the empire of 1936 (110.6 million) less Alsace-Moselle; the stored 106 million decides the grade (threshold 100,000,000; S374 D5 a)",S374
+V35,P02431-03,starts 1,"archaeological periodisation (the Tzacualli phase, c. 1 CE: the city grew to 20 km² and 60,000–80,000 people, Cowgill): no datable event or reign exists; the phase note says so",S400
+V35,P02431-01,starts 250,"archaeological periodisation (the Tlamimilolpa phase and the apartment compounds, c. 250): no datable event or reign exists; the phase note says so",S400
+V35,P02432-03,starts 200,"archaeological periodisation (Monte Albán Period IIIA, c. 200): no datable event or reign exists; the phase note says so",S400
+V35,P02432-04,starts 500,"archaeological periodisation (Monte Albán Period IIIB, c. 500): no datable event or reign exists; the phase note says so",S400
+V16,P02431-02,duration 100 ± 10 years,"stored dates decide (S366 D5 a; standards §6.1, the stored year is the best estimate): the c. (±10 years) window spans C–B; Duration kept by rule (S373 D1 a)",S400
+V35,P02412-02,starts 600,"archaeological periodisation (Moche V after the droughts of about 563-594 and the El Niño of about 600, when the Old Temple of the Huaca de la Luna was closed; Bawden, Uceda): no datable event or reign exists; the phase note says so",S402
+V28,P00681-11,population 10 within,"estimate figure marked disputed (standards §7b D11): about 10 million by 1590 as Lee Young-hoon's series implies, the figure the phase note of P00681-01 gave for the whole phase before the split; the stored figure decides the grade (S366 D5 a); a published figure re-opens it (S373 D1 a)",S414
+V28,P00338-17,population 11 within,"estimate figure marked disputed (standards §7b D11): about 11 million in 1400, the figure P00338-12 carried for the whole phase before the G4.6 split at 1438 (S415 D5 a; accepted for it in S373); the stored figure decides the grade (S366 D5 a); a published figure re-opens it",S415
+V28,P00782-02,area 2871.6 within,"gis figure, certainty probable: Cliopatria's polygon of 1640–1647 is the peak of the phase re-cut to 1556–1658 by the G4.6 split (S425 D5 a); the stored figure (2871.6 thousand km², threshold 3,000,000) decides the grade (S366 D5 a); a published figure re-opens it (S373 D1 a)",S425
+V29,P00010-05,same area and population as P00002-03,The same layer and estimate in another phase,S445
+V29,P00095-05,same area and population as P00038-07,Commandery-count estimate and the Cliopatria–Seshat median coincide,S445
+V29,P00096-04,same area and population as P00094-05,Cliopatria polygon and commandery-count estimate coincide,S445
+V29,P00098-03,same area and population as P00097-02,Independent rough estimates that coincide,S445
+V29,P00144-01,same area and population as P00124-08,"The same territory and the census of 2 CE, by design",S445
+V29,P00165-05,same area and population as P00117-03,Independent rough estimates that coincide,S445
+V29,P00165-06,same area and population as P00117-03,Independent rough estimates that coincide (checked against P00165-05),S445
+V29,P00196-03,same area and population as P00001-03,The same estimate in another phase or polity,S445
+V29,P00196-04,same area and population as P00015-01,The same estimate in another phase or polity,S445
+V29,P00197-04,same area and population as P00097-01,Independent rough estimates that coincide,S445
+V29,P00197-05,same area and population as P00097-01,Independent rough estimates that coincide (checked against P00197-04),S445
+V29,P00260-01,same area and population as P00032-04,Independent rough estimates that coincide,S445
+V29,P00260-08,same area and population as P00064-13,The same layer and estimate in another phase (checked against P00064-14),S445
+V29,P00297-13,same area and population as P00182-08,The same layer or estimate in another phase,S445
+V29,P00304-11,same area and population as P00129-04,The same layer or estimate in successive phases,S445
+V29,P00318-01,same area and population as P00283-12,The same layer and estimate in another phase,S445
+V29,P00324-07,same area and population as P00097-02,The same layer and estimate in another phase,S445
+V29,P00333-07,same area and population as P00033-02,The same layer or estimate in successive phases,S445
+V29,P00333-08,same area and population as P00013-03,The same layer or estimate in successive phases,S445
+V29,P00350-07,same area and population as P00261-02,The same layer and estimate in another phase,S445
+V29,P00357-04,same area and population as P00010-03,The same layer and estimate in another phase,S445
+V29,P00369-05,same area and population as P00333-06,The same layer or estimate in another phase or polity,S445
+V29,P00373-01,same area and population as P00234-03,The same estimate in another phase or polity (checked against P01812-01),S445
+V29,P00386-01,same area and population as P00176-25,Independent rough estimates that coincide,S445
+V29,P00386-02,same area and population as P00176-25,Independent rough estimates that coincide (checked against P00386-01),S445
+V29,P00420-02,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00420-03,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00425-04,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00425-07,same area and population as P00058-04,The same estimate in another phase or polity,S445
+V29,P00441-10,same area and population as P00352-04,The same layer or estimate in another phase,S445
+V29,P00443-04,same area and population as P00097-02,The same estimate in another phase or polity,S445
+V29,P00443-05,same area and population as P00085-04,The same estimate in another phase or polity,S445
+V29,P00451-04,same area and population as P00097-02,The same estimate in another phase or polity,S445
+V29,P00451-08,same area and population as P00062-05,The same layer or estimate in another phase or polity,S445
+V29,P00452-04,same area and population as P00360-06,The same layer or estimate in another phase,S445
+V29,P00456-01,same area and population as P00062-05,The same layer or estimate in another phase,S445
+V29,P00469-04,same area and population as P00281-05,The same layer or estimate in another phase (checked against P00583-01),S445
+V29,P00470-05,same area and population as P00322-04,The same layer or estimate in successive phases,S445
+V29,P00477-04,same area and population as P00332-04,The same layer and estimate in another phase,S445
+V29,P00484-08,same area and population as P00217-02,The same layer or estimate in another phase,S445
+V29,P00489-01,same area and population as P00143-07,The same layer or estimate in successive phases,S445
+V29,P00503-01,same area and population as P00097-02,The same layer or estimate in another phase or polity,S445
+V29,P00505-02,same area and population as P00333-05,The same layer or estimate in another phase or polity,S445
+V29,P00513-08,same area and population as P00375-02,The same layer and estimate in another phase,S445
+V29,P00517-04,same area and population as P00441-11,The same layer or estimate in another phase,S445
+V29,P00517-06,same area and population as P00297-09,The same layer or estimate in another phase,S445
+V29,P00517-08,same area and population as P00111-05,The same layer or estimate in another phase,S445
+V29,P00522-01,same area and population as P00169-03,Independent order-of-magnitude estimates,S445
+V29,P00527-04,same area and population as P00261-02,The same layer or estimate in another phase or polity,S445
+V29,P00529-01,same area and population as P00470-04,The same layer or estimate in successive phases,S445
+V29,P00542-01,same area and population as P00001-03,The same layer or estimate in another phase or polity,S445
+V29,P00542-05,same area and population as P00015-01,The same layer or estimate in another phase or polity,S445
+V29,P00554-01,same area and population as P00166-03,The same layer and estimate in another phase,S445
+V29,P00563-01,same area and population as P00129-04,Independent rough estimates that coincide,S445
+V29,P00578-04,same area and population as P00503-03,The same layer and estimate in another phase (checked against P01554-01),S445
+V29,P00581-04,same area and population as P00527-01,The same layer and estimate in another phase (checked against P01531-02),S445
+V29,P00583-01,same area and population as P00281-05,The same layer and estimate in another phase (checked against P00281-06),S445
+V29,P00594-04,same area and population as P00352-04,The same estimate in another phase or polity,S445
+V29,P00594-05,same area and population as P00151-04,The same estimate in another phase or polity (checked against P01420-01),S445
+V29,P00595-04,same area and population as P00015-01,The same estimate in another phase or polity,S445
+V29,P00595-05,same area and population as P00352-04,The same estimate in another phase or polity,S445
+V29,P00595-06,same area and population as P00213-04,The same estimate in another phase or polity,S445
+V29,P00610-03,same area and population as P00588-01,The same layer or estimate in another phase or polity,S445
+V29,P00610-06,same area and population as P00131-04,The same layer or estimate in another phase or polity,S445
+V29,P00613-01,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00613-05,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00627-05,same area and population as P00001-03,The same estimate in another phase or polity,S445
+V29,P00627-07,same area and population as P00151-02,The same estimate in another phase or polity (checked against P00815-08),S445
+V29,P00627-08,same area and population as P00091-17,The same estimate in another phase or polity,S445
+V29,P00628-02,same area and population as P00204-04,Independent rough estimates that coincide,S445
+V29,P00628-04,same area and population as P00204-04,Independent rough estimates that coincide (checked against P00628-02),S445
+V29,P00658-04,same area and population as P00301-06,The same layer or estimate in another phase or polity,S445
+V29,P00661-02,same area and population as P00229-04,The same layer or estimate in another phase or polity,S445
+V29,P00661-03,same area and population as P00197-01,The same layer or estimate in another phase or polity,S445
+V29,P00661-04,same area and population as P00610-05,The same layer or estimate in another phase or polity,S445
+V29,P00661-09,same area and population as P00073-01,The same layer or estimate in another phase or polity (checked against P01450-03),S445
+V29,P00665-01,same area and population as P00484-03,The same layer or estimate in another phase,S445
+V29,P00670-01,same area and population as P00613-02,The same layer or estimate in another phase (checked against P00747-07),S445
+V29,P00679-12,same area and population as P00248-03,The same layer or estimate in another phase or polity,S445
+V29,P00679-13,same area and population as P00472-07,The same layer or estimate in another phase or polity,S445
+V29,P00684-05,same area and population as P00394-04,The same layer or estimate in another phase or polity,S445
+V29,P00685-01,same area and population as P00517-01,The same layer or estimate in another phase,S445
+V29,P00685-07,same area and population as P00352-04,The same layer or estimate in another phase,S445
+V29,P00685-08,same area and population as P00509-05,The same layer or estimate in another phase,S445
+V29,P00685-10,same area and population as P00176-25,The same layer or estimate in another phase,S445
+V29,P00702-05,same area and population as P00196-05,The same layer or estimate in another phase (checked against P01553-01),S445
+V29,P00702-13,same area and population as P00352-04,The same layer or estimate in another phase,S445
+V29,P00704-04,same area and population as P00129-04,The same estimate in another phase or polity,S445
+V29,P00704-06,same area and population as P00613-02,The same estimate in another phase or polity,S445
+V29,P00705-01,same area and population as P00618-06,The same estimate in another phase or polity,S445
+V29,P00705-05,same area and population as P00679-10,The same estimate in another phase or polity,S445
+V29,P00711-07,same area and population as P00222-02,The same estimate in another phase or polity,S445
+V29,P00715-05,same area and population as P00326-04,The same estimate in another phase or polity,S445
+V29,P00717-02,same area and population as P00611-04,The same layer or estimate in another phase or polity,S445
+V29,P00717-03,same area and population as P00352-07,The same layer or estimate in another phase or polity,S445
+V29,P00717-04,same area and population as P00015-01,The same layer or estimate in another phase or polity,S445
+V29,P00719-07,same area and population as P00056-06,The same layer or estimate in another phase,S445
+V29,P00722-01,same area and population as P00301-04,The same estimate in another phase or polity,S445
+V29,P00722-03,same area and population as P00451-09,The same estimate in another phase or polity,S445
+V29,P00722-04,same area and population as P00613-02,The same estimate in another phase or polity,S445
+V29,P00723-04,same area and population as P00425-05,The same estimate in another phase or polity (checked against P00425-06),S445
+V29,P00723-07,same area and population as P00608-02,The same layer or estimate in another phase,S445
+V29,P00723-08,same area and population as P00425-05,The same estimate in another phase or polity (checked against P00425-06),S445
+V29,P00728-01,same area and population as P00297-04,The same layer or estimate in another phase (checked against P00297-05),S445
+V29,P00729-03,same area and population as P00609-07,The same layer or estimate in another phase,S445
+V29,P00740-05,same area and population as P00332-04,The same layer and estimate in another phase,S445
+V29,P00747-01,same area and population as P00517-10,The same layer or estimate in another phase,S445
+V29,P00747-06,same area and population as P00680-05,The same estimate in another phase or polity,S445
+V29,P00747-07,same area and population as P00613-02,The same estimate in another phase or polity (checked against P00670-01),S445
+V29,P00748-01,same area and population as P00698-04,The same layer or estimate in another phase,S445
+V29,P00752-01,same area and population as P00440-01,The same estimate in another phase or polity,S445
+V29,P00752-02,same area and population as P00680-04,The same estimate in another phase or polity,S445
+V29,P00754-04,same area and population as P00653-05,The same layer or estimate in another phase or polity,S445
+V29,P00754-05,same area and population as P00613-02,The same layer or estimate in another phase or polity,S445
+V29,P00755-01,same area and population as P00326-04,The same layer or estimate in successive phases,S445
+V29,P00755-05,same area and population as P00222-01,The same layer and estimate in another phase,S445
+V29,P00755-08,same area and population as P00451-06,The same estimate in another phase or polity,S445
+V29,P00759-04,same area and population as P00062-05,The same layer or estimate in another phase or polity,S445
+V29,P00759-05,same area and population as P00451-01,The same layer or estimate in another phase or polity,S445
+V29,P00759-06,same area and population as P00613-02,The same layer or estimate in another phase or polity,S445
+V29,P00759-08,same area and population as P00613-02,The same layer or estimate in another phase or polity,S445
+V29,P00759-09,same area and population as P00062-05,The same layer or estimate in another phase or polity,S445
+V29,P00763-07,same area and population as P00658-03,The same layer and estimate in another phase,S445
+V29,P00764-01,same area and population as P00062-05,The same layer or estimate in another phase or polity,S445
+V29,P00764-04,same area and population as P00425-05,The same layer or estimate in another phase or polity (checked against P00723-04),S445
+V29,P00766-04,same area and population as P00129-02,The same layer and estimate in another phase,S445
+V29,P00766-05,same area and population as P00332-04,The same layer and estimate in another phase,S445
+V29,P00766-09,same area and population as P00393-06,The same layer and estimate in another phase,S445
+V29,P00767-04,same area and population as P00680-04,The same layer and estimate in another phase (checked against P01455-03),S445
+V29,P00767-05,same area and population as P00086-01,The same layer and estimate in another phase,S445
+V29,P00767-07,same area and population as P00649-01,The same layer and estimate in another phase,S445
+V29,P00769-06,same area and population as P00353-05,The same layer or estimate in another phase or polity,S445
+V29,P00772-04,same area and population as P00610-05,The same layer or estimate in another phase or polity (checked against P00661-04),S445
+V29,P00777-03,same area and population as P00226-01,The same layer or estimate in another phase or polity,S445
+V29,P00777-05,same area and population as P00711-06,The same layer or estimate in another phase or polity (checked against P01039-02),S445
+V29,P00777-08,same area and population as P00123-04,The same layer or estimate in another phase or polity,S445
+V29,P00777-09,same area and population as P00470-04,The same layer or estimate in another phase or polity,S445
+V29,P00784-02,same area and population as P00352-04,The same layer or estimate in successive phases,S445
+V29,P00784-03,same area and population as P00352-04,The same layer or estimate in successive phases (checked against P00784-02),S445
+V29,P00787-04,same area and population as P00441-05,The same layer or estimate in another phase,S445
+V29,P00790-05,same area and population as P00369-04,The same layer or estimate in another phase or polity (checked against P00845-04),S445
+V29,P00792-04,same area and population as P00485-01,The same estimate in another phase or polity,S445
+V29,P00792-05,same area and population as P00752-03,The same estimate in another phase or polity (checked against P01886-01),S445
+V29,P00795-05,same area and population as P00301-04,The same layer or estimate in another phase or polity (checked against P01590-01),S445
+V29,P00795-06,same area and population as P00454-07,The same layer or estimate in another phase or polity,S445
+V29,P00795-09,same area and population as P00282-06,The same layer or estimate in another phase or polity,S445
+V29,P00797-01,same area and population as P00451-09,The same layer or estimate in another phase or polity,S445
+V29,P00797-02,same area and population as P00086-01,The same layer or estimate in another phase or polity,S445
+V29,P00797-04,same area and population as P00085-04,The same layer or estimate in another phase or polity,S445
+V29,P00797-05,same area and population as P00653-05,The same layer or estimate in another phase or polity,S445
+V29,P00797-06,same area and population as P00013-03,The same layer or estimate in another phase or polity,S445
+V29,P00797-07,same area and population as P00013-03,The same layer or estimate in another phase or polity,S445
+V29,P00798-02,same area and population as P00470-04,The same layer or estimate in another phase or polity,S445
+V29,P00798-03,same area and population as P00226-01,The same layer or estimate in another phase or polity,S445
+V29,P00799-01,same area and population as P00672-05,The same estimate in another phase or polity,S445
+V29,P00799-04,same area and population as P00790-04,The same estimate in another phase or polity,S445
+V29,P00799-05,same area and population as P00755-06,The same estimate in another phase or polity,S445
+V29,P00799-06,same area and population as P00759-07,The same estimate in another phase or polity,S445
+V29,P00799-07,same area and population as P00061-04,The same estimate in another phase or polity,S445
+V29,P00801-02,same area and population as P00085-04,The same estimate in another phase or polity,S445
+V29,P00801-06,same area and population as P00451-07,The same estimate in another phase or polity,S445
+V29,P00806-06,same area and population as P00366-04,The same layer or estimate in another phase or polity,S445
+V29,P00806-08,same area and population as P00196-05,The same layer or estimate in another phase or polity (checked against P00702-05),S445
+V29,P00806-09,same area and population as P00627-06,The same layer or estimate in another phase or polity (checked against P01669-01),S445
+V29,P00808-01,same area and population as P00333-05,The same estimate in another phase or polity,S445
+V29,P00808-04,same area and population as P00588-01,The same estimate in another phase or polity,S445
+V29,P00809-04,same area and population as P00509-04,The same layer or estimate in another phase or polity,S445
+V29,P00811-01,same area and population as P00661-01,The same layer or estimate in another phase or polity,S445
+V29,P00811-03,same area and population as P00129-04,The same layer or estimate in another phase or polity,S445
+V29,P00811-04,same area and population as P00790-04,The same layer or estimate in another phase or polity,S445
+V29,P00811-05,same area and population as P00527-05,The same layer or estimate in another phase or polity (checked against P01462-01),S445
+V29,P00815-05,same area and population as P00015-01,The same layer or estimate in another phase or polity,S445
+V29,P00815-07,same area and population as P00213-06,The same layer or estimate in another phase or polity,S445
+V29,P00815-08,same area and population as P00151-02,The same estimate in another phase or polity (checked against P00627-07),S445
+V29,P00817-04,same area and population as P00301-06,The same layer and estimate in another phase (checked against P00658-04),S445
+V29,P00822-03,same area and population as P00369-04,The same layer or estimate in another phase or polity (checked against P00790-05),S445
+V29,P00822-04,same area and population as P00608-02,The same layer or estimate in another phase or polity,S445
+V29,P00822-05,same area and population as P00759-07,The same layer or estimate in another phase or polity (checked against P01521-01),S445
+V29,P00829-03,same area and population as P00472-07,The same layer or estimate in another phase or polity,S445
+V29,P00829-04,same area and population as P00777-04,The same layer or estimate in another phase or polity (checked against P01586-01),S445
+V29,P00829-05,same area and population as P00520-10,The same layer or estimate in another phase or polity,S445
+V29,P00832-03,same area and population as P00292-03,The same layer and estimate in another phase,S445
+V29,P00840-01,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00840-03,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00840-04,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00840-05,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00840-06,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P00841-01,same area and population as P00387-01,The same layer or estimate in another phase or polity,S445
+V29,P00841-03,same area and population as P00610-01,The same layer or estimate in another phase or polity,S445
+V29,P00842-02,same area and population as P00693-05,The same estimate in another phase or polity,S445
+V29,P00844-03,same area and population as P00345-06,The same estimate in another phase or polity,S445
+V29,P00844-04,same area and population as P00592-04,The same estimate in another phase or polity,S445
+V29,P00845-04,same area and population as P00369-04,The same layer and estimate in another phase (checked against P01531-01),S445
+V29,P00849-03,same area and population as P00226-01,The same estimate in another phase or polity,S445
+V29,P00849-04,same area and population as P00073-01,The same estimate in another phase or polity,S445
+V29,P00849-05,same area and population as P00283-12,The same estimate in another phase or polity,S445
+V29,P00850-04,same area and population as P00213-03,The same estimate in another phase or polity,S445
+V29,P00850-05,same area and population as P00512-02,The same estimate in another phase or polity,S445
+V29,P00851-01,same area and population as P00843-06,The same estimate in another phase or polity,S445
+V29,P00851-03,same area and population as P00248-03,The same estimate in another phase or polity,S445
+V29,P00851-05,same area and population as P00705-04,The same estimate in another phase or polity (checked against P01757-01),S445
+V29,P00853-03,same area and population as P00333-05,The same estimate in another phase or polity,S445
+V29,P00853-04,same area and population as P00825-03,The same estimate in another phase or polity,S445
+V29,P00853-05,same area and population as P00661-01,The same estimate in another phase or polity,S445
+V29,P00853-06,same area and population as P00661-01,The same estimate in another phase or polity,S445
+V29,P00854-03,same area and population as P00297-04,The same layer or estimate in another phase,S445
+V29,P00854-04,same area and population as P00297-06,The same layer or estimate in another phase,S445
+V29,P00865-03,same area and population as P00333-05,The same layer or estimate in another phase or polity,S445
+V29,P00865-05,same area and population as P00197-01,The same layer or estimate in another phase or polity,S445
+V29,P00865-06,same area and population as P00661-01,The same layer or estimate in another phase or polity,S445
+V29,P00866-01,same area and population as P00704-05,The same layer or estimate in another phase or polity (checked against P01889-02),S445
+V29,P00866-05,same area and population as P00486-07,The same layer or estimate in another phase or polity,S445
+V29,P00875-01,same area and population as P00061-04,The same layer or estimate in another phase or polity,S445
+V29,P00875-04,same area and population as P00191-05,The same layer or estimate in another phase or polity,S445
+V29,P00875-05,same area and population as P00801-05,The same layer or estimate in another phase or polity (checked against P01900-01),S445
+V29,P00876-04,same area and population as P00257-04,The same estimate in another phase or polity,S445
+V29,P00876-05,same area and population as P00257-04,The same estimate in another phase or polity,S445
+V29,P00880-04,same area and population as P00015-01,The same estimate in another phase or polity,S445
+V29,P00880-05,same area and population as P00627-04,The same estimate in another phase or polity (checked against P01810-01),S445
+V29,P00885-01,same area and population as P00257-04,The same estimate in another phase or polity,S445
+V29,P00885-03,same area and population as P00769-04,The same estimate in another phase or polity,S445
+V29,P00885-04,same area and population as P00117-03,The same estimate in another phase or polity,S445
+V29,P00885-05,same area and population as P00117-03,The same estimate in another phase or polity,S445
+V29,P00893-01,same area and population as P00117-03,The same estimate in another phase or polity,S445
+V29,P00893-04,same area and population as P00843-04,The same estimate in another phase or polity,S445
+V29,P00893-05,same area and population as P00843-04,The same estimate in another phase or polity,S445
+V29,P00894-01,same area and population as P00085-04,The same layer or estimate in another phase or polity,S445
+V29,P00894-02,same area and population as P00659-09,The same layer or estimate in another phase or polity,S445
+V29,P00894-04,same area and population as P00454-07,The same layer or estimate in another phase or polity,S445
+V29,P00936-01,same area and population as P00568-04,The same estimate in another phase or polity (checked against P01477-01),S445
+V29,P00968-05,same area and population as P00711-06,The same estimate in another phase or polity (checked against P00777-05),S445
+V29,P00968-06,same area and population as P00711-06,The same estimate in another phase or polity (checked against P00777-05),S445
+V29,P00968-07,same area and population as P00202-03,The same estimate in another phase or polity,S445
+V29,P00978-01,same area and population as P00177-01,The same layer and estimate in another phase,S445
+V29,P00978-03,same area and population as P00129-04,The same layer and estimate in another phase,S445
+V29,P01009-01,same area and population as P00965-01,The same layer or estimate in another phase or polity,S445
+V29,P01009-02,same area and population as P00332-04,The same layer or estimate in another phase or polity,S445
+V29,P01014-01,same area and population as P00503-03,The same estimate in another phase or polity,S445
+V29,P01016-02,same area and population as P00658-03,The same layer or estimate in another phase or polity,S445
+V29,P01019-01,same area and population as P00169-03,The same layer or estimate in another phase or polity,S445
+V29,P01031-01,same area and population as P00196-05,The same layer or estimate in another phase or polity (checked against P00702-05),S445
+V29,P01039-01,same area and population as P00968-03,The same layer or estimate in another phase or polity (checked against P01467-01),S445
+V29,P01039-02,same area and population as P00711-06,The same layer or estimate in another phase or polity (checked against P02250-01),S445
+V29,P01362-02,same area and population as P00968-04,The same estimate in another phase or polity,S445
+V29,P01362-03,same area and population as P00117-03,"The same mountain territory, independent estimates (checked against P00165-05)",S445
+V29,P01362-04,same area and population as P00968-04,The same estimate in another phase or polity (checked against P01362-02),S445
+V29,P01364-01,same area and population as P00229-04,Independent rough estimates that coincide,S445
+V29,P01365-01,same area and population as P00411-07,"The same Cliopatria polygon (Dali), by design",S445
+V29,P01380-02,same area and population as P00764-06,The same layer or estimate in another phase or polity,S445
+V29,P01399-02,same area and population as P00844-05,The same estimate in another phase or polity,S445
+V29,P01407-02,same area and population as P00297-08,The same layer or estimate in another phase,S445
+V29,P01411-03,same area and population as P00449-02,The same layer or estimate in another phase,S445
+V29,P01419-01,same area and population as P00260-06,The same layer or estimate in successive phases,S445
+V29,P01420-01,same area and population as P00151-04,The same estimate in another phase or polity (checked against P00594-05),S445
+V29,P01420-03,same area and population as P00352-01,The same layer or estimate in successive phases,S445
+V29,P01420-04,same area and population as P00649-05,The same layer or estimate in successive phases,S445
+V29,P01421-01,same area and population as P00764-06,The same layer or estimate in another phase (checked against P01380-02),S445
+V29,P01421-02,same area and population as P00062-05,The same layer or estimate in another phase,S445
+V29,P01430-04,same area and population as P00484-04,The same layer or estimate in another phase,S445
+V29,P01433-01,same area and population as P00938-01,The same estimate in another phase or polity,S445
+V29,P01442-01,same area and population as P00588-01,The same layer or estimate in another phase,S445
+V29,P01443-01,same area and population as P00064-01,The same layer and estimate in another phase,S445
+V29,P01446-01,same area and population as P00758-08,The same layer or estimate in another phase or polity,S445
+V29,P01450-03,same area and population as P00073-01,The same layer or estimate in another phase or polity (checked against P00661-09),S445
+V29,P01455-02,same area and population as P00613-04,The same estimate in another phase or polity,S445
+V29,P01455-03,same area and population as P00680-04,The same estimate in another phase or polity (checked against P00767-04),S445
+V29,P01459-01,same area and population as P00815-03,The same layer or estimate in another phase or polity,S445
+V29,P01462-01,same area and population as P00527-05,The same layer or estimate in another phase or polity (checked against P00811-05),S445
+V29,P01463-01,same area and population as P00865-04,The same layer or estimate in another phase or polity,S445
+V29,P01464-01,same area and population as P00451-07,The same estimate in another phase or polity,S445
+V29,P01465-01,same area and population as P00993-08,The same estimate in another phase or polity (checked against P00993-09),S445
+V29,P01466-01,same area and population as P00542-06,The same layer or estimate in another phase or polity (checked against P00542-09),S445
+V29,P01467-01,same area and population as P00968-03,The same estimate in another phase or polity (checked against P01039-01),S445
+V29,P01469-01,same area and population as P01432-02,The same estimate in another phase or polity,S445
+V29,P01472-01,same area and population as P00257-04,Independent rough estimates that coincide,S445
+V29,P01474-02,same area and population as P00993-06,The same estimate in another phase or polity (checked against P00993-07),S445
+V29,P01474-03,same area and population as P00993-06,The same estimate in another phase or polity (checked against P00993-07),S445
+V29,P01476-02,same area and population as P00698-01,The same layer or estimate in another phase,S445
+V29,P01477-01,same area and population as P00568-04,The same estimate in another phase or polity (checked against P00936-01),S445
+V29,P01477-02,same area and population as P00568-04,The same estimate in another phase or polity (checked against P00936-01),S445
+V29,P01481-01,same area and population as P00851-04,The same estimate in another phase or polity,S445
+V29,P01487-01,same area and population as P00407-02,The same layer and estimate in another phase,S445
+V29,P01502-01,same area and population as P01339-04,The same estimate in another phase or polity,S445
+V29,P01507-01,same area and population as P00627-03,The same estimate in another phase or polity (checked against P00627-10),S445
+V29,P01509-02,same area and population as P00842-05,The same estimate in another phase or polity,S445
+V29,P01514-01,same area and population as P00661-01,The same layer or estimate in another phase or polity,S445
+V29,P01516-01,same area and population as P00711-05,The same estimate in another phase or polity,S445
+V29,P01521-01,same area and population as P00759-07,The same layer or estimate in another phase or polity (checked against P00822-05),S445
+V29,P01522-01,same area and population as P00451-09,The same layer or estimate in another phase or polity,S445
+V29,P01531-01,same area and population as P00369-04,The same layer or estimate in another phase or polity (checked against P00790-05),S445
+V29,P01531-02,same area and population as P00527-01,The same layer or estimate in another phase or polity (checked against P00581-04),S445
+V29,P01532-02,same area and population as P00833-07,The same layer or estimate in another phase or polity,S445
+V29,P01532-03,same area and population as P00833-07,The same layer or estimate in another phase or polity (checked against P01532-02),S445
+V29,P01532-04,same area and population as P01038-02,The same estimate in another phase or polity,S445
+V29,P01532-05,same area and population as P01038-02,The same estimate in another phase or polity (checked against P01532-04),S445
+V29,P01532-07,same area and population as P00842-01,The same estimate in another phase or polity,S445
+V29,P01533-01,same area and population as P01432-01,The same estimate in another phase or polity,S445
+V29,P01533-03,same area and population as P00593-04,The same estimate in another phase or polity,S445
+V29,P01534-01,same area and population as P00333-06,The same layer or estimate in successive phases,S445
+V29,P01549-01,same area and population as P00345-01,Independent estimates that coincide,S445
+V29,P01552-01,same area and population as P00693-05,The same layer and estimate in another phase,S445
+V29,P01553-01,same area and population as P00196-05,The same estimate in another phase or polity (checked against P00702-05),S445
+V29,P01554-01,same area and population as P00503-03,The same layer or estimate in another phase or polity (checked against P00578-04),S445
+V29,P01560-02,same area and population as P00594-06,The same estimate in another phase or polity,S445
+V29,P01561-02,same area and population as P00502-21,The same layer or estimate in another phase,S445
+V29,P01563-01,same area and population as P00806-01,The same layer or estimate in another phase or polity,S445
+V29,P01563-03,same area and population as P00151-01,The same estimate in another phase or polity,S445
+V29,P01565-01,same area and population as P00685-09,The same layer or estimate in another phase,S445
+V29,P01566-01,same area and population as P00833-04,The same layer or estimate in another phase or polity,S445
+V29,P01567-02,same area and population as P00352-08,The same layer or estimate in successive phases,S445
+V29,P01569-01,same area and population as P00441-11,The same layer or estimate in another phase,S445
+V29,P01570-01,same area and population as P00517-01,The same layer or estimate in another phase (checked against P00685-01),S445
+V29,P01582-01,same area and population as P00798-01,The same layer or estimate in another phase or polity (checked against P00798-04),S445
+V29,P01586-01,same area and population as P00777-04,The same layer or estimate in another phase or polity (checked against P00829-04),S445
+V29,P01588-01,same area and population as P00333-05,The same layer or estimate in successive phases,S445
+V29,P01590-01,same area and population as P00301-04,The same layer or estimate in another phase or polity (checked against P00795-05),S445
+V29,P01590-02,same area and population as P00301-04,The same layer or estimate in another phase or polity (checked against P00795-05),S445
+V29,P01591-02,same area and population as P00795-07,The same layer or estimate in another phase or polity,S445
+V29,P01591-03,same area and population as P00680-06,The same estimate in another phase or polity (checked against P00680-07),S445
+V29,P01600-01,same area and population as P00825-03,The same layer or estimate in another phase or polity,S445
+V29,P01601-01,same area and population as P00610-04,The same layer or estimate in another phase or polity,S445
+V29,P01604-01,same area and population as P00222-02,The same layer and estimate in another phase,S445
+V29,P01604-02,same area and population as P00994-02,The same estimate in another phase or polity,S445
+V29,P01616-02,same area and population as P00725-02,The same layer or estimate in another phase,S445
+V29,P01629-01,same area and population as P00623-01,The same estimate in another phase or polity,S445
+V29,P01630-02,same area and population as P00719-05,The same layer or estimate in another phase,S445
+V29,P01631-03,same area and population as P00441-12,The same layer or estimate in another phase,S445
+V29,P01633-01,same area and population as P00684-01,The same layer or estimate in another phase or polity,S445
+V29,P01634-01,same area and population as P00808-05,The same estimate in another phase or polity,S445
+V29,P01634-03,same area and population as P00684-04,The same layer or estimate in another phase or polity,S445
+V29,P01659-02,same area and population as P00715-04,The same estimate in another phase or polity,S445
+V29,P01669-01,same area and population as P00627-06,The same estimate in another phase or polity (checked against P00806-09),S445
+V29,P01673-01,same area and population as P00790-04,The same layer or estimate in another phase or polity,S445
+V29,P01681-01,same area and population as P00707-04,The same estimate in another phase or polity,S445
+V29,P01695-01,same area and population as P00542-08,The same layer or estimate in another phase or polity (checked against P00542-10),S445
+V29,P01703-01,same area and population as P00707-01,The same estimate in another phase or polity,S445
+V29,P01709-02,same area and population as P00196-06,The same estimate in another phase or polity,S445
+V29,P01712-01,same area and population as P00623-02,The same estimate in another phase or polity,S445
+V29,P01720-05,same area and population as P00461-01,The same layer or estimate in another phase,S445
+V29,P01735-01,same area and population as P00725-01,The same layer or estimate in another phase,S445
+V29,P01748-04,same area and population as P00809-02,The same layer or estimate in another phase or polity,S445
+V29,P01749-03,same area and population as P00725-09,The same layer or estimate in another phase,S445
+V29,P01751-01,same area and population as P00594-08,The same estimate in another phase or polity (checked against P00594-09),S445
+V29,P01757-01,same area and population as P00705-04,The same estimate in another phase or polity (checked against P00851-05),S445
+V29,P01758-02,same area and population as P00440-04,The same estimate in another phase or polity (checked against P00440-05),S445
+V29,P01771-01,same area and population as P00441-05,The same layer or estimate in another phase,S445
+V29,P01778-01,same area and population as P00627-09,The same estimate in another phase or polity,S445
+V29,P01778-03,same area and population as P00440-06,The same estimate in another phase or polity,S445
+V29,P01779-02,same area and population as P00297-15,"The Kingdom of Bukhara, an unrelated estimate that rounds to the same figures",S445
+V29,P01782-03,same area and population as P00542-07,The same layer or estimate in another phase or polity,S445
+V29,P01784-01,same area and population as P00129-02,Independent rough estimates that coincide,S445
+V29,P01788-01,same area and population as P00191-05,Independent rough estimates that coincide,S445
+V29,P01809-03,same area and population as P00015-01,The same layer and estimate in another phase,S445
+V29,P01810-01,same area and population as P00627-04,The same estimate in another phase or polity (checked against P00880-05),S445
+V29,P01811-02,same area and population as P00440-02,The same estimate in another phase or polity,S445
+V29,P01812-01,same area and population as P00234-03,The same estimate in another phase or polity (checked against P00373-01),S445
+V29,P01813-01,same area and population as P00509-04,The same layer or estimate in another phase,S445
+V29,P01815-02,same area and population as P00297-06,The same layer or estimate in another phase,S445
+V29,P01817-02,same area and population as P00610-01,The same layer or estimate in another phase or polity,S445
+V29,P01822-01,same area and population as P00764-05,The same layer or estimate in another phase or polity,S445
+V29,P01823-01,same area and population as P00352-07,The same layer or estimate in successive phases,S445
+V29,P01823-02,same area and population as P00792-06,The same estimate in another phase or polity,S445
+V29,P01826-02,same area and population as P00815-04,The same layer or estimate in another phase or polity,S445
+V29,P01827-02,same area and population as P00957-05,The same estimate in another phase or polity,S445
+V29,P01842-02,same area and population as P01825-02,Independent order-of-magnitude estimates,S445
+V29,P01843-03,same area and population as P00841-02,The same layer or estimate in another phase or polity,S445
+V29,P01844-01,same area and population as P00894-05,The same layer or estimate in another phase or polity,S445
+V29,P01847-01,same area and population as P00333-03,The same layer or estimate in successive phases,S445
+V29,P01869-01,same area and population as P00333-12,The same layer or estimate in successive phases,S445
+V29,P01869-02,same area and population as P00451-01,The same estimate in another phase or polity,S445
+V29,P01871-01,same area and population as P00387-01,The same Cliopatria layer and rough estimate in successive phases,S445
+V29,P01873-01,same area and population as P00485-01,The same layer or estimate in another phase or polity (checked against P00485-02),S445
+V29,P01877-01,same area and population as P00754-07,The same layer or estimate in another phase or polity,S445
+V29,P01883-01,same area and population as P00078-04,Independent rough estimates that coincide,S445
+V29,P01886-01,same area and population as P00752-03,The same estimate in another phase or polity (checked against P00792-05),S445
+V29,P01887-01,same area and population as P00486-04,The same layer or estimate in successive phases,S445
+V29,P01889-02,same area and population as P00704-05,The same estimate in another phase or polity (checked against P00866-01),S445
+V29,P01900-01,same area and population as P00801-05,The same estimate in another phase or polity (checked against P00875-05),S445
+V29,P01906-02,same area and population as P00769-03,The same layer or estimate in another phase or polity,S445
+V29,P01932-03,same area and population as P00326-08,The same layer or estimate in successive phases,S445
+V29,P01939-01,same area and population as P00801-04,The same estimate in another phase or polity,S445
+V29,P01943-04,same area and population as P00661-07,The same layer or estimate in another phase or polity,S445
+V29,P01980-01,same area and population as P00486-08,The same layer or estimate in successive phases,S445
+V29,P01982-02,same area and population as P01817-01,Independent order-of-magnitude estimates,S445
+V29,P01995-01,same area and population as P00248-03,The same layer and estimate in another phase,S445
+V29,P01995-02,same area and population as P00679-10,The same layer or estimate in another phase or polity (checked against P00679-11),S445
+V29,P02003-01,same area and population as P00058-04,Independent rough estimates that coincide,S445
+V29,P02007-01,same area and population as P00283-12,The same layer and estimate in another phase,S445
+V29,P02013-03,same area and population as P00811-06,The same layer or estimate in another phase or polity,S445
+V29,P02021-04,same area and population as P00302-01,The same layer and estimate in another phase (checked against P00302-04),S445
+V29,P02024-03,same area and population as P00316-05,The same layer or estimate in another phase,S445
+V29,P02032-01,same area and population as P00123-04,The same layer and estimate in another phase,S445
+V29,P02036-01,same area and population as P00333-04,The same layer or estimate in successive phases,S445
+V29,P02039-01,same area and population as P00829-01,The same layer or estimate in another phase or polity,S445
+V29,P02045-02,same area and population as P00754-06,The same layer or estimate in another phase or polity,S445
+V29,P02049-02,same area and population as P00764-07,The same layer or estimate in another phase or polity,S445
+V29,P02053-01,same area and population as P00517-05,The same layer or estimate in another phase,S445
+V29,P02054-02,same area and population as P00795-04,The same layer or estimate in another phase or polity,S445
+V29,P02055-01,same area and population as P00151-06,Another polity with the same rough figures,S445
+V29,P02078-01,same area and population as P00547-01,The same layer or estimate in another phase,S445
+V29,P02086-01,same area and population as P00440-01,The same estimate in another phase or polity,S445
+V29,P02088-02,same area and population as P00346-01,The same layer or estimate in successive phases,S445
+V29,P02101-02,same area and population as P01814-01,Independent rough estimates that coincide,S445
+V29,P02104-01,same area and population as P01816-01,Independent rough estimates that coincide,S445
+V29,P02104-02,same area and population as P00702-07,The same layer or estimate in another phase,S445
+V29,P02105-01,same area and population as P01815-01,Independent rough estimates that coincide,S445
+V29,P02106-01,same area and population as P00297-07,The same layer or estimate in another phase,S445
+V29,P02108-01,same area and population as P01805-01,Independent rough estimates that coincide,S445
+V29,P02109-01,same area and population as P02058-01,Independent rough estimates that coincide,S445
+V29,P02112-01,same area and population as P01877-02,Independent rough estimates that coincide,S445
+V29,P02112-02,same area and population as P00613-04,Independent rough estimates that coincide (checked against P01455-02),S445
+V29,P02112-03,same area and population as P01607-01,Independent rough estimates that coincide,S445
+V29,P02112-04,same area and population as P00627-09,Independent rough estimates that coincide (checked against P01778-01),S445
+V29,P02113-01,same area and population as P02024-02,Independent rough estimates that coincide,S445
+V29,P02113-02,same area and population as P01932-02,Independent rough estimates that coincide,S445
+V29,P02116-01,same area and population as P01386-03,Independent rough estimates that coincide,S445
+V29,P02116-02,same area and population as P00056-06,Independent rough estimates that coincide,S445
+V29,P02117-01,same area and population as P00451-09,Independent rough estimates that coincide (checked against P01522-01),S445
+V29,P02118-01,same area and population as P00680-04,Independent rough estimates that coincide (checked against P01455-03),S445
+V29,P02119-01,same area and population as P00806-01,Independent rough estimates that coincide (checked against P01563-01),S445
+V29,P02120-01,same area and population as P00301-04,Independent rough estimates that coincide (checked against P01590-01),S445
+V29,P02122-01,same area and population as P00512-02,Independent rough estimates that coincide,S445
+V29,P02122-02,same area and population as P00725-09,Independent rough estimates that coincide (checked against P01749-03),S445
+V29,P02122-04,same area and population as P00594-07,The same estimate in another phase or polity,S445
+V29,P02122-05,same area and population as P00509-05,The same layer or estimate in another phase (checked against P00685-08),S445
+V29,P02122-07,same area and population as P01510-01,Independent rough estimates that coincide,S445
+V29,P02122-08,same area and population as P01749-01,Independent rough estimates that coincide,S445
+V29,P02123-01,same area and population as P00815-06,The same layer or estimate in another phase or polity,S445
+V29,P02124-01,same area and population as P00611-04,Independent rough estimates that coincide,S445
+V29,P02126-01,same area and population as P01565-02,Independent rough estimates that coincide,S445
+V29,P02129-01,same area and population as P01605-01,The same Cliopatria layer and rough estimate in successive phases,S445
+V29,P02130-02,same area and population as P00229-04,The same Cliopatria layer and rough estimate in successive phases,S445
+V29,P02130-03,same area and population as P00326-04,The same Cliopatria layer and rough estimate in successive phases (checked against P00755-01),S445
+V29,P02133-01,same area and population as P00806-01,The same layer or estimate in successive phases (checked against P01563-01),S445
+V29,P02134-01,same area and population as P01880-01,The same layer or estimate in successive phases,S445
+V29,P02134-04,same area and population as P00068-02,The same layer or estimate in successive phases,S445
+V29,P02136-01,same area and population as P00352-04,The same layer or estimate in successive phases,S445
+V29,P02138-01,same area and population as P02062-02,The same layer or estimate in successive phases,S445
+V29,P02138-02,same area and population as P01876-01,The same layer or estimate in successive phases,S445
+V29,P02138-03,same area and population as P02134-03,The same layer or estimate in successive phases,S445
+V29,P02140-03,same area and population as P01627-01,The same layer or estimate in successive phases,S445
+V29,P02140-04,same area and population as P02071-01,The same layer or estimate in successive phases,S445
+V29,P02141-01,same area and population as P00684-04,The same layer or estimate in successive phases (checked against P01634-03),S445
+V29,P02141-04,same area and population as P00723-06,The same layer or estimate in successive phases,S445
+V29,P02142-01,same area and population as P00897-04,The same layer or estimate in successive phases,S445
+V29,P02147-01,same area and population as P00352-07,The same layer or estimate in another phase,S445
+V29,P02147-02,same area and population as P00441-11,The same layer or estimate in another phase (checked against P01569-01),S445
+V29,P02148-01,same area and population as P00484-03,The same layer or estimate in another phase (checked against P00665-01),S445
+V29,P02151-01,same area and population as P00425-05,The same layer or estimate in another phase (checked against P00723-04),S445
+V29,P02151-02,same area and population as P00333-06,The same layer or estimate in another phase,S445
+V29,P02165-01,same area and population as P01584-01,The same layer or estimate in another phase,S445
+V29,P02166-01,same area and population as P01628-01,The same layer or estimate in another phase,S445
+V29,P02167-01,same area and population as P00451-01,The same layer or estimate in another phase (checked against P01869-02),S445
+V29,P02169-01,same area and population as P00601-01,The same layer or estimate in another phase,S445
+V29,P02170-01,same area and population as P00394-04,The same layer or estimate in another phase,S445
+V29,P02171-01,same area and population as P01402-03,The same layer or estimate in another phase,S445
+V29,P02171-02,same area and population as P00086-01,The same layer or estimate in another phase,S445
+V29,P02171-04,same area and population as P00680-06,The same layer or estimate in another phase (checked against P01591-03),S445
+V29,P02172-01,same area and population as P01824-02,The same layer or estimate in another phase,S445
+V29,P02173-01,same area and population as P00387-01,The same layer or estimate in another phase,S445
+V29,P02173-02,same area and population as P00394-04,The same layer or estimate in another phase,S445
+V29,P02174-02,same area and population as P02012-01,The same layer or estimate in another phase,S445
+V29,P02175-01,same area and population as P00297-07,The same layer or estimate in another phase,S445
+V29,P02177-01,same area and population as P01520-01,The same layer or estimate in another phase,S445
+V29,P02177-03,same area and population as P00623-01,The same layer or estimate in another phase (checked against P01629-01),S445
+V29,P02178-01,same area and population as P00352-04,The same layer or estimate in another phase,S445
+V29,P02178-02,same area and population as P00719-06,The same layer or estimate in another phase,S445
+V29,P02178-03,same area and population as P00509-04,The same layer or estimate in another phase,S445
+V29,P02178-04,same area and population as P00517-01,The same layer or estimate in another phase,S445
+V29,P02179-01,same area and population as P02136-03,The same layer or estimate in another phase,S445
+V29,P02179-02,same area and population as P00266-10,The same layer or estimate in another phase,S445
+V29,P02180-01,same area and population as P00440-01,The same layer or estimate in another phase (checked against P02086-01),S445
+V29,P02180-03,same area and population as P01567-01,The same layer or estimate in another phase,S445
+V29,P02181-01,same area and population as P00509-04,The same layer or estimate in another phase,S445
+V29,P02181-02,same area and population as P00719-06,The same layer or estimate in another phase (checked against P02178-02),S445
+V29,P02181-03,same area and population as P00509-05,The same layer or estimate in another phase,S445
+V29,P02181-06,same area and population as P00685-06,The same layer or estimate in another phase,S445
+V29,P02182-01,same area and population as P02134-02,The same layer or estimate in another phase,S445
+V29,P02182-02,same area and population as P00809-02,The same layer or estimate in another phase (checked against P01748-04),S445
+V29,P02182-03,same area and population as P01414-02,The same layer or estimate in another phase,S445
+V29,P02184-01,same area and population as P00719-06,The same layer or estimate in another phase,S445
+V29,P02184-03,same area and population as P01387-02,The same layer or estimate in another phase,S445
+V29,P02187-06,same area and population as P01900-02,The same layer or estimate in another phase,S445
+V29,P02190-04,same area and population as P00421-04,The same layer or estimate in another phase,S445
+V29,P02190-05,same area and population as P02138-04,The same layer or estimate in another phase,S445
+V29,P02194-03,same area and population as P00297-06,The same layer or estimate in another phase,S445
+V29,P02195-01,same area and population as P00601-01,The same layer or estimate in another phase,S445
+V29,P02195-03,same area and population as P00613-02,The same layer or estimate in another phase (checked against P00747-07),S445
+V29,P02195-04,same area and population as P00234-03,The same layer or estimate in another phase (checked against P01812-01),S445
+V29,P02196-01,same area and population as P00451-01,The same layer or estimate in another phase (checked against P01869-02),S445
+V29,P02196-02,same area and population as P00451-09,The same layer or estimate in another phase (checked against P01522-01),S445
+V29,P02196-03,same area and population as P02048-02,The same layer or estimate in another phase,S445
+V29,P02197-01,same area and population as P00301-04,The same layer or estimate in another phase (checked against P01590-01),S445
+V29,P02199-01,same area and population as P00613-04,The same layer or estimate in another phase (checked against P01455-02),S445
+V29,P02202-01,same area and population as P00613-02,The same layer or estimate in another phase (checked against P00670-01),S445
+V29,P02203-01,same area and population as P00064-01,The same layer or estimate in another phase (checked against P01443-01),S445
+V29,P02203-02,same area and population as P01950-02,The same layer or estimate in another phase,S445
+V29,P02204-01,same area and population as P00764-07,The same layer or estimate in another phase (checked against P02049-02),S445
+V29,P02204-02,same area and population as P00058-04,The same layer or estimate in another phase,S445
+V29,P02205-01,same area and population as P00451-09,The same layer or estimate in another phase (checked against P01522-01),S445
+V29,P02205-02,same area and population as P00715-04,The same layer or estimate in another phase (checked against P01659-02),S445
+V29,P02206-01,same area and population as P01908-03,The same layer or estimate in another phase,S445
+V29,P02206-02,same area and population as P00601-01,The same layer or estimate in another phase,S445
+V29,P02207-01,same area and population as P00815-04,The same layer or estimate in another phase (checked against P01826-02),S445
+V29,P02208-01,same area and population as P01950-02,The same layer or estimate in another phase,S445
+V29,P02209-01,same area and population as P00058-04,The same layer or estimate in another phase,S445
+V29,P02210-01,same area and population as P00728-03,The same layer or estimate in another phase,S445
+V29,P02210-02,same area and population as P01765-02,The same layer or estimate in another phase,S445
+V29,P02211-01,same area and population as P02022-01,The same layer or estimate in another phase,S445
+V29,P02212-01,same area and population as P02017-01,The same layer or estimate in another phase,S445
+V29,P02214-01,same area and population as P00580-11,The same layer or estimate in another phase,S445
+V29,P02214-02,same area and population as P00451-09,The same layer or estimate in another phase (checked against P01522-01),S445
+V29,P02214-03,same area and population as P02016-01,The same layer or estimate in another phase,S445
+V29,P02216-02,same area and population as P02122-03,The same layer or estimate in another phase,S445
+V29,P02217-06,same area and population as P01754-02,The same layer or estimate in another phase,S445
+V29,P02221-01,same area and population as P01584-01,The same layer or estimate in another phase,S445
+V29,P02221-02,same area and population as P00196-05,The same layer or estimate in another phase (checked against P00702-05),S445
+V29,P02224-01,same area and population as P00213-04,The same layer and estimate in another phase,S445
+V29,P02225-01,same area and population as P00077-03,The same layer and estimate in another phase,S445
+V29,P02226-01,same area and population as P00257-04,The same layer and estimate in another phase,S445
+V29,P02226-02,same area and population as P00711-05,The same layer and estimate in another phase (checked against P01516-01),S445
+V29,P02227-01,same area and population as P01432-02,The same layer and estimate in another phase (checked against P01469-01),S445
+V29,P02228-01,same area and population as P00257-04,The same layer and estimate in another phase,S445
+V29,P02229-01,same area and population as P00588-01,The same layer and estimate in another phase,S445
+V29,P02229-02,same area and population as P00131-04,The same layer and estimate in another phase,S445
+V29,P02229-03,same area and population as P00073-01,The same layer and estimate in another phase (checked against P01450-03),S445
+V29,P02233-04,same area and population as P00993-04,The same estimate in another phase or polity,S445
+V29,P02234-01,same area and population as P00732-05,The same layer and estimate in another phase,S445
+V29,P02234-02,same area and population as P00711-09,The same estimate in another phase or polity,S445
+V29,P02235-01,same area and population as P00825-03,The same layer and estimate in another phase (checked against P01600-01),S445
+V29,P02235-02,same area and population as P00825-03,The same layer and estimate in another phase (checked against P01600-01),S445
+V29,P02236-01,same area and population as P00711-05,The same layer and estimate in another phase (checked against P01516-01),S445
+V29,P02239-01,same area and population as P01432-02,The same layer and estimate in another phase (checked against P01469-01),S445
+V29,P02239-02,same area and population as P01432-01,The same layer and estimate in another phase (checked against P01533-01),S445
+V29,P02239-03,same area and population as P00257-04,The same layer and estimate in another phase,S445
+V29,P02239-04,same area and population as P00257-04,The same layer and estimate in another phase,S445
+V29,P02239-05,same area and population as P00257-04,The same layer and estimate in another phase,S445
+V29,P02240-01,same area and population as P00806-01,The same layer and estimate in another phase (checked against P01563-01),S445
+V29,P02240-02,same area and population as P00050-08,The same layer and estimate in another phase,S445
+V29,P02241-01,same area and population as P00610-05,The same layer and estimate in another phase (checked against P00772-04),S445
+V29,P02243-01,same area and population as P00470-04,The same layer and estimate in another phase,S445
+V29,P02244-01,same area and population as P00261-02,The same layer and estimate in another phase,S445
+V29,P02245-01,same area and population as P01875-01,The same layer and estimate in another phase,S445
+V29,P02247-01,same area and population as P00191-05,The same layer and estimate in another phase,S445
+V29,P02248-01,same area and population as P00097-02,The same layer and estimate in another phase,S445
+V29,P02250-01,same area and population as P00711-06,The same estimate in another phase or polity (checked against P00777-05),S445
+V29,P02251-02,same area and population as P01445-01,The same layer and estimate in another phase,S445
+V29,P02252-01,same area and population as P00086-01,The same layer and estimate in another phase,S445
+V29,P02252-02,same area and population as P00702-06,The same layer and estimate in another phase,S445
+V29,P02252-03,same area and population as P00611-04,The same layer and estimate in another phase,S445
+V29,P02253-02,same area and population as P01803-02,The same layer and estimate in another phase,S445
+V29,P02253-03,same area and population as P01990-02,The same layer and estimate in another phase,S445
+V29,P02255-01,same area and population as P01837-08,The same layer and estimate in another phase,S445
+V29,P02257-01,same area and population as P00825-03,The same layer and estimate in another phase (checked against P01600-01),S445
+V29,P02257-02,same area and population as P01939-02,The same layer and estimate in another phase,S445
+V29,P02260-01,same area and population as P00117-03,The same layer or estimate in another phase,S445
+V29,P02260-02,same area and population as P00117-03,The same layer or estimate in another phase,S445
+V29,P02260-03,same area and population as P01492-01,The same layer or estimate in another phase,S445
+V29,P02261-01,same area and population as P00968-04,The same layer or estimate in another phase (checked against P01362-02),S445
+V29,P02261-02,same area and population as P00470-04,The same layer or estimate in another phase,S445
+V29,P02262-01,same area and population as P00143-01,The same estimate in another phase or polity,S445
+V29,P02262-02,same area and population as P00143-01,The same estimate in another phase or polity,S445
+V29,P02262-04,same area and population as P00440-06,The same estimate in another phase or polity,S445
+V29,P02262-05,same area and population as P00653-05,The same layer or estimate in another phase or polity,S445
+V29,P02262-06,same area and population as P00451-01,The same layer or estimate in another phase or polity,S445
+V29,P02263-01,same area and population as P00333-05,The same estimate in another phase or polity,S445
+V29,P02263-02,same area and population as P00301-04,The same estimate in another phase or polity (checked against P01590-01),S445
+V29,P02263-03,same area and population as P01455-01,The same estimate in another phase or polity,S445
+V29,P02263-04,same area and population as P01455-01,The same estimate in another phase or polity,S445
+V29,P02263-05,same area and population as P00451-01,The same estimate in another phase or polity,S445
+V29,P02263-06,same area and population as P00608-02,The same estimate in another phase or polity,S445
+V29,P02264-01,same area and population as P00451-07,The same estimate in another phase or polity,S445
+V29,P02264-02,same area and population as P00097-02,The same estimate in another phase or polity,S445
+V29,P02264-03,same area and population as P00086-01,The same estimate in another phase or polity,S445
+V29,P02264-04,same area and population as P00451-01,The same estimate in another phase or polity,S445
+V29,P02264-05,same area and population as P00653-05,The same estimate in another phase or polity,S445
+V29,P02265-01,same area and population as P00001-03,The same layer or estimate in another phase or polity,S445
+V29,P02265-02,same area and population as P00196-05,The same layer or estimate in another phase or polity (checked against P00702-05),S445
+V29,P02265-03,same area and population as P01584-01,The same layer or estimate in another phase or polity,S445
+V29,P02265-04,same area and population as P00196-05,The same layer or estimate in another phase or polity (checked against P00702-05),S445
+V29,P02266-02,same area and population as P01627-01,The same layer or estimate in another phase or polity,S445
+V29,P02266-03,same area and population as P00723-06,The same layer or estimate in another phase or polity,S445
+V29,P02266-04,same area and population as P02152-01,The same layer or estimate in another phase or polity,S445
+V29,P02267-01,same area and population as P00451-09,The same layer or estimate in another phase or polity,S445
+V29,P02267-02,same area and population as P00326-04,The same layer or estimate in another phase or polity,S445
+V29,P02267-03,same area and population as P00747-04,The same layer or estimate in another phase or polity,S445
+V29,P02267-05,same area and population as P01933-05,The same layer or estimate in another phase or polity,S445
+V29,P02267-06,same area and population as P00627-04,The same layer or estimate in another phase or polity (checked against P01810-01),S445
+V29,P02268-01,same area and population as P00484-03,The same layer or estimate in another phase or polity,S445
+V29,P02268-03,same area and population as P00297-08,The same layer or estimate in another phase or polity,S445
+V29,P02268-04,same area and population as P00297-09,The same layer or estimate in another phase or polity,S445
+V29,P02270-01,same area and population as P01643-02,The same layer or estimate in another phase or polity,S445
+V29,P02270-03,same area and population as P01872-01,The same layer or estimate in another phase or polity,S445
+V29,P02270-04,same area and population as P00697-03,The same layer or estimate in another phase or polity,S445
+V29,P02271-01,same area and population as P00610-05,The same layer or estimate in another phase or polity,S445
+V29,P02271-02,same area and population as P00661-01,The same layer or estimate in another phase or polity,S445
+V29,P02271-03,same area and population as P01843-04,The same layer or estimate in another phase or polity,S445
+V29,P02271-04,same area and population as P01843-04,The same layer or estimate in another phase or polity,S445
+V29,P02272-01,same area and population as P00680-06,The same layer or estimate in another phase or polity (checked against P01591-03),S445
+V29,P02272-02,same area and population as P00503-03,The same layer or estimate in another phase or polity,S445
+V29,P02273-01,same area and population as P00680-04,The same layer or estimate in another phase or polity (checked against P00767-04),S445
+V29,P02273-02,same area and population as P00680-06,The same layer or estimate in another phase or polity (checked against P01591-03),S445
+V29,P02273-04,same area and population as P01785-02,The same layer or estimate in another phase or polity,S445
+V29,P02274-01,same area and population as P00711-05,The same layer or estimate in another phase or polity (checked against P01516-01),S445
+V29,P02274-02,same area and population as P00711-05,The same layer or estimate in another phase or polity (checked against P01516-01),S445
+V29,P02274-03,same area and population as P01605-02,The same layer or estimate in another phase or polity,S445
+V29,P02274-04,same area and population as P00728-05,The same layer or estimate in another phase or polity,S445
+V29,P02275-01,same area and population as P00073-01,The same layer or estimate in another phase or polity (checked against P00661-09),S445
+V29,P02275-02,same area and population as P00073-01,The same layer or estimate in another phase or polity (checked against P00661-09),S445
+V29,P02275-03,same area and population as P00661-08,The same layer or estimate in another phase or polity,S445
+V29,P02275-04,same area and population as P00661-08,The same layer or estimate in another phase or polity,S445
+V29,P02276-01,same area and population as P00829-01,The same layer or estimate in another phase or polity,S445
+V29,P02276-02,same area and population as P00226-01,The same layer or estimate in another phase or polity,S445
+V29,P02276-03,same area and population as P00226-01,The same layer or estimate in another phase or polity,S445
+V29,P02277-01,same area and population as P00131-04,The same layer or estimate in another phase or polity,S445
+V29,P02277-02,same area and population as P00131-04,The same layer or estimate in another phase or polity,S445
+V29,P02277-03,same area and population as P00387-01,The same layer or estimate in another phase or polity,S445
+V29,P02278-01,same area and population as P00809-02,The same layer or estimate in another phase or polity,S445
+V29,P02278-02,same area and population as P01631-02,The same layer or estimate in another phase or polity,S445
+V29,P02278-03,same area and population as P01387-02,The same layer or estimate in another phase or polity,S445
+V29,P02279-01,same area and population as P01876-01,The same layer or estimate in another phase or polity,S445
+V29,P02279-02,same area and population as P01880-01,The same layer or estimate in another phase or polity,S445
+V29,P02279-03,same area and population as P01816-01,The same layer or estimate in another phase or polity,S445
+V29,P02280-01,same area and population as P00297-06,The same layer or estimate in another phase or polity,S445
+V29,P02280-02,same area and population as P00297-07,The same layer or estimate in another phase or polity,S445
+V29,P02281-01,same area and population as P00015-01,The same layer or estimate in another phase or polity,S445
+V29,P02281-02,same area and population as P00196-05,The same layer or estimate in another phase or polity (checked against P00702-05),S445
+V29,P02281-03,same area and population as P00008-03,The same layer or estimate in another phase or polity,S445
+V29,P02282-01,same area and population as P00806-01,The same layer or estimate in another phase or polity,S445
+V29,P02282-02,same area and population as P00297-10,The same layer or estimate in another phase or polity,S445
+V29,P02283-01,same area and population as P00808-05,The same layer or estimate in another phase or polity (checked against P01634-01),S445
+V29,P02283-02,same area and population as P02152-01,The same layer or estimate in another phase or polity,S445
+V29,P02283-03,same area and population as P01973-01,The same layer or estimate in another phase or polity,S445
+V29,P02284-01,same area and population as P01628-01,The same layer or estimate in another phase or polity,S445
+V29,P02284-02,same area and population as P02141-03,The same layer or estimate in another phase or polity,S445
+V29,P02285-01,same area and population as P00897-04,The same layer or estimate in another phase or polity,S445
+V29,P02286-01,same area and population as P00297-04,The same layer or estimate in another phase or polity,S445
+V29,P02286-02,same area and population as P01874-04,The same layer or estimate in another phase or polity,S445
+V29,P02287-01,same area and population as P00015-01,The same layer or estimate in another phase or polity,S445
+V29,P02287-02,same area and population as P01809-02,The same layer or estimate in another phase or polity,S445
+V29,P02287-04,same area and population as P01805-02,The same layer or estimate in another phase or polity,S445
+V29,P02287-05,same area and population as P00517-05,The same layer or estimate in another phase or polity,S445
+V29,P02288-01,same area and population as P01523-01,The same layer or estimate in another phase or polity,S445
+V29,P02288-03,same area and population as P00058-10,The same layer or estimate in another phase or polity,S445
+V29,P02288-05,same area and population as P00058-11,The same layer or estimate in another phase or polity,S445
+V29,P02289-01,same area and population as P00892-07,The same layer or estimate in another phase or polity,S445
+V29,P02289-02,same area and population as P00234-03,The same layer or estimate in another phase or polity (checked against P01812-01),S445
+V29,P02289-03,same area and population as P01874-02,The same layer or estimate in another phase or polity,S445
+V29,P02289-04,same area and population as P01874-02,The same layer or estimate in another phase or polity,S445
+V29,P02290-01,same area and population as P00517-10,The same layer or estimate in another phase or polity,S445
+V29,P02290-02,same area and population as P01815-01,The same layer or estimate in another phase or polity,S445
+V29,P02290-03,same area and population as P00151-01,The same layer or estimate in another phase or polity (checked against P01563-03),S445
+V29,P02291-01,same area and population as P01659-01,The same layer or estimate in another phase or polity,S445
+V29,P02291-03,same area and population as P00485-01,The same layer or estimate in another phase or polity (checked against P01873-01),S445
+V29,P02291-04,same area and population as P00485-01,The same layer or estimate in another phase or polity (checked against P01873-01),S445
+V29,P02292-01,same area and population as P00815-04,The same layer or estimate in another phase or polity,S445
+V29,P02292-02,same area and population as P00815-04,The same layer or estimate in another phase or polity,S445
+V29,P02297-01,same area and population as P00752-03,The same layer or estimate in another phase or polity (checked against P01886-01),S445
+V29,P02298-01,same area and population as P00485-03,The same layer or estimate in another phase or polity (checked against P02303-02),S445
+V29,P02298-02,same area and population as P01879-01,The same layer or estimate in another phase or polity,S445
+V29,P02298-03,same area and population as P01879-01,The same layer or estimate in another phase or polity,S445
+V29,P02298-04,same area and population as P01879-01,The same layer or estimate in another phase or polity,S445
+V29,P02298-05,same area and population as P01876-01,The same layer or estimate in another phase or polity,S445
+V29,P02299-02,same area and population as P01826-01,The same layer or estimate in another phase or polity,S445
+V29,P02299-03,same area and population as P01659-01,The same layer or estimate in another phase or polity,S445
+V29,P02299-04,same area and population as P01659-01,The same layer or estimate in another phase or polity,S445
+V29,P02300-01,same area and population as P00425-01,The same estimate in another phase or polity,S445
+V29,P02300-03,same area and population as P01826-01,The same layer or estimate in another phase or polity,S445
+V29,P02300-04,same area and population as P01826-01,The same layer or estimate in another phase or polity,S445
+V29,P02302-01,same area and population as P00815-04,The same layer or estimate in another phase or polity,S445
+V29,P02303-01,same area and population as P02023-01,The same layer or estimate in another phase or polity,S445
+V29,P02303-02,same area and population as P00485-03,The same layer or estimate in another phase or polity (checked against P02298-01),S445
+V29,P02303-03,same area and population as P00485-03,The same layer or estimate in another phase or polity (checked against P02298-01),S445
+V29,P02303-04,same area and population as P00485-03,The same layer or estimate in another phase or polity (checked against P02298-01),S445
+V29,P02303-05,same area and population as P00485-03,The same layer or estimate in another phase or polity (checked against P02298-01),S445
+V29,P02304-02,same area and population as P02301-01,The same layer or estimate in another phase or polity,S445
+V29,P02304-03,same area and population as P02301-01,The same layer or estimate in another phase or polity,S445
+V29,P02305-01,same area and population as P01628-01,The same layer or estimate in another phase or polity,S445
+V29,P02305-02,same area and population as P02141-03,The same layer or estimate in another phase or polity,S445
+V29,P02306-01,same area and population as P00297-10,The same layer or estimate in another phase or polity,S445
+V29,P02307-01,same area and population as P00608-02,The same layer or estimate in another phase or polity,S445
+V29,P02307-02,same area and population as P00608-02,The same layer or estimate in another phase or polity,S445
+V29,P02308-01,same area and population as P00062-05,The same layer or estimate in another phase or polity,S445
+V29,P02308-02,same area and population as P01988-01,The same layer or estimate in another phase or polity,S445
+V29,P02308-03,same area and population as P00764-07,The same layer or estimate in another phase or polity,S445
+V29,P02309-01,same area and population as P00352-07,The same layer or estimate in another phase or polity,S445
+V29,P02309-02,same area and population as P01874-04,The same layer or estimate in another phase or polity,S445
+V29,P02310-01,same area and population as P00774-06,The same layer or estimate in another phase or polity,S445
+V29,P02310-02,same area and population as P00774-06,The same layer or estimate in another phase or polity,S445
+V29,P02310-03,same area and population as P01950-02,The same layer or estimate in another phase or polity,S445
+V29,P02311-01,same area and population as P00892-07,The same layer or estimate in another phase or polity,S445
+V29,P02311-02,same area and population as P00234-03,The same layer or estimate in another phase or polity (checked against P01812-01),S445
+V29,P02311-03,same area and population as P00892-07,The same layer or estimate in another phase or polity,S445
+V29,P02311-04,same area and population as P02291-02,The same layer or estimate in another phase or polity,S445
+V29,P02312-01,same area and population as P01939-02,The same layer or estimate in another phase or polity,S445
+V29,P02312-02,same area and population as P00333-05,The same layer or estimate in another phase or polity,S445
+V29,P02313-01,same area and population as P00219-01,The same layer or estimate in another phase or polity,S445
+V29,P02315-01,same area and population as P02301-01,The same layer or estimate in another phase or polity,S445
+V29,P02315-02,same area and population as P02301-02,The same layer or estimate in another phase or polity,S445
+V29,P02316-01,same area and population as P01939-02,The same layer or estimate in another phase or polity,S445
+V29,P02316-02,same area and population as P01939-02,The same layer or estimate in another phase or polity,S445
+V29,P02316-03,same area and population as P01905-01,The same layer or estimate in another phase or polity,S445
+V29,P02316-04,same area and population as P00062-05,The same layer or estimate in another phase or polity,S445
+V29,P02317-01,same area and population as P02139-01,The same layer or estimate in another phase or polity,S445
+V29,P02318-01,same area and population as P00191-05,The same layer or estimate in another phase or polity,S445
+V29,P02318-02,same area and population as P00451-06,The same layer or estimate in another phase or polity,S445
+V29,P02319-01,same area and population as P00825-03,The same layer or estimate in another phase or polity (checked against P01600-01),S445
+V29,P02319-02,same area and population as P00610-05,The same layer or estimate in another phase or polity,S445
+V29,P02320-02,same area and population as P01655-02,The same layer or estimate in another phase or polity,S445
+V29,P02321-01,same area and population as P00485-03,The same layer or estimate in another phase or polity (checked against P02298-01),S445
+V29,P02321-02,same area and population as P01879-01,The same layer or estimate in another phase or polity,S445
+V29,P02322-02,same area and population as P02023-01,The same layer or estimate in another phase or polity,S445
+V29,P02322-03,same area and population as P00485-03,The same layer or estimate in another phase or polity (checked against P02298-01),S445
+V29,P02323-02,same area and population as P02226-03,The same layer or estimate in another phase or polity,S445
+V29,P02324-01,same area and population as P01534-02,The same layer or estimate in another phase or polity,S445
+V29,P02324-02,same area and population as P01534-02,The same layer or estimate in another phase or polity,S445
+V29,P02325-01,same area and population as P00968-03,The same layer or estimate in another phase or polity (checked against P01039-01),S445
+V29,P02326-01,same area and population as P00610-05,The same layer or estimate in another phase or polity,S445
+V29,P02326-02,same area and population as P00610-05,The same layer or estimate in another phase or polity,S445
+V29,P02326-03,same area and population as P00610-05,The same layer or estimate in another phase or polity,S445
+V29,P02327-01,same area and population as P02233-01,The same layer or estimate in another phase or polity,S445
+V29,P02328-01,same area and population as P00143-01,The same layer or estimate in another phase or polity,S445
+V29,P02328-02,same area and population as P00001-03,The same layer or estimate in another phase or polity,S445
+V29,P02329-01,same area and population as P00453-04,The same layer or estimate in another phase or polity,S445
+V29,P02329-02,same area and population as P00485-01,The same layer or estimate in another phase or polity (checked against P01873-01),S445
+V29,P02330-03,same area and population as P01880-01,The same layer or estimate in another phase or polity,S445
+V29,P02332-01,same area and population as P02134-02,The same layer or estimate in another phase or polity,S445
+V29,P02333-01,same area and population as P01760-04,The same layer or estimate in another phase or polity,S445
+V29,P02337-01,same area and population as P00593-04,The same layer or estimate in another phase or polity (checked against P01533-03),S445
+V29,P02337-02,same area and population as P01585-01,The same layer or estimate in another phase or polity,S445
+V29,P02337-03,same area and population as P00257-04,The same layer or estimate in another phase or polity,S445
+V29,P02338-01,same area and population as P00774-06,The same layer or estimate in another phase or polity,S445
+V29,P02338-02,same area and population as P00774-06,The same layer or estimate in another phase or polity,S445
+V29,P02338-03,same area and population as P00608-02,The same layer or estimate in another phase or polity,S445
+V29,P02339-01,same area and population as P02323-01,The same layer or estimate in another phase or polity,S445
+V29,P02339-03,same area and population as P00711-05,The same layer or estimate in another phase or polity (checked against P01516-01),S445
+V29,P02340-01,same area and population as P00470-04,The same layer or estimate in another phase or polity,S445
+V29,P02340-02,same area and population as P00470-04,The same layer or estimate in another phase or polity,S445
+V29,P02341-01,same area and population as P01644-01,The same layer or estimate in another phase or polity,S445
+V29,P02341-02,same area and population as P01644-01,The same layer or estimate in another phase or polity,S445
+V29,P02341-03,same area and population as P00485-01,The same layer or estimate in another phase or polity (checked against P01873-01),S445
+V29,P02344-01,same area and population as P00196-05,The same layer or estimate in another phase or polity (checked against P00702-05),S445
+V29,P02344-02,same area and population as P00008-03,The same layer or estimate in another phase or polity,S445
+V29,P02344-03,same area and population as P00627-03,The same layer or estimate in another phase or polity (checked against P01507-01),S445
+V29,P02345-01,same area and population as P00503-03,The same layer or estimate in another phase or polity,S445
+V29,P02345-02,same area and population as P02262-03,The same layer or estimate in another phase or polity,S445
+V29,P02345-03,same area and population as P01838-01,The same layer or estimate in another phase or polity,S445
+V29,P02346-01,same area and population as P00517-01,The same estimate in another phase or polity,S445
+V29,P02348-01,same area and population as P00234-03,The same estimate in another phase or polity (checked against P01812-01),S445
+V29,P02349-01,same area and population as P02347-01,The same estimate in another phase or polity,S445
+V29,P02350-01,same area and population as P00234-03,The same estimate in another phase or polity (checked against P01812-01),S445
+V29,P02351-01,same area and population as P00517-01,The same estimate in another phase or polity,S445
+V29,P02352-01,same area and population as P00451-01,The same estimate in another phase or polity,S445
+V29,P02353-01,same area and population as P00345-04,The same estimate in another phase or polity,S445
+V29,P02353-02,same area and population as P00936-02,The same estimate in another phase or polity,S445
+V29,P02354-01,same area and population as P01990-01,The same estimate in another phase or polity,S445
+V29,P02354-02,same area and population as P01639-01,The same estimate in another phase or polity,S445
+V29,P02354-03,same area and population as P00697-05,The same estimate in another phase or polity,S445
+V29,P02355-01,same area and population as P00064-01,The same estimate in another phase or polity,S445
+V29,P02355-02,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P02355-03,same area and population as P00064-01,The same estimate in another phase or polity,S445
+V29,P02356-01,same area and population as P00425-05,The same estimate in another phase or polity,S445
+V29,P02356-02,same area and population as P00608-02,The same estimate in another phase or polity,S445
+V29,P02356-03,same area and population as P00058-04,The same estimate in another phase or polity,S445
+V29,P02357-01,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P02357-02,same area and population as P00649-04,The same estimate in another phase or polity,S445
+V29,P02357-03,same area and population as P00613-02,The same estimate in another phase or polity,S445
+V29,P02359-01,same area and population as P00806-01,The same estimate in another phase or polity,S445
+V29,P02359-02,same area and population as P00440-01,The same estimate in another phase or polity,S445
+V29,P02359-03,same area and population as P00752-03,The same estimate in another phase or polity (checked against P01886-01),S445
+V29,P02359-04,same area and population as P01933-02,The same estimate in another phase or polity,S445
+V29,P02360-01,same area and population as P00073-01,The same estimate in another phase or polity,S445
+V29,P02360-02,same area and population as P00711-05,The same estimate in another phase or polity (checked against P01516-01),S445
+V29,P02360-03,same area and population as P00711-05,The same estimate in another phase or polity (checked against P01516-01),S445
+V29,P02361-01,same area and population as P00715-04,The same estimate in another phase or polity (checked against P01659-02),S445
+V29,P02361-02,same area and population as P00680-04,The same estimate in another phase or polity,S445
+V29,P02361-03,same area and population as P00246-01,The same estimate in another phase or polity,S445
+V29,P02361-04,same area and population as P00246-01,The same estimate in another phase or polity,S445
+V29,P02363-01,same area and population as P01478-01,The same estimate in another phase or polity,S445
+V29,P02363-03,same area and population as P00610-05,The same estimate in another phase or polity,S445
+V29,P02363-04,same area and population as P00610-05,The same estimate in another phase or polity,S445
+V29,P02364-01,same area and population as P01990-01,The same estimate in another phase or polity,S445
+V29,P02364-02,same area and population as P00588-01,The same estimate in another phase or polity,S445
+V29,P02364-03,same area and population as P00608-02,The same estimate in another phase or polity,S445
+V29,P02364-04,same area and population as P00653-05,The same estimate in another phase or polity,S445
+V29,P02365-01,same area and population as P00711-05,The same estimate in another phase or polity (checked against P01516-01),S445
+V29,P02365-03,same area and population as P00520-06,The same estimate in another phase or polity,S445
+V29,P02365-04,same area and population as P00798-01,The same estimate in another phase or polity,S445
+V29,P02365-05,same area and population as P00829-01,The same estimate in another phase or polity,S445
+V29,P02366-01,same area and population as P01990-01,The same estimate in another phase or polity,S445
+V29,P02367-01,same area and population as P00732-05,The same estimate in another phase or polity,S445
+V29,P02367-02,same area and population as P01821-02,The same estimate in another phase or polity,S445
+V29,P02367-03,same area and population as P00653-05,The same estimate in another phase or polity,S445
+V29,P02368-01,same area and population as P00897-04,The same estimate in another phase or polity,S445
+V29,P02368-02,same area and population as P00897-04,The same estimate in another phase or polity,S445
+V29,P02369-03,same area and population as P00826-01,The same estimate in another phase or polity,S445
+V29,P02371-01,same area and population as P01599-01,The same estimate in another phase or polity,S445
+V29,P02371-02,same area and population as P00073-01,The population is the same estimate as in the first phase,S445
+V29,P02372-01,same area and population as P00470-04,The same estimate in another phase or polity,S445
+V29,P02373-01,same area and population as P00808-05,The same estimate in another phase or polity,S445
+V29,P02373-02,same area and population as P00588-01,The same estimate in another phase or polity,S445
+V29,P02374-01,same area and population as P00470-04,The same estimate in another phase or polity,S445
+V29,P02374-02,same area and population as P00643-02,The same estimate in another phase or polity,S445
+V29,P02374-03,same area and population as P00472-07,The same estimate in another phase or polity,S445
+V29,P02374-04,same area and population as P00281-05,The same estimate in another phase or polity,S445
+V29,P02374-05,same area and population as P00968-04,The same estimate in another phase or polity,S445
+V29,P02374-06,same area and population as P01902-01,The same estimate in another phase or polity,S445
+V29,P02375-01,same area and population as P00226-01,The same estimate in another phase or polity,S445
+V29,P02375-02,same area and population as P00229-04,The same estimate in another phase or polity,S445
+V29,P02375-03,same area and population as P01902-01,The same estimate in another phase or polity,S445
+V29,P02375-05,same area and population as P00470-04,The same estimate in another phase or polity,S445
+V29,P02375-06,same area and population as P01605-01,The same estimate in another phase or polity,S445
+V29,P02375-07,same area and population as P01606-01,The same estimate in another phase or polity,S445
+V29,P02376-01,same area and population as P00825-03,The same estimate in another phase or polity,S445
+V29,P02376-02,same area and population as P00649-04,The same estimate in another phase or polity,S445
+V29,P02376-03,same area and population as P00333-06,The same estimate in another phase or polity,S445
+V29,P02377-01,same area and population as P01603-01,The same estimate in another phase or polity,S445
+V29,P02377-02,same area and population as P01987-01,The same estimate in another phase or polity,S445
+V29,P02379-01,same area and population as P01432-02,The same estimate in another phase or polity (checked against P01469-01),S445
+V29,P02379-03,same area and population as P00842-01,The same estimate in another phase or polity,S445
+V29,P02380-01,same area and population as P01598-02,The same estimate in another phase or polity,S445
+V29,P02381-01,same area and population as P01760-01,The same estimate in another phase or polity,S445
+V29,P02381-02,same area and population as P01598-01,The same estimate in another phase or polity,S445
+V29,P02381-03,same area and population as P00819-04,The same estimate in another phase or polity,S445
+V29,P02382-01,same area and population as P01432-01,The same estimate in another phase or polity (checked against P01533-01),S445
+V29,P02382-02,same area and population as P00117-03,The same estimate in another phase or polity,S445
+V29,P02382-03,same area and population as P00829-01,The same estimate in another phase or polity,S445
+V29,P02382-04,same area and population as P00774-06,The same estimate in another phase or polity,S445
+V29,P02382-05,same area and population as P00764-06,The same estimate in another phase or polity,S445
+V29,P02383-01,same area and population as P02253-01,The same estimate in another phase or polity,S445
+V29,P02383-02,same area and population as P01603-01,The same estimate in another phase or polity,S445
+V29,P02383-03,same area and population as P00678-01,The same estimate in another phase or polity,S445
+V29,P02384-01,same area and population as P00825-03,The same estimate in another phase or polity,S445
+V29,P02384-02,same area and population as P00613-02,The same estimate in another phase or polity,S445
+V29,P02384-03,same area and population as P00752-03,The same estimate in another phase or polity,S445
+V29,P02385-02,same area and population as P02139-01,The same estimate in another phase or polity,S445
+V29,P02385-03,same area and population as P01583-01,The same estimate in another phase or polity,S445
+V29,P02385-04,same area and population as P00808-05,The same estimate in another phase or polity,S445
+V29,P02386-01,same area and population as P02139-01,The same estimate in another phase or polity,S445
+V29,P02386-02,same area and population as P00769-04,The same estimate in another phase or polity,S445
+V29,P02386-03,same area and population as P00665-09,The same estimate in another phase or polity,S445
+V29,P02387-01,same area and population as P00568-04,The same estimate in another phase or polity,S445
+V29,P02387-02,same area and population as P01639-01,The same estimate in another phase or polity,S445
+V29,P02387-03,same area and population as P01760-01,The same estimate in another phase or polity,S445
+V29,P02387-04,same area and population as P00873-04,The same estimate in another phase or polity,S445
+V29,P02387-05,same area and population as P01635-03,The same estimate in another phase or polity,S445
+V29,P02388-02,same area and population as P02253-01,The same estimate in another phase or polity,S445
+V29,P02389-01,same area and population as P02314-01,The same estimate in another phase or polity,S445
+V29,P02390-01,same area and population as P00889-03,The same estimate in another phase or polity,S445
+V29,P02391-01,same area and population as P00889-03,The same estimate in another phase or polity,S445
+V29,P02397-03,same area and population as P01990-01,The same estimate in another phase or polity,S445
+V29,P02398-01,same area and population as P00697-04,The same estimate in another phase or polity,S445
+V29,P02405-01,same area and population as P00684-04,The same estimate in another phase or polity,S445
+V29,P02405-02,same area and population as P00808-05,The same estimate in another phase or polity,S445
+V29,P02406-01,same area and population as P01598-01,The same estimate in another phase or polity,S445
+V29,P02406-02,same area and population as P01632-02,The same estimate in another phase or polity,S445
+V29,P02407-01,same area and population as P00684-01,The same estimate in another phase or polity,S445
+V29,P02408-01,same area and population as P01991-01,The same estimate in another phase or polity,S445
+V29,P02409-01,same area and population as P00347-01,The same estimate in another phase or polity,S445
+V29,P02410-01,same area and population as P00564-04,The same estimate in another phase or polity,S445
+V29,P02411-01,same area and population as P00968-04,The same estimate in another phase or polity,S445
+V29,P02412-01,same area and population as P00613-02,The same estimate in another phase or polity,S445
+V29,P02412-02,same area and population as P00050-08,Another polity with the same rough figures,S445
+V29,P02413-01,same area and population as P00451-01,The same estimate in another phase or polity,S445
+V29,P02413-02,same area and population as P00653-05,The same estimate in another phase or polity,S445
+V29,P02414-01,same area and population as P00815-06,The same estimate in another phase or polity,S445
+V29,P02414-02,same area and population as P00594-06,The same estimate in another phase or polity,S445
+V29,P02415-01,same area and population as P00151-04,The same estimate in another phase or polity (checked against P00594-05),S445
+V29,P02424-01,same area and population as P00825-03,The same estimate in another phase or polity,S445
+V29,P02425-01,same area and population as P00829-01,The same estimate in another phase or polity,S445
+V29,P02427-01,same area and population as P00517-05,The same estimate in another phase or polity,S445
+V29,P02432-01,same area and population as P00815-04,The same estimate in another phase or polity,S445
+V29,P02433-01,same area and population as P00485-03,The same estimate in another phase or polity,S445
+V29,P02434-01,same area and population as P00485-01,The same estimate in another phase or polity,S445
+V29,P02434-02,same area and population as P02299-05,The same estimate in another phase or polity,S445
+V29,P02434-03,same area and population as P01874-02,The same estimate in another phase or polity,S445
+V29,P02435-01,same area and population as P01644-01,The same estimate in another phase or polity,S445
+V29,P02435-02,same area and population as P00715-04,The same estimate in another phase or polity,S445
+V29,P02436-01,same area and population as P02023-01,The same estimate in another phase or polity,S445
+V29,P02436-02,same area and population as P00234-03,The same estimate in another phase or polity (checked against P00373-01),S445
+V29,P02436-03,same area and population as P01986-01,The same estimate in another phase or polity,S445
+V29,P02437-01,same area and population as P01659-01,The same estimate in another phase or polity,S445
+V29,P02437-02,same area and population as P00234-03,The same estimate in another phase or polity (checked against P00373-01),S445
+V29,P02438-01,same area and population as P00485-03,The same estimate in another phase or polity,S445
+V29,P02438-02,same area and population as P00297-06,The same estimate in another phase or polity,S445
+V29,P02438-03,same area and population as P01815-01,The same estimate in another phase or polity,S445
+V29,P02439-01,same area and population as P00485-03,The same estimate in another phase or polity,S445
+V29,P02439-02,same area and population as P00058-04,The same estimate in another phase or polity,S445
+V29,P02440-01,same area and population as P02301-01,The same estimate in another phase or polity,S445
+V29,P02440-02,same area and population as P02022-01,The same estimate in another phase or polity,S445
+V29,P02442-01,same area and population as P02291-02,The same estimate in another phase or polity,S445
+V29,P02442-02,same area and population as P00764-06,The same estimate in another phase or polity,S445
+V29,P02443-01,same area and population as P00613-04,The same estimate in another phase or polity,S445
+V29,P02444-01,same area and population as P02369-02,The same estimate in another phase or polity,S445
+V29,P02445-01,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P02445-02,same area and population as P00013-03,The same estimate in another phase or polity,S445
+V29,P02445-03,same area and population as P00680-05,The same estimate in another phase or polity,S445
+V29,P02449-02,same area and population as P00001-03,The same estimate in another phase or polity,S445
+V29,P02450-01,same area and population as P00234-03,The same estimate in another phase or polity,S445
+V29,P02450-02,same area and population as P01584-01,The same estimate in another phase or polity,S445
+V29,P02450-03,same area and population as P00702-06,The same estimate in another phase or polity,S445
+V29,P02451-01,same area and population as P02178-05,The same estimate in another phase or polity,S445
+V29,P02451-02,same area and population as P00352-07,The same estimate in another phase or polity,S445
+V29,P02453-01,same area and population as P00062-05,The same estimate in another phase or polity,S445
+V29,P02453-02,same area and population as P00425-05,The same estimate in another phase or polity,S445
+V29,P02454-01,same area and population as P01908-03,The same estimate in another phase or polity,S445
+V29,P02455-01,same area and population as P01909-03,The same estimate in another phase or polity,S445
+V29,P02457-01,same area and population as P00993-05,The same estimate in another phase or polity,S445
+V29,P02457-02,same area and population as P02314-01,The same estimate in another phase or polity,S445
+V29,P02462-01,same area and population as P00064-01,The same rough estimate in another polity,S445
+V29,P02466-01,same area and population as P02022-01,The same rough estimate in another polity,S445
+V29,P02469-01,same area and population as P00588-01,"The same estimate, checked",S445
+V29,P02469-02,same area and population as P01635-02,"The same estimate, checked",S445
+V29,P02471-01,same area and population as P00653-05,"The same estimate, checked",S445
+V29,P02471-02,same area and population as P00451-01,"The same estimate, checked",S445
+V29,P02473-01,same area and population as P00719-06,The same layer or estimate in another phase (checked against P02178-02),S445
+V29,P02474-01,same area and population as P00610-05,The same layer or estimate in another phase or polity (checked against P00661-04),S445
+V29,P02474-02,same area and population as P00610-05,The same layer or estimate in another phase or polity (checked against P00661-04),S445
+V29,P02475-01,same area and population as P00613-02,The same estimate in another phase or polity (checked against P00670-01),S445
+V29,P02475-02,same area and population as P00613-02,The same estimate in another phase or polity (checked against P00670-01),S445
+V29,P02475-03,same area and population as P00613-02,The same estimate in another phase or polity (checked against P00670-01),S445
+V29,P02476-01,same area and population as P02273-03,A coincidence of round estimates,S445
+V29,P02476-02,same area and population as P01785-02,A coincidence of round estimates,S445
+V48,E00806,G5,"The G5 (Group of Five finance ministers), not a code",S446
+V48,P01069,§36,"Section 36 of the Finnish Form of Government of 1919, not a code",S446
+V48,P01141-04,G20,The G20 (Group of Twenty),S446
+V48,P01280-07,G40,"Generation 40, the ZANU-PF faction",S446
+V48,R017921,D66,D66 is a Dutch political party (Democrats 66),S447
+V48,R033141,B0,"tomb B0/1/2 at Umm el-Qa'ab (an archaeological tomb designation); in Chinese also Naqada IIIB2, an archaeological period",S447
+V48,P01029-04,G7,the Group of Seven,S447
+V48,P01170-08,G5,the G5 Sahel joint force,S447
+V48,P01325-08,V5,"Magura V5, a sea-drone model",S447
+V48,P00301,screened,the mai screened from view: a sacred king hidden behind a screen,S447
+V48,R033141,B2,"Naqada IIIB2, an archaeological period, now in the source note (with tomb B0/1/2, accepted in S447)",S448
+V48,P02435#1,象形文字阶梯）,"the Hieroglyphic Stairway of Dos Pilas (a monument), not the rating ladder",S450
+V48,hindi_film_ussr,screened,"films screened in Soviet cinemas, not a screening of this database",S450
+V48,news_2026_b25,B92,"B92 is a Serbian broadcaster, not a batch code",S450
+V48,semi_presidential_independent_c3,§36,"section 36 of the Finnish Form of Government of 1919, quoted by the source",S450

@@ -1,0 +1,2842 @@
+"""S423 — Stage M1e-7: re-grade of the phases with their mid-year from 1740 up to, not including, 1770 (ladder era
+E08, seventh of eight M1e sessions) under rubric v4.3.
+
+Scope (roadmap Stage M1, M1e; S416 D0-D5 a). 201 phases have their mid-year from 1740 to 1769; no anchor falls in the
+scope, so 201 rows are rewritten. First set, all six dimensions read: 60 phases (the S416 list), five of them ladder rungs
+(the Ottomans 1703-1789, Portugal 1706-1777, Qing 1735-1796, Prussia 1740-1772, the Marathas 1749-1761). The other 141
+follow by rule. Every touched row records rubric 4.3 and a note naming the session, the Governance tests and the G8.3
+result, each changed or re-worded cell with its decision and reason, and the source keys (Xuhui's standing instruction,
+S379). This file keeps the earlier sessions' rule tables (copied from S422_M1e6_1700_1739.py) and adds its own.
+
+Calls (W11: this script carries the a outcomes; see notes/sessions/2026-12-04-S423-M1e7-1740-1769.md):
+  D1  Military, the A test: A kept for Qing 1735-1796, Prussia 1740-1772, the Marathas 1749-1761 (rungs), Russia
+      1725-1801, the Durranis 1747-1772 and Nader 1736-1747; A->B for first among neighbours (Oyo, Asante, Gobir,
+      Gorkha, Travancore, Konbaung); D with the patron or invader named; D->C where none is shown or it came at an end.
+  D2  Economy: A kept for Qing and France; Edo 1716-1787 B->A (large-state rule); A->B for one resource or one city
+      (Portugal, the Swiss, Geneva, Katsina, Oyo); B->C for tribute, one trade or a court's wealth; D->C where no
+      breakdown is shown.
+  D3  Culture: A kept for Qing, France and Austria 1740-1780; A->B for one court, school, university or city
+      (Prussia, the Swiss, Cologne, the Palatinate, Hanover, Geneva, Sweden, Ayutthaya, Katsina).
+  D4  Technology: A kept for France; Qing C->B (the rung); B->C for guns, forts, buildings, art crafts and
+      received learning; D->C where the toolkit is not clearly behind.
+  D5  Governance, first set: every line in the five-test form, grade by G8.3 (Qing A, Prussia A, Edo A, Denmark A;
+      Austria and Savoy A->B; France C->B; Russia B->C; many B->C on one strong test).
+  D6  Social welfare: Prussia 1740-1772 B->D (the Seven Years' War, about a tenth); Austria B->C (the Bohemian famine
+      named); Edo and Sweden C->B (schools and reading); D->C where no toll of a tenth is recorded.
+  D7  The rungs: Qing, Portugal, the Ottomans to the ladder; Prussia to the ladder except Social welfare D; the
+      Marathas to the ladder except Governance C.
+  D8  Long phases: no split; the three long phases keep their "Long phase:" notes.
+  D9  Wording by rule, grade unchanged.
+  D10 The rest by rule (141 phases): Governance on the five tests; tolls read by G9.2.
+  D11 Versions: rows record 4.3.
+Run from the repo root:  python changes/S423_M1e7_1740_1769.py   then  python scripts/validate.py
+"""
+import os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
+from edit_ops import Data
+
+SES = 'S423'                           # the log's session: set before Data() (S418-S421 logged as S417)
+PART = 'M1e-7'
+RUBRIC = '4.3'
+TODAY = '2026-12-04'
+DRY = '--dry' in sys.argv
+d = Data('.', session=SES)
+DIMS = ('econ', 'mil', 'cult', 'tech', 'gov', 'soc')
+DN = {'econ': ('Econ', '经济'), 'mil': ('Mil', '军事'), 'cult': ('Cult', '文化'), 'tech': ('Tech', '科技'),
+      'gov': ('Gov', '治理'), 'soc': ('Soc', '民生')}
+ZT = {'O': '秩', 'A': '行', 'L': '法', 'S': '更', 'I': '整'}
+TESTS = re.compile(r'Order|Administration|Succession|Integration|Law:|[Tt]ests|no test|in name only')
+
+# ---------------------------------------------------------------- reasons
+RS = {
+ 'cmp': ('A test met; the line names the comparison (G7).', 'A的检验通过；理由写明比较对象（G7）。'),
+ 'stest': ('the S test met: reach across civilisations or continents and a lasting effect; the line names the reach (G1).',
+           'S的检验通过：影响跨越文明或大洲且持久；理由写明其范围（G1）。'),
+ 'sdown': ('the S test not met: the gains did not last and the eastern wars ended in payments; A by the A test (G1).',
+           'S的检验未通过：所得未能持久，东方战事以纳款告终；依A的检验为A（G1）。'),
+ 'origin': ('origin credit counts the later influence of what was created in the phase (G3); Islam formed a cross-civilisational sphere: the S test met.',
+            '起源归属计其后世影响（G3）；伊斯兰教形成跨文明文化圈：S的检验通过。'),
+ 'reg': ('regional yardstick re-worded to the world frame (G1).', '区域标尺改写为世界参照（G1）。'),
+ 'peer': ('first among its neighbours or one of several rivals, not level with the leaders of its years (A test, 2).',
+          '称雄邻近或与数强并立，未及当世领先者（A的检验第2项）。'),
+ 'one': ('rests on one city, route, scholar, court, monument group or work: breadth not met (A test, 3).',
+         '仅凭一城、一路、一位学者、一廷、一组建筑或一项工程：广度未达（A的检验第3项）。'),
+ 'most': ('graded as it stood for most of its years; the height came briefly or at the end (G4.1).',
+          '按多数年份之状况评定；高峰短暂或在末期（G4.1）。'),
+ 'g42': ('an achievement is credited to the phase in which it was made, not to a later or earlier one (G4.2).',
+         '成就计入其完成之阶段，不计入前后阶段（G4.2）。'),
+ 'g3': ('an institution it hosted or a predecessor\'s work is not credited to it (G3).', '所寄托之机构或前朝之成就不计入（G3）。'),
+ 'lab': ("label or stock line replaced by the phase's own fact (G10).", '以本阶段事实替换标签或套语（G10）。'),
+ 'g31': ('one fact, one dimension: a building, military arm, conquest, coinage or institution is credited where it belongs (G3.1).',
+         '一事一维：建筑、兵种、征服、铸币或制度各归其所属维度（G3.1）。'),
+ 'adopt': ('a technique received from elsewhere or inherited and in ordinary use is C (G3.1, §4.4).',
+           '得自他处或承自前朝而属通行之技术为C（G3.1、§4.4）。'),
+ 'row': ('read against the row as written; no fact carries the higher grade.', '依该档原文判读；无事实支持较高等级。'),
+ 'rowup': ('read against the row as written: the facts meet the higher row.', '依该档原文判读：事实合乎较高之档。'),
+ 'g1all': ("re-read against the world of the phase's years, not against its own better years (G1, at every grade).",
+           '以本阶段年代之世界为参照重读，不以本朝盛时为参照（G1，各等级皆然）。'),
+ 'lead': ("a region out of contact: B goes to the region's leader, the others are read on their own facts (G1).",
+          '互不相通之区域：B归该区域之首，余者依自身事实（G1）。'),
+ 'world': ('the whole toolkit is weighed in one world frame: no iron, wheeled transport or working script (G1, regions out of contact).',
+           '在同一世界参照下衡量整体技术：无铁器、轮式运输与成熟文字（G1，互不相通区域）。'),
+ 'def': ('without evidence pointing up or down the grade is C (G5); no fact carries D.', '无证据指向高低者为C（G5）；无事实支持D。'),
+ 'liv': ('B needs a livelihood fact of most of the phase (G9.3); none above the ordinary.', '评B须有贯穿多数年份之生计事实（G9.3）；未见高于一般者。'),
+ 'livd': ('D needs chronic famine, deaths of about a tenth or bondage of a large part of the people (G9, G9.1, G9.2); not shown.',
+          '评D须长期饥荒、约十分之一人口死亡或大部分人口处于人身依附（G9、G9.1、G9.2）；未见。'),
+ 'rep': ('repression is not graded as such; D needs famine, deaths of about a tenth or bondage of a large part (G9).',
+         '镇压本身不计入民生；评D须饥荒、约十分之一人口死亡或大部分人口依附（G9）。'),
+ 'plague': ('deaths of about a tenth or more of the people inside its territory in the phase are D (G9.2).',
+            '本阶段境内死亡约十分之一以上人口者为D（G9.2）。'),
+ 'split': ('new phase or phase re-cut by the G4.6 split of Moche at 600 (D7 a).', 'G4.6于600年拆分莫切所生之新阶段或改界之阶段（D7 a）。'),
+ 'tests': ('read on the five tests (G8.3).', '依五项检验判读（G8.3）。'),
+}
+
+RUNGS = set()                           # no E04 rung falls in this half
+ANCHORS = set()
+NAMEONLY = set()
+
+TK = ': the ordinary toolkit of its age.'
+TKZ = '，为当世通行技术。'
+NOEV = ('Limited evidence; nothing places it above or below the ordinary.', '证据有限；无从判其高于或低于一般。')
+NOEVT = ('Limited evidence; the ordinary toolkit of its age.', '证据有限；当世通行技术。')
+ORD = ('Ordinary for the period.', '同期一般水平。')
+NOADV = ('The ordinary toolkit of its age; no advance recorded.', '当世通行技术；未见创新记录。')
+HELD = ('Held its own; no campaign of note recorded.', '守土而已；未见重大战事记载。')
+AGR = ('An ordinary agrarian economy with local exchange.', '一般农业经济，有地方交换。')
+STEPT = ('Horse, bow and felt tent' + TK, '马、弓与毡帐' + TKZ)
+CULC = ('Churches or temples and letters in the common forms of its age; no work of note.', '教堂或神庙与文字循当世通行之式；无著名作品。')
+SUIT = ('Chinese crafts, iron and walled cities' + TK, '中原工艺、铁器与城郭' + TKZ)
+RULES = {
+ ('cult', 'Ordinary output in the regional tradition.'): CULC,
+ ('cult', 'Limited evidence; ordinary for its region and time.'): NOEV,
+ ('cult', 'Ordinary for its region and time.'): ('Letters, churches or graves in the common forms of its age; no work of note.', '文字、教堂或墓葬循当世通行之式；无著名作品。'),
+ ('mil', 'Ordinary for its region and time.'): HELD,
+ ('mil', 'Ordinary for the region and period.'): HELD,
+ ('econ', 'Ordinary for its region and time.'): AGR,
+ ('econ', 'Ordinary for the region and time.'): AGR,
+ ('econ', 'Limited evidence; ordinary for its region and time.'): NOEV,
+ ('tech', 'The standard technology of steppe peoples in its time.'): STEPT,
+ ('tech', 'Mounted archery and felt-tent pastoralism of the steppe.'): STEPT,
+ ('tech', 'The standard technology of Sui China.'): SUIT,
+ ('tech', 'Standard brick and stone temple building of the region.'): ('Brick and stone temple building' + TK, '砖石神庙营建' + TKZ),
+ ('tech', 'Brick temple architecture standard in the region.'): ('Brick temple building' + TK, '砖构神庙' + TKZ),
+ ('tech', 'Wet-rice farming, iron and brick building: the ordinary technology of mainland Southeast Asia.'): ('Wet-rice farming, iron and brick building' + TK, '水稻农耕、铁器与砖构' + TKZ),
+ ('tech', 'Wet-rice farming, iron and boats: the ordinary technology of island Southeast Asia.'): ('Wet-rice farming, iron and boats' + TK, '水稻农耕、铁器与舟船' + TKZ),
+ ('tech', 'Standard arms, forts and stepwells of western India.'): ('Arms, forts and stepwells' + TK, '兵器、城堡与阶梯井' + TKZ),
+ ('soc', 'Ordinary for the late antique Near East.'): ORD,
+ ('soc', 'Limited evidence; ordinary for steppe peoples.'): NOEV,
+ ('soc', 'Limited evidence; ordinary for its region and time.'): NOEV,
+ ('soc', 'Ordinary for its region and time.'): ORD,
+ ('cult', 'Limited evidence; ordinary for steppe peoples.'): NOEV,
+ ('econ', 'Limited evidence; agrarian kingdom with trade to China and Southeast Asia.'): ('Limited evidence; an agrarian kingdom trading with China and the lands to its east.', '证据有限；农业王国，与中国及其东方诸地通商。'),
+ ('econ', 'Steppe herding; trade with Sui under tribute.'): ('Herding, with trade with Sui under tribute: an ordinary pastoral economy.', '畜牧，并以朝贡与隋通商：一般游牧经济。'),
+ ('econ', 'Steppe herding with Sui gifts and border trade.'): ('Herding with Sui gifts and border trade: an ordinary pastoral economy.', '畜牧，兼得隋之赐予与边市：一般游牧经济。'),
+ ('econ', 'Limited evidence; herding of the eastern steppe.'): ('Limited evidence; herding on the grasslands north of the Tianshan.', '证据有限；天山以北草原之畜牧。'),
+}
+
+YARD = re.compile(r'^(Ordinary|ordinary|The usual technology|The standard technology|standard technology|the standard technology|Standard technology)\b[^;:]*$')
+WIDE = re.compile(r'for its region|of its region|in its region|region and time|time and region|for the region|region and period|standard (in|for) |\bfor (Egypt|China|India|Europe|Africa)\b|Near East|technology of the region|for Greek (states|cities)|regional tradition|steppe people|Hellenistic Pontus|Pontic Greeks|Southeast Asia|Sixteen Kingdoms|steppe peoples|north-west China|Indianised ports|of the coast|regional powers|Longxi region'
+                  r"|East Asia's centre|Successor kingdoms|regional importance|Latin West|Latin Europe|Islamic world|Byzantine sphere|steppe|Maghrib|Deccan|Mesoamerica|Andean"
+                  r'|of the (Indianised|Malay|Tang|Song) (world|sphere|states)|Sui China|of the region|western India', re.I)
+MISS = []
+
+
+def reword(dim, en):
+    """D8: a C line that is only a regional yardstick becomes the world-frame default line."""
+    if (dim, en) in RULES:
+        return RULES[(dim, en)]
+    if not WIDE.search(en):
+        return None
+    body = en[len('Limited evidence; '):] if en.startswith('Limited evidence; ') else en
+    if not YARD.match(body):
+        MISS.append((dim, en)); return None
+    if en.startswith('Limited evidence; '):
+        return NOEVT if dim == 'tech' else NOEV
+    return NOADV if dim == 'tech' else ORD
+
+
+
+GOVC = {
+ 'Ordinary for its time.': ('All five tests ordinary: no strength or failure is recorded.', '五项皆属一般：未见突出之处或失败之记载。'),
+ 'Limited evidence; ordinary for the region and time.': ('Limited evidence; no test can be read (G5): known from its neighbours\' records and coins.', '证据有限；五项无从判读（G5）：仅见于邻国记载与钱币。'),
+ 'Limited evidence; ordinary for its region.': ("Limited evidence; no test can be read (G5): known only from its neighbours' records.", '证据有限；五项无从判读（G5）：仅见于邻国记载。'),
+}
+
+FIRST = {}
+def P(sid, tests, gov_en, gov_zh, cells=None, srcs=()):
+    assert sid not in FIRST, sid
+    FIRST[sid] = (tests, gov_en, gov_zh, cells or {}, srcs)
+REST = {}
+def Q(sid, tests, gov_en, gov_zh, cells=None):
+    assert sid not in REST, sid
+    REST[sid] = (tests, gov_en, gov_zh, cells or {}, ())
+AUTO = ('', '', '')
+MAYC = ('Stelae and glyphic texts in the common Classic Maya forms; no work of its own beyond them.', '石碑与象形铭文循古典玛雅通行之式；别无自身之作。')
+MAYT = ('Corbel-vault masonry and the Long Count, shared by all Maya cities; no metal tools or draught animals.', '叠涩拱石构与长纪历为玛雅诸城所共有；无金属工具与役畜。')
+SAYL = ('Flood irrigation and dams as elsewhere in South Arabia; no work of its own recorded in these years.', '洪水灌溉与堤坝同于南阿拉伯各地；此期未见自身之工程。')
+SAYC = ('Temples and inscriptions in the common South Arabian forms; no work of its own is named.', '神庙与铭文循南阿拉伯通行之式；未见自身之作。')
+SASTC = ('Qanats and the Khuzestan weirs were older works and heavy cavalry is Military; no technique of the phase recorded.', '坎儿井与胡齐斯坦堰坝皆前代所成，重骑兵属军事；本期未见新技术。')
+SASTZ = SASTC[1]
+MAYA = {'cult': ('C', *MAYC, 'D3', 'lab'), 'tech': ('C', *MAYT, 'D4', 'lab')}
+
+
+# ---------------------------------------------------------------- S403 additions
+RS.update({
+ 'split': ('phase re-cut or new phase from the G4.6 split of Mutal at 810 (D8 a).', 'G4.6于810年拆分穆塔尔所生之新阶段或改界之阶段（D8 a）。'),
+ 'ladE': ("re-read against the ladder's E04 rung: below the era's leaders in this dimension (G1, rubric §6).", '对照E04阶梯重读：此维度不及当世领先者（G1、§6）。'),
+ 'rungup': ('an open rung moved one grade above the ladder, with the reason in the line (S393 D8; D7 a).', '开放阶梯可调一级，理由见本行（S393 D8；D7 a）。'),
+ 'law': ('a law code is Governance (Law); it counts in Culture only where taken up beyond the polity (G3.1).', '法典计入治理（法令）；唯为他邦所采用者方计入文化（G3.1）。'),
+ 'vass': ('vassal courts lie outside its own territory and do not count in the tests (G8.1).', '属邦之廷不在自有领土之内，不计入各项检验（G8.1）。'),
+})
+SOURCES = [
+ ('farris_smallpox_735', 'W. W. Farris, Population, Disease, and Land in Early Japan, 645-900 (Harvard, 1985), pp. 51-59; with enwiki "735-737 Japanese smallpox epidemic" (read through search extracts, S403)',
+  'https://en.wikipedia.org/wiki/735%E2%80%93737_Japanese_smallpox_epidemic',
+  'The epidemic reached Dazaifu about August 735 and Nara by 737; from fiscal reports Farris estimates adult mortality of 25-35 per cent; a tax exemption was extended to all Japan by August 737. Source for S403 D6 (Nara Japan, Social welfare D by G9.2).'),
+ ('tikal_810', 'enwiki "Tikal" and "Classic Maya collapse"; National Geographic, "The Maya collapse"; Penn Museum, Expedition, "Time beyond kings" (read through search extracts, S403)',
+  'https://en.wikipedia.org/wiki/Tikal',
+  "Tikal's population grew from about 700 to 830 and then fell sharply; building stopped about 810, leaving a temple unfinished and stelae uncarved; a severe drought of about ten years fell around 810; no dated monument followed Stela 24 (810) until Stela 11 (869), the last. Source for S403 D8 (the split of Mutal at 810)."),
+ ('carolingian_denier', 'Encyclopaedia Britannica, "Charlemagne and the Carolingian coinages"; enwiki "Carolingian monetary system" and "French denier" (read through search extracts, S403)',
+  'https://www.britannica.com/money/coin/Charlemagne-and-the-Carolingian-coinages',
+  "Pippin III replaced gold by silver about 755 with the denier, the basis of all medieval coinage; Charlemagne's reform of about 793/794 set the pound of 240 pence (12 pence to the shilling, 20 shillings to the pound), adopted by Offa of Mercia and in use in England until 1971. Source for S403 D2, D7 (Francia 751-800 Economy B; Mercia Economy C)."),
+ ('tang_salt_revenue', 'enwiki "Liu Yan (Tang dynasty)", "Salt Commission" and "Two-tax system"; Encyclopedia.com, "Tang dynasty: double tax system" (read through search extracts, S403)',
+  'https://en.wikipedia.org/wiki/Liu_Yan_(Tang_dynasty)',
+  'The Salt and Iron Commission (758) and Liu Yan\'s monopoly provided more than half of the cash revenue by 780; the two-tax system of Yang Yan (780) taxed land and households twice a year and lasted to the sixteenth century. Source for S403 D2 (Tang 763-835 Economy A).'),
+ ('rashtrakuta_north_800', 'enwiki "Dhruva Dharavarsha", "Govinda III" and "Tripartite Struggle" (read through search extracts, S403)',
+  'https://en.wikipedia.org/wiki/Tripartite_Struggle',
+  'Dhruva beat the Pratihara Vatsaraja and the Pala Dharmapala in the Ganges-Yamuna doab (c. 786) and campaigned to Kanchi (785); Govinda III beat Nagabhata II, occupied Kannauj and was acknowledged by Chakrayudha and Dharmapala (c. 800), his elephants said to have drunk from Himalayan streams. Source for S403 D1 (the Rashtrakutas 780-814 Military A).'),
+]
+RUNGS = {'P00286-02', 'P00290-01', 'P00265-07', 'P00225-08', 'P00225-06', 'P00139-03', 'P00303-01', 'P00151-05', 'P00237-06'}
+ANCHORS = {'P00266-05'}
+RULES.update({
+ ('soc', 'Ordinary for medieval Iran.'): ORD,
+ ('soc', 'Ordinary for medieval Arabia.'): ORD,
+ ('tech', 'Standard techniques of the region.'): NOADV,
+ ('tech', 'Brick temple architecture and reservoirs standard for the region.'): ('Brick temples and reservoirs' + TK, '砖构神庙与水库' + TKZ),
+ ('soc', 'Limited evidence; ordinary for steppe peoples.'): NOEV,
+ ('cult', 'Limited evidence; ordinary for steppe peoples.'): NOEV,
+})
+WIDE = re.compile(WIDE.pattern + r'|medieval (Iran|Arabia)|Tang sphere', re.I)
+GOVC['Limited evidence; ordinary for its region and time.'] = ("Limited evidence; no test can be read (G5): known from Frankish annals only.", '证据有限；五项无从判读（G5）：仅见于法兰克编年史。')
+RULES.update({
+ ('econ', 'Tribute and steppe trade.'): ('Tribute from subject peoples and trade across the grasslands: an ordinary pastoral economy.', '向属部索贡，兼营草原贸易：一般游牧经济。'),
+ ('tech', 'Steppe herding and hunting with some millet farming.'): ('Herding and hunting with some millet farming' + TK, '畜牧狩猎兼种少量粟' + TKZ),
+ ('econ', 'Irrigated oasis trade with the steppe.'): ('Irrigated oasis farming and trade with the herders of the north.', '绿洲灌溉农耕，与北方牧人通商。'),
+})
+# ---------------------------------------------------------------- S404 additions
+RS.update({
+ 'long': ('no datable turning point inside the phase: kept whole with its "Long phase:" note and graded on most of its years (G4.6; D8 a).',
+          '阶段内无可定年之转折：保留原阶段并附“长阶段：”备注，按多数年份评定（G4.6；D8 a）。'),
+ 'ladE': ("read against the ladder's E04 rungs: below the era's leaders in this dimension (G1, rubric §6).", '对照E04阶梯重读：此维度不及当世领先者（G1、§6）。'),
+ 'rung': ("an open rung read to the ladder's grade (S393 D8; D7 a).", '开放阶梯按阶梯等级判读（S393 D8；D7 a）。'),
+ 'law': ('a law code is Governance (Law); it counts in Culture only where taken up beyond the polity (G3.1).', '法典计入治理（法令）；唯为他邦所采用者方计入文化（G3.1）。'),
+ 'vass': ('vassal courts lie outside its own territory and do not count in the tests (G8.1).', '属邦之廷不在自有领土之内，不计入各项检验（G8.1）。'),
+ 'attr': ('credited to the polity where the work was made, not to a related dynasty or a founder from outside (G3).', '归于成就所在之政权，不归于同宗王朝或外来之创建者（G3）。'),
+})
+SOURCES = [
+ ('theodora_reserve', 'enwiki "Theodora (wife of Theophilos)" and "Theophilos (emperor)" (read through search extracts, S404)',
+  'https://en.wikipedia.org/wiki/Theodora_(wife_of_Theophilos)',
+  'Regent 842-856: by 856 the empire had the upper hand over Bulgaria and the Abbasids and the Peloponnese Slavs paid tribute, all without decreasing the imperial gold reserve; most of Sicily lost and Crete not retaken. Source for S404 D2 (Byzantium 820-867 Economy A).'),
+ ('tang_late_trade', 'Encyclopaedia Britannica, "China: Population movements" (the late Tang); enwiki "Salt Commission" (read through search extracts, S404)',
+  'https://www.britannica.com/place/China/Population-movements',
+  'The 8th and 9th centuries a period of growth: from 763 to the mid-9th century grain shipped north from the lower Yangzi and Huai as tax; the state taxed commerce, transit and sales; the great salt dealers, tea merchants and city bankers; Arab trading communities at Yangzhou and Guangzhou; salt over half the revenue by 779. Source for S404 D2 (Tang 835-875 Economy A).'),
+ ('preslav_cyrillic', 'enwiki "Preslav Literary School", "Early Cyrillic alphabet" and "Old Church Slavonic" (read through search extracts, S404)',
+  'https://en.wikipedia.org/wiki/Preslav_Literary_School',
+  'The school, founded by Boris I in 886 and moved to Preslav by Simeon in 893, developed the Cyrillic script, which superseded Glagolitic as official in Bulgaria in 893; Old Church Slavonic spread to Croatia, Serbia, Bohemia, Lesser Poland and the principalities of Rus\'. Source for S404 D3 (Bulgaria under Simeon Culture A).'),
+]
+RUNGS = {'P00314-02'}
+ANCHORS = {'P00313-02'}
+LONGNOTE = {
+ 'P01593-01': ('Long phase: the kings of Haripuñjaya are known from chronicles written centuries later, with no datable turning point between the foundation and the Khmer wars of about 1000. ',
+               '长阶段：哈里奔猜诸王仅见于数百年后所撰之编年史，自建国至约1000年之高棉战争间无可定年之转折。'),
+ 'P02410-01': ('Long phase: the expansion and the decline of Wari are dated by radiocarbon only, with no datable turning point inside the four centuries. ',
+               '长阶段：瓦里之扩张与衰落仅以放射性碳测年，四百年间无可定年之转折。'),
+ 'P02411-01': ('Long phase: the growth and the decline of Tiwanaku are dated by radiocarbon only, with no datable turning point inside the four centuries. ',
+               '长阶段：蒂瓦纳库之兴衰仅以放射性碳测年，四百年间无可定年之转折。'),
+}
+RULES.update({
+ ('tech', 'The usual technology of its region and time.'): NOADV,
+ ('tech', 'The usual technology of its region.'): NOADV,
+ ('tech', 'The standard technology of the region.'): NOADV,
+ ('soc', 'Limited evidence; ordinary for the region.'): NOEV,
+ ('soc', 'Limited evidence; ordinary for its region.'): NOEV,
+ ('soc', 'Ordinary for the region and period.'): ORD,
+ ('cult', 'Limited evidence; ordinary for its region.'): NOEV,
+ ('econ', 'Limited evidence; ordinary for its region.'): NOEV,
+ ('mil', 'Limited evidence; ordinary for its region.'): ('Limited evidence; no campaign of its own recorded.', '证据有限；未见自身之战事记载。'),
+ ('econ', 'Limited evidence; ordinary for its region and time.'): NOEV,
+ ('mil', 'Limited evidence; ordinary for its region and time.'): ('Limited evidence; no campaign of its own recorded.', '证据有限；未见自身之战事记载。'),
+})
+GOVC['Limited evidence; ordinary for its region and time.'] = ("Limited evidence; no test can be read (G5): known from its neighbours' annals only.", '证据有限；五项无从判读（G5）：仅见于邻国编年史。')
+GOVC['Limited evidence; ordinary for its region.'] = ("Limited evidence; no test can be read (G5): known from Chinese records only.", '证据有限；五项无从判读（G5）：仅见于汉文记载。')
+
+# ---------------------------------------------------------------- S405 additions
+RS.update({
+ 'long': ('no datable turning point inside the phase: kept whole with its "Long phase:" note and graded on most of its years (G4.6; D8 a).',
+          '阶段内无可定年之转折：保留原阶段并附“长阶段：”备注，按多数年份评定（G4.6；D8 a）。'),
+ 'rung': ("an open rung read to the ladder's grade (S393 D8; D7 a).", '开放阶梯按阶梯等级判读（S393 D8；D7 a）。'),
+ 'famine': ('chronic famine from the low Niles of 963-968 is D in Social welfare (G9.3) and a breakdown in Economy (§4.1 D).',
+            '963至968年尼罗河低水所致之长期饥荒：民生为D（G9.3），经济为崩坏（§4.1 D）。'),
+})
+SOURCES = [
+ ('samanid_dirhams', 'R. K. Kovalev, "Dirham mint output of Samanid Samarqand and its connection to the beginnings of trade with northern Europe (10th century)", Histoire & mesure 17 (2002); D. Adamczyk, "Crafts, coins, trade 900-1300" (Routledge); National Museums Scotland, "Storr Rock Viking hoard" (read through search extracts, S405)',
+  'https://core.ac.uk/download/224246464.pdf',
+  'More than 75 per cent of the dirham hoards of northern Europe were buried in the tenth century, overwhelmingly of Samanid dirhams; Noonan estimated some 125 million Samanid dirhams imported in that century; Samarqand minted most intensely from the 910s to the mid-920s, and output fell sharply after the 940s. Source for S405 D2 (the Samanids 900-943 Economy A; 943-976 B).'),
+ ('ibn_killis_diwans', 'enwiki "Ya\'qub ibn Killis" and "Vizier (Fatimid Caliphate)"; Encyclopedia.com, "Fatimid dynasty" (read through search extracts, S405)',
+  'https://en.wikipedia.org/wiki/Ya%27qub_ibn_Killis',
+  'After the conquest of 969 Ibn Killis was put in charge of the economy and regularised the state finances; vizier from about 979 to 991; he set up a centralised revenue collection and administration through diwans that lasted through the rest of Fatimid rule. Source for S405 D7 (the Fatimid rung 969-1021, Governance: Administration strong).'),
+ ('hungarian_raids', 'enwiki "Hungarian invasions of Europe" and "Hungarian conquest of the Carpathian Basin" (read through search extracts, S405)',
+  'https://en.wikipedia.org/wiki/Hungarian_invasions_of_Europe',
+  'Between 899 and 970 some 47 campaigns are counted (38 to the west, 9 to the east), 8 unsuccessful (901, 913, 933, 943, 948, 951, 955, 970); European rulers paid tribute to the Hungarians and hired Hungarian warriors; Pressburg (907) secured the Carpathian Basin; the western raids ended at Lechfeld (955). Source for S405 D1 (Hungary 895-955 Military A).'),
+ ('egypt_famine_963', 'enwiki "Fatimid conquest of Egypt" and "List of famines"; Cambridge, Daftary, "The Isma\'ilis" ch. on the Fatimid conquest (read through search extracts, S405)',
+  'https://en.wikipedia.org/wiki/Fatimid_conquest_of_Egypt',
+  'By the 960s the Ikhshidid regime faced foreign raids and a severe famine (963-968), compounded by the death of Kafur in 968 and infighting in Fustat; the country "had suffered heavily from famines" before Jawhar entered Fustat on 1 July 969. Source for S405 D2, D6 (the Ikhshidids 966-969 Economy and Social welfare D).'),
+ ('dong_yuan_southern', 'enwiki "Dong Yuan"; Encyclopaedia Britannica, "Mansions in the Mountains"; The Metropolitan Museum of Art, "Riverbank", attributed to Dong Yuan (read through search extracts, S405)',
+  'https://en.wikipedia.org/wiki/Dong_Yuan',
+  'Dong Yuan (active 930s-960s), an official of the Southern Tang court at Nanjing, founded with his pupil Juran the southern (Jiangnan) style of landscape painting, whose manner became the standard of Chinese brush painting for the next nine centuries. Source for S405 D3 (Southern Tang 937-958 Culture A).'),
+ ('hakam_library', 'Encyclopaedia Britannica, "al-Hakam II" and "Mosque-Cathedral of Córdoba"; enwiki "Al-Hakam II" and "Al-Zahrawi" (read through search extracts, S405)',
+  'https://www.britannica.com/biography/al-Hakam-II',
+  "Al-Hakam II (961-976) gathered a library reported at 400,000 catalogued volumes (the catalogue alone 44 volumes), founded 27 free schools in Córdoba and drew scholars from the east; the surgeon al-Zahrawi was active at his court; Madinat al-Zahra was built up under him. Source for S405 D3, D4 (Córdoba 929-976 Culture A, Technology B)."),
+]
+RUNGS = {'P00176-17', 'P00385-06'}
+ANCHORS = set()
+RUNGTXT = ('first set, all six dimensions read against the E04 rungs (Tang 705-755, the Abbasids 809-861, Byzantium 963-1025, '
+           'the Fatimids 969-1021, the Rashtrakutas 814-939, Francia, Mutal).')
+LONGSET = {'P02443-01'}       # S401 D4 split candidate (Chichen Itza 869-1100), kept whole (D8 a)
+LONGNOTE = {
+ 'P01591-01': ('Long phase: the Pyinsa kings are known only from Arakanese chronicles written centuries later, with no datable turning point inside the period. ',
+               '长阶段：宾萨诸王仅见于数百年后所撰之若开编年史，期间无可定年之转折。'),
+}
+RULES.update({
+ ('tech', 'The standard technology of its region and time.'): NOADV,
+ ('cult', 'Ordinary output in the Arabic-Islamic tradition.'): CULC,
+ ('soc', 'Ordinary for the medieval Near East.'): ORD,
+ ('soc', 'Ordinary for the medieval Caucasus.'): ORD,
+ ('cult', 'Churches and monasteries in the regional style.'): CULC,
+ ('econ', "Gorgan's trade with the steppe and Tabaristan's produce."): ("Gorgan's caravan trade with the herders of the north and Tabaristan's farm produce.", '戈尔甘与北方牧人之商队贸易及塔巴里斯坦之农产。'),
+ ('tech', 'Mounted archery of the steppe with oasis crafts.'): ('Mounted archery and oasis crafts' + TK, '骑射与绿洲工艺' + TKZ),
+})
+WIDE = re.compile(WIDE.pattern + r'|medieval Caucasus|regional style|Arabic-Islamic tradition', re.I)
+
+
+# ---------------------------------------------------------------- S406 additions
+RS.update({
+ 'long': ('no datable turning point inside the phase: kept whole with its "Long phase:" note and graded on most of its years (G4.6; D8 a).',
+          '阶段内无可定年之转折：保留原阶段并附“长阶段：”备注，按多数年份评定（G4.6；D8 a）。'),
+ 'rung': ("a rung read to the ladder's grade (S393 D8; D7 a).", '阶梯之一级按阶梯等级判读（S393 D8；D7 a）。'),
+ 'local': ('forms read within their own land, not taken up by other peoples across a macro-region (A test, 2; §4.3 A).',
+           '其文化形式影响限于本土，未为一大区域内其他民族所接受（A的检验第2项；§4.3 A）。'),
+ 'shidda': ('deaths from the famine and plague of 1065-1072 reached about a tenth or more of the people (G9.2); a breakdown inside the phase.',
+            '1065至1072年饥荒与瘟疫致死约十分之一以上人口（G9.2）；本阶段内之崩坏。'),
+ 'booty': ('booty is not productivity or trade (§4.1); the A test is not met.', '掳掠所得非生产或贸易（§4.1）；未达A的检验。'),
+ 'raise': ("re-read against the world of the phase's years: it stood with the leaders for most of them (G1, at every grade; G4.1).",
+           '以本阶段年代之世界重读：多数年份与领先者并列（G1，各等级皆然；G4.1）。'),
+ 'ladE5': ("read against the ladder's E05 rungs: below the era's leaders in this dimension (G1, rubric §6).", '对照E05阶梯重读：此维度不及当世领先者（G1、§6）。'),
+})
+SOURCES = [
+ ('ennayiram_college', 'Rajendra I\'s Ennayiram inscription (c. 1023-1025) and Virarajendra\'s Tirumukkudal inscription (1069), after S. R. Balasubrahmanyam, Middle Chola Temples (1975), and Epigraphia Indica 21 no. 38 (read through search extracts, S406)',
+  'https://www.wisdomlib.org/hinduism/book/middle-chola-temples/d/doc211923.html',
+  'The Ennayiram record of Rajendra I sets out a Vedic college maintained by the village assembly with 340 students and its teachers and subjects; the Tirumukkudal record of Virarajendra (1069) endows a college with a hostel and a hospital. Source for S406 D6, D7 (the Cholas 985-1044 Social welfare B; 1044-1070 C: the hospital came at the end).'),
+ ('mustansirite_hardship', 'enwiki "Mustansirite Hardship" and "Al-Mustansir Billah"; M. N. Siddiqi, "The Mustansirid crisis: a case of pandemics in Fatimid Egypt", Arab Journal for the Humanities (Kuwait) (read through search extracts, S406)',
+  'https://en.wikipedia.org/wiki/Mustansirite_Hardship',
+  'Low Niles from 1064, the Turkish-Sudanese regimental war from 1066 and a siege of Cairo brought a seven-year famine with plague (1064-1071); Fustat and other towns lost most of their people, and Ibn Iyas wrote that a third of Egypt perished (a modern estimate counts some 40,000 starved). Competent viziers (al-Jarjara\'i, al-Yazuri) ran the state in the first two decades of al-Mustansir. Source for S406 D2, D5, D6 (the Fatimids 1021-1074).'),
+ ('fatimid_dawa_1050s', 'enwiki "Al-Mu\'ayyad fi\'l-Din al-Shirazi" and "Al-Mustansir Billah"; Institute of Ismaili Studies, "The mediaeval Ismailis of the Iranian lands" and "Sayyida Hurra" (read through search extracts, S406)',
+  'https://en.wikipedia.org/wiki/Al-Mu%27ayyad_fi%27l-Din_al-Shirazi',
+  'Al-Mu\'ayyad, chief missionary from about 1058 to 1078, trained da\'is at Cairo; Nasir-i Khusraw (in Cairo 1047) carried the mission to Khurasan and Badakhshan in Persian; the Sulayhids ruled Yemen for the Fatimid imam from 1047; Indian converts carried the faith to India. Source for S406 D3 (the Fatimids 1021-1074 Culture A).'),
+ ('bakri_ghana', 'al-Bakri, Kitab al-masalik wa-l-mamalik (1068), in J. F. P. Hopkins and N. Levtzion, Corpus of Early Arabic Sources for West African History (Cambridge, 1981), pp. 78-87; Boston University African Studies Center, "Kingdom of Ghana" (read through search extracts, S406)',
+  'https://jjcweb.jjay.cuny.edu/history/worldspring09/paperdemo/albakri.html',
+  'The king levied one dinar on every donkey-load of salt brought in and two on every load sent out, and kept the gold nuggets; his interpreters, treasurer and most ministers were Muslims; he heard grievances against officials with the governor of the city before him; succession passed to his sister\'s son. Source for S406 D7 (the Ghana rung 990-1076).'),
+ ('atisha_tibet_1042', 'The Metropolitan Museum of Art, "Tibet and India: Buddhist Traditions and Transformations" (2014) and "Portrait of the Indian monk Atisha"; enwiki "Atiśa" (read through search extracts, S406)',
+  'https://www.metmuseum.org/toah/works-of-art/1993.479',
+  'Atisha, abbot at Vikramashila in the Pala kingdom, travelled to western Tibet in 1042 at the invitation of the kings of Guge and taught in western and central Tibet; his pupil Dromtonpa founded the Kadampa school, and the north Indian Buddhist art of the 11th and 12th centuries was carried to Tibet. Source for S406 D3 (the Palas 977-1072 Culture A).'),
+ ('biruni_nandana', 'A. C. Sparavigna, "The science of al-Biruni" (arXiv 1312.7288, 2013); MacTutor, "Al-Biruni" (read through search extracts, S406)',
+  'https://arxiv.org/pdf/1312.7288',
+  'Al-Biruni moved to Ghazni after the Ghaznavid conquest of Khwarazm (1017), travelled in India and measured the radius of the Earth from the dip of the horizon seen from a hill by the fort of Nandana, with a result close to the modern value; his works were dedicated to Mahmud and Mas\'ud. Source for S406 D4 (the Ghaznavids 998-1040 Technology B).'),
+ ('cnut_geld_1018', 'Encyclopedia.com, "Cnut"; R. North, "From worse to better: the reign of Cnut the Great" (School of Advanced Study, 2016); enwiki "Cnut" (read through search extracts, S406)',
+  'https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/cnut',
+  'In 1018 Cnut raised £72,000 from the whole of England and £10,500 from London to pay off his fleet, and kept the regular annual geld; his law codes, drafted by Wulfstan on Edgar\'s, carried Anglo-Saxon law into the Norman period. Source for S406 D1, D2, D5 (England under Cnut).'),
+ ('suryavarman_oath', 'enwiki "Suryavarman I"; Cambodianess, "A 1,000-year-old oath to a king of Angkor"; M. Vickery, "The reign of Suryavarman I and royal factionalism at Angkor", JSEAS 16 (1985) (read through search extracts, S406)',
+  'https://en.wikipedia.org/wiki/Suryavarman_I',
+  'Suryavarman I took the throne after a long war (c. 1002-1010), had some 4,000 officials swear an oath of allegiance at the royal palace (inscription K. 292, 1011), extended rule west to Lopburi and the Menam basin, and began the West Baray, 8 by 2.1 km. Source for S406 D2, D5 (Cambodia 1006-1080).'),
+]
+RUNGS = {'P00342-07', 'P00166-04'}
+ANCHORS = {'P00426-02'}               # anchor 3, Northern Song 997-1100: left for the M1d close (S401 D3)
+RUNGTXT = ('first set, all six dimensions read against the E05 rungs (Northern Song 997-1100, the Cholas 985-1044, '
+           'the Fatimids 969-1021, the Seljuks 1072-1092, Ghana 990-1076) and the E04 rung of Byzantium 963-1025.')
+LONGSET = set()
+LONGNOTE = {
+ 'P02413-01': ('Long phase: Middle Sicán is dated by radiocarbon and archaeology only, with no datable turning point between the florescence of about 900 and the burning of Batán Grande. ',
+               '长阶段：中期西坎仅凭放射性碳测年与考古断代，自约900年之兴盛至巴坦格兰德焚毁之间无可定年之转折。'),
+}
+RULES.update({
+ ('soc', 'Ordinary for the region and era.'): ORD,
+ ('tech', 'Medieval Islamic farming, irrigation and building of the period.'): ('Irrigated farming and brick and stone building' + TK, '灌溉农耕与砖石营建' + TKZ),
+ ('tech', 'Medieval Maghrebi farming, irrigation and building.'): ('Irrigated farming and stone building' + TK, '灌溉农耕与石构营建' + TKZ),
+ ('tech', 'The usual technology of medieval Western Europe.'): NOADV,
+ ('tech', 'Standard arms, building and irrigation of the region.'): ('Arms, building and irrigation' + TK, '兵器、营建与灌溉' + TKZ),
+ ('cult', 'Islamic learning in the regional style.'): ('Islamic learning in the common forms of its age; no work of note.', '伊斯兰学问循当世通行之式；无著名作品。'),
+ ('tech', 'Limited evidence; temple masonry within the regional norm.'): ('Limited evidence; temple masonry' + TK, '证据有限；神庙石构' + TKZ),
+ ('tech', 'Standard Sahelian iron, cavalry and earthen building of the period.'): ('Iron, horses and earthen building' + TK, '铁器、马匹与夯土营建' + TKZ),
+ ('tech', 'Nile valley farming, iron and copper working of the period.'): ('Nile farming and iron and copper working' + TK, '尼罗河农耕与铁、铜加工' + TKZ),
+})
+WIDE = re.compile(WIDE.pattern + r'|region and era|Western Europe|regional norm', re.I)
+
+
+# ---------------------------------------------------------------- S407 additions
+RS.update({
+ 'local': ('forms read within their own land, not taken up by other peoples across a macro-region (A test, 2; §4.3 A).',
+           '其文化形式影响限于本土，未为一大区域内其他民族所接受（A的检验第2项；§4.3 A）。'),
+ 'ladE5': ("read against the ladder's E05 rungs: below the era's leaders in this dimension (G1, rubric §6).", '对照E05阶梯重读：此维度不及当世领先者（G1、§6）。'),
+ 'raise': ("re-read against the world of the phase's years: it stood with the leaders for most of them (G1, at every grade; G4.1).",
+           '以本阶段年代之世界重读：多数年份与领先者并列（G1，各等级皆然；G4.1）。'),
+ 'livup': ('a named livelihood fact held for most of the phase (G9.3); deaths below a tenth leave B possible (G9.2).',
+           '有贯穿多数年份之具名生计事实（G9.3）；死亡不及十分之一，可评B（G9.2）。'),
+ 'other': ('rule over people of other faiths is not a livelihood fact; D needs famine, deaths of about a tenth or bondage (G9, G10).',
+           '统治异教人口非生计事实；评D须饥荒、约十分之一人口死亡或人身依附（G9、G10）。'),
+ 'long': ('no datable turning point inside the phase: kept whole with its "Long phase:" note and graded on most of its years (G4.6; D8 a).',
+          '阶段内无可定年之转折：保留原阶段并附“长阶段：”备注，按多数年份评定（G4.6；D8 a）。'),
+ 'patron': ('the D row reads "survives by tribute or a patron": the line names the patron (§4.2 D).', 'D档原文为“依靠纳贡或庇护存续”：理由写明庇护者（§4.2 D）。'),
+})
+SOURCES = [
+ ('nizam_mulk_seljuk', 'Encyclopaedia Britannica, "Nizam al-Mulk"; enwiki "Nizam al-Mulk" and "Malik-Shah I"; K. M. Setton (ed.), A History of the Crusades, vol. 1, ch. 5 (Wisconsin) (read through search extracts, S407)',
+  'https://www.britannica.com/biography/Nizam-al-Mulk-Seljuq-vizier',
+  "Nizam al-Mulk ran the civil administration as vizier from 1064 to 1092 through the diwans and his dependants, refined the iqta as revocable assignments for military pay, and founded the Nizamiyya madrasas, which supported students, teachers and libraries; Malik-Shah's uncle Qavurt was defeated near Hamadan (1074). Source for S407 D5, D6, D7 (the Seljuk rung 1072-1092)."),
+ ('huizong_welfare', 'A. Goldschmidt, "Reacting to Epidemics: The Innovative Imperial Public Health System during the Late Northern Song Dynasty", Chinese Medicine and Culture 6.1 (2023), pp. 68-75; Journal of Song-Yuan Studies 44 (2014), pp. 139-173, on Cai Jing\'s reforms (read through search extracts, S407)',
+  'https://doi.org/10.1097/MC9.0000000000000041',
+  "Under Huizong (1100-1126) and his councillor Cai Jing the Northern Song state set up an empire-wide public health and relief system: poorhouses (juyang yuan), public hospitals (anji fang, from 1102) and paupers' cemeteries, beside the state schools. Source for S407 D6 (Northern Song 1100-1127 Social welfare B)."),
+ ('pantokrator_typikon', 'R. Jordan (trans.), "Pantokrator: Typikon of Emperor John II Komnenos", in Byzantine Monastic Foundation Documents (Dumbarton Oaks, 2000), pp. 725-781; Hektoen International, "Byzantium: origin of the modern hospital" (read through search extracts, S407)',
+  'https://artofthemiddleages.com/s/main/item/4390',
+  "John II's typikon of 1136 set up at the Pantokrator a hospital of fifty beds in five wards, one for women, each with two physicians and assistants, an outpatient service, an old people's home and a leprosarium; physicians taught medicine there. Source for S407 D6 (Byzantium 1081-1185 Social welfare B)."),
+ ('clement_iii_rome', 'enwiki "Antipope Clement III" and "Pope Urban II"; Encyclopedia.com, "Clement III, Antipope"; Britannica, "Sack of Rome (1084)" (read through search extracts, S407)',
+  'https://en.wikipedia.org/wiki/Antipope_Clement_III',
+  "Henry IV took most of Rome in March 1084 and had Clement III enthroned; Robert Guiscard's Normans drove him out and sacked the city (May 1084); Victor III and Urban II were elected outside Rome, Clement was back in Rome by 1089 and was forced out only in 1098, his party abandoning Castel Sant'Angelo in August 1098. Source for S407 D5 (Papal States 1059-1122 Governance D)."),
+ ('mitakshara_kalyani', 'enwiki "Mitakshara" and "Vijnaneshvara", after P. V. Kane, History of Dharmasastra I.2 (1975) and R. Lingat, The Classical Law of India (1973) (read through search extracts, S407)',
+  'https://en.wikipedia.org/wiki/Mit%C4%81k%E1%B9%A3ar%C4%81',
+  "Vijnaneshvara wrote the Mitakshara at the court of Vikramaditya VI at Kalyani in the late 11th century; it became the authority on inheritance and family law in most of India except Bengal and Assam, where the Dayabhaga prevailed. Source for S407 D3 (the Western Chalukyas 1076-1126 Culture A)."),
+ ('cahokia_scale', 'USC Scalar, "Archaeology of Complex Societies: Cahokia"; Society of Architectural Historians Archipedia, "Cahokia Mounds State Historic Site"; Frontiers in Sustainable Cities 1 (2019), "Cahokia" (read through search extracts, S407)',
+  'https://sah-archipedia.org/node/12927',
+  'Cahokia grew suddenly about 1050; most estimates of its people in 1100-1200 fall between 10,000 and 20,000; Monks Mound (291 by 236 m, 30 m high) and the levelled Grand Plaza of some 50 acres were planned from the start and built by hand, the town drawing rural labour into public works; a palisade enclosed the central precinct later in the 12th century. Source for S407 D7 (the Cahokia rung).'),
+]
+RUNGS = {'P00471-02', 'P02462-01'}
+ANCHORS = {'P00426-02'}               # no anchor has its mid-year in 1075-1149; anchor 3 kept in the set as a guard
+RUNGTXT = ('first set, all six dimensions read against the E05 rungs (Northern Song 997-1100, the Seljuks 1072-1092, '
+           'the Fatimids 969-1021, the Cholas 985-1044, Cambodia 1177-1218, the Almohads 1163-1213, Cahokia 1050-1200).')
+LONGSET = {'P00373-01', 'P01593-02'}
+LONGNOTE = {
+ 'P00373-01': ('Long phase: the Chimú state of the Moche valley is dated by archaeology and a later dynastic tradition (Taycanamo) only, with no datable turning point between the founding of Chan Chan and the conquests beyond the valley. ',
+               '长阶段：莫切谷之奇穆国仅凭考古与后世王统传说（泰卡纳莫）断代，自昌昌建城至谷外征服之间无可定年之转折。'),
+ 'P01593-02': ('Long phase: Haripunjaya is known from inscriptions and later chronicles only, with no datable turning point between the divergence of its art and the conquest by Mangrai (1292). ',
+               '长阶段：哈里奔猜仅见于碑铭与后世编年，自其艺术自成一格至孟莱征服（1292年）之间无可定年之转折。'),
+}
+RULES.update({
+ ('tech', 'Standard techniques of the region.'): NOADV,
+ ('tech', 'Mounted archery of the steppe with oasis crafts.'): ('Mounted archery and oasis crafts' + TK, '骑射与绿洲工艺' + TKZ),
+ ('cult', 'Ordinary output in the Arabic Islamic tradition.'): ('Mosques and Arabic letters in the common forms of its age; no work of note.', '清真寺与阿拉伯文字循当世通行之式；无著名作品。'),
+ ('cult', 'Ordinary output in the Arabic-Islamic tradition.'): ('Mosques and Arabic letters in the common forms of its age; no work of note.', '清真寺与阿拉伯文字循当世通行之式；无著名作品。'),
+ ('cult', 'Ordinary output in the Persianate Islamic tradition.'): ('Mosques and Persian letters in the common forms of its age; no work of note.', '清真寺与波斯文字循当世通行之式；无著名作品。'),
+ ('tech', 'Mesoamerican stone and chinampa technique.'): ('Stone building and chinampa farming' + TK, '石构营建与浮田农耕' + TKZ),
+ ('econ', 'Oka farming and steppe-border trade.'): ('Farming on the Oka and trade with the herders to the south: an ordinary agrarian economy.', '奥卡河农耕并与南方牧人通商：一般农业经济。'),
+ ('cult', 'Ordinary output in the Latin tradition of the East.'): ('Churches and Latin letters in the common forms of its age; no work of note.', '教堂与拉丁文字循当世通行之式；无著名作品。'),
+})
+
+
+
+# ---------------------------------------------------------------- S408 additions
+RS.update({
+ 'decl': ('decline phases are graded on their actual state, not on inherited prestige (G4.3).', '衰落阶段按实际状况评定，不计余荫（G4.3）。'),
+ 'sciB': ('science or invention without a lasting economic or military advantage is the Technology B row (G3.1, v4.1; §4.4 A).',
+          '科学或发明而无持久之经济或军事优势者属科技B档（G3.1，v4.1；§4.4 A）。'),
+ 'size': ('size is graded by Area and Population only; a small territory is not a breakdown (G2, §4.1 D).', '规模只由面积与人口体现；疆域狭小不等于崩坏（G2、§4.1 D）。'),
+ 'noD': ('D needs repeated overrunning or survival by tribute or a patron (§4.2 D); none recorded.', '评D须屡遭侵夺或依纳贡、庇护存续（§4.2 D）；未见。'),
+ 'fall': ('enslavement and deaths of about a tenth or more of its people in the phase are D (G9.1, G9.2).', '本阶段人口约十分之一以上遭奴役或死亡者为D（G9.1、G9.2）。'),
+ 'rung': ("a rung read to the ladder's grade (S393 D8; D7 a).", '阶梯之一级按阶梯等级判读（S393 D8；D7 a）。'),
+ 'ladE5': ("read against the ladder's E05 rungs: below the era's leaders in this dimension (G1, rubric §6).", '对照E05阶梯重读：此维度不及当世领先者（G1、§6）。'),
+})
+SOURCES = [
+ ('song_tech_1200', 'Columbia University, Asia for Educators, "Song Dynasty China: technological advances" (the compass; shipbuilding); enwiki "Science and technology of the Song dynasty" (read through search extracts, S408)',
+  'https://afe.easia.columbia.edu/songdynasty-module/tech-compass.html',
+  'The first reports of a compass used at sea date to 1119; Song shipbuilders led the world with watertight bulkheads, stern-post rudders and sounding lines; gunpowder weapons (fire lances, bombs) were used against the Jin and later the Mongols. Source for S408 D7 (the Southern Song rung, Technology A).'),
+ ('song_community_granary', 'Xu Huailin, "Community granaries of the Southern Song", Journal of Hebei University (Philosophy and Social Science) 42.4 (2017), pp. 1-8; enwiki "Zhu Xi" (read through search extracts, S408)',
+  'https://xb-zsb.hbu.edu.cn/EN/Y2017/V42/I4/1',
+  'The first community granary was set up in Fujian in 1150; Zhu Xi founded one at Wufu (1168) whose rules, presented to the throne in 1181, became the model for granaries across the empire, beside the official relief granaries. Source for S408 D7 (the Southern Song rung, Social welfare B).'),
+ ('kalka_1223', 'Encyclopaedia Britannica, "Battle of the Kalka River"; enwiki "Battle of the Kalka River" and "Subutai"; S. Turnbull, Genghis Khan and the Mongol Conquests 1190-1400 (Osprey), chronology (read through search extracts, S408)',
+  'https://www.britannica.com/event/Battle-of-the-Kalka-River',
+  'The Mongols took Zhongdu (1215), Kashgar (1218), Otrar and Bukhara (1219), Samarkand (1220) and the cities of Khurasan (1221); Jebe and Subutai rode through Georgia and the Caucasus and beat the Rus\' princes and the Cumans on the Kalka (31 May 1223), the first Mongol victory in Europe. Source for S408 D1 (the Mongol Empire 1206-1227 Military S).'),
+ ('marrakesh_bimaristan', 'Abd al-Wahid al-Marrakushi, al-Mu\'jib, as reported by Yabiladi, "Dar al-Faraj, the Marrakech bimaristan"; Muslim Heritage, "Marrakech hospital"; Ostour 20 (Doha Institute, 2024) (read through search extracts, S408)',
+  'https://muslimheritage.com/marrakech-hospital/',
+  'Ya\'qub al-Mansur (1184-1199) built a hospital in the centre of Marrakesh, described by al-Marrakushi, with physicians such as Abu Ishaq al-Dani as chief, the oldest known in Morocco; the institution spread to other towns only under the Marinids. Source for S408 D7 (the Almohad rung, Social welfare B: one foundation).'),
+ ('commune_rome_1143', 'Encyclopaedia Britannica, "Rome: the emergence of the Roman commune"; enwiki "Commune of Rome" and "1159 papal election"; EBSCO Research Starters, "Alexander III" (read through search extracts, S408)',
+  'https://www.britannica.com/place/Rome/City-of-the-popes',
+  'A revolution of 1143 made Rome a self-governing commune that survived papal and imperial attack until Clement III recognised it (1188); the election of 1159 produced two popes, and Alexander III was exiled from Rome for much of his reign until the peace with Frederick I (1177). Source for S408 D10 (the Papal States 1122-1198, Governance D).'),
+ ('norway_civil_wars', 'enwiki "Civil war era in Norway", "Birkebeiner" and "Bagler" (read through search extracts, S408)',
+  'https://en.wikipedia.org/wiki/Civil_war_era_in_Norway',
+  'From 1130 to 1240 some two dozen rival kings and pretenders waged wars for the throne; from the 1170s the Birkebeiner and the Bagler divided the country, the Bagler holding the Oslofjord area at times, until Duke Skule\'s defeat in 1240. Source for S408 D10 (Norway 1130-1240, Governance D).'),
+ ('lalibela_met', 'The Metropolitan Museum of Art, Heilbrunn Timeline, "The Rock-hewn Churches of Lalibela" (K. Windmuller-Luna) (read through search extracts, S408)',
+  'https://www.metmuseum.org/toah/hd/lali/hd_lali.htm',
+  'Tradition ascribes the eleven churches to King Lalibela (c. 1181-1221), but scholars date the complex to four or five phases between the seventh and thirteenth centuries; they were carved top-down from the rock, and Ethiopia has nearly 200 rock-hewn churches. Source for S408 D3, D4 (the Zagwe under Lalibela).'),
+ ('jazari_1206', 'The Metropolitan Museum of Art, "The Elephant Clock", folio from al-Jazari\'s Book of Knowledge of Ingenious Mechanical Devices; Encyclopedia.com (Dictionary of Scientific Biography), "Al-Jazari" (read through search extracts, S408)',
+  'https://www.metmuseum.org/toah/works-of-art/57.51.23',
+  'Al-Jazari composed the treatise of fifty devices (water clocks, automata, fountains, water-raising machines) for the Artuqid ruler of Amid, Nasir al-Din Mahmud (r. 1201-1222), completed about 1206; many machines derived from earlier, mainly Islamic, models. Source for S408 D4 (the Artuqids of Amid, Technology B).'),
+]
+RUNGS = {'P00519-02', 'P00513-02', 'P00327-12'}
+ANCHORS = {'P00426-02'}               # no anchor has its mid-year in 1150-1224; anchor 3 kept in the set as a guard
+RUNGTXT = ('first set, all six dimensions read against the E05 rungs (Northern Song 997-1100, Southern Song 1162-1234, '
+           'the Almohads 1163-1213, Cambodia 1177-1218, the Fatimids 969-1021, the Seljuks 1072-1092, the Cholas 985-1044, '
+           'France 1226-1328, Cahokia 1050-1200).')
+LONGSET = set()
+LONGNOTE = {
+ 'P00421-04': ('Long phase: the sacred kings of Tonga are known from oral genealogies and archaeology only, with no datable turning point between the first Tuʻi Tonga and the division of the office (c. 1470). ',
+               '长阶段：汤加圣王仅见于口传世系与考古，自首任图伊汤加至王权分立（约1470年）之间无可定年之转折。'),
+}
+RULES.update({
+ ('cult', 'Ordinary output in the Islamic tradition of its region.'): ('Mosques and Arabic letters in the common forms of its age; no work of note.', '清真寺与阿拉伯文字循当世通行之式；无著名作品。'),
+ ('tech', 'The usual technology of medieval Western Europe.'): NOADV,
+})
+
+
+# ---------------------------------------------------------------- S409 additions
+RS.update({
+ 'bal': ('the relief granaries are set against war levies, inflation and the losses of the war: ordinary on balance (G9.3).',
+         '赈济仓廪与兵役、通胀及战损相抵：大体一般（G9.3）。'),
+ 'lost': ('the loss of land and livelihood by a large part of the people counts (G9); the line names it.',
+          '大部分人口失去土地与生计者计入（G9）；理由写明之。'),
+ 'level': ("taken up later by kindred neighbours, not on a level with the era's great centres (A test, 2; §4.3 A).",
+           '后为同族邻邦所接受，未能与同时代大中心并列（A的检验第2项；§4.3 A）。'),
+ 'endD': ('the sack that ended the polity falls at the phase\'s end: graded on most of its years (G4.1); no earlier famine or toll of a tenth.',
+          '终结政权之劫掠在阶段末：按多数年份评定（G4.1）；此前未见饥荒或十分之一之死亡。'),
+ 'rung': ("the rung read to the ladder's grade (S393 D8; D7 a).", '阶梯之一级按阶梯等级判读（S393 D8；D7 a）。'),
+ 'ladE5': ("read against the ladder's E05 rungs: below the era's leaders in this dimension (G1, rubric §6).", '对照E05阶梯重读：此维度不及当世领先者（G1、§6）。'),
+ 'long': ('no datable turning point inside the phase: kept whole with its "Long phase:" note and graded on most of its years (G4.6; D8 a).',
+          '阶段内无可定年之转折：保留原阶段并附“长阶段：”备注，按多数年份评定（G4.6；D8 a）。'),
+ 'fact': ('the line now names the fact that carries the grade (G7, G10).', '理由改为写明支撑等级之事实（G7、G10）。'),
+})
+SOURCES = [
+ ('lanxi_kencho_1253', 'enwiki "Lanxi Daolong", "Kenchō-ji" and "Enni"; Leiden University Scholarly Publications, on Zen before the Kamakura period; Oxford, From Chinese Chan to Japanese Zen (read through search extracts, S409)',
+  'https://en.wikipedia.org/wiki/Lanxi_Daolong',
+  'Enni Ben\'en studied at the Wanshou monastery in Hangzhou, chief of the Five Mountains, from 1235 to 1241; Lanxi Daolong, a Southern Song Chan master, came to Japan in 1246 and was the first abbot of Kenchō-ji (1253), built in the Song style at Hōjō Tokiyori\'s invitation; with the émigré monks Zen became a mainstream tradition in Japan. Source for S409 D3 (Southern Song 1234-1276 Culture A).'),
+ ('papal_residences_13c', 'enwiki "Viterbo Papacy", "Orvieto and the popes" and "Perugia Papacy"; M. Jones, "The Avignon papacy", New Cambridge Medieval History VI (read through search extracts, S409)',
+  'https://en.wikipedia.org/wiki/Viterbo_Papacy',
+  'After 1226 no pope spent a whole summer in Rome; Gregory IX lived at Perugia 1228-1230 and 1234-1236, Innocent IV at Perugia 1251-1253; seven popes resided at Viterbo between 1257 and 1281; five took refuge at Orvieto, which from Nicholas IV to Benedict XI hosted the pope more often than Rome. Source for S409 D5 (the Papal States 1198-1309, Governance: Order weak).'),
+ ('baybars_state', 'enwiki "Barid" and "Baybars"; Studia Islamica, "Sultan al-Zahir Baybars and the appointment of four chief qadis, 663/1265"; Turkish Journal of History (2024), on the postal system under Baybars; enwiki "Battle of Elbistan" (read through search extracts, S409)',
+  'https://en.wikipedia.org/wiki/Baybars',
+  'Baybars\' authority was confirmed without serious resistance save Sinjar al-Halabi\'s claim to Damascus; he created a new barid for Egypt and Syria, about 3,000 km of routes by the end of his reign, appointed four chief qadis, one for each Sunni school (1265), and beat the Mongol force in Rum at Elbistan (15 April 1277) before entering Kayseri. Source for S409 D1, D5 (the Mamluks 1260-1279, Military and Governance A).'),
+ ('golden_horde_1291', 'enwiki "Toqta", "Talabuga", "Nogai Khan" and "List of wars and battles involving the Golden Horde"; J. Wilson, "Nogai the khanmaker: a historiographical problem", Golden Horde Review (read through search extracts, S409)',
+  'https://en.wikipedia.org/wiki/Toqta',
+  'Töde Möngke was set aside (1287) and Tele Buqa ruled with a four-way alliance of princes until Nogai and Toqta overthrew and killed him (1291); the Hungarian campaign of 1285-1286 was a Hungarian victory; Toqta and Nogai fought a civil war from 1297, ended by Nogai\'s death (1299). Source for S409 D1, D5 (the Golden Horde 1260-1299, Military B and Governance C).'),
+ ('sukhothai_script', 'enwiki "Sukhothai script", "Ram Khamhaeng Inscription" and "Fakkham script"; UNESCO Silk Roads, "The King Ram Khamhaeng Inscription" (read through search extracts, S409)',
+  'https://en.wikipedia.org/wiki/Sukhothai_script',
+  'The Sukhothai script is first attested on the Ram Khamhaeng stele (c. 1283-1292; its authenticity has been doubted) and spread to Lan Na, Lan Xang and Ayutthaya; the Fakkham script derived from it is the prototype of the Lao script. Source for S409 D3 (Sukhothai 1279-1298, Culture B).'),
+]
+RUNGS = {'P00339-05'}
+ANCHORS = {'P00561-02', 'P00544-02'}  # anchors 13 and 5: left for the M1d close (S401 D3)
+RUNGTXT = ('first set, all six dimensions read against the E05 rungs (Northern Song 997-1100, Southern Song 1162-1234, '
+           'the Mongol Empire 1227-1260, France 1226-1328, the Almohads 1163-1213, the Seljuks 1072-1092, the Cholas 985-1044, '
+           'the Delhi Sultanate 1296-1320, Cambodia 1177-1218, Kamakura 1221-1274).')
+LONGSET = set()
+LONGNOTE = {
+ 'P01391-03': ('Long phase: the Manipur kings of these centuries are known from the Cheitharol Kumbaba, compiled later, with no datable turning point between Loiyumba and Ningthoukhomba. ',
+               '长阶段：此数百年之曼尼普尔诸王仅见于后世编成之《王朝编年》，自洛伊雍巴至宁陀科姆巴之间无可定年之转折。'),
+ 'P02413-02': ('Long phase: Late Sicán is dated by radiocarbon and archaeology only, with no datable turning point between the move to Túcume and the Chimú conquest. ',
+               '长阶段：晚期西坎仅凭放射性碳测年与考古断代，自迁都图库梅至奇穆征服之间无可定年之转折。'),
+ 'P02445-02': ('Long phase: Tututepec is known from the Mixtec codices and archaeology, with no datable turning point between Four Wind and the Triple Alliance. ',
+               '长阶段：图图特佩克仅见于米斯特克抄本与考古，自四风至三方联盟之间无可定年之转折。'),
+}
+RULES.update({
+ ('cult', "Ordinary for the Rus' of its time."): ('Churches, icons and chronicles in the common forms of its age; no work of note.', '教堂、圣像与编年史循当世通行之式；无著名作品。'),
+ ('cult', 'Ordinary output in the Latin tradition of the East.'): ('Churches and Latin letters in the common forms of its age; no work of note.', '教堂与拉丁文字循当世通行之式；无著名作品。'),
+ ('cult', 'Ordinary output in the Persianate Islamic tradition.'): ('Mosques and Persian letters in the common forms of its age; no work of note.', '清真寺与波斯文学循当世通行之式；无著名作品。'),
+ ('cult', 'Ordinary output in the Arabic Islamic tradition.'): ('Mosques and Arabic letters in the common forms of its age; no work of note.', '清真寺与阿拉伯文字循当世通行之式；无著名作品。'),
+ ('cult', 'Ordinary output in the Christian tradition of its region.'): CULC,
+ ('soc', 'Ordinary for late medieval Anatolia.'): ORD,
+ ('econ', 'Ordinary for the region and period.'): AGR,
+ ('tech', 'Ordinary for the region and period.'): NOADV,
+ ('tech', 'Standard Rajput arms, cavalry and hill forts.'): ('Arms, cavalry and hill forts' + TK, '兵器、骑兵与山城' + TKZ),
+ ('tech', 'Wet-rice irrigation, brick and stucco temples and bronze casting: the ordinary technology of the Tai kingdoms.'): ('Wet-rice irrigation, brick and stucco temples and bronze casting' + TK, '水稻灌溉、砖灰神庙与青铜铸造' + TKZ),
+ ('tech', 'Wet-rice and swidden farming, iron tools and boats: the ordinary technology of the archipelago.'): ('Wet-rice and swidden farming, iron tools and boats' + TK, '水稻与游耕、铁器与舟船' + TKZ),
+ ('tech', 'Boat building, iron and gold working: the ordinary technology of the island ports.'): ('Boat building, iron and gold working' + TK, '造船、铁器与金器加工' + TKZ),
+ ('tech', 'Standard Sudanic iron, cavalry, cotton weaving and earthen building of the period.'): ('Iron, cavalry, cotton weaving and earthen building' + TK, '铁器、骑兵、棉织与夯土营建' + TKZ),
+ ('tech', 'Standard forest iron-working, farming and earthen building of the period.'): ('Iron-working, farming and earthen building' + TK, '冶铁、农耕与夯土营建' + TKZ),
+ ('tech', 'Sahelian farming, herding, iron and cavalry of the period.'): ('Farming, herding, iron and cavalry' + TK, '农牧、铁器与骑兵' + TKZ),
+ ('tech', 'Mesoamerican stone and chinampa technique.'): ('Stone tools, raised fields and masonry without iron, wheels or draught animals: C in the one world frame (G1).', '石器、垄田与石构，无铁器、车轮与役畜：于同一世界参照中为C（G1）。'),
+})
+WIDE = re.compile(WIDE.pattern + r"|Rus' of its time|late medieval Anatolia|Tai kingdoms|of the archipelago|island ports|Rajput|Sahelian|Sudanic"
+                  r'|Mesoamerican|Maghrebi|Christian tradition|Karnataka Dravida|Dravidian manner|Greek world|Swahili coast|forest belt'
+                  r'|Persianate Islamic|Arabic Islamic|Latin tradition of the East|Islamic tradition', re.I)
+
+RULES.update({
+ ('econ', 'Trade with Yuan China and the ports of the archipelago.'): ('Trade with Yuan China and the ports of Java and Sumatra.', '与元朝及爪哇、苏门答腊诸港通商。'),
+ ('mil', 'Limited evidence; invaded from Gujarat, the Deccan and Delhi.'): ('Limited evidence; invaded from Gujarat, Devagiri and Delhi.', '证据有限；遭古吉拉特、德瓦吉里与德里入侵。'),
+})
+
+
+# ---------------------------------------------------------------- S410 additions
+RS.update({
+ 'bd': ('deaths of about a tenth or more inside its territory during the phase are D (G9.2): the Black Death of 1347-1351 killed a third or more where recorded, and the phase ran on after it.',
+        '本阶段境内死亡约十分之一以上者为D（G9.2）：1347—1351年黑死病于有记载处致三分之一以上人口死亡，且阶段于其后延续。'),
+ 'bdend': ("the plague or sack falls in the phase's last years: graded on most of its years (G4.1); no earlier toll of a tenth recorded.",
+           '瘟疫或劫掠在阶段末年：按多数年份评定（G4.1）；此前未见十分之一之死亡。'),
+ 'famC': ('the famine is named in the line; no toll of about a tenth is measured and relief was given: C on balance (G9.2, G9.3).',
+          '理由写明饥荒；未见约十分之一之死亡，且有赈济：大体为C（G9.2、G9.3）。'),
+ 'ladE6': ("read against the ladder's E06 rungs: below the era's leaders in this dimension (G1, rubric §6).", '对照E06阶梯重读：此维度不及当世领先者（G1、§6）。'),
+ 'rungB': ("the rung read on the five tests: Succession weak in 1293-1310 gives B by G8.3; the ladder's A is listed for the M1d close (S393 D8; D7 a).",
+           '阶梯之一级依五项检验判读：1293—1310年更替为弱，按G8.3为B；阶梯之A列入M1d收尾（S393 D8；D7 a）。'),
+ 'civ': ('civil strife inside the realm is read under Governance (Order, Succession), not as a military defeat (G3.1, §4.2 D).',
+         '境内之争计入治理（秩序、更替），不作为军事失败（G3.1、§4.2 D）。'),
+})
+SOURCES = [
+ ('mamluk_nasir_reigns', 'enwiki "Al-Nasir Muhammad", "Al-Adil Kitbugha" and "Lajin"; A. Levanoni, A Turning Point in Mamluk History: the Third Reign of al-Nasir Muhammad (Brill, 1995), through search extracts; Mamluk Studies Review XIII (2009), F. Bauden (read through search extracts, S410)',
+  'https://en.wikipedia.org/wiki/Al-Nasir_Muhammad',
+  'Al-Nasir Muhammad reigned 1293-1294, 1299-1309 and 1310-1341; Kitbugha deposed him (1294), Lajin deposed Kitbugha (1296) and was killed by the emirs who had raised him (16 January 1299), Baybars II took the throne in 1309; from 1310 al-Nasir ruled nearly thirty years free of external danger. Source for S410 D5, D7 (the Mamluks 1279-1341, Governance: Succession weak, B).'),
+ ('florence_supercompanies', 'enwiki "Compagnia dei Bardi" and "Peruzzi"; Encyclopaedia Britannica, "Peruzzi family"; E. S. Hunt, The Medieval Super-Companies (Cambridge, 1994), introduction; E. Russell on the Bardi and Peruzzi and Edward III, British History Online (read through search extracts, S410)',
+  'https://en.wikipedia.org/wiki/Compagnia_dei_Bardi',
+  'The Bardi, Peruzzi and Acciaiuoli companies reached exceptional size and reach and all collapsed in the 1340s; by the 1330s the Peruzzi were the second bank of Europe with fifteen branches from the Levant to London, the Bardi about half as large again; they lent to Edward III; Villani gives over 200 wool workshops and more than 30,000 people in the cloth trade (1338). Source for S410 D2 (Florence 1293-1343, Economy A).'),
+ ('hungary_angevin_gold', 'enwiki "Kingdom of Hungary (1301-1526)", "Charles I of Hungary" and "Kremnica" (read through search extracts, S410)',
+  'https://en.wikipedia.org/wiki/Kingdom_of_Hungary_(1301%E2%80%931526)',
+  "Charles I defeated the oligarchs one by one and restored royal power; gold and silver mines opened in his reign produced about a third of the world's output until the 1490s, making Hungary Europe's largest gold producer; the Kremnica mint struck gold florins from 1335. Source for S410 D2, D5 (Hungary 1301-1387, Economy B on one resource, Governance B)."),
+ ('tughluq_revolts', 'Encyclopaedia Britannica, "India: the Tughluqs"; Encyclopedia.com, "Muhammad bin Tughluq"; enwiki "Tughlaq dynasty" and "Madurai-Delhi confrontation" (read through search extracts, S410)',
+  'https://www.britannica.com/place/India/The-Tughluqs',
+  "1296-1335 was a time of near-continuous centralisation and expansion; the dynasty's height fell in 1330-1335; Ma'bar broke away in 1335, and revolts in the Deccan (1326, 1347), Bengal (1338), Gujarat (1345) and Sind (1350) lost Delhi the south, Bengal and Gujarat; the raised Doab taxes of 1328-1329 were followed by famine; the token currency was withdrawn. Source for S410 D1, D5, D6 (Delhi 1320-1351)."),
+ ('alauddin_mongols', 'enwiki "Alauddin Khalji", "Battle of Kili", "Battle of Amroha" and "Mongol invasion of India (1306)"; Encyclopaedia Britannica, "India: the Khaljis" (read through search extracts, S410)',
+  'https://en.wikipedia.org/wiki/Battle_of_Amroha',
+  'Alauddin fended off at least five Mongol attacks in 1297-1306 (Jaran-Manjur, Sivistan, Kili 1299, Delhi 1303, Amroha 1305) and won on the Ravi (1306); he annexed Gujarat (1304), Ranthambhor (1301), Chittor (1303) and Malwa (1305). Source for S410 D1, D7 (Delhi 1296-1320, Military A, the rung).'),
+ ('yuan_quanzhou_1313', 'Encyclopaedia Britannica, "Quanzhou" and "China: the Yuan"; UNESCO, "Quanzhou: Emporium of the World in Song-Yuan China"; Ibn Battuta, Travels (Gibb), on Zaitun; enwiki "Zhu Xi" and "Ayurbarwada Buyantu Khan" (read through search extracts, S410)',
+  'https://www.britannica.com/place/Quanzhou',
+  'Under the Yuan Quanzhou (Zaitun) was China\'s greatest port; Ibn Battuta called its harbour the greatest in the world, with about a hundred large junks; the emperor Renzong restored the examinations in 1313 (first held 1315), with Zhu Xi\'s Four Books as the curriculum, kept until 1905. Source for S410 D2, D3 (the Yuan 1294-1328, Economy A; Culture B, the orthodoxy credited to Song).'),
+ ('siena_nine_plague', 'enwiki "Republic of Siena" and "Palazzo Pubblico"; D. Cristoferi on the Tavola delle Possessioni (1316-1320), Firenze University Press; T. Luongo, Siena (Penn); W. Bowsky, "The impact of the Black Death upon Sienese government and society", Speculum 39 (1964) (read through search extracts, S410)',
+  'https://en.wikipedia.org/wiki/Republic_of_Siena',
+  'The Nine ruled Siena 1287-1355 and compiled the Tavola delle Possessioni (1316-1320), the oldest and fullest property survey of a medieval Italian city; Ambrogio Lorenzetti painted the Good Government (1338-1339); after the Black Death of 1348 the city fell from about 42,000 to about 14,000. Source for S410 D3, D5, D6 (Siena 1287-1355).'),
+ ('palaiologan_letters', 'enwiki "Palaeologan Renaissance"; A. A. Vasiliev, History of the Byzantine Empire, on Planudes and Moschopoulos; HAL, "Metochites and his books between the Chora and the Renaissance" (read through search extracts, S410)',
+  'https://en.wikipedia.org/wiki/Palaeologan_Renaissance',
+  "Metochites rebuilt the Chora (1316-1321); Planudes translated Cato, Ovid, Cicero and Caesar into Greek, and the many manuscripts of his work served in early humanism to teach Greek in the West; the era's legacy shows in the Italian Renaissance. Source for S410 D3 (Byzantium 1261-1341, Culture A)."),
+ ('black_death_toll', 'enwiki "Black Death" and "Consequences of the Black Death"; O. J. Benedictow, "The Black Death: the greatest catastrophe ever", History Today (read through search extracts, S410)',
+  'https://en.wikipedia.org/wiki/Black_Death',
+  'The Black Death (1346-1353) killed an estimated 30-60 per cent of the people of Europe; Benedictow puts Florence and Siena at about 60 per cent; Provence and Dauphiné lost about 60 per cent of fiscal hearths. Source for S410 D6 (Social welfare D where the phase ran on after the plague).'),
+]
+RUNGS = {'P00562-05', 'P00590-02'}
+ANCHORS = set()                       # no anchor has its mid-year in 1300-1349
+RUNGTXT = ('first set, all six dimensions read against the E06 rungs (Ming 1402-1449, the Mamluks 1279-1341, the Timurids '
+           'under Shah Rukh, Florence 1434-1494, Venice 1205-1508, Mali 1312-1389, the Ottomans 1413-1451) and the late E05 rungs '
+           '(Southern Song 1162-1234, the Mongol Empire 1227-1260, France 1226-1328, the Delhi Sultanate 1296-1320).')
+LONGSET = set()
+LONGNOTE = {
+ 'P01591-04': ('Long phase: kept whole (G4.6); the Launggyet kings are known mainly from later Arakanese chronicles, and the only datable turn, Min Hti\'s death (1389), falls near the end. ',
+               '长阶段：保留原阶段（G4.6）；朗吉特诸王主要见于后世若开编年史，唯一可定年之转折闵提之死（1389年）近于阶段末。'),
+ 'P02450-01': ("Long phase: kept whole (G4.6); the K'iche' rulers of these generations are known from the Popol Vuh and later títulos, with no datable turning point between Jakawitz and Q'uq'kumatz. ",
+               '长阶段：保留原阶段（G4.6）；此数代基切统治者仅见于《波波尔·乌》与后世文书，自哈卡维茨至库库马茨之间无可定年之转折。'),
+}
+RULES.update({
+ ('tech', 'Standard Sahelian iron, horses, cotton weaving and earthen building of the period.'): ('Iron, horses, cotton weaving and earthen building' + TK, '铁器、马匹、棉织与夯土营建' + TKZ),
+ ('tech', 'Standard arms, forts and tank irrigation of the Deccan.'): ('Arms, forts and tank irrigation' + TK, '兵器、城堡与水塘灌溉' + TKZ),
+})
+TEMPLE = ('C', 'Stone temples are counted under Culture (G3.1): the ordinary toolkit of its age.', '石构神庙计入文化（G3.1）：当世通行技术。', 'D4', 'g31')
+POLT = ('C', 'German-law settlement is Governance, not technique (G3.1): the ordinary toolkit of its age.', '德意志法殖民属治理，非技术（G3.1）：当世通行技术。', 'D4', 'g31')
+LATSOC = ('C', 'No famine or death toll of about a tenth recorded; rule over other faiths is not a livelihood fact (G9).', '未见饥荒或约十分之一人口死亡；统治异教人口非生计事实（G9）。', 'D6', 'other')
+ANDT = ('C', 'Andalusi building, paper and crafts were received forms (G3.1): the ordinary toolkit of its age.', '安达卢斯营建、造纸与工艺皆承自既有（G3.1）：当世通行技术。', 'D4', 'adopt')
+IRANADOPT = ('C', 'Qanats, dams and paper were inherited (G3.1): the ordinary toolkit of its age.', '坎儿井、堤坝与造纸皆承自前代（G3.1）：当世通行技术。', 'D4', 'adopt')
+HOUSE = lambda e, z: ('0 0 0 0 0', 'Tests ordinary on balance: ' + e, '五项大体一般：' + z)
+PAT = lambda e, z: ('D', e, z, 'D1', 'patron')
+
+# ---------------------------------------------------------------- S411 additions
+PROBE = False
+RS.update({
+ 'wave': ('a later plague wave counts only where a toll of about a tenth in the polity is recorded (G9.2): England lost about a fifth in 1361-1362.',
+          '后续瘟疫唯有记载境内约十分之一死亡者方计（G9.2）：1361—1362年英格兰约五分之一人口死亡。'),
+ 'nowave': ('the Black Death fell before the phase; the later waves are named, but no toll of about a tenth in it is recorded (G9.2; D6 a).',
+            '黑死病在本阶段之前；后续疫情写明，然未见境内约十分之一之死亡（G9.2；D6 a）。'),
+ 'conq': ('a conquest is Military; tribute and plunder count in Economy only as a named and lasting revenue or trade (G3.1).',
+          '征服属军事；贡赋与掠夺唯为写明且持久之财源或贸易者方计入经济（G3.1）。'),
+ 'rungC': ("the rung's Social welfare read on G9: rigid strata are not a livelihood fact, and no famine, toll or bondage is recorded; the ladder's D is listed for the M1d close (S393 D8; D7 a).",
+           '阶梯之一级之民生依G9判读：阶层固化非生计事实，未见饥荒、死亡或人身依附；阶梯之D列入M1d收尾（S393 D8；D7 a）。'),
+ 'rungT': ("the rung read to the ladder: the walls are one monument, credited under Culture (G3.1; D7 a).", '阶梯之一级按阶梯判读：石墙为单一建筑，计入文化（G3.1；D7 a）。'),
+ 'held': ('"held its own" is the C row: no main rival was beaten (§4.2 C).', '“守土自保”为C档：未击败主要对手（§4.2 C）。'),
+ 'svc': ("its lords' service abroad as hired captains is their own career, not the state's arms (G3).", '其君主受雇为外邦佣兵队长，乃个人之业，非本国之军力（G3）。'),
+ 'buy': ('lands gained by treaty, marriage or purchase are not a military fact (§4.2).', '以条约、婚姻或购买所得之地非军事事实（§4.2）。'),
+})
+SOURCES = [
+ ('pestis_secunda_1361', 'enwiki "Black Death in England" and "Second plague pandemic"; P. Slavin, "Plague Strikes Back: the Pestis Secunda of 1361-62", Journal of Medieval and Early Modern Studies 54 (2024); Encyclopaedia Britannica, "Italy: famine, war and plague, 1340-80" (read through search extracts, S411)',
+  'https://en.wikipedia.org/wiki/Black_Death_in_England',
+  'In 1361-1362 the plague returned to England and killed about 20 per cent of the population (Slavin argues its impact was harsher than assumed); in Italy the disease returned in 1361-62, 1363, 1371, 1373-74, 1382-83 and 1398-1400, without tolls by state. Source for S411 D6 (later waves: D only where a toll of about a tenth is recorded).'),
+ ('timur_campaigns', 'enwiki "Timurid conquests and invasions" and "Timur"; Encyclopaedia Britannica, "Timur"; World History Encyclopedia, "Timur" (read through search extracts, S411)',
+  'https://en.wikipedia.org/wiki/Timurid_conquests_and_invasions',
+  "Timur, generally undefeated in battle, beat the Golden Horde (Terek, 1395), sacked Delhi (1398), Aleppo and Damascus (1400-1401) and captured Bayezid I at Ankara (1402); the Golden Horde never regained its former standing; his empire fragmented after his death (1405). Source for S411 D1 (Timur 1370-1405, Military S) and D2, D5."),
+ ('majapahit_court', 'enwiki "Majapahit", "Nagarakretagama" and "Hayam Wuruk"; Encyclopaedia Britannica, "Indonesia: the Majapahit era" (read through search extracts, S411)',
+  'https://en.wikipedia.org/wiki/Majapahit',
+  "Under Tribhuwana (1328-1350) and Hayam Wuruk (1350-1389), with Gajah Mada as chief minister, Majapahit's influence was restored in Bali, Sumatra and Borneo; the Nagarakretagama (1365) lists 98 tributaries; a council of ministers ran routine government and the Kutaramanawa was its written law; territorial rulers bound by marriage were brought into the court administration. Source for S411 D1-D3, D5 (Majapahit 1328-1389)."),
+ ('teutonic_kniprode', 'enwiki "Winrich von Kniprode" and "State of the Teutonic Order"; a German study of the Order\'s accounts under Kniprode (digital.ulb.hhu.de) (read through search extracts, S411)',
+  'https://en.wikipedia.org/wiki/Winrich_von_Kniprode',
+  "Winrich von Kniprode, the longest-serving grand master (1351-1382), brought the Order's central administration to its height, with inventories taken in every castle and written accounts handed over at each change of office. Source for S411 D5 (the Teutonic Order 1309-1410, Governance A)."),
+ ('ming_hongwu', 'Lumen Learning, "The economy under the Ming dynasty"; Samurai Archives, "Hongwu Emperor"; LSE Economic History working paper 364 (read through search extracts, S411)',
+  'https://courses.lumenlearning.com/suny-worldhistory/chapter/the-economy-under-the-ming-dynasty/',
+  'Hongwu enacted pro-agricultural policies to recover from the Yuan wars, froze land-tax rates on early surveys, issued paper money that could not be exchanged and banned private foreign trade; by 1425 the Ming notes had fallen to about 0.014 per cent of their Hongwu value. Source for S411 D2 (Ming 1368-1402, Economy B).'),
+ ('ottoman_nicopolis', 'enwiki "Battle of Nicopolis" and "Hungarian-Ottoman War (1389-1396)"; Encyclopaedia Britannica, "Battle of Nicopolis" (read through search extracts, S411)',
+  'https://en.wikipedia.org/wiki/Battle_of_Nicopolis',
+  'After Kosovo (1389) the Ottomans held most of the Balkans and blockaded Constantinople from 1394; at Nicopolis (25 September 1396) they routed a crusader army from Hungary, France, Burgundy, Germany, England and Italy, ending large international efforts to halt their advance. Source for S411 D1 (the Ottomans 1362-1402, Military A).'),
+ ('granada_plague', 'enwiki "Ibn al-Khatib" and "Black Death in Spain"; W. B. Ober and N. Aloush, "The plague at Granada, 1348-1349", Bulletin of the New York Academy of Medicine 58 (1982) (read through search extracts, S411)',
+  'https://en.wikipedia.org/wiki/Black_Death_in_Spain',
+  'The Black Death reached Granada in 1348-1349 and killed the vizier Ibn al-Jayyab, whom Ibn al-Khatib succeeded; Ibn al-Khatib and Ibn Khatima of Almeria wrote plague treatises; in Iberia the plague is put at 60-65 per cent, less documented in Castile and Granada. Source for S411 D6 (Granada 1340-1391, Social welfare D).'),
+ ('prague_charles', 'Encyclopaedia Britannica, "Charles University"; enwiki "Peter Parler" and "Charles University" (read through search extracts, S411)',
+  'https://www.britannica.com/topic/Charles-University',
+  "Charles IV founded the university of Prague on 7 April 1348, the first in central Europe; Peter Parler, in Prague from 1356, built St Vitus Cathedral's choir and the Charles Bridge; Prague became one of Europe's largest cities. Source for S411 D3 (Bohemia 1346-1419, Culture A)."),
+]
+RUNGS = {'P00593-04'}
+ANCHORS = {'P00582-02', 'P00297-02'}   # anchors 17 (Mali 1312-1389) and 21 (Venice 1205-1508): left for the M1d close (S401 D3)
+RUNGTXT = ('first set, all six dimensions read against the E06 rungs (Ming 1402-1449 and 1449-1521, the Mamluks 1279-1341, the '
+           'Timurids under Shah Rukh, Florence 1434-1494, Venice 1205-1508, the Ottomans 1413-1451, the Holy Roman Empire '
+           '1356-1495, Mali 1312-1389, Great Zimbabwe, Joseon 1392-1592).')
+LONGSET = set()
+LONGNOTE = {
+ 'P00504-04': ('Long phase: kept whole (G4.6); the Saudeleur rulers are known from Pohnpeian oral tradition and the dates of Nan Madol\'s building, with no datable turning point before Isokelekel\'s conquest. ',
+               '长阶段：保留原阶段（G4.6）；绍德雷尔诸王仅见于波纳佩口传与南马都尔营建之年代，至伊索克勒克尔征服之前无可定年之转折。'),
+}
+RULES.update({
+ ('econ', 'Oka trade between steppe and forest.'): ('Trade along the Oka between the grasslands and the forest: an ordinary economy.', '沿奥卡河往来于草原与森林之间之贸易：一般经济。'),
+ ('econ', 'Limited evidence; pastoral economy of the eastern Kipchak steppe.'): ('Limited evidence; herding on the grasslands east of the Volga.', '证据有限；伏尔加河以东草原之畜牧。'),
+})
+GOVC['Ordinary for its region and time.'] = ('All five tests ordinary: no strength or failure is recorded.', '五项皆属一般：未见突出之处或失败之记载。')
+MESO = ('C', 'No famine or toll of about a tenth recorded; nobles over commoner farmers is a label, not a livelihood fact (G9).', '未见饥荒或约十分之一人口死亡；贵族居平民农户之上属标签，非生计事实（G9）。', 'D6', 'rep')
+CASTLE1 = ('C', 'Stone castles are fortresses, counted under Military (G3.1): the ordinary toolkit of its age.', '石堡属要塞，计入军事（G3.1）：当世通行技术。', 'D4', 'g31')
+BD = lambda e, z: ('D', e, z, 'D6', 'bd')
+NOW = lambda e, z: ('C', e, z, 'D6', 'nowave')
+RUSSOC = ('C', 'No famine or toll of about a tenth recorded; church and monastic charity: ordinary.', '未见饥荒或约十分之一人口死亡；教会与修院之济助：一般。', 'D9', 'fact')
+EGYT = ('C', "Nile irrigation, glass, textiles and paper were Egypt's inherited crafts (G3.1): the ordinary toolkit of its age.", '尼罗河灌溉、玻璃、纺织与造纸皆埃及承袭之工艺（G3.1）：当世通行技术。', 'D4', 'adopt')
+
+
+# ---------------------------------------------------------------- S412 additions
+SES = 'S412'
+PART = 'M1d-11'
+TODAY = '2026-12-04'
+PROBE = False
+RS.update({
+ 'bdrus': ('the Black Death reached Pskov and Novgorod in 1352, inside the phase, which ran on after it: deaths of about a tenth or more are D (G9.2; S410 D6).',
+           '黑死病于1352年及于普斯科夫与诺夫哥罗德，在本阶段之内且阶段延续其后：约十分之一以上死亡为D（G9.2；S410 D6）。'),
+ 'capital': ('the wave is measured only in the capital, not in the polity (S411 D6): C, listed for the M1d close.',
+             '疫情仅有都城之统计，无全境之数（S411 D6）：评C，列入M1d收尾。'),
+ 'deport': ('captives carried off from its own territory count with deaths: well over a tenth of the people is D (G9.2).',
+            '自其领土掳走之人口与死亡同计：远逾十分之一为D（G9.2）。'),
+ 'rungX': ('the rung read on G3.1: the ladder\'s grade is listed for the M1d close (S393 D8; D7 a).',
+           '阶梯之一级依G3.1判读：阶梯之等级列入M1d收尾（S393 D8；D7 a）。'),
+ 'freecity': ('the Free City of Mainz lay outside the elector\'s rule until 1462; its printers are not credited to the electorate (G3).',
+              '美因茨自由市至1462年不在选侯治下；其印刷不计入选侯国（G3）。'),
+})
+SOURCES = [
+ ('ming_yongle_1402', 'S.-s. H. Tsai, Perpetual Happiness: the Ming Emperor Yongle (2001), ch. 6; enwiki "Chinese treasure ship" and "Ming treasure voyages"; Metropolitan Museum, Heilbrunn Timeline "China, 1400-1600" (read through search extracts, S412)',
+  'https://en.wikipedia.org/wiki/Chinese_treasure_ship',
+  'Yongle waived land taxes in the war zone and rebuilt the north after the war of 1399-1402; the treasure ships, built at the Longjiang yard from 1403, sailed to East Africa in seven voyages (1405-1433), by far the largest wooden ships of their age; Jingdezhen made blue-and-white wares in great numbers for home use and export, the Xuande imperial wares among the most famous. Source for S412 D1, D2, D4, D6 (Ming 1402-1449, the rung).'),
+ ('hafsid_abufaris', 'enwiki "Abu Faris Abd al-Aziz II", "Hafsid dynasty" and "Hafsid architecture"; D. Wallace, "Tunis" (Europe: a Literary History, University of Pennsylvania) (read through search extracts, S412)',
+  'https://en.wikipedia.org/wiki/Abu_Faris_Abd_al-Aziz_II',
+  'Abu al-Abbas (1370-1394) reunited the Hafsid realm and began its apogee, continued under Abu Faris (1394-1434) and Uthman (1435-1488); Abu Faris abolished taxes he held contrary to the Quran, living instead on corsair revenue, campaigned to Tripoli, Gafsa, Tozeur and Biskra (1431), and patronised a library and a hospital and built many zawiya hostels. Source for S412 D5, D6 (the Hafsid rung).'),
+ ('cairo_plague_1430', 'S. Borsch and T. Sabraa, "Plague Mortality in Late Medieval Cairo: Quantifying the Plague Outbreaks of 833/1430 and 864/1460", Mamluk Studies Review 19 (2016), pp. 115-148 (read through search extracts, S412)',
+  'https://knowledge.uchicago.edu/record/1186/files/MSR_XIX_2016_Borsch_Sabraa.pdf',
+  'Michael Dols tentatively put the deaths of the 1429-1430 plague in Cairo at some 90,000; Borsch and Sabraa reconstruct the Cairo outbreaks of 1430 and 1460 from the chroniclers\' counts; no figure for the whole sultanate. Source for S412 D6 (the Mamluks 1412-1468: the wave measured in the capital only).'),
+ ('florence_plague_1400', 'D. Herlihy and C. Klapisch-Zuber, Tuscans and their Families: a Study of the Florentine Catasto of 1427 (1985), as reviewed in the New York Review of Books (1986); A. S. Morrison, J. Kirshner and A. Molho, "Epidemics in Renaissance Florence", American Journal of Public Health 75 (1985) (read through search extracts, S412)',
+  'https://www.nybooks.com/articles/1986/10/09/the-other-florence/',
+  'Florence had risen again to about 60,000 when the plague of 1400 killed some 12,000; the city counted about 38,000 in the catasto of 1427, which registered the households of the city, its contado and district (about 60,000 families). Source for S412 D5 (Administration: the catasto) and D6 (the 1400 wave measured in the city only).'),
+ ('morea_1446', 'enwiki "Siege of the Hexamilion Wall (1446)" and "Ottoman conquest of the Morea"; Foundation of the Hellenic World, "The Morea. The battle of Kosovo" (read through search extracts, S412)',
+  'https://en.wikipedia.org/wiki/Siege_of_the_Hexamilion_Wall_(1446)',
+  'Ottoman raids broke the Hexamilion in 1423 and 1431 and carried off thousands of Moreotes in 1425; in December 1446 Murad II stormed the wall, sacked the towns and villages of the Morea and left with 60,000 captives, and the despots became tributary. Source for S412 D1 and D6 (Byzantium 1424-1453).'),
+ ('brittany_feux_1426', 'enwiki "John V, Duke of Brittany"; Société d\'histoire et d\'archéologie de Bretagne, Isbled on the réformation générale des feux; H. Torchet on the réformation des fouages of 1426 (read through search extracts, S412)',
+  'https://en.wikipedia.org/wiki/John_V,_Duke_of_Brittany',
+  'John V (1399-1442) inherited the duchy in peace, reinforced ducal authority and built a coherent system of taxation; the general reformation of hearths, decided on 9 January 1426, counted the hearths of every parish by ducal commissioners, the basis of the fouage. Source for S412 D5 (Brittany 1364-1488, Governance B).'),
+ ('mainz_free_city', 'enwiki "Free City of Mainz", "Adolf II (archbishop of Mainz)" and "Mainz Diocesan Feud" (read through search extracts, S412)',
+  'https://en.wikipedia.org/wiki/Free_City_of_Mainz',
+  'Mainz was a free imperial city from 1244 to 1462; in the diocesan feud Adolf II took the city on 28 October 1462, killed about 400 citizens, exiled another 400 including Gutenberg and revoked its privileges. Source for S412 D3, D4 (the Electorate of Mainz: the printing press was the free city\'s).'),
+ ('burgundy_painting', 'enwiki "Early Netherlandish painting"; Encyclopaedia Britannica, "Early Netherlandish art"; P. Nuttall, From Flanders to Florence: the Impact of Netherlandish Painting, 1400-1500 (2004), as reviewed in Renaissance Quarterly (read through search extracts, S412)',
+  'https://www.britannica.com/art/Early-Netherlandish-art',
+  "Early Netherlandish painting flourished in the domains of the dukes of Burgundy; Rogier van der Weyden's art had a profound influence on neighbouring countries and on Quattrocento Italy; Nuttall traces its impact in Florence; Dufay and Binchois served Philip the Good's court. Source for S412 D3, D7 (Burgundy 1419-1467, Culture A)."),
+ ('hussite_crusades', 'enwiki "Hussite Wars"; P. Soukup and others, "The Crusades Against the Hussites in Bohemia (1419-1436)" (Springer, 2024); HistoryNet, "Hussite Wars" (read through search extracts, S412)',
+  'https://en.wikipedia.org/wiki/Hussite_Wars',
+  'Between 1420 and 1431 the papacy and the lay powers of the Empire launched five large crusades against the Hussites, all defeated; the Hussites used hand cannons and wagon forts and raided German lands; the moderate Utraquists beat the Taborites at Lipany (30 May 1434). Source for S412 D1, D4, D5 (Bohemia 1419-1436).'),
+ ('portugal_aviz', 'enwiki "Alfonsine Ordinances" and "Portuguese maritime exploration"; Encyclopaedia Britannica, "Portugal: medieval social and economic development" (read through search extracts, S412)',
+  'https://en.wikipedia.org/wiki/Alfonsine_Ordinances',
+  'The Alfonsine Ordinances (1446 or 1447) were a complete restatement of Portuguese law in five books; Gil Eanes passed Cape Bojador in 1434, the caravel carried the voyages beyond it from 1440, Madeira sugar gave the islands great economic importance. Source for S412 D4, D5 (Portugal 1385-1495, the rung).'),
+ ('teutonic_wars_1414', 'enwiki "Hunger War" and "Thirteen Years\' War (1454-1466)"; Encyclopaedia Britannica, "Thirteen Years\' War" (read through search extracts, S412)',
+  'https://en.wikipedia.org/wiki/Hunger_War',
+  'The Hunger War of 1414 was named for the scorched-earth tactics of both sides, after which famine and plague swept through Prussia; the Thirteen Years\' War (1454-1466) began as a revolt of the Prussian Confederation and ended with the Second Peace of Thorn. Source for S412 D5, D6 (the Teutonic Order 1410-1466).'),
+]
+RUNGS = {'P00664-05', 'P00666-02', 'P00338-12', 'P00528-02', 'P00621-08', 'P02097-02', 'P00578-02'}
+ANCHORS = set()                       # no anchor has its mid-year in 1400-1449
+RUNGTXT = ('first set, all six dimensions read against the E06 rungs (Ming 1402-1449 and 1449-1521, the Mamluks 1279-1341, the '
+           'Timurids under Shah Rukh, Florence 1434-1494, Venice 1205-1508, Portugal 1385-1495, the Ottomans 1413-1451, the '
+           'Holy Roman Empire 1356-1495, Burgundy 1419-1467, Mali 1312-1389, the Hafsids 1370-1488, Joseon 1392-1592).')
+LONGSET = set()
+LONGNOTE = {}
+TK2 = ('in common use; no technique of its own recorded.', '皆通行；未见自身之技术。')
+RULES.update({
+ ('tech', 'Standard arms, forts and tank irrigation of the Deccan.'): ('Tanks, hill forts and cavalry arms ' + TK2[0], '水塘、山堡与骑兵兵器' + TK2[1]),
+ ('tech', 'Standard arms, building and irrigation of the region.'): ('Arms, brick building and irrigation ' + TK2[0], '兵器、砖构与灌溉' + TK2[1]),
+ ('tech', 'Standard arms, forts and stepwells of western India.'): ('Arms, forts and stepwells ' + TK2[0], '兵器、城堡与阶梯井' + TK2[1]),
+ ('tech', 'Standard Rajput arms, cavalry and hill forts.'): ('Cavalry, arms and hill forts ' + TK2[0], '骑兵、兵器与山堡' + TK2[1]),
+ ('tech', 'Wet-rice and swidden farming, iron tools and boats: the ordinary technology of the archipelago.'): ('Wet-rice and swidden farming, iron tools and boats ' + TK2[0], '水稻与刀耕火种、铁器与舟船' + TK2[1]),
+ ('tech', 'Wet-rice irrigation, brick and stucco temples and bronze casting: the ordinary technology of the Tai kingdoms.'): ('Wet-rice irrigation, brick temples and bronze casting ' + TK2[0], '水稻灌溉、砖砌佛寺与青铜铸造' + TK2[1]),
+ ('tech', 'Standard Sahelian iron, cavalry and earthen building of the period.'): ('Iron, cavalry and earthen building ' + TK2[0], '铁器、骑兵与夯土建筑' + TK2[1]),
+ ('tech', 'The usual technology of medieval Western Europe.'): NOADV,
+ ('tech', 'Mesoamerican stone and chinampa technique.'): ('Stone tools and chinampa fields; no metal tools, wheel or draught animals (G1).', '石器与浮田；无金属工具、车轮与役畜（G1）。'),
+ ('econ', 'Steppe raids hampered growth.'): ('Raids from the grasslands hampered growth: an ordinary economy.', '草原之袭扰阻碍发展：一般经济。'),
+ ('tech', 'Wet-rice and swidden farming, iron tools, boats and swivel guns: the ordinary technology of the archipelago.'): ('Wet-rice and swidden farming, iron tools, boats and swivel guns ' + TK2[0], '水稻与刀耕火种、铁器、舟船与回旋炮' + TK2[1]),
+ ('tech', 'Standard arms, building and wet-rice works of the region.'): ('Arms, building and wet-rice works ' + TK2[0], '兵器、建筑与水稻工程' + TK2[1]),
+ ('tech', 'Wet-rice irrigation, iron weapons and boats: the ordinary technology of the archipelago.'): ('Wet-rice irrigation, iron weapons and boats ' + TK2[0], '水稻灌溉、铁兵器与舟船' + TK2[1]),
+ ('soc', 'Ordinary for the time: recurrent famine, rigid strata.'): ('No famine or toll of about a tenth recorded; rigid strata are a label, not a livelihood fact (G9).', '未见饥荒或约十分之一之死亡；阶层固化属标签，非生计事实（G9）。'),
+ ('soc', 'Ordinary for its time: manorial farming, recurrent dearth and war.'): ('No famine or toll of about a tenth recorded: manorial farming with dearth in bad years.', '未见饥荒或约十分之一之死亡：庄园农业，荒年歉收。'),
+})
+PATRON = lambda e, z: ('D', e + ' (§4.2 D: patron named).', z + '（§4.2 D：写明宗主）。', 'D1', 'patron')
+SMALL = lambda e, z: ('C', e + '; small or poor is not a breakdown (G2).', z + '；狭小贫瘠不等于崩坏（G2）。', 'D2', 'size')
+WORLD = ('C', 'Stone tools and chinampa or terrace fields; no metal tools, wheel or draught animals (G1).', '石器与浮田或梯田；无金属工具、车轮与役畜（G1）。', 'D4', 'world')
+ANDT = ('C', 'Received crafts in common use (G3.1); no technique of its own recorded.', '传入之工艺通行（G3.1）；未见自身之技术。', 'D4', 'adopt')
+GUNS = lambda e, z: ('C', e + ' are Military (G3.1): the ordinary toolkit of its age.', z + '属军事（G3.1）：当世通行技术。', 'D4', 'g31')
+
+
+
+# ---------------------------------------------------------------- S413 additions
+SES = 'S413'
+PART = 'M1d-12'
+TODAY = '2026-12-04'
+PROBE = False
+RS.update({
+ 'expel': ('the expulsion of 1492 carried off some 40,000-100,000 Jews of several million subjects, under a tenth (G9.2); repression is not graded as such (G9).',
+           '1492年驱逐犹太人约四万至十万，于数百万臣民中不足十分之一（G9.2）；镇压本身不计入民生（G9）。'),
+ 'court': ('one court\'s patronage of artists and scholars, not a centre whose forms other peoples took up across a macro-region (A test, 2-3).',
+           '一廷之赞助，非为一大区域他族所采用之中心（A的检验第2、3项）。'),
+ 'mob': ('a named livelihood fact of most of the phase: the examinations drew about half their graduates from families without degree holders (G9.3).',
+         '贯穿多数年份之生计事实：科举及第者约半数出自无功名之家（G9.3）。'),
+ 'school': ('a named livelihood fact of most of the phase: schooling of commoner boys in every ward (G9.3).',
+            '贯穿多数年份之生计事实：各街区皆教平民子弟（G9.3）。'),
+ 'oos': ('a region out of contact read in the one world frame: first of its region, not level with the era\'s leaders (G1; the ladder\'s E06 rung).',
+         '互不相通之区域置于同一世界参照：为本区域之首，未及当世领先者（G1；E06阶梯）。'),
+})
+SOURCES = [
+ ('ming_1449_1521', 'enwiki "Sesshū Tōyō", "Doucai", "Rebellion of 1510" and "Prince of Ning rebellion"; Japan Search (NDL), "Sesshu"; Metropolitan Museum, "Chicken cup" (1987.85); P. Ho, The Ladder of Success in Imperial China (1962), with the HKUST and Airiti re-examinations (read through search extracts, S413)',
+  'https://en.wikipedia.org/wiki/Sessh%C5%AB_T%C5%8Dy%C5%8D',
+  'Sesshū sailed to Ming China on an Ōuchi ship in 1467 and returned in 1469, absorbing Ming and Song academy painting; Chenghua imperial wares (1465-1487) perfected doucai overglaze enamels; Wang Yue struck the Mongol camps at Hongyanchi (1473); North China rose in 1510-1512 and the Prince of Ning revolted for 42 days in 1519; Ho found about half of Ming jinshi from families without degree holders. Source for S413 D1-D7 (Ming 1449-1521, the rung).'),
+ ('aztec_schools', 'enwiki "Tēlpochcalli", "Calmecac" and "Macehualtin"; World History Encyclopedia, "Aztec Society" (read through search extracts, S413)',
+  'https://en.wikipedia.org/wiki/T%C4%93lpochcalli',
+  'Commoner boys (macehualtin) attended the telpochcalli, a school kept in each calpolli; noble sons went to the calmecac; the Codex Mendoza stresses the chances of advancement for commoners schooled in the telpochcalli. Source for S413 D6 (the Aztec rung, Social welfare B).'),
+ ('medici_bank', 'enwiki "Medici Bank"; R. de Roover, The Rise and Decline of the Medici Bank (1963); themedicifamily.com, "The Medici Bank" (read through search extracts, S413)',
+  'https://en.wikipedia.org/wiki/Medici_Bank',
+  'The Medici Bank (1397-1494), the largest and most respected bank in Europe in its prime, opened Geneva (1435), Bruges (1439), London and Avignon (1446) and Milan (1452 or 1453) beside Rome and Venice; Geneva moved to Lyon in 1464. Source for S413 D2 (Florence 1434-1494, the rung).'),
+ ('spain_expulsion_1492', 'enwiki "Expulsion of Jews from Spain" and "Alhambra Decree"; Université du Mans, "The expulsion of the Jews" (read through search extracts, S413)',
+  'https://en.wikipedia.org/wiki/Expulsion_of_Jews_from_Spain',
+  'The Alhambra Decree of 31 March 1492 ordered practising Jews to leave Castile and Aragon by 31 July; modern estimates of those expelled run from 40,000 to 200,000, most often 100,000-150,000, out of a Jewish-origin population of about 300,000, many of whom converted. Source for S413 D6 (Castile 1474-1516, Social welfare D->C).'),
+ ('matthias_reforms', 'enwiki "Economic reforms of Matthias Corvinus" and "Black Army of Hungary"; Encyclopaedia Britannica, "Matthias I" (read through search extracts, S413)',
+  'https://en.wikipedia.org/wiki/Economic_reforms_of_Matthias_Corvinus',
+  'The diet of March 1467 replaced the chamber\'s profit with the tax of the treasury and ended exemptions of great landowners; a revolt in Transylvania followed and was put down; a decree of 1486 summarised the law; the Black Army, about 28,000 at its height, took Vienna in 1485. Source for S413 D1, D5 (Hungary 1458-1490).'),
+ ('le_thanh_tong', 'enwiki "Lê Thánh Tông" and "Cham-Đại Việt War (1471)"; Encyclopaedia Britannica, "Later Le dynasty" and "Le Thanh Tong"; N. Cooke, JSEAS (2011), on the palace examinations from 1463 (read through search extracts, S413)',
+  'https://en.wikipedia.org/wiki/L%C3%AA_Th%C3%A1nh_T%C3%B4ng',
+  'Lê Thánh Tông (1460-1497) came to power in the coup against Lê Nghi Dân, divided the realm into 13 circuits under officials chosen by triennial examinations (from 1463), took Vijaya on 22 March 1471 and issued the Hồng Đức code (1483). Source for S413 D1, D5, D6 (the Lê 1460-1497).'),
+ ('pires_cambay', 'T. Pires, Suma Oriental (1512-1515), ed. A. Cortesão (Hakluyt Society, 1944), as quoted by World History Encyclopedia, "Indian Ocean Trade before the European Conquest" (read through search extracts, S413)',
+  'https://www.worldhistory.org/article/1800/indian-ocean-trade-before-the-european-conquest/',
+  'Pires: Cambay stretches out two arms, to Aden and to Malacca, sending ships to Ormuz, the Deccan, Malabar, Ceylon, Bengal, Pegu, Siam, Pasai and Malacca; a thousand Gujarati merchants and four or five thousand seamen at Malacca; "Malacca cannot live without Cambay, nor Cambay without Malacca". Source for S413 D2 (Gujarat 1458-1511, Malacca 1488-1511).'),
+ ('burgundy_mechelen', 'enwiki "Great Council of Mechelen", "Burgundian State" and "Flemish revolts against Maximilian of Austria"; W. Blockmans, "Autocratie ou polyarchie?" (1974) (read through search extracts, S413)',
+  'https://en.wikipedia.org/wiki/Great_Council_of_Mechelen',
+  'Charles the Bold fixed the ducal council at Mechelen as a Parlement in December 1473 (to January 1477), with a chamber of accounts there; Guelders was annexed in 1473; the cities of Flanders revolted against Maximilian in 1483-1485 and 1487-1492. Source for S413 D5 (Burgundy 1467-1477 and 1477-1506).'),
+ ('inca_cliopatria', 'Cliopatria (Seshat Global History Databank, 2025, CC BY 4.0), the "Inca Empire" polygons 1440-1533 (git clone of the repository, S413); enwiki "Inca Empire" (read through search extracts, S413)',
+  'https://github.com/Seshat-Global-History-Databank/cliopatria',
+  'Cliopatria\'s Inca polygons: 1440-1449 about 8,900 km2, 1450-1474 about 154,000, 1475-1481 about 434,000, 1482-1496 about 537,000, 1497-1533 about 2,095,000; the stored figure for 1490 (1.7 million km2) rests on the conquest chronology. Source for S413 D8 (the Inca split at 1471, not proposed).'),
+]
+RUNGS = {'P00664-06', 'P00509-02', 'P00715-01', 'P00707-04'}
+ANCHORS = {'P00681-01'}               # anchor 4, Joseon 1392-1592 (mid-year 1492): left for the M1d close with its G4.6 question (S401 D3, D4)
+RUNGTXT = ('first set, all six dimensions read against the E06 rungs (Ming 1402-1449 and 1449-1521, the Mamluks 1279-1341, the '
+           'Timurids under Shah Rukh, Florence 1434-1494, Venice 1205-1508, Portugal 1385-1495, the Ottomans 1413-1451, the '
+           'Holy Roman Empire 1356-1495, Burgundy 1419-1467, the Inca 1438-1493, the Aztecs 1469-1502, the Hafsids 1370-1488).')
+LONGSET = set()
+LONGNOTE = {}
+GOVC.update({
+ 'Ordinary for the region and time.': ('All five tests ordinary: no strength or failure is recorded.', '五项皆属一般：未见突出之处或失败之记载。'),
+ 'Ordinary for the region and period.': ('All five tests ordinary: no strength or failure is recorded.', '五项皆属一般：未见突出之处或失败之记载。'),
+})
+RULES.update({
+ ('tech', 'Standard techniques of the region.'): NOADV,
+ ('tech', 'Standard technology of the region.'): NOADV,
+ ('tech', 'The usual technology of its region.'): NOADV,
+ ('tech', 'The usual technology of its region and time.'): NOADV,
+ ('tech', 'The standard technology of the region.'): NOADV,
+ ('tech', 'Ordinary for the region and time.'): NOADV,
+ ('tech', 'Ordinary for the region and period.'): NOADV,
+ ('tech', 'Limited evidence; ordinary for the region and time.'): NOEVT,
+ ('tech', 'The ordinary technology of Japan in its time.'): ('Wet-rice farming, iron and timber building ' + TK2[0], '水稻农耕、铁器与木构' + TK2[1]),
+ ('tech', 'Irrigation, brick temples and bronze casting: the ordinary technology of the Burmese kingdoms.'): ('Irrigation, brick temples and bronze casting ' + TK2[0], '灌溉、砖砌佛寺与青铜铸造' + TK2[1]),
+ ('tech', 'Kora-kora war fleets, forts and imported firearms: the ordinary technology of the island states.'): ('Kora-kora fleets, forts and imported firearms are Military (G3.1): the ordinary toolkit of its age.', '科拉科拉战船、堡垒与输入火器属军事（G3.1）：当世通行技术。'),
+ ('tech', 'Wet-rice irrigation and iron working: the ordinary technology of the uplands.'): ('Wet-rice irrigation and iron working ' + TK2[0], '水稻灌溉与冶铁' + TK2[1]),
+ ('tech', 'Standard Sahelian iron, horses, cotton weaving and earthen building of the period.'): ('Iron, horses, cotton weaving and earthen building ' + TK2[0], '铁器、马匹、棉织与夯土建筑' + TK2[1]),
+ ('tech', 'Mounted archery and felt-yurt pastoralism of the steppe.'): STEPT,
+ ('tech', 'Maghrebi farming, irrigation and building of the period.'): ('Irrigated farming and stone building' + TK, '灌溉农耕与石构营建' + TKZ),
+ ('tech', 'Mounted archery of the steppe with oasis crafts.'): ('Horse, bow and felt tent with oasis crafts' + TK, '马、弓与毡帐兼绿洲工艺' + TKZ),
+ ('cult', 'Ordinary for its region and time.'): ('Letters, churches or mosques in the common forms of its age; no work of note.', '文字、教堂或清真寺循当世通行之式；无著名作品。'),
+ ('cult', 'Ordinary for the region and time.'): ('Letters and temples in the common forms of its age; no work of note.', '文字与庙宇循当世通行之式；无著名作品。'),
+ ('cult', 'Ordinary for the Rus\' of its time.'): ('Churches, icons and chronicles in the common forms of its age; no work of note.', '教堂、圣像与编年史循当世通行之式；无著名作品。'),
+ ('cult', 'Limited evidence; ordinary for its region.'): NOEV,
+ ('cult', 'Ordinary output in the Arabic Islamic tradition.'): CULC,
+ ('cult', 'Ordinary output in the Persianate Islamic tradition.'): CULC,
+ ('cult', 'Ordinary output in the Latin tradition of the East.'): CULC,
+ ('cult', 'Ordinary Islamic and Mande court culture.'): ('Court Islam and Mande griot tradition in the common forms of its age; no work of note.', '宫廷伊斯兰与曼德格里奥传统循当世通行之式；无著名作品。'),
+ ('econ', 'Ordinary for its region and time.'): AGR,
+ ('econ', 'Limited evidence; ordinary for its region.'): NOEV,
+ ('econ', 'Limited evidence; ordinary for the region and time.'): NOEV,
+ ('mil', 'Ordinary for the region and time.'): HELD,
+ ('mil', 'Ordinary for the region and period.'): HELD,
+ ('soc', 'Ordinary for the region and period.'): ORD,
+ ('soc', 'Ordinary for the region and time.'): ORD,
+ ('soc', 'Ordinary for the region and era.'): ORD,
+ ('soc', 'Ordinary for medieval Arabia.'): ORD,
+ ('soc', 'Ordinary for medieval Iran.'): ORD,
+ ('soc', 'Ordinary for the Kantō of its time.'): ORD,
+ ('soc', 'Ordinary for Japan of its time.'): ORD,
+ ('soc', 'Limited evidence; ordinary for its region.'): NOEV,
+ ('soc', 'Limited evidence; ordinary for the region.'): NOEV,
+ ('soc', 'Limited evidence; ordinary for the region and time.'): NOEV,
+})
+TEA = ('C', 'No famine or toll of about a tenth recorded; Theravāda merit-making and monastic schooling in the common forms.', '未见饥荒或约十分之一之死亡；上座部积德与寺院教育循通行之式。', 'D9', 'fact')
+
+
+# ---------------------------------------------------------------- S417 additions (M1e-1, era E07, rubric 4.3)
+SES = 'S417'
+PART = 'M1e-1'
+RUBRIC = '4.3'
+TODAY = '2026-12-04'
+PROBE = False
+RS.update({
+ 'contact': ('a contact epidemic recorded in its lands, a toll of about a tenth or more recorded for its region, and the phase ran on three years after it: D (G9.2 reading 1; S416 D4; D6 a).',
+             '有来源记接触性疫病及于本政权之地，所在区域有约十分之一以上死亡之记载，且阶段其后延续三年以上：D（G9.2读法一；S416 D4；D6 a）。'),
+ 'short': ('a two-year phase is read on what it shows: the epidemic of 1520 and the siege fill it (G4.1; D6 a).',
+           '两年之阶段就其所见判读：1520年疫病与围城即其全部（G4.1；D6 a）。'),
+ 'notoll': ('the event is named, but no toll of about a tenth is recorded for the polity or its region: C (G9.2 reading 1; S416 D4).',
+            '写明其事，然本政权或其区域无约十分之一死亡之记载：C（G9.2读法一；S416 D4）。'),
+ 'cend': ('the epidemic reached it only at the phase\'s end: graded on its earlier years (G4.1, G9.2).',
+          '疫病于阶段末方至：按此前年份评定（G4.1、G9.2）。'),
+ 'cap2': ('a toll measured only in the capital is read as a share of the polity\'s stored population (G9.2 reading 2; S416 D4): C.',
+          '仅于都城计数之死亡按本政权所存人口折算（G9.2读法二；S416 D4）：C。'),
+ 'sone': ('the S test not met: in the phase its reach stayed within one civilisation; A by the A test (G1).',
+          'S的检验未通过：本阶段其影响限于一个文明；依A的检验为A（G1）。'),
+ 'overrun': ('the D row: repeatedly overrun by outside powers; the line names them (§4.2 D).', 'D档：屡为外敌侵夺；理由写明侵夺者（§4.2 D）。'),
+ 'oneres': ('one mine, export boom or monopoly is Economy B at most; A needs a second leading fact (S416 D5).',
+            '单一矿产、出口繁荣或专营至多为经济B；评A须另有一项领先之事实（S416 D5）。'),
+ 'oosE7': ("a region out of contact read in the one world frame: first of its region, not level with the era's leaders (G1; the ladder's E06 Aztec rung).",
+           '互不相通之区域置于同一世界参照：为本区域之首，未及当世领先者（G1；E06阶梯三城同盟一级）。'),
+ 'rungE7': ("the open rung read to the ladder's E07 grade (S393 D8; D7 a).", '开放阶梯按E07阶梯等级判读（S393 D8；D7 a）。'),
+})
+SOURCES = [
+ ('songhai_leo_1526', 'Leo Africanus, The History and Description of Africa (1526), as quoted by Boston University African Studies, "Kingdom of Songhai", and by Strayer and McKay (Macmillan) document readers; enwiki "Askia Muhammad I" and "Sankoré Madrasah" (read through search extracts, S417)',
+  'https://www.bu.edu/africa/outreach/teachingresources/history/k_o_songhay',
+  'Leo Africanus (in Timbuktu about 1510-1513): great store of doctors, judges, priests and other learned men bountifully maintained at the king\'s cost; food carried to Timbuktu by a large fleet of canoes; Askia Muhammad I (1493-1528) made Songhai the largest empire of West Africa\'s history, deposed by his son Musa (1528-1529). Source for S417 D1-D7 (Songhai, the E07 rung) and D1 (Kano).'),
+ ('kaqchikel_plague_1520', 'Annals of the Kaqchikels (Memorial de Sololá), as excerpted by the Virginia Tech module "Demographic catastrophe", Evidence 10; Qatzij no. 3 (Universidad de San Carlos, IDEIPI) on the first epidemic in Kaqchikel lands (read through search extracts, S417)',
+  'https://dhrhistory.s4.es.cloud.vt.edu/modules/us/mod01_pop/pdfs/10.pdf',
+  'The Annals record that the plague spread in 1520 (day 1 Ah, 3 October 1520) and killed many, among them the authors\' father and grandfather; the first epidemic reached Kaqchikel territory in 1520 by trade with Tenochtitlan, four years before the Spaniards arrived (1524). Source for S417 D6 (the Kaqchikel kingdom 1491-1524, Social welfare D).'),
+ ('smallpox_1520_mexico', 'EBSCO Research Starters, "Aztec Empire smallpox epidemic"; R. McCaa, "Spanish and Nahuatl views on smallpox and demographic catastrophe in the conquest of Mexico" (University of Minnesota), with F. Brooks\'s dissenting reading; enwiki "Zuangua" and "Tangaxuan II" (read through search extracts, S417)',
+  'https://users.pop.umn.edu/~rmccaa/vircatas/vir6.htm',
+  'The smallpox of 1520-1521 in central Mexico is commonly put at a third to a half of the people (EBSCO: 2-5 million dead); Brooks judged it mild, McCaa several times more lethal than in Europe though below a half; the cazonci Zuangua died of it in 1520; Tangaxuan II submitted to Cortés and was burned by Nuño de Guzmán (14 February 1530). Source for S417 D6 (the Purépecha 1520-1530 D, the Aztecs 1519-1521 D) and D1 (Purépecha D, patron named).'),
+ ('peasants_war_1525', 'enwiki "German Peasants\' War" (after Blickle 1981); History Today, "The Great German Peasants\' War"; World History Encyclopedia, "German Peasants\' War" (read through search extracts, S417)',
+  'https://en.wikipedia.org/wiki/German_Peasants%27_War',
+  'The war of 1524-1525 mobilised about 300,000 peasants in the south and centre of the Empire; up to 100,000 were killed, about a tenth or less of a tenth of the Empire\'s people (stored 13 million). Source for S417 D6 (the Holy Roman Empire 1495-1555, Electoral Saxony, Mainz: Social welfare C with the war named).'),
+ ('florence_epidemic_1527', 'A. S. Morrison, J. Kirshner and A. Molho, "Epidemics in Renaissance Florence", American Journal of Public Health 75 (1985); enwiki "Siege of Florence (1529-1530)" (read through search extracts, S417)',
+  'https://pmc.ncbi.nlm.nih.gov/articles/PMC1646284',
+  'Dowry Fund records show the most severe epidemics of Renaissance Florence in 1430, 1437-38, 1449-50, 1478-79 and 1527-31; in the last at least 20-25 per cent of the city\'s people are likely to have died; the imperial siege lasted from 24 October 1529 to 10 August 1530. Source for S417 D2, D6 (Florence 1527-1532: Economy D, Social welfare C by the capital-only reading).'),
+ ('lombardy_1520s', 'J. Cartwright, Isabella d\'Este (1903), ch. XXXVII, quoting Sir Nicholas Carew\'s letter to Henry VIII from the Congress of Bologna (1529); S. K. Cohn, "Popular protest during the Italian Wars" (University of Glasgow eprint 305679), on the 1520s as a decade of plague, famine and war (read through search extracts, S417)',
+  'https://digi.ub.uni-heidelberg.de/diglit/cartwright1903bd2/0300',
+  'Carew in 1529: no labourers in the fields, no dwellers in the villages between Vercelli and Pavia, families begging in the Lombard cities; the 1520s in Italy marked by plague, famine and war; no toll for the duchy is given. Source for S417 D2, D6 (Milan 1521-1535: Economy D, Social welfare C with the plague and famine named).'),
+ ('central_european_silver', 'J. U. Nef, "Silver production in Central Europe, 1450-1618", Journal of Political Economy 49 (1941); J. H. Munro, "South German silver mining, merchant-banking and Venetian commerce, 1470-1540" (University of Toronto, 1999); D. Chilosi and O. Volckart, LSE Working Paper 144/10; enwiki "Jakob Fugger" (read through search extracts, S417)',
+  'https://www.economics.utoronto.ca/workingPapers/UT-ECIPA-MUNRO-99-02.pdf',
+  'New silver at Schwaz, Freiberg, Schneeberg (about 45,000 marks a year in 1476-1485) and Joachimsthal multiplied Central European output two to five times before American silver; the Fuggers of Augsburg held an almost monopolistic hold on European copper and financed the Habsburgs. Source for S417 D2 (the Holy Roman Empire 1495-1555 Economy A; Electoral Saxony B by S416 D5).'),
+ ('kongo_afonso', 'enwiki "Kingdom of Kongo" and "Afonso I of Kongo"; World History Encyclopedia, "Kingdom of Kongo"; Royal Museum for Central Africa, "The Kongo kingdom" (read through search extracts, S417)',
+  'https://www.africamuseum.be/en/discover/history_articles/kongo-kingdom',
+  'Kongo\'s governors served terms set by the king and appointed their own clients; nzimbu shells from Luanda were the currency; Afonso I (1509-1542/43) won the succession war of 1506 with Portuguese help, sent students and his son Henrique to Europe and wrote to Lisbon and Rome. Source for S417 D2, D3, D5 (Kongo 1491-1543).'),
+]
+RUNGS = {'P00731-02'}
+ANCHORS = {'P00715-02'}              # anchor 25 (the Inca 1493-1527) is already on rubric 4.2 (S414) and stays out
+RUNGTXT = ('first set, all six dimensions read against the E07 rungs (the Ottomans 1451-1683, the Mughals 1556-1707, Ming 1572-1644, '
+           'Castile 1516-1598, the Safavids under Abbas I, the Dutch 1588-1648, Portugal 1495-1580, Tudor England, Hideyoshi\'s Japan, '
+           'Poland-Lithuania, Bohemia 1526-1618, Saadi Morocco, Songhai, Kanem-Bornu 1570-1645, Ayutthaya 1584-1629, Benin) and, for the '
+           'Americas, the E06 Aztec and Inca rungs.')
+RUNGTXT_ZH = '第一组，六项维度均对照E07阶梯判读（美洲兼对照E06三城同盟与印加两级）。'
+LONGSET = set()
+LONGNOTE = {
+ 'P01650-01': ('Long phase: the kings of the line of Puna are known only from genealogies, and no turning point is datable inside the phase (300 years). ',
+               '长阶段：普纳一系诸王仅见于谱系，阶段内无可定年之转折（三百年）。'),
+}
+WIDE = re.compile(WIDE.pattern +
+                  r"|early modern (Europe|Asia|India|Iran|Japan|world)|Atlantic world|Indian Ocean world|Christendom"
+                  r"|(Catholic|Protestant|Latin|Italian|German|Baltic|Balkan|Danubian|Iberian) (Europe|states|world|princes|lands)"
+                  r"|gunpowder empires|Islamic gunpowder|Sinosphere|Sinitic|Confucian world|of the Empire's|Reich of its time"
+                  r"|Hausa states|Akan states|Yoruba states|West African forest|Gold Coast states|Sahel|Great Lakes|Swahili"
+                  r"|Indic|Mughal India|Rajput states|Deccan sultanates|Malay world|Indonesian archipelago|Philippine"
+                  r"|Pacific islands|Polynesian|Plains|Eastern Woodlands|Iroquoian|colonial Americas|Spanish America"
+                  r"|for (a|an) (small|petty|minor|middling) (state|principality|kingdom|duchy|county|city)"
+                  r"|Rajput|Sudanic|Maghrebi|Mesoamerican|Deccan|of the region|Tai kingdoms|archipelago|island ports|Burmese kingdoms", re.I)
+FORTS = ('Forts are Military (G3.1); tank irrigation in common use: the ordinary toolkit of its age.', '城堡属军事（G3.1）；蓄水池灌溉通行：当世通行技术。')
+RAJT = ('Hill forts and cavalry are Military (G3.1); farming and stone building: the ordinary toolkit of its age.', '山堡与骑兵属军事（G3.1）；农耕与石构：当世通行技术。')
+MAGT = ('Irrigated farming and stone building' + TK, '灌溉农耕与石构营建' + TKZ)
+RULES.update({
+ ('tech', 'Standard arms, building and irrigation of the region.'): NOADV,
+ ('tech', 'Standard arms, building and wet-rice works of the region.'): NOADV,
+ ('tech', 'Standard arms, forts and tank irrigation of the Deccan.'): FORTS,
+ ('tech', 'Standard Rajput arms, cavalry and hill forts.'): RAJT,
+ ('tech', 'Standard Sudanic iron, cavalry, cotton weaving and earthen building of the period.'): ('Iron, cotton weaving and earthen building ' + TK2[0], '铁器、棉织与夯土建筑' + TK2[1]),
+ ('tech', 'Medieval Maghrebi farming, irrigation and building.'): MAGT,
+ ('tech', 'Early modern Maghrebi farming, irrigation and building.'): MAGT,
+ ('tech', 'Mesoamerican stone and chinampa technique.'): WORLD[1:3],
+ ('tech', 'Wet-rice irrigation, brick and stucco temples and bronze casting: the ordinary technology of the Tai kingdoms.'): ('Wet-rice irrigation, brick and stucco temples and bronze casting ' + TK2[0], '水稻灌溉、砖构灰塑佛寺与铸铜' + TK2[1]),
+ ('tech', 'Wet-rice and swidden farming, iron tools, boats and swivel guns: the ordinary technology of the archipelago.'): ('Wet-rice and swidden farming, iron tools and boats ' + TK2[0] + ' Swivel guns are Military (G3.1).', '水稻与刀耕火种、铁器与舟船' + TK2[1] + '回旋炮属军事（G3.1）。'),
+ ('tech', 'Wet-rice and swidden farming, iron tools and boats: the ordinary technology of the archipelago.'): ('Wet-rice and swidden farming, iron tools and boats ' + TK2[0], '水稻与刀耕火种、铁器与舟船' + TK2[1]),
+ ('tech', 'Wet-rice irrigation, iron weapons and boats: the ordinary technology of the archipelago.'): ('Wet-rice irrigation, iron weapons and boats ' + TK2[0], '水稻灌溉、铁兵器与舟船' + TK2[1]),
+ ('tech', 'Stone-tool Polynesian technology: canoes, irrigated taro and fishponds.'): ('Stone tools, canoes, irrigated taro and fishponds; no metal, wheel or script (G1).', '石器、独木舟、灌溉芋田与鱼塘；无金属、车轮与文字（G1）。'),
+ ('tech', 'Boat building, iron and gold working: the ordinary technology of the island ports.'): ('Boat building, iron and gold working ' + TK2[0], '造船、冶铁与金工' + TK2[1]),
+})
+
+
+
+# ---------------------------------------------------------------- S418 additions (M1e-2, era E07, rubric 4.3)
+SES = 'S418'
+PART = 'M1e-2'
+RUBRIC = '4.3'
+TODAY = '2026-12-04'
+PROBE = False
+RS.update({
+ 'cocol': ("the cocoliztli of 1545-1548 killed 5-15 million in New Spain, inside Castile's stored territory (§7b): D by G9.2 reading 1 (S416 D4); the ladder's C is listed for the M1e close.",
+           '1545—1548年之科科利兹特利致新西班牙五百万至一千五百万人死亡，在卡斯蒂利亚所存疆域之内（§7b）：依G9.2读法一为D（S416 D4）；阶梯之C列入M1e收尾。'),
+ 'famshort': ('a three-year phase is read on what it shows: the famine of 1555-1556 around Agra and Delhi fills it (G4.1; §4.1 D, G9.3).',
+              '三年之阶段就其所见判读：1555—1556年阿格拉与德里一带之饥荒即其全部（G4.1；§4.1 D、G9.3）。'),
+ 'vassD': ('princes set up and removed by an overlord survive by their patron: the D row, with the patron named (§4.2 D; G3.1 v4.2).',
+           '君主由宗主立废，赖庇护者存续：D档，写明庇护者（§4.2 D；G3.1 v4.2）。'),
+ 'sciT': ('science and cartography are Technology, not Culture (G3.1): credited once, where they belong.',
+          '科学与制图属科技而非文化（G3.1）：只计一次，归其所属。'),
+ 'rungD': ("the rung read on G9.2: the contact epidemics in its own territory give D where the ladder has C; listed for the M1e close (S393 D8; D7 a).",
+           '阶梯一级依G9.2判读：本境之接触性疫病为D，阶梯为C；列入M1e收尾（S393 D8；D7 a）。'),
+ 'large': ("a large state measured against the world of its years, not against its own better years: the facts meet the higher row (G1, at every grade; the E06 and E07 Ming rungs).",
+           '大国以当世之世界为参照，不以本朝盛时为参照：其事实合乎较高之档（G1，各等级皆然；E06与E07明代阶梯）。'),
+})
+SOURCES = [
+ ('cocoliztli_1545', 'R. Acuna-Soto, D. W. Stahle, M. K. Cleaveland and M. D. Therrell, "Megadrought and megadeath in 16th century Mexico", Emerging Infectious Diseases 8 (2002); enwiki "Cocoliztli epidemics" (read through search extracts, S418)',
+  'https://wwwnc.cdc.gov/eid/article/8/4/01-0175',
+  'The cocoliztli of 1545-1548 killed an estimated 5 to 15 million people, up to 80 per cent of the native population of Mexico; that of 1576-1578 another 2 to 2.5 million, about half of those left; the smallpox of 1519-1520 had killed 5 to 8 million. Source for S418 D6, D7 (Castile 1516-1598, Social welfare D, the rung cell for the M1e close).'),
+ ('patio_process', 'enwiki "Patio process" and "Bartolomé de Medina (mining specialist)"; Encyclopaedia Britannica, "patio process"; A. Probert, "Bartolomé de Medina: the patio process and the sixteenth century silver crisis" (read through search extracts, S418)',
+  'https://en.wikipedia.org/wiki/Patio_process',
+  'Bartolomé de Medina first used mercury amalgamation of silver ore at scale at Pachuca in New Spain in 1554 (some sources 1555 or 1557); the viceroy granted him a patent; the process replaced smelting as the main silver process of Spanish America until the 20th century. Source for S418 D4, D7 (Castile 1516-1598, Technology B).'),
+ ('lisbon_plague_1569', 'Museu Virtual do Seguro, "1569 - the great plague comes to Portugal"; historyatlas, "The 1569 plague in Lisbon"; enwiki "Manueline Ordinances"; Encyclopedia.com, "Ordenações do Reino" (read through search extracts, S418)',
+  'https://museuvirtualdoseguro.pt/timeline_slider_post/1569-big-plague/',
+  'The Great Plague of Lisbon (July 1569 to spring 1570) killed some 50,000-60,000 in the city, about 4 per cent of the realm (stored 1.6 million); the Manueline Ordinances, a complete compilation of Portuguese law, were issued in 1512-1513 and in revised print in 1521 and governed the overseas possessions. Source for S418 D5, D6, D7 (Portugal 1495-1580).'),
+ ('tudor_poor_laws', 'EBSCO Research Starters, "Elizabethan Poor Law"; workhouses.org.uk, "Origins of the Old Poor Law"; enwiki "Tudor poor laws" (read through search extracts, S418)',
+  'https://www.workhouses.org.uk/poorlaws/origins.shtml',
+  'The act of 1536 set up parish collections for the impotent poor; the act of 1552 introduced registers of the poor; compulsory poor-taxes in London, Norwich, York and other towns were made national in 1572 with a poor rate assessed by justices of the peace and administered by parish overseers; the acts of 1597 and 1601 codified the system. Source for S418 D6, D7 (Tudor England, Social welfare B).'),
+ ('sher_shah_admin', 'Abbas Khan Sarwani, Tarikh-i Sher Shahi (c. 1580), as summarised by selfstudyhistory and GKToday; Journal of the Royal Asiatic Society, "Sher Shah\'s revenue system"; enwiki "Sher Shah Suri" (read through search extracts, S418)',
+  'https://selfstudyhistory.com/2015/01/28/the-establishment-of-the-north-indian-empire-the-surs/',
+  'Sher Shah (1540-1545) divided the realm into 47 sarkars and their parganas, assessed revenue on measured land with written pattas, struck the silver rupiya of 178 grains, and built about 1,700 sarais on the roads from Sonargaon to the Indus with markets and the post; Todar Mal served under him; Akbar kept much of the system. Source for S418 D2, D5, D6 (the Sur Empire 1538-1554).'),
+ ('ming_1522_kunqu', 'Library of Congress, "An illustrated book of the Story of Three Kingdoms" (the Jiajing edition of 1522); Z. Chen, University of Alberta thesis (2017), on commercial printing of novels from 1522; enwiki "Kunqu"; Chinese Arts Quarterly (CCNU) on Wei Liangfu (read through search extracts, S418)',
+  'https://blogs.loc.gov/international-collections/2016/12/an-illustrated-book-of-the-story-of-three-kingdoms/',
+  'The Sanguozhi tongsu yanyi was printed in the first Jiajing year (1522), the start of the commercial printing of novels; Wei Liangfu (fl. 1522-1573) refined the Kunshan tunes after the 1550s into kunqu, which became the national elite theatre. Source for S418 D3 (Ming 1521-1572, Culture A).'),
+ ('safavid_painters', 'Metropolitan Museum of Art, "The Shahnama of Shah Tahmasp"; Encyclopaedia Britannica, "Mir Sayyid Ali"; enwiki "Abd al-Samad" and "Mir Musavvir"; Encyclopedia.com, "Mughal painting" (read through search extracts, S418)',
+  'https://www.metmuseum.org/essays/the-shahnama-of-shah-tahmasp',
+  'The Shahnama of Shah Tahmasp was painted in the royal workshop at Tabriz about 1522-1540 and given to Selim II in 1568; Mir Sayyid Ali and Abd al-Samad of Tahmasp\'s atelier left for Humayun (1549-1555) and founded the Mughal school of painting. Source for S418 D3 (the Safavids under Tahmasp, Culture A; the Mughals 1540-1556).'),
+ ('habsburg_nl_1531', 'enwiki "Council of State of the Habsburg Netherlands", "Privy Council of the Habsburg Netherlands" and "Gemma Frisius"; MacTutor (St Andrews), "Regnier Gemma Frisius"; P. Spicker (ed.), The Origins of Modern Welfare (2010), on Vives and the Ypres scheme (read through search extracts, S418)',
+  'https://en.wikipedia.org/wiki/Council_of_State_of_the_Habsburg_Netherlands',
+  'Charles V set up three collateral councils (State, Privy, Finances) by a decree of 1 October 1531; Gemma Frisius at Leuven proposed triangulation for surveying in 1533 and made globes with Mercator (1536-1537); Ypres reformed its poor relief in 1525 and Vives wrote De subventione pauperum for Bruges (1526). Source for S418 D3-D6 (the Burgundian State 1506-1555).'),
+ ('siena_siege_1555', 'J. Rickard, "Siege of Siena, January 1554 - April 1555", historyofwar.org; enwiki "Republic of Siena" and "Battle of Marciano" (read through search extracts, S418)',
+  'https://www.historyofwar.org/articles/siege_siena_1553_5.html',
+  'The imperial and Florentine siege of Siena lasted from January 1554 to April 1555; Marciano (2 August 1554) ended hope of relief and starvation forced the surrender on 21 April 1555. Source for S418 D6 (Siena 1525-1555: the siege at the phase\'s end, Social welfare C).'),
+]
+RUNGS = {'P00528-09', 'P00579-04', 'P00487-11'}
+ANCHORS = {'P00542-07'}               # anchor 18 (Benin 1504-1606): left for the M1e close (S416 D2); Joseon 1506-1592 already on 4.2
+RUNGTXT = ('first set, all six dimensions read against the E07 rungs (the Ottomans 1451-1683, the Mughals 1556-1707, Ming 1572-1644, '
+           'Castile 1516-1598, the Safavids under Abbas I, the Dutch 1588-1648, Portugal 1495-1580, Tudor England, Hideyoshi\'s Japan, '
+           'Poland-Lithuania, Bohemia 1526-1618, Saadi Morocco, Songhai, Kanem-Bornu 1570-1645, Ayutthaya 1584-1629, Benin) and the '
+           'E06 Ming 1449-1521 rung.')
+RUNGTXT_ZH = '第一组，六项维度均对照E07阶梯判读（兼对照E06明代1449—1521年一级）。'
+LONGSET = set()
+LONGNOTE = {}
+RULES.update({
+ ('tech', 'The ordinary technology of its region and time.'): NOADV,
+ ('tech', 'The standard technology of its region and time.'): NOADV,
+ ('tech', 'Standard technology of the region.'): NOADV,
+ ('tech', 'Standard Sahelian iron, cavalry, river craft and earthen building of the period.'): ('Iron, cavalry, river craft and earthen building ' + TK2[0], '铁器、骑兵、河船与夯土建筑' + TK2[1]),
+})
+IRV = lambda e, z: PATRON(e, z)
+SOCD = ('C', 'No famine or toll of about a tenth recorded; caste strata are a label, not a livelihood fact (G9).', '未见饥荒或约十分之一之死亡；种姓阶层属标签，非生计事实（G9）。', 'D6', 'rep')
+SOCI = ('C', 'No famine or toll of about a tenth recorded for these highlands (G9.2).', '此山地未见饥荒或约十分之一死亡之记载（G9.2）。', 'D9', 'fact')
+DECT = ('C', 'Guns, forts and fleets are Military (G3.1); tanks, brick and stone building in common use: the ordinary toolkit.', '火器、城堡与舰队属军事（G3.1）；水塘与砖石营建通行：当世通行技术。', 'D4', 'g31')
+JAVT = GUNS('Bronze cannon, forts and large junks', '铜炮、要塞与大型帆船')
+BURT = GUNS('Portuguese gunners, cast cannon and forts', '葡萄牙炮手、铸炮与要塞')
+GOVSTOCK = 'Tests ordinary: revenue offices and governors as in other Deccan states; '
+GOVSTOCKZ = '五项皆属一般：税司与总督同于他邦；'
+
+# ---------------------------------------------------------------- S419 additions (M1e-3, era E07, rubric 4.3)
+SES = 'S419'
+PART = 'M1e-3'
+RUBRIC = '4.3'
+TODAY = '2026-12-04'
+PROBE = False
+RS.update({
+ 'rungE7f': ("the rung read to the ladder's E07 grade (S393 D8, D10; D7 a).", '阶梯之一级按E07阶梯等级判读（S393 D8、D10；D7 a）。'),
+ 'ywar': ("the Thirty Years' War took about a fifth of the Empire's people and a third of Saxony's by 1645, and the phase ran on after it began: D by G9.2 reading 1 (S416 D4).",
+          '三十年战争致帝国约五分之一、萨克森至1645年约三分之一人口死亡，本阶段于战事开始后仍延续：依G9.2读法一为D（S416 D4）。'),
+ 'relw': ('the wars of religion (1562-1598) killed two to four million of some 18 million (Knecht), and the phase ran on to 1643: D by G9.2 reading 1 (S416 D4).',
+          '宗教战争（1562—1598年）致约一千八百万人中二百万至四百万死亡（克内希特），本阶段延续至1643年：依G9.2读法一为D（S416 D4）。'),
+ 'calv': ('the S test not met: Reformed Christianity spread across western and central Europe in these years, not across civilisations or continents; A by the A test (G1).',
+          'S的检验未通过：归正宗于此期传遍西欧与中欧，未跨越文明或大洲；依A的检验为A（G1）。'),
+ 'occ': ("the depopulation of the plain lay in Ottoman Hungary, outside its stored territory (§7b); no toll of about a tenth recorded for Royal Hungary (G9.2).",
+         '平原之荒芜在奥斯曼所占之匈牙利，不在其所存疆域之内（§7b）；王室匈牙利未见约十分之一死亡之记载（G9.2）。'),
+ 'bond': ('bondage before 1800 counts against B and A, not as D by itself (G9.1); no famine or toll of about a tenth recorded.',
+          '1800年前之人身依附仅为评B、A之减分，本身不构成D（G9.1）；未见饥荒或约十分之一之死亡。'),
+ 'endK': ("the Safavid massacres and deportations of 1614-1616 fell in the phase's last years: graded on its earlier years (G4.1, G9.2).",
+          '1614—1616年萨法维之屠杀与迁徙在阶段末数年：按此前年份评定（G4.1、G9.2）。'),
+ 'expel2': ("the expulsion of the Moriscos (1609-1614) carried off about a fifth of the Crown's people and a third of Valencia's, and the phase ran on: D (G9.2, as the 1492 reading measured it against a tenth).",
+            '摩里斯科人之驱逐（1609—1614年）带走王国联合体约五分之一、瓦伦西亚约三分之一人口，本阶段延续其后：D（G9.2，依1492年之读法以十分之一衡量）。'),
+})
+SOURCES = [
+ ('geneva_academy', 'Encyclopaedia Britannica, "Education: the Calvinist Reformation"; History Today, "John Calvin, the making of the reformer"; EBSCO Research Starters, "John Calvin" (read through search extracts, S419)',
+  'https://www.britannica.com/topic/education/The-Calvinist-Reformation',
+  'Calvin founded the Genevan Academy in 1559, which under Beza trained ministers who carried the Reformed church to France, the Netherlands, Scotland and England; the church order of Geneva became the model of Reformed churches across Europe. Source for S419 D3 (Geneva 1534-1603, Culture S->A).'),
+ ('saxony_30yw', "B. Heal, \"Lutheran religious life during the Thirty Years War\", Journal of Ecclesiastical History (Cambridge); V. Gierok, \"The Thirty Years' War and the decline of urban Germany\" (Oxford), after P. H. Wilson (2008); enwiki \"Electorate of Saxony\" (Blaschke) (read through search extracts, S419)",
+  'https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7F377159E054BED4703D73078721DA4C',
+  "Electoral Saxony's pre-war population of about 1.5 million was reduced by about a third by 1645 (Blaschke: about half); Wilson puts the war's toll in the Empire at about a fifth, 16 million in 1600 to about 12.8 million in 1650. Source for S419 D6 (Saxony 1547-1648 Social welfare D; the Empire 1555-1648 and Mainz D kept)."),
+ ('french_wars_toll', 'enwiki "French Wars of Religion" (after R. J. Knecht, The French Civil Wars, 2002, p. 91) (read through search extracts, S419)',
+  'https://en.wikipedia.org/wiki/French_Wars_of_Religion',
+  'Between two and four million people died from violence, famine or disease directly caused by the wars of religion of 1562-1598. Source for S419 D6 (France 1562-1643, Social welfare C->D, against a stored population of 18.5 million).'),
+ ('morisco_expulsion', 'enwiki "Expulsion of the Moriscos" and "Morisco"; J. Ardit, Catalan Historical Review (IEC), on the Valencian Moriscos (read through search extracts, S419)',
+  'https://en.wikipedia.org/wiki/Expulsion_of_the_Moriscos',
+  'The Moriscos expelled in 1609-1614 were about a fifth of the people of the Crown of Aragon and a third of the Kingdom of Valencia (130,000 of 405,000 in 1609 by Ardit). Source for S419 D10 (the Crown of Aragon 1516-1640, Social welfare D kept).'),
+ ('bohemia_schools', 'J. Polišenský, "Comenius and universal education in his native country" (Éditions de la Sorbonne); Czech School Inspectorate, history of schooling; Folia Historica Bohemica 36 (2021) on the Unity of Brethren (read through search extracts, S419)',
+  'https://books.openedition.org/psorbonne/82362',
+  'Literacy spread in Bohemia through the Unity of Brethren, which required regular school attendance, and the Hussite catechisms and the Czech primer of 1547; Utraquist towns kept Latin town schools under the supervision of Prague University in the 16th century, until 1620. Source for S419 D6, D7 (Bohemia 1526-1618, Social welfare B).'),
+ ('council_troubles', 'Encyclopaedia Britannica, "Council of Troubles"; slovaronline, "Council of Troubles (Raad van Beroerten)"; Leiden University thesis, "A slaughterhouse of men: chronicling local justice under the Duke of Alba" (read through search extracts, S419)',
+  'https://britannica.com/topic/Council-of-Troubles',
+  'Alba set up the Council of Troubles in 1567; modern estimates give some 7,000 convictions in 1568-1573, with death sentences and confiscations; chroniclers recorded 1,034 executions in 1568 alone. Source for S419 D5 (the Habsburg Netherlands 1555-1581, Law weak, Governance C->D).'),
+ ('hideyoshi_kenchi', 'Encyclopaedia Britannica, "Japan: early modern Japan" (the Taikō land survey 1583-1598, the sword hunt of 1588); World History Encyclopedia, "The Japanese invasion of Korea, 1592-8" (158,000 men); nippon.com (read through search extracts, S419)',
+  'https://www.britannica.com/place/Japan/Early-modern-Japan-1550-1850',
+  'The Taikō land survey was carried out across Japan from 1583 to 1598; the sword hunt of 1588 disarmed the peasantry and the status edicts separated the classes; in 1592 some 158,000 men were sent to Korea, with another 100,000 in reserve. Source for S419 D5, D7 (Hideyoshi 1582-1600, the rung).'),
+ ('kakheti_1614', 'enwiki "Abbas I\'s Kakhetian and Kartlian campaigns" and "Teimuraz I of Kakheti" (read through search extracts, S419)',
+  'https://en.wikipedia.org/wiki/Abbas_I%27s_Kakhetian_and_Kartlian_campaigns',
+  "Abbas I's four campaigns of 1614-1617 in Kartli and Kakheti killed perhaps 60,000-100,000 Georgians and deported 130,000-200,000 to Iran; Constantine I killed his father Alexander II of Kakheti in an Iranian-sponsored coup (1605). Source for S419 D1, D6, D10 (Kakheti 1574-1616, Kartli 1555-1633)."),
+ ('morocco_plague_1597', 'Yabiladi, "Ahmed al-Mansur, the sixteenth-century Moroccan sultan who died of the plague" (after S. Cory, Reviving the Islamic Caliphate in Early Modern Morocco, 2016); enwiki "Anglo-Moroccan alliance"; Fanack, "The Saadis"; UC dissertation on Saadian sugar (eScholarship) (read through search extracts, S419)',
+  'https://en.yabiladi.com/articles/details/93148/ahmed-al-mansur-sixteenth-century-moroccan.html',
+  "The plague of 1597-1598 took at least 450,000 Moroccan lives and returned in 1602; Sous sugar, ostrich feathers and saltpetre were exchanged for English cloth and arms after the Barbary Company (1585); Saadian Morocco was briefly one of the world's top sugar producers. Source for S419 D2, D4, D6, D7 (Ahmad al-Mansur, the rung)."),
+ ('sixtus_v', 'Encyclopaedia Britannica, "Sixtus V"; Catholic Encyclopedia (New Advent), "Pope Sixtus V"; enwiki "Immensa aeterni Dei" (read through search extracts, S419)',
+  'https://www.britannica.com/biography/Sixtus-V',
+  'Gregory XIII left the Papal States in chaos with widespread banditry (12,000-27,000 bandits by one estimate); Sixtus V (1585-1590) suppressed the brigands within two years and by the bull Immensa aeterni Dei (January 1588) set up fifteen permanent congregations for the Church and the Papal States. Source for S419 D5 (the Papal States 1527-1648).'),
+ ('bayinnaung', 'enwiki "Bayinnaung", "First Toungoo Empire" and "Burmese-Siamese War (1563-1564)"; EBSCO Research Starters, "Bayinnaung" (read through search extracts, S419)',
+  'https://en.wikipedia.org/wiki/Bayinnaung',
+  "Bayinnaung took Ayutthaya (1564, 1569), Lan Na and Lan Xang with armies of some 60,000 and Portuguese mercenaries; his empire was a loose collection of kingdoms loyal to him as universal ruler, held by patron-client ties, and Ava and Siam revolted within two years of his death. Source for S419 D1, D5 (Toungoo 1550-1581)."),
+ ('guria_ottoman', 'enwiki "House of Gurieli", "Rostom Gurieli" and "Principality of Guria" (read through search extracts, S419)',
+  'https://en.wikipedia.org/wiki/House_of_Gurieli',
+  'The Ottomans blockaded Guria and took Gonio, Adjara and Chaneti in 1547; the Gurieli were forced to pay tribute to the Ottoman Empire from the mid-16th century. Source for S419 D1 (Guria 1545-1625, Military D with the patron named).'),
+ ('eshaqvand_gilan', 'enwiki "Eshaqvand dynasty", "History of Gilan" and "Fuman, Iran" (read through search extracts, S419)',
+  'https://en.wikipedia.org/wiki/Eshaqvand_dynasty',
+  'The Eshaqvands ruled western Gilan (Bia-pas) from Fuman; Jamshid Khan moved the capital to Rasht in 1572-1573; Shah Abbas I annexed Gilan in 1592. Source for S419 D1, D5 (the Eshaqvand dynasty 1558-1592).'),
+]
+RUNGS = {'P00355-07', 'P00766-07', 'P00807-02'}
+ANCHORS = {'P00621-02'}               # anchor 11 (the Ottomans 1451-1683): left for the M1e close (S416 D2)
+RUNGTXT = ('first set, all six dimensions read against the E07 rungs (the Ottomans 1451-1683, the Mughals 1556-1707, Ming 1572-1644, '
+           'Castile 1516-1598, the Safavids under Abbas I, the Dutch 1588-1648, Portugal 1495-1580, Tudor England, Hideyoshi\'s Japan, '
+           'Poland-Lithuania, Bohemia 1526-1618, Saadi Morocco, Songhai, Kanem-Bornu 1570-1645, Ayutthaya 1584-1629, Benin).')
+RUNGTXT_ZH = '第一组，六项维度均对照E07阶梯判读。'
+LONGSET = set()
+LONGNOTE = {
+ 'P01649-01': ('Long phase: the chiefs between Māʻilikūkahi and Kākuhihewa are known only from genealogies, and no turning point is datable inside the phase (200 years). ',
+               '长阶段：马伊利库卡希至卡库希赫瓦诸首领仅见于谱系，阶段内无可定年之转折（二百年）。'),
+ 'P00592-04': ('Long phase: Ajuran rule is known mainly from tradition, and no turning point is datable before its fall (c. 1650). ',
+               '长阶段：阿朱兰之统治主要见于传说，其衰亡（约1650年）前无可定年之转折。'),
+}
+RULES.update({
+ ('tech', 'Standard techniques of the region.'): NOADV,
+ ('cult', 'Ordinary output for a small state.'): CULC,
+ ('tech', 'Standard Deccan arms: cavalry, matchlocks and hill forts.'): ('Cavalry, matchlocks and hill forts ' + TK2[0], '骑兵、火绳枪与山堡' + TK2[1]),
+ ('tech', 'Ordinary for the region and period.'): NOADV,
+})
+
+
+# ---------------------------------------------------------------- S420 additions (M1e-4, era E07, rubric 4.3)
+SES = 'S420'
+PART = 'M1e-4'
+RUBRIC = '4.3'
+TODAY = '2026-12-04'
+PROBE = False
+RS.update({
+ 'mingt': ('the famines and epidemics of the 1630s-1640s and the rebel wars killed well over a tenth in north China, and the phase ran on after they began: D by G9.2 reading 1 (the Ming-Qing transition; S416 D4).',
+           '1630—1640年代之饥荒、疫病与流寇之战致华北逾十分之一人口死亡，阶段于其后延续：依G9.2读法一为D（明清易代；S416 D4）。'),
+ 'venp': ('the plague of 1630-1631 killed about a third of Venice and 500,000-600,000 on the mainland (Nani, Casoni), well over a tenth of the Republic, and the phase ran on to 1669: D by G9.2 reading 1 (S416 D4).',
+          '1630—1631年之疫致威尼斯城约三分之一、大陆领地五十至六十万人死亡（纳尼、卡索尼），远逾全共和国十分之一，阶段延续至1669年：依G9.2读法一为D（S416 D4）。'),
+ 'itp': ('the plague of 1630-1631 took between a fifth and a quarter of the people of northern Italy and Tuscany (Britannica), and the phase ran on: D by G9.2 reading 1 (S416 D4).',
+         '1630—1631年之疫致意大利北部与托斯卡纳五分之一至四分之一人口死亡（大英百科），阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'itp56': ('the plague of 1656-1657 took about a fifth of the people of southern Italy, Lazio and Genoa (Britannica), and the phase ran on: D by G9.2 reading 1 (S416 D4).',
+           '1656—1657年之疫致意大利南部、拉齐奥与热那亚约五分之一人口死亡（大英百科），阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'casp': ('the plague of 1596-1601 killed some 500,000 in Castile, about a tenth (MacKay), in the phase\'s first years, and the phase ran on: D by G9.2 reading 1 (S416 D4).',
+          '1596—1601年之疫致卡斯蒂利亚约五十万人死亡，约十分之一（麦凯），在阶段之初，阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'sard': ('the plague of 1652-1656 killed over half the people of northern Sardinia in its first wave, and the phase ran on: D by G9.2 reading 1 (S416 D4).',
+          '1652—1656年之疫首波致撒丁岛北部逾半人口死亡，阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'ywar2': ("the Thirty Years' War reached its lands, about a fifth of the Empire's people died (Wilson; Franz higher), and the phase ran on: D by G9.2 reading 1 (S416 D4); how a war's toll over the Empire is read for its member states is listed for the M1e close.",
+           '三十年战争及于其地，帝国约五分之一人口死亡（威尔逊；弗朗茨所估更高），阶段延续其后：依G9.2读法一为D（S416 D4）；战争于帝国全境之死亡如何适用于各成员邦，列入M1e收尾。'),
+ 'rungXe': ("the rung read on G3.1: guns, forts and gunners are Military, and no other technique is recorded; the ladder's B is listed for the M1e close (S393 D8; D7 a).",
+            '阶梯之一级依G3.1判读：火器、城堡与炮手属军事，别无技术记载；阶梯之B列入M1e收尾（S393 D8；D7 a）。'),
+ 'twoeco': ('A test met with a second leading fact beside the one resource (S416 D5): the line names the comparison (G7).',
+            '单一资源之外另有一项领先之事实，A的检验通过（S416 D5）：理由写明所比较之对象（G7）。'),
+})
+SOURCES = [
+ ('italy_plague_1630', 'enwiki "1629-1631 Italian plague" (after Hays 2005); Encyclopaedia Britannica, "Italy: the 17th-century crisis"; C. B. Vicentini and C. Contini (University of Ferrara) on Venice after Nani and Casoni; G. Lazzari et al., "A digital reconstruction of the 1630-1631 large plague outbreak in Venice", Scientific Reports 10 (2020) (read through search extracts, S420)',
+  'https://en.wikipedia.org/wiki/1629%E2%80%931631_Italian_plague',
+  'City tolls of 1630-1631: Verona 61 %, Parma 50 %, Milan 46 %, Venice 33 % (46,000 of 140,000), Bologna 24 %, Florence 12 %; Nani put the dead on the Venetian mainland at 500,000, Casoni at 600,000; Britannica: the plagues of 1630-1631 in northern Italy and Tuscany and of 1656-1657 in southern Italy, Lazio and Genoa cost between a quarter and a fifth of the people. Source for S420 D6, D10 (Venice 1573-1669, Tuscany, Parma, Mantua, Milan, the Three Leagues).'),
+ ('plague_1656', 'enwiki "Naples Plague (1656)"; S. Scasciamacchia et al., "Plague epidemic in the Kingdom of Naples, 1656-1658", Emerging Infectious Diseases 18 (2012); Journal of Preventive Medicine and Hygiene 63 (2022) on Genoa and Sardinia; Eurostudium (Sapienza) on Genoa and Rome (read through search extracts, S420)',
+  'https://en.wikipedia.org/wiki/Naples_Plague_(1656)',
+  'The plague came from Spain to Sardinia in 1652 (first wave in the north killing over 55 %), to Naples in 1656 (up to 1.25 million dead in the kingdom, Naples about half its people) and to Genoa (about half the city, some 60,000); Sicily and parts of Calabria and Apulia were not affected. Source for S420 D10 (Naples, Genoa, Sardinia Social welfare D; Sicily C).'),
+ ('castile_plague_1596', 'R. MacKay, Life in a Time of Pestilence: the Great Castilian Plague of 1596-1601 (Cambridge University Press, 2019), publisher\'s summary; enwiki "Great Plague of Seville" (read through search extracts, S420)',
+  'https://www.cambridge.org/core/books/life-in-a-time-of-pestilence/introduction/7B4E697CA8B85314CCEF6CC4D0A97DED',
+  'The plague landed at Santander in late 1596 and in five years killed some 500,000 in Castile, about 10 per cent of the people; the Great Plague of Seville (1647-1652) killed up to a quarter of the city. Source for S420 D6 (Castile 1598-1665, Social welfare D).'),
+ ('kanei_famine', 'enwiki "Kan\'ei Great Famine" (read through search extracts, S420)',
+  'https://en.wikipedia.org/wiki/Kan%27ei_Great_Famine',
+  'The Kan\'ei famine of 1640-1643, after the rinderpest of 1638 and the eruption of 1640, killed an estimated 50,000-100,000 people. Source for S420 D6 (the Edo shogunate 1600-1651, Social welfare C).'),
+ ('thirty_years_toll', 'G. Franz, Der Dreissigjährige Krieg und das deutsche Volk, as mapped in German History in Documents and Images; Q. Outram, "The socio-economic relations of warfare and the military mortality crises of the Thirty Years\' War" (White Rose eprint 385); Encyclopaedia Britannica on Württemberg (read through search extracts, S420)',
+  'https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/estimated-casualties-during-the-thirty-years-war',
+  'Franz estimated losses of about 40 per cent in the countryside and 33 per cent in the towns of the Empire, unevenly spread; Württemberg fell from 450,000 to 100,000 under the imperial occupation of 1634-1638; Brandenburg lost about half. Source for S420 D6, D10 (Austria, Bavaria, Cologne, Trier: Social welfare D by G9.2 reading 1).'),
+]
+RUNGS = {'P00301-10', 'P00664-08', 'P00655-10', 'P00761-07', 'P00804-01', 'P00812-04'}
+ANCHORS = {'P00782-02'}               # anchor 8 (the Mughals 1556-1707): left for the M1e close (S416 D2)
+RUNGTXT = ('first set, all six dimensions read against the E07 rungs (the Ottomans 1451-1683, the Mughals 1556-1707, Ming 1572-1644, '
+           'Castile 1516-1598, the Safavids under Abbas I, the Dutch 1588-1648, Portugal 1495-1580, Tudor England, Hideyoshi\'s Japan, '
+           'Poland-Lithuania, Bohemia 1526-1618, Saadi Morocco, Songhai, Kanem-Bornu 1570-1645, Ayutthaya 1584-1629, Benin).')
+RUNGTXT_ZH = '第一组，六项维度均对照E07阶梯判读。'
+LONGSET = set()
+LONGNOTE = {
+ 'P00906-01': ('Long phase: the chiefs of the line of ʻUmi-a-Līloa are known from genealogies and chants, and no turning point is datable before Alapaʻinui (235 years). ',
+               '长阶段：乌米-阿-利洛阿一系诸首领仅见于谱系与颂歌，阿拉帕伊努伊之前无可定年之转折（二百三十五年）。'),
+ 'P01648-01': ('Long phase: the kings from Piʻilani to Kahekili II are known from genealogies and chants, and no turning point is datable inside the phase (283 years). ',
+               '长阶段：皮伊拉尼至卡赫基利二世诸王仅见于谱系与颂歌，阶段内无可定年之转折（二百八十三年）。'),
+}
+RULES.update({
+ ('tech', 'The ordinary technology of the steppe in its time.'): STEPT,
+ ('tech', 'The ordinary steppe arms of the time.'): STEPT,
+ ('tech', 'The great fortress of Wolio; archipelago shipbuilding.'): ('The Wolio fortress is Military (G3.1); boatbuilding ' + TK2[0], '沃利奥城堡属军事（G3.1）；造船' + TK2[1]),
+})
+SOCK = lambda e, z, k='bond': ('C', e, z, 'D6', k)
+
+
+# ---------------------------------------------------------------- S421 additions (M1e-5, era E08, rubric 4.3)
+SES = 'S421'
+PART = 'M1e-5'
+RUBRIC = '4.3'
+TODAY = '2026-12-04'
+ERA = 'E08'
+PROBE = False
+RS.update({
+ 'rungE8': ("the rung read to the ladder's E08 grade (S393 D8, D10; D7 a).", '阶梯之一级按E08阶梯等级判读（S393 D8、D10；D7 a）。'),
+ 'fr93': ("the famines of 1693-1694 and 1709-1710 killed over two million, about a tenth of the people (O Grada and Chevet; Felix), and the phase ran on: D by G9.2 reading 1 (S416 D4); the ladder's C is listed for the M1e close.",
+          '1693—1694与1709—1710年之饥荒致逾二百万人死亡，约十分之一（奥格拉达与谢韦；费利克斯），阶段延续其后：依G9.2读法一为D（S416 D4）；阶梯之C列入M1e收尾。'),
+ 'kor': ('the Gyeongsin (1670-1671) and Eulbyeong (1695-1696) famines killed a quarter to a third of the people by scholars\' estimates (1.41 million in the Annals for the second), and the phase ran on: D by G9.2 reading 1 (S416 D4).',
+         '庚辛（1670—1671年）与乙丙（1695—1696年）大饥荒据学者估计致四分之一至三分之一人口死亡（实录载后者一百四十一万），阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'swf': ('the famine of 1695-1697 killed about a third of Finland and a fifth of Estonia and Livonia, all inside the realm, and the phase ran on: D by G9.2 reading 1 (S416 D4).',
+         '1695—1697年之饥荒致芬兰约三分之一、爱沙尼亚与利沃尼亚约五分之一人口死亡，皆在王国境内，阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'iroq': ("smallpox from 1634 cut the Mohawk from about 7,700 to 2,800 (Snow), and the phase ran on: a contact epidemic in its lands, D by G9.2 reading 1 (S416 D4).",
+          '1634年起之天花使莫霍克人自约七千七百减至二千八百（斯诺），阶段延续其后：接触性疫病及于其地，依G9.2读法一为D（S416 D4）。'),
+ 'qingt': ('the Ming-Qing transition (the Yangzhou massacre, Sichuan emptied, the coastal evacuation of 1661-1683) killed well over a tenth in its lands: D by G9.2 reading 1 (S416 D4).',
+           '明清易代（扬州之屠、四川荒芜、1661—1683年之迁界）致其境内逾十分之一人口死亡：依G9.2读法一为D（S416 D4）。'),
+ 'dels': ('the wars, famine and plague of 1648-1660 cost Poland an estimated third of its people, and the phase ran on: D by G9.2 reading 1 (S416 D4).',
+          '1648—1660年之战争、饥荒与瘟疫致波兰估计三分之一人口损失，阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'valp': ('the plague of 1647-1652 killed about 20,000 in Valencia and 46,789 in the rest of its kingdom (Gavalda), well over a tenth there, with the Reapers\' War; the phase ran on: D by G9.2 reading 1 (S416 D4).',
+          '1647—1652年之疫致瓦伦西亚城约二万、王国其余地方四万六千七百八十九人死亡（加瓦尔达），当地逾十分之一，兼收割者战争；阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'rag': ('the earthquake of 1667 killed 3,000-5,000, about a tenth of the Republic, and the phase ran on: D (G9.2).',
+         '1667年地震致三千至五千人死亡，约共和国十分之一，阶段延续其后：D（G9.2）。'),
+ 'scf': ('the famine of the 1690s killed 5-15 % of the people of Scotland, and the phase ran on to 1707: D by G9.2 reading 1 (S416 D4).',
+         '1690年代之饥荒致苏格兰百分之五至十五人口死亡，阶段延续至1707年：依G9.2读法一为D（S416 D4）。'),
+ 'decf': ('the famine of 1702-1704 killed some two million in the war-torn south, and the phase ran on to 1707: D by G9.2 reading 1 (S416 D4).',
+          '1702—1704年之饥荒致战乱之南方约二百万人死亡，阶段延续至1707年：依G9.2读法一为D（S416 D4）。'),
+ 'tr58': ('a four-year phase read on what it shows: the Ottoman and Tatar invasions of 1658 and 1661 burned whole districts and carried off captives by thousands; D kept, the toll unmeasured, listed for the M1e close.',
+          '四年之阶段就其所见判读：1658与1661年奥斯曼与鞑靼入侵焚毁整区、掳人以千计；D维持，死亡未有定数，列入M1e收尾。'),
+ 'edoG': ("the rung's Governance read on the five tests: +4 and no test weak gives A by G8.3, as for Edo 1600-1651 (S420); the ladder's B is listed for the M1e close (S393 D8; D7 a).",
+          '阶梯之一级之治理依五项检验判读：合计+4且无一项弱，依G8.3为A，同于江户1600—1651年（S420）；阶梯之B列入M1e收尾。'),
+ 'twocont': ('A test met: the line names the comparison (G7), with origin credit for the later reach of the works made in the phase (G3).',
+             'A的检验通过：理由写明所比较之对象（G7），并依本源归属计其后世影响（G3）。'),
+})
+SOURCES = [
+ ('france_famines_1693', 'EBSCO Research Starters, "Famine and Inflation in 17th-Century France" (after J. Felix); C. O Grada and J.-M. Chevet, "Famine and market in ancien regime France", Journal of Economic History 62 (2002); enwiki "List of famines" (read through search extracts, S421)',
+  'https://ebsco.com/research-starters/history/famine-and-inflation-17th-century-france',
+  'Between 1.3 and 2 million people, roughly a tenth of the population, died in the famine of 1693-1694; the famines of 1693-1694 and 1709-1710 together killed over two million. Source for S421 D6, D7 (France under Louis XIV, Social welfare D kept, the ladder\'s C listed for the M1e close).'),
+ ('korea_famines_1670', 'enwiki "Kyongsin Famine"; enwiki "List of famines" (the Eulbyeong famine, 1,410,000 in the Annals); Hankyung, "Josean society changed by the great famines" (read through search extracts, S421)',
+  'https://en.wikipedia.org/wiki/Ky%C5%8Fngsin_Famine',
+  'The Gyeongsin famine of 1670-1671 killed between 100,000 and a million or more; scholars estimate that it and the Eulbyeong famine of 1695-1696 together killed 23-33 % of Korea\'s people; the Annals record 1,410,000 dead in the second. Source for S421 D6 (Joseon 1637-1724, Social welfare C->D).'),
+ ('north_famine_1695', 'enwiki "Great Famine of 1695-1697" and "Great Famine of Estonia"; enwiki "List of famines" (Scotland in the 1690s, 5-15 %; the Deccan 1702-1704, two million; Poland 1648-1660, a third) (read through search extracts, S421)',
+  'https://en.wikipedia.org/wiki/Great_Famine_of_1695%E2%80%931697',
+  'The famine of 1695-1697 killed about a third of Finland (150,000 of 500,000) and a fifth of Swedish Estonia and Livonia (70,000-100,000); Scotland lost 5-15 % in the famine of the 1690s; the Deccan famine of 1702-1704 killed some two million; Poland lost an estimated third of its people in 1648-1660. Source for S421 D6, D10 (Sweden, Scotland, the Marathas, Poland-Lithuania).'),
+ ('mohawk_smallpox', 'US Deadly Events, "1634-1635 smallpox epidemic, Five Nations" (after D. Snow and K. Y. Hopkins); EBSCO Research Starters, "Native American smallpox epidemics in the 17th century"; NLM Native Voices, "1639: smallpox epidemic disrupts the Huron Nation" (read through search extracts, S421)',
+  'https://www.usdeadlyevents.com/?p=135',
+  'After the smallpox of 1634 the Mohawk fell from about 7,740 to 2,835 (Snow), a decline of some 63 %; the Wendat were halved by 1639 and then dispersed by the Haudenosaunee. Source for S421 D6 (the Haudenosaunee 1609-1701, Social welfare D).'),
+ ('dubrovnik_1667', 'enwiki "1667 Dubrovnik earthquake"; P. Balija, "Thefts behind the restoration of Dubrovnik after the great earthquake of 1667", Dubrovnik Annals 24 (2020) (read through search extracts, S421)',
+  'https://en.wikipedia.org/wiki/1667_Dubrovnik_earthquake',
+  'The earthquake of 6 April 1667 almost destroyed the city and killed some 3,000-5,000, almost half the city\'s people and half the nobility. Source for S421 D10 (Ragusa 1667-1684, Social welfare D).'),
+ ('tamagawa_1653', 'enwiki "Tamagawa Aqueduct"; Tokyo Metropolitan Library, "Illustrated map of Tamagawa Aqueduct" (read through search extracts, S421)',
+  'https://en.wikipedia.org/wiki/Tamagawa_Aqueduct',
+  'The shogunate built the 43-km Tamagawa aqueduct in 1653-1654 to bring drinking water to Edo and irrigation to the villages of the Musashino plateau. Source for S421 D6, D7 (Edo 1651-1716, Social welfare B, the rung).'),
+ ('spain_plague_1647', 'enwiki "Great Plague of Seville"; V. J. Escarti after F. Gavalda on the plague in the Kingdom of Valencia, 1647-1652 (IGI Global chapter) (read through search extracts, S421)',
+  'https://en.wikipedia.org/wiki/Great_Plague_of_Seville',
+  'The plague of 1647-1652 struck Valencia first (some 20,000-30,000 dead in the city; 46,789 more in the rest of the kingdom by Gavalda) and swept north into Aragon and Catalonia; Spain lost some 500,000. Source for S421 D6 (the Crown of Aragon 1640-1700, Social welfare D).'),
+ ('transylvania_1658', 'B. Kopeczi (ed.), History of Transylvania, "Demographic change" (Hungarian Electronic Library, MEK); Hungarian Ottoman Wars, "1658" (read through search extracts, S421)',
+  'https://mek.oszk.hu/03400/03407/html/230.html',
+  'In 1658 and 1661 Ottoman and Tatar armies burned whole districts and carried off captives in groups of 3,000-8,000 (Evliya Celebi); the Hungarian, Szekely, Romanian and Saxon populations suffered huge losses. Source for S421 D10 (Transylvania 1657-1661, Social welfare D kept, the toll unmeasured).'),
+]
+RUNGS = {'P00339-15', 'P00816-04'}
+ANCHORS = {'P00812-02'}               # anchor 22 (the Dutch Republic 1648-1713): left for the M1e close (S416 D2)
+RUNGTXT = ('first set, all six dimensions read against the E08 rungs (Qing 1683-1735, France under Louis XIV, Britain 1707-1763, '
+           'the Dutch 1648-1713, Russia under Peter I, Edo 1651-1716, Prussia 1740-1772, the Ottomans 1703-1789, the Marathas 1749-1761, '
+           'Portugal 1706-1777, Dahomey, Ahom 1682-1769) and the late E07 rungs (the Mughals 1556-1707, the Ottomans 1451-1683, Ming 1572-1644).')
+RUNGTXT_ZH = '第一组，六项维度均对照E08阶梯及E07晚期阶梯判读。'
+LONGSET = {'P00595-04', 'P00790-04', 'P01744-02', 'P02253-02', 'P02268-02'}   # each has its "Long phase:" note already
+LONGNOTE = {}
+GOVNOTE = {'P00816-04': RS['edoG']}
+RULES.update({
+ ('tech', 'Wet-rice irrigation, brick and stucco temples and bronze casting: the ordinary technology of the Tai kingdoms.'):
+     ('Wet-rice irrigation, brick and stucco temples and bronze casting' + TK2[0], '水稻灌溉、砖与灰塑佛寺及青铜铸造' + TK2[1]),
+ ('tech', 'Wet-rice and swidden farming, iron tools and boats: the ordinary technology of the archipelago.'):
+     ('Wet-rice and swidden farming, iron tools and boats' + TK2[0], '水稻与游耕、铁器与船只' + TK2[1]),
+ ('tech', 'Wet-rice and swidden farming, iron tools, boats and swivel guns: the ordinary technology of the archipelago.'):
+     ('Wet-rice and swidden farming, iron tools, boats and swivel guns' + TK2[0], '水稻与游耕、铁器、船只与回旋炮' + TK2[1]),
+ ('tech', 'Subak irrigation, wet rice, temple building and smithing: the ordinary technology of the Balinese states.'):
+     ('Subak irrigation, wet rice, temple building and smithing' + TK2[0], '苏巴克灌溉、水稻、建庙与锻冶' + TK2[1]),
+ ('tech', 'Irrigation, brick temples and bronze casting: the ordinary technology of the Burmese kingdoms.'):
+     ('Irrigation, brick temples and bronze casting' + TK2[0], '灌溉、砖砌佛寺与青铜铸造' + TK2[1]),
+ ('tech', 'Wet-rice irrigation, iron weapons and boats: the ordinary technology of the archipelago.'):
+     ('Wet-rice irrigation, iron weapons and boats' + TK2[0], '水稻灌溉、铁制兵器与船只' + TK2[1]),
+})
+RULES.update({
+ ('econ', 'Ports trading with the Malay world and Makassar; a shrinking territory.'):
+     ('Ports trading with Malay and Makassar merchants; a shrinking territory.', '港口与马来及望加锡商人通商；疆土日蹙。'),
+ ('tech', 'Firearms bought from Europeans beside the standard Sahelian crafts.'):
+     ('Firearms bought from Europeans beside the savanna crafts' + TK2[0], '自欧洲人购入之火器与草原工艺' + TK2[1]),
+ ('cult', 'Islamic scholarship of the region.'):
+     ('Islamic scholarship in the common forms of its age; no work of note.', '伊斯兰学术循当世通行之式；无著名作品。'),
+ ('tech', 'Cavalry, matchlocks and artillery of the region.'):
+     ('Cavalry, matchlocks and artillery are Military (G3.1); the rest ' + TK2[0], '骑兵、火绳枪与火炮属军事（G3.1）；余' + TK2[1]),
+ ('soc', 'Han society of Fujian, harmed by the evacuation of the coast.'):
+     ('The coastal evacuation harmed Fujian; no toll of about a tenth recorded for these two years (G9.2).', '迁界为害福建；此两年未见约十分之一之死亡（G9.2）。'),
+ ('econ', 'Lime quarries and plains trade; coinage from 1669.'):
+     ('Lime quarries and trade with the Surma lowlands; coinage from 1669.', '石灰采场与苏尔马低地之贸易；1669年起铸币。'),
+})
+SOCK = lambda e, z, k='bond': ('C', e, z, 'D6', k)
+CNONE = ('No famine or toll of about a tenth recorded for these years; rigid strata are a label, not a livelihood fact (G9).',
+         '此期未见饥荒或约十分之一之死亡；等级森严属标签，非生计事实（G9）。')
+GUNT = ('Artillery and great forts are Military (G3.1): the ordinary toolkit of its age.', '火炮与巨堡属军事（G3.1）：当世通行技术。')
+STONE = ('Mortarless stone walling of royal enclosures is building, credited under Culture (G3.1).', '王室围垣之干砌石墙属建筑，计入文化（G3.1）。')
+NEWT = ('Newar bronze casting and woodcarving are art, credited under Culture (G3.1); brick building as elsewhere.', '尼瓦尔青铜铸造与木雕属艺术，计入文化（G3.1）；砖构同于他处。')
+
+# ================================================================ FIRST SET (68 phases; anchor 22, the Dutch Republic, left for the close)
+FIRST = {}
+# ---- Central Africa
+P('P00679-08', '0 0 0 0 -', "Integration weak: Soyo held apart and beat Garcia II's armies four times; the other tests ordinary; Mbwila (1665) ended the phase.",
+  '整合为弱：索约自立，四败加西亚二世之军；余项一般；姆布维拉之战（1665年）终结本阶段。', {
+  'econ': ('B', 'Nzimbu shell money and raffia cloth currencies, copper and the Dutch and Luanda trade: first of west-central Africa, far below the leaders.', '贝币与酒椰布货币、铜及与荷兰、罗安达之贸易：中西非之首，远不及领先者。', 'D2', 'lead'),
+  'mil': ('C', 'Kombi (1647) won with the Dutch and Njinga, but Soyo beat it four times and Mbwila (1665) ended it: held its own at best.', '孔比（1647年）偕荷兰与恩津加获胜，然四败于索约，姆布维拉（1665年）终之：至多守土。', 'D1', 'held'),
+  'cult': ('B', "Capuchin missions from 1645 and Brusciotto's Kikongo grammar (1659): one court's Catholicism, read within the kingdom.", '1645年起之嘉布遣会传教与布鲁肖托之刚果语语法（1659年）：一廷之天主教，限于境内。', 'D3', 'court'),
+  'tech': ('C', 'Portuguese letters and schools were received; raffia weaving and copper work in common use (G3.1): the ordinary toolkit.', '葡萄牙文字与学校为传入；酒椰织造与铜工通行（G3.1）：当世通行技术。', 'D4', 'adopt'),
+  'soc': SOCK('Nobles, free villagers and slaves sold to Luanda and the Dutch; no famine or toll of about a tenth recorded.', '贵族、自由村民与售予罗安达及荷兰之奴隶；未见饥荒或约十分之一之死亡。')})
+P('P02338-02', '0 0 0 0 0', "Tests ordinary: grand princes chosen within the da Silva kanda; Kitombo's victory and Kongo's wars did not break the state.",
+  '五项皆属一般：大亲王于达席尔瓦氏族内推立；基通博之胜与刚果之战未使国家破裂。', {
+  'econ': ('C', "Mpinda's coast trade; Dutch guns are credited under Military (G3.1): one port's trade (A test, 3).", '姆平达之海岸贸易；荷兰枪炮计入军事（G3.1）：一港之贸易（A的检验第3项）。', 'D2', 'one'),
+  'mil': ('B', 'Routed the Portuguese at Kitombo (1670) and made kings of Kongo: first among its neighbours, one victory (A test, 2-3).', '于基通博大败葡萄牙人（1670年），拥立刚果国王：称雄邻近，一战而已（A的检验第2—3项）。', 'D1', 'peer')})
+# ---- Central Asia
+P('P00733-10', '0 0 + 0 0', "Law: Tauke's Zheti Zhargy, a written customary code; the other tests ordinary under the Dzungar wars: one strong test (G8.3).",
+  '法令：头克汗之《七法典》，成文之习惯法；准噶尔战事下余项一般：仅一项为强（G8.3）。', {
+  'cult': ('C', "Tauke's Zheti Zhargy is a law, credited under Governance (G3.1); oral epic and letters in the common forms.", '头克汗之《七法典》属法令，计入治理（G3.1）；口传史诗与文字循通行之式。', 'D3', 'law')})
+# ---- Central Europe
+P('P02056-02', '0 + + 0 0', 'Administration: the Chambre des blés (1628) and the Hôpital général; Law: the civil edicts and the consistory; the troubles of 1707 came late.',
+  '行政：粮仓局（1628年）与总医院；法令：民事法令与长老会；1707年之乱在后期。', {
+  'econ': ('B', 'Watchmaking, banking and gilding in one city of 20,000: above the ordinary, far below Amsterdam and London (A test, 2-3).', '一城二万人之制表、银行与镀金：高于一般，远不及阿姆斯特丹与伦敦（A的检验第2—3项）。', 'D2', 'one'),
+  'cult': ('B', 'The Academy and the presses of a Protestant refuge: a regional centre of learning (§4.3 B).', '新教避难之城之学院与书坊：区域性学术中心（§4.3 B）。', 'D3', 'fact'),
+  'tech': ('B', 'Huguenot watchmakers made Geneva a centre of the trade, its watches sold across Europe: a craft above the ordinary (§4.4 B).', '胡格诺派制表匠使日内瓦成为制表中心，钟表销于全欧：工艺高于一般（§4.4 B）。', 'D4', 'fact'),
+  'soc': ('B', "The Chambre des blés stocked grain against dearth from 1628, beside the Hôpital's poor relief and schools (G9.3).", '粮仓局自1628年储粮备荒，另有总医院之济贫与学校（G9.3）。', 'D6', 'fact')})
+P('P00338-15', '0 0 + 0 -', 'Law: the Chamber Court and the Aulic Council heard princes and subjects; Integration weak: the princes sovereign in all but name (Westphalia).',
+  '法令：帝国枢密法院与宫廷法院受理诸侯与臣民之讼；整合为弱：诸侯名为臣属而实为主权者（威斯特伐利亚）。', {
+  'mil': ('B', 'Imperial armies held Vienna (1683) with Poland and fought France on the Rhine: one ally among several, short of the leaders.', '帝国军偕波兰守维也纳（1683年），于莱茵河与法国作战：诸盟军之一，不及领先者。', 'D1', 'peer'),
+  'cult': ('B', 'German baroque courts took Italian and French forms; Leibniz and Bach are one scholar and one composer (A test, 2-3).', '德意志巴洛克诸廷取法意大利与法国；莱布尼茨与巴赫为一学者、一作曲家（A的检验第2—3项）。', 'D3', 'court'),
+  'tech': ('B', "Guericke's vacuum pump (1650s), Leibniz's calculus (1684) and the Leopoldina (1652): science above the ordinary (§4.4 B).", '居里克之真空泵、莱布尼茨之微积分（1684年）与利奥波第那学院：科学高于一般（§4.4 B）。', 'D4', 'sciB'),
+  'soc': ('C', "The Thirty Years' War ended as the phase began; the plagues of 1679-1680 in Vienna and Prague are named, no toll of a tenth.", '三十年战争于阶段之初结束；写明1679—1680年维也纳与布拉格之疫，未见十分之一之死亡。', 'D6', 'notoll')})
+P('P00726-10', '0 + 0 0 0', "Administration: the standing army (1649) and the Hofkammer's finances; the other tests ordinary: one strong test (G8.3).",
+  '行政：常备军（1649年）与宫廷财政院；余项一般：仅一项为强（G8.3）。', {
+  'econ': ('C', "Recovery after the war; Hörnigk's Österreich über alles (1684) was a programme, not a leading fact (§4.1 C).", '战后复苏；霍尼克之《奥地利高于一切》（1684年）乃一纲领，非领先之事实（§4.1 C）。', 'D2', 'row'),
+  'mil': ('A', 'St Gotthard (1664), Vienna held (1683), Buda (1686) and Zenta (1697) won Hungary: with France the strongest arms of Europe.', '圣哥达（1664年）、守维也纳（1683年）、布达与森塔而得匈牙利：与法国同为欧洲最强。', 'D1', 'cmp'),
+  'cult': ('B', "Leopold I's court opera and Fischer von Erlach's first works in Vienna: one court's baroque (A test, 3).", '利奥波德一世之宫廷歌剧与菲舍尔·冯·埃拉赫在维也纳之早期作品：一廷之巴洛克（A的检验第3项）。', 'D3', 'court'),
+  'soc': ('C', 'The plague of 1679 is named in Vienna; a toll measured in the capital only is a small share of the lands (G9.2 reading 2).', '写明1679年维也纳之疫；仅见于都城之死亡数占诸邦人口甚小（G9.2读法二）。', 'D6', 'cap2')})
+P('P01436-08', '0 + 0 0 +', "Administration: the General War Commissariat and the excise (1667); Integration: the estates of Cleves, Mark and Prussia brought under the elector.",
+  '行政：军事总署与消费税（1667年）；整合：克莱沃、马克与普鲁士之等级会议皆服于选侯。', {
+  'econ': ('C', 'Recovery from losing half its people; the Oder-Spree canal (1669) and Huguenot crafts (1685) were beginnings (§4.1 C).', '失半数人口后之复苏；奥得—施普雷运河（1669年）与胡格诺工艺（1685年）方始（§4.1 C）。', 'D2', 'row'),
+  'mil': ('B', 'A standing army near 30,000 and Fehrbellin (1675): first among its neighbours, short of France and the Habsburgs (A test, 2).', '近三万常备军与费尔贝林之战（1675年）：称雄邻近，不及法国与哈布斯堡（A的检验第2项）。', 'D1', 'peer'),
+  'cult': ('C', 'The Academy of Arts (1696) came at the end (G4.1); court building and Huguenot settlers in the common forms.', '艺术学院（1696年）在阶段末（G4.1）；宫廷营建与胡格诺移民循通行之式。', 'D3', 'most'),
+  'soc': ('C', 'The Edict of Potsdam (1685) is policy, not a livelihood fact of most years (G9.3); no famine or toll of a tenth.', '波茨坦敕令（1685年）属政策，非多数年份之生计事实（G9.3）；未见饥荒或十分之一之死亡。', 'D6', 'liv')})
+P('P02055-04', '0 0 0 0 0', "Tests ordinary: Charles Louis rebuilt the electorate after the war; Turenne's devastation (1674) did not break the state.",
+  '五项皆属一般：卡尔·路德维希于战后重建选侯国；蒂雷纳之蹂躏（1674年）未使国家破裂。', {
+  'econ': ('D', "Turenne's armies burned the Palatinate (1674) before the land had recovered from the war: a breakdown (§4.1 D).", '蒂雷纳之军焚掠普法尔茨（1674年），时战后尚未恢复：崩坏（§4.1 D）。', 'D2', 'fact'),
+  'mil': ('D', "Overrun by Turenne's French army (1674) and defended only by the Empire and its allies (§4.2 D: invader named).", '为蒂雷纳之法军蹂躏（1674年），仅赖帝国及其盟友防卫（§4.2 D：写明侵夺者）。', 'D1', 'overrun'),
+  'soc': ('C', "Turenne's devastation of 1674 is named; no toll of about a tenth recorded for the phase (G9.2); settlers invited.", '写明1674年蒂雷纳之蹂躏；本阶段未见约十分之一之死亡（G9.2）；招徕移民。', 'D6', 'notoll')})
+P('P00804-06', '0 - 0 0 0', 'Administration weak: Sejms broken by the liberum veto and taxes unvoted; Order ordinary; the elections of 1669, 1674 and 1697 by rule.',
+  '行政为弱：议会屡因自由否决而散，赋税未决；秩序一般；1669、1674与1697年之选举依制。', {
+  'econ': ('C', 'Gdańsk grain exports lower after the Deluge; an ordinary serf-worked agrarian economy (§4.1 C).', '大洪水后格但斯克谷物出口减少；农奴耕作之一般农业经济（§4.1 C）。', 'D2', 'reg'),
+  'mil': ('B', "Khotyn (1673) and Sobieski's relief of Vienna (1683), but Podolia lost (1672-1699): first among its neighbours (A test, 2).", '霍京（1673年）与索别斯基解维也纳之围（1683年），然失波多里亚：称雄邻近。', 'D1', 'peer'),
+  'cult': ('B', 'Wilanów and the portraits of the szlachta: distinctive forms read within the Commonwealth (§4.3 B).', '维拉努夫宫与施拉赫塔肖像：独特之形式，限于联邦之内（§4.3 B）。', 'D3', 'fact'),
+  'soc': SOCK('Serfdom bound most peasants (G9.1); no famine or toll of about a tenth recorded in these years.', '农奴制束缚多数农民（G9.1）；此期未见饥荒或约十分之一之死亡。')})
+# ---- East Africa
+P('P00602-15', '0 0 0 + 0', 'Succession: Fasilides, Yohannes I and Iyasu I in order; a fixed capital at Gondar is the ordinary court of the era; the rest ordinary.',
+  '更替：法西利达斯、约翰尼斯一世与伊雅苏一世依序相继；定都贡德尔属当世一般之朝廷；余项一般。', {
+  'econ': ('B', "Gondar's caravans to Sennar and Massawa: the richest trade of the Horn, below the world's leaders (§4.1 B).", '贡德尔至森纳尔与马萨瓦之商队：非洲之角最富之贸易，未及世界领先者（§4.1 B）。', 'D2', 'lead'),
+  'mil': ('B', 'Fasilides and Iyasu I campaigned against the Oromo and Agaw and to the south-west: first among its neighbours (A test, 2).', '法西利达斯与伊雅苏一世征奥罗莫人与阿高人，远征西南：称雄邻近（A的检验第2项）。', 'D1', 'peer'),
+  'cult': ('B', "Gondar's castles, churches and painting: one court's forms, read within the empire (A test, 2-3).", '贡德尔之城堡、教堂与绘画：一廷之形式，限于境内（A的检验第2—3项）。', 'D3', 'court'),
+  'tech': ('C', 'Lime-mortar castles are buildings, credited under Culture (G3.1); the other crafts received.', '石灰砂浆城堡属建筑，计入文化（G3.1）；余皆传入之工艺。', 'D4', 'g31'),
+  'soc': ('C', 'Peasants under gult and rist holders; no famine or toll of about a tenth recorded (G9).', '农民处古尔特与里斯特持有者之下；未见饥荒或约十分之一之死亡（G9）。', 'D6', 'livd')})
+P('P00840-01', '0 0 0 0 0', 'Tests ordinary: emirs with a council of kabirs and a qadi; Oromo raids did not break the walled city.',
+  '五项皆属一般：埃米尔与卡比尔议事会及卡迪共治；奥罗莫人之袭扰未破此城。', {
+  'econ': ('B', "Harar's caravans between the highlands and Zeila: a rich regional trade town (§4.1 B).", '哈勒尔往来高原与泽拉之商队：富庶之区域商城（§4.1 B）。', 'D2', 'fact'),
+  'cult': ('B', 'Harari Qurans and a centre of Islamic learning in the Horn, read within its neighbourhood (§4.3 B).', '哈勒尔《古兰经》抄本，非洲之角之伊斯兰学术中心，影响限于邻近（§4.3 B）。', 'D3', 'fact')})
+P('P00594-04', '0 0 0 0 0', "Limited evidence; no test can be read (G5): Ndori's armies and cattle clientship are known from oral tradition.",
+  '证据有限；五项无从判读（G5）：恩多里之军队与牛只庇护制仅见于口传。', {
+  'soc': SOCK('Cattle clientship bound cultivators to herders; bondage before 1800 is not D by itself (G9.1); no famine recorded.', '牛只庇护制使耕者依附牧者；1800年前之依附本身不构成D（G9.1）；未见饥荒。')})
+P('P00752-01', '0 0 0 0 0', 'Limited evidence; no test can be read (G5): the reth and village chiefs known from tradition.',
+  '证据有限；五项无从判读（G5）：雷斯与村长仅见于传说。', {
+  'econ': ('C', 'Sorghum, cattle and raiding: small or poor is not a breakdown (G2, §4.1 D).', '高粱、牛与劫掠：狭小贫瘠不等于崩坏（G2、§4.1 D）。', 'D2', 'size')})
+# ---- East Asia
+P('P00681-07', '+ + - 0 0', 'Order: no internal war after 1637; Administration: the Daedong tax nationwide (to 1708); Law weak: the purges of 1680, 1689 and 1694.',
+  '秩序：1637年后无内战；行政：大同法推及全国；法令为弱：1680、1689、1694年换局。', {
+  'econ': ('B', 'The Daedong rice tax and the Sangpyeong tongbo coin (1678) spread markets: a fiscal and monetary change above the ordinary.', '大同米税与常平通宝（1678年）推广市场：高于一般之财政与币制变革。', 'D2', 'fact'),
+  'soc': ('D', 'The Gyeongsin (1670-1671) and Eulbyeong (1695-1696) famines killed a quarter to a third of the people; the phase ran on (G9.2).', '庚辛（1670年起）与乙丙（1695年起）大饥荒致四分之一至三分之一人口死亡（G9.2）。', 'D6', 'kor')}, ('korea_famines_1670',))
+P('P00831-01', '- + 0 0 0', 'Order weak: the Three Feudatories (1673-1681) and the Zheng held the south; Administration: the Ming ministries kept with dual Manchu-Han posts.',
+  '秩序为弱：三藩（1673—1681年）与郑氏据南方；行政：沿用明之部院，满汉复职。', {
+  'mil': ('A', 'Took Ming China, crushed the Three Feudatories (1673-1681) and took Taiwan (1683): with the Ottomans and France the strongest arms of its age.', '取明之天下，平三藩（1673—1681年），取台湾（1683年）：与奥斯曼、法国同为当世最强。', 'D1', 'cmp'),
+  'soc': ('D', 'The Yangzhou massacre, Sichuan emptied and the coastal evacuation (1661-1683): the conquest killed well over a tenth (G9.2).', '扬州之屠、四川荒芜与迁界（1661—1683年）：征服致逾十分之一人口死亡（G9.2）。', 'D6', 'qingt')})
+P('P00816-04', '+ + 0 + +', 'Order: no war or rising after 1651; Administration: magistrates and village registers; Succession: four shoguns by rule; Integration: alternate attendance held.',
+  '秩序：1651年后无战乱；行政：奉行与村落户籍；更替：四代将军依制相继；整合：参勤交代维持。', {
+  'econ': ('A', "Osaka's rice exchange and merchant houses and Edo of a million: with France and the Dutch a leading economy of its age.", '大阪米市与商家，江户人口百万：与法国、荷兰并为当世领先之经济。', 'D2', 'cmp'),
+  'cult': ('B', 'Bashō, Saikaku, Chikamatsu and Moronobu: famous forms read only in a Japan closed to the world (the rung; A test, 2).', '芭蕉、西鹤、近松与菱川师宣：盛名之作，仅行于锁国之日本（阶梯；A的检验第2项）。', 'D7', 'rungE8'),
+  'tech': ('B', "Seki Takakazu's mathematics and Miyazaki Yasusada's farming manual (1697): science and agronomy above the ordinary (the rung).", '关孝和之数学与宫崎安贞之《农业全书》（1697年）：科学与农学高于一般（阶梯）。', 'D7', 'rungE8'),
+  'soc': ('B', 'The Tamagawa aqueduct (1653) watered Edo and the Musashino villages; temple schools spread literacy (the rung).', '玉川上水（1653年）供江户与武藏野诸村用水；寺子屋推广识字（阶梯）。', 'D7', 'rungE8')}, ('tamagawa_1653',))
+P('P00828-04', '0 0 0 0 -', "Integration weak: Tsewang Rabtan broke away (1689); Galdan's personal rule otherwise ordinary.",
+  '整合为弱：策妄阿拉布坦自立（1689年）；噶尔丹之个人统治余皆一般。', {
+  'mil': ('B', 'Took the Tarim (1680) and overran Khalkha (1688), then lost to the Qing at Ulan Butung (1690) and Jao Modo (1696): first among neighbours.', '取塔里木（1680年），蹂躏喀尔喀（1688年），后败于乌兰布通与昭莫多（1696年）：称雄邻近。', 'D1', 'peer')})
+# ---- Eastern Europe
+P('P02011-03', '0 + 0 0 0', "Administration: Duke Jacob's domain manufactories and fleet; the other tests ordinary: one strong test; the Swedish capture (1658) ended it.",
+  '行政：雅各布公爵之领地工场与船队；余项一般：仅一项为强；瑞典俘之（1658年）而终。', {
+  'econ': ('B', "Duke Jacob's fleet, ironworks and colonies on Tobago and the Gambia: a notable commercial venture of a small state (§4.1 B).", '雅各布公爵之船队、铁厂与多巴哥、冈比亚殖民地：小国显著之商业事业（§4.1 B）。', 'D2', 'one'),
+  'cult': ('C', "Mitau's court in the common German forms; no work of note (A test, 3).", '米陶宫廷循德意志通行之式；无著名作品（A的检验第3项）。', 'D3', 'row'),
+  'tech': ('C', 'Shipyards and powder mills worked by Dutch masters: received crafts (G3.1).', '荷兰工匠经营之船厂与火药坊：传入之工艺（G3.1）。', 'D4', 'adopt')})
+P('P02021-01', '0 0 0 0 0', 'Tests ordinary: the council chose the khalklavchi; no strength or failure is recorded.',
+  '五项皆属一般：议事会推立哈尔克拉夫奇；未见突出或失败之记载。', {
+  'cult': ('B', 'Kumukh a centre of Arabic learning for Dagestan, read within its neighbourhood (§4.3 B).', '库穆赫为达吉斯坦阿拉伯学术中心，影响限于邻近（§4.3 B）。', 'D3', 'fact')})
+P('P00718-07', '0 0 0 - 0', 'Succession weak: khans set up and deposed by the Porte in quick turns; the other tests ordinary.',
+  '更替为弱：汗由奥斯曼朝廷屡立屡废；余项一般。', {
+  'econ': ('C', "The slave trade fed on raids, credited under Military (G3.1); herding and Kaffa's trade otherwise ordinary.", '奴隶贸易源于劫掠，计入军事（G3.1）；畜牧与卡法之贸易余皆一般。', 'D2', 'conq'),
+  'mil': ('B', 'Zhovti Vody (1648) with the Cossacks and Chyhyryn (1678) with the Porte: an ally first among its neighbours (A test, 2).', '黄水（1648年）偕哥萨克，奇吉林（1678年）偕奥斯曼：盟军中称雄邻近（A的检验第2项）。', 'D1', 'peer')})
+# ---- North Africa
+P('P00763-04', '0 + 0 0 0', "Administration: the sultan's trade monopoly at Sennar; the slave army is Military; the other tests ordinary: one strong test.",
+  '行政：苏丹于森纳尔之贸易专营；奴隶军属军事；余项一般：仅一项为强。', {
+  'econ': ('B', "Sennar's Red Sea and Egyptian trade: first of the Nilotic Sudan, below the leaders (§4.1 B).", '森纳尔之红海与埃及贸易：尼罗苏丹之首，未及领先者（§4.1 B）。', 'D2', 'lead'),
+  'mil': ('B', "Took Taqali's tribute and Fazughli: first among its neighbours (A test, 2).", '令塔加利纳贡，取法祖格利：称雄邻近（A的检验第2项）。', 'D1', 'peer'),
+  'cult': ('B', 'Sufi teachers and their schools spread Islam across the Sudan, read within its neighbourhood (§4.3 B).', '苏非导师及其学校传伊斯兰教于苏丹，影响限于邻近（§4.3 B）。', 'D3', 'fact')})
+P('P00845-05', '+ + 0 - +', "Order and Integration: all Morocco held by Ismail's qaids and garrisons; Administration: the makhzan; Succession weak: Ibn Muhriz fought Ismail to 1687.",
+  '秩序与整合：卡伊德与戍军控制全摩洛哥；行政：马赫赞；更替为弱：伊本·穆赫里兹与之争至1687年。', {
+  'econ': ('C', 'Corsair prizes are raids, credited under Military (G3.1); the caravan trade to Timbuktu ordinary (§4.1 C).', '海盗所获属劫掠，计入军事（G3.1）；通廷巴克图之商队一般（§4.1 C）。', 'D2', 'conq'),
+  'mil': ('B', 'Unified Morocco and took Mamora (1681), Tangier (1684) and Larache (1689); Ceuta held out: first among its neighbours (A test, 2).', '统一摩洛哥，取马莫拉（1681年）、丹吉尔（1684年）与拉腊什（1689年）；休达未下：称雄邻近。', 'D1', 'peer'),
+  'cult': ('B', "Meknes's palaces, walls and granaries: one ruler's building programme (A test, 3).", '梅克内斯之宫殿、城墙与粮仓：一君之营建（A的检验第3项）。', 'D3', 'fact'),
+  'tech': ('C', "Firearms were received and the sugar mills older; Meknes's building is Culture (G3.1).", '火器为传入，糖坊乃前代所有；梅克内斯之营建属文化（G3.1）。', 'D4', 'g31'),
+  'soc': SOCK("Forced labour on Meknes and the Abid's levies; bondage before 1800 is not D by itself (G9.1); no famine recorded.", '梅克内斯之强迫劳役与黑奴军之征发；1800年前之依附本身不构成D（G9.1）；未见饥荒。')})
+# ---- North America
+P('P02463-02', '+ 0 0 + +', 'Order: peace among the Five Nations under the Great Law; Succession: clan mothers chose the sachems; Integration: adopted captives held in the League.',
+  '秩序：五族依《大法》相安；更替：氏族母亲推选酋长；整合：收养之俘虏纳入联盟。', {
+  'econ': ('C', 'Furs traded at Fort Orange and Albany for guns and cloth: one export beside maize farming (S416 D5; §4.1 C).', '于奥兰治堡与奥尔巴尼以毛皮易枪布：玉米农耕之外一项出口（S416 D5；§4.1 C）。', 'D2', 'oneres'),
+  'mil': ('B', 'Destroyed the Wendat (1649) and the Erie; French armies burned its towns (1666, 1687, 1696): first among its neighbours.', '灭温达特（1649年）与伊利；法军焚其村镇（1666、1687、1696年）：称雄邻近。', 'D1', 'peer'),
+  'soc': ('D', 'Smallpox from 1634 cut the Mohawk from about 7,700 to 2,800 (Snow); the phase ran on: well over a tenth (G9.2).', '1634年起之天花使莫霍克人自约七千七百减至二千八百（斯诺）；阶段延续：远逾十分之一（G9.2）。', 'D6', 'iroq')}, ('mohawk_smallpox',))
+# ---- Northern Europe
+P('P00409-19', '0 + + + 0', "Administration: the colleges and Christian V's land register (1688); Law: Danske Lov (1683); Succession: hereditary by the King's Law (1665).",
+  '行政：诸院与土地册（1688年）；法令：《丹麦法》（1683年）；更替：依《王法》世袭。', {
+  'mil': ('C', 'Køge Bay (1677) won at sea, but Scania not regained (1679): held its own (§4.2 C).', '克厄湾海战获胜（1677年），然未复斯堪尼亚（1679年）：守土自保（§4.2 C）。', 'D1', 'held'),
+  'soc': ('C', 'The plague of 1711 killed about a third of Copenhagen, a toll measured in the capital near the end (G9.2 reading 2).', '1711年之疫致哥本哈根约三分之一死亡，仅见于都城且在阶段末（G9.2读法二）。', 'D6', 'cap2')})
+P('P00432-15', '+ + + + 0', 'Order: no revolt; Administration: the reduction and the allotment system; Law: the Svea Court and the Church Law (1686); Succession by rule (1697).',
+  '秩序：无乱；行政：收回王田与分配制；法令：斯维亚法院与教会法（1686年）；更替依制（1697年）。', {
+  'econ': ('C', 'Copper and iron exports beside war finance and the famine of 1695-1697: an ordinary economy on balance (§4.1 C).', '铜铁出口之外有战时财政与1695—1697年之饥荒：总体一般（§4.1 C）。', 'D2', 'row'),
+  'mil': ('A', "Charles XI's allotment army won Narva (1700) and Kliszów (1702) before Poltava (1709): with France the strongest arms of its age.", '分配制军胜纳尔瓦（1700年）与克利舒夫，后败于波尔塔瓦（1709年）：与法国同为最强。', 'D1', 'cmp'),
+  'tech': ('B', "Polhem's mining hoists and machines: engineering above the ordinary; Karlskrona is a naval base, credited under Military (G3.1).", '波尔海姆之矿井提升机与机械：工程高于一般；卡尔斯克鲁纳为海军基地，计入军事（G3.1）。', 'D4', 'g31'),
+  'soc': ('D', 'The famine of 1695-1697 killed a third of Finland and a fifth of Estonia, and the plague of 1710-1711 followed (G9.2).', '1695—1697年饥荒致芬兰三分之一、爱沙尼亚五分之一死亡，1710年起又有疫（G9.2）。', 'D6', 'swf')}, ('north_famine_1695',))
+# ---- Southern Africa
+P('P00705-05', '- 0 0 - 0', 'Order and Succession weak: civil war, and the mambo exiled and restored only by a prazo army.',
+  '秩序与更替为弱：内战，曼博被逐，赖普拉佐军方得复位。', {
+  'mil': ('D', 'Restored only by a Portuguese prazo army after the civil war (§4.2 D: patron named).', '内战后赖葡萄牙普拉佐军方得复国（§4.2 D：写明庇护者）。', 'D1', 'patron'),
+  'cult': ('B', 'Stone-walled royal enclosures and the Mhondoro cults: distinctive forms read within the plateau (§4.3 B).', '石砌王室围垣与姆洪多罗崇拜：独特之形式，限于高原（§4.3 B）。', 'D3', 'g31'),
+  'tech': ('C', *STONE, 'D4', 'g31')})
+P('P02375-02', '0 0 0 0 0', 'Tests ordinary: a king with a council and tributary chiefs; no strength or failure is recorded.',
+  '五项皆属一般：国王与议事会及纳贡酋长共治；未见突出或失败之记载。', {
+  'econ': ('B', "The interior's slave market with Portuguese pombeiros: one export, first among its neighbours (S416 D5).", '内陆之奴隶市场，与葡萄牙行商交易：一项出口，称雄邻近（S416 D5）。', 'D2', 'oneres'),
+  'mil': ('B', 'Took Bembe (1657) and held the Kwango: first among its neighbours (A test, 2).', '取本贝（1657年），据宽果河：称雄邻近（A的检验第2项）。', 'D1', 'peer')})
+P('P00844-04', '0 0 0 0 0', "Tests ordinary: chiefs installed and tribute taken over Butua and Manyika is vassal rule (G8.1).",
+  '五项皆属一般：于布图阿与曼伊卡立酋收贡属附庸统治（G8.1）。', {
+  'mil': ('B', 'Drove the Portuguese from the plateau (Dambarare, 1693) and took Butua and Manyika: first among its neighbours (A test, 2).', '逐葡萄牙人出高原（丹巴拉雷，1693年），取布图阿与曼伊卡：称雄邻近（A的检验第2项）。', 'D1', 'peer'),
+  'cult': ('B', 'Stone-walled royal enclosures and the Mhondoro cults: distinctive forms read within the plateau (§4.3 B).', '石砌王室围垣与姆洪多罗崇拜：独特之形式，限于高原（§4.3 B）。', 'D3', 'g31'),
+  'tech': ('C', *STONE, 'D4', 'g31')})
+# ---- South Asia
+P('P01384-04', '0 0 0 0 0', 'Tests ordinary: the gyalpo with kalons and district governors; defeat by the Mughals (1639) and the Tibetan war (1679-1684) did not break it.',
+  '五项皆属一般：国王与噶伦及地方长官共治；败于莫卧儿（1639年）与藏战未破国。', {
+  'econ': ('B', 'Leh the entrepôt of the Kashmir-Yarkand-Lhasa trade and pashmina wool: a rich regional trade centre (§4.1 B).', '列城为克什米尔—叶尔羌—拉萨贸易之货栈，兼产羊绒：富庶之区域商贸中心（§4.1 B）。', 'D2', 'fact'),
+  'mil': ('B', 'Took Guge (1630), then beaten by the Mughals in Baltistan (1639): first among its neighbours for most years.', '取古格（1630年），后于巴尔蒂斯坦败于莫卧儿（1639年）：多数年份称雄邻近。', 'D1', 'peer'),
+  'cult': ('B', "Leh Palace, Hemis and Hanle under Sengge Namgyal: one court's Buddhist works, read within the Tibetan lands (A test, 2-3).", '僧格朗杰时之列城宫、海米斯寺与汉勒寺：一廷之佛教建筑，限于藏地（A的检验第2—3项）。', 'D3', 'court'),
+  'tech': ('C', 'Matchlocks, forts and the militia are Military (G3.1): the ordinary toolkit of its age.', '火绳枪、城堡与民兵属军事（G3.1）：当世通行技术。', 'D4', 'g31')})
+P('P01386-05', '0 0 0 0 0', "Tests ordinary: Pratap Malla ruled through pradhans and kajis; the valley's wars with Patan and Bhaktapur did not break the state.",
+  '五项皆属一般：普拉塔普·马拉经首相与卡吉统治；谷内与帕坦、巴克塔普尔之战未使国家破裂。', {
+  'econ': ('B', 'Silver coins struck for Tibet and the Kuti trade: a rich regional trade centre (§4.1 B).', '为西藏铸银币，经营聂拉木贸易：富庶之区域商贸中心（§4.1 B）。', 'D2', 'fact'),
+  'cult': ('B', "Pratap Malla's Hanuman Dhoka, temples and Newar drama: one valley's forms (A test, 2-3).", '普拉塔普·马拉之哈努曼多卡宫、诸寺与尼瓦尔戏剧：一谷之形式（A的检验第2—3项）。', 'D3', 'court'),
+  'tech': ('C', *NEWT, 'D4', 'g31'),
+  'soc': ('B', 'Guthi trusts kept temples, rest-houses and water spouts through the phase: public works above the ordinary (G9.3).', '古提信托终本阶段维护寺庙、驿舍与水口：公共工程高于一般（G9.3）。', 'D6', 'fact')})
+P('P01388-02', '0 0 0 0 0', "Tests ordinary: Siddhi Narasimha's court ruled through pradhans; the valley's wars with Kantipur did not break the state.",
+  '五项皆属一般：悉地·那罗辛哈之朝廷经首相统治；谷内与坎蒂普尔之战未使国家破裂。', {
+  'econ': ('B', "Silver coins for Tibet and the Lhasa trade of Patan's merchants: a rich regional trade centre (§4.1 B).", '为西藏铸银币，帕坦商人经营拉萨贸易：富庶之区域商贸中心（§4.1 B）。', 'D2', 'fact'),
+  'cult': ('B', "Siddhi Narasimha's Krishna Mandir (1637) and the palace square: one city's forms (A test, 2-3).", '悉地·那罗辛哈之黑天庙（1637年）与王宫广场：一城之形式（A的检验第2—3项）。', 'D3', 'court'),
+  'tech': ('C', *NEWT, 'D4', 'g31'),
+  'soc': ('B', "Guthi trusts kept temples, rest-houses and Patan's water spouts: public works above the ordinary (G9.3).", '古提信托维护寺庙、驿舍与帕坦之水口：公共工程高于一般（G9.3）。', 'D6', 'fact')})
+P('P01760-01', '0 0 0 0 0', 'Tests ordinary: a small mountain kingship paying tribute to Kashgar; no strength or failure is recorded.',
+  '五项皆属一般：向喀什噶尔纳贡之山地小王国；未见突出或失败之记载。', {
+  'econ': ('C', 'Farming and herding in high valleys with the slave and caravan trade: small or poor is not a breakdown (G2).', '高山河谷之农牧与奴隶、商队贸易：狭小贫瘠不等于崩坏（G2）。', 'D2', 'size'),
+  'soc': SOCK('Slave raiding and the sale of captives; bondage before 1800 is not D by itself (G9.1); no famine or deaths of a tenth.', '掳奴并贩卖俘虏；1800年前之依附本身不构成D（G9.1）；未见饥荒或十分之一之死亡。')})
+P('P00751-07', '- 0 0 - -', "Order weak: regency feuds and rebel nobles; Succession weak: the minor Sikandar's regents fought; Integration weak: the Konkan lost to Shivaji.",
+  '秩序为弱：摄政纷争与叛臣；更替为弱：幼主西坎达尔之摄政相争；整合为弱：康坎失于希瓦吉。', {
+  'mil': ('D', 'Lost Bidar (1657) and the Konkan, then the capital to Aurangzeb (1686): overrun by the Mughals and Marathas (§4.2 D).', '失比德尔（1657年）与康坎，终失都城于奥朗则布（1686年）：为莫卧儿与马拉塔所侵夺。', 'D1', 'overrun'),
+  'cult': ('B', "Ali II's unfinished tomb and the Bijapur painters: one court's works (A test, 3).", '阿里二世未竟之陵与比贾布尔画师：一廷之作（A的检验第3项）。', 'D3', 'court'),
+  'tech': ('C', *GUNT, 'D4', 'g31'),
+  'soc': ('C', *CNONE, 'D6', 'livd')})
+P('P00775-03', '0 + 0 0 0', "Administration: Madanna's Brahmin revenue officers; the other tests ordinary: one strong test; the Mughal siege (1687) ended the phase.",
+  '行政：马丹纳之婆罗门税官；余项一般：仅一项为强；莫卧儿之围（1687年）终结本阶段。', {
+  'econ': ('B', "Kollur's diamonds and Masulipatnam's chintz still sold under Madanna, below the Dutch and the Mughals (§4.1 B).", '马丹纳时科卢尔钻石与默苏利珀德姆印花布仍畅销，不及荷兰与莫卧儿（§4.1 B）。', 'D2', 'row'),
+  'mil': ('D', "Paid tribute to the Mughals and fell to Aurangzeb's siege (1687) (§4.2 D: patron named).", '向莫卧儿纳贡，终陷于奥朗则布之围（1687年）（§4.2 D：写明宗主）。', 'D1', 'patron'),
+  'cult': ('B', "Ramadasu's Telugu devotional songs at Bhadrachalam: one poet's work (A test, 3).", '拉玛达苏于帕德拉查拉姆之泰卢固语颂歌：一诗人之作（A的检验第3项）。', 'D3', 'one'),
+  'tech': ('C', *GUNT, 'D4', 'g31'),
+  'soc': ('C', *CNONE, 'D6', 'livd')})
+# ---- Southern Europe
+P('P00615-04', '0 0 0 + 0', 'Succession: captains regent chosen each half-year under the statutes of 1600; the other tests ordinary: one strong test.',
+  '更替：依1600年法规每半年选执政官；余项一般：仅一项为强。', {
+  'mil': ('D', "A militia only; its safety rested on the Papal States' protection (§4.2 D: patron named).", '仅有民兵；安全赖教皇国之庇护（§4.2 D：写明庇护者）。', 'D1', 'patron')})
+P('P02217-04', '0 0 0 0 0', 'Tests ordinary: Spanish governors with the Senate under an absent duke; no revolt or broken succession recorded.',
+  '五项皆属一般：西班牙总督与元老院治于远方之公爵名下；未见叛乱或继承中断。', {
+  'econ': ('D', "The plague of 1630 and the wool trade's collapse broke the economy at the phase's start; war taxes followed (§4.1 D).", '1630年之疫与毛纺业之崩溃于阶段之初使经济崩坏，战税随之（§4.1 D）。', 'D2', 'fact'),
+  'soc': ('D', 'The plague of 1630 killed 46 % of Milan and a fifth to a quarter in northern Italy; the phase ran on (G9.2).', '1630年之疫致米兰城百分之四十六、意大利北部五分之一至四分之一人口死亡；阶段延续（G9.2）。', 'D6', 'itp')}, ('italy_plague_1630',))
+P('P00528-11', '0 0 0 - 0', 'Succession weak: Afonso VI deposed by his brother Pedro (1667-1668); the other tests ordinary; Brazil held, Asian forts lost.',
+  '更替为弱：阿方索六世为其弟佩德罗所废（1667—1668年）；余项一般；保巴西，失亚洲诸堡。', {
+  'econ': ('B', 'Brazilian sugar and, from the 1690s, Minas gold through Lisbon: above the ordinary, below the Dutch and England (§4.1 B).', '巴西蔗糖与1690年代起米纳斯黄金经里斯本：高于一般，不及荷兰与英格兰（§4.1 B）。', 'D2', 'row'),
+  'mil': ('B', 'Won the Restoration War at Elvas, Ameixial and Montes Claros (1659-1665): first among its neighbours (A test, 2).', '于埃尔瓦什、阿梅西亚尔与蒙特斯克拉罗斯（1659—1665年）赢得复国战争：称雄邻近。', 'D1', 'peer')})
+P('P00539-10', '- 0 0 0 -', "Order weak: the Reapers' War (1640-1652); Integration weak: Catalonia under France to 1652 and Roussillon lost (1659).",
+  '秩序为弱：收割者战争（1640—1652年）；整合为弱：加泰罗尼亚归法至1652年，失鲁西永。', {
+  'mil': ('D', 'Catalonia held by France for a decade and Roussillon ceded (1659): overrun by France (§4.2 D).', '加泰罗尼亚为法国所据十年，割鲁西永（1659年）：为法国所侵夺（§4.2 D）。', 'D1', 'overrun'),
+  'soc': ('D', "The plague of 1647-1652 killed over a tenth in Valencia's city and kingdom (Gavaldà), with the Reapers' War; the phase ran on.", '1647—1652年之疫致瓦伦西亚城与王国逾十分之一人口死亡（加瓦尔达），兼收割者战争；阶段延续。', 'D6', 'valp')}, ('spain_plague_1647',))
+P('P00646-04', '- 0 0 - 0', 'Order weak: Cossack, Polish and Tatar armies fought across the land; Succession weak: princes made and unmade at the Porte.',
+  '秩序为弱：哥萨克、波兰与鞑靼之军转战境内；更替为弱：君主由奥斯曼朝廷立废。', {
+  'mil': ('D', "Invaded by Cossacks, Poles and Tatars and ruled by the Porte's appointees (§4.2 D: patron named).", '屡遭哥萨克、波兰与鞑靼入侵，由奥斯曼朝廷委任之君主统治（§4.2 D：写明宗主）。', 'D1', 'patron'),
+  'cult': ('B', "Miron Costin's chronicle and Dosoftei's Romanian psalter (1673): distinctive letters read within the land (§4.3 B).", '米隆·科斯廷之编年史与多索夫泰之罗马尼亚语诗篇（1673年）：独特之文字，限于境内（§4.3 B）。', 'D3', 'fact'),
+  'soc': ('C', 'War and flight are named; no toll of about a tenth is recorded for the principality (G9.2).', '写明战乱与流离；本公国未见约十分之一死亡之记载（G9.2）。', 'D6', 'notoll')})
+# ---- Southeast Asia
+P('P00655-11', '0 + 0 - 0', "Administration: provinces under governors from the capital; Succession weak: Narai won the throne by killings (1656); Phetracha's coup (1688) came at the end.",
+  '行政：诸省由京派总督治理；更替为弱：那莱以杀戮得位（1656年），帕碧罗阇政变在阶段末。', {
+  'econ': ('B', 'Royal trade monopolies with Dutch, French, Persian and Chinese merchants: a rich entrepôt, first of the mainland (A test, 2).', '王室贸易专营，与荷兰、法国、波斯及中国商人交易：富庶之商港，中南半岛之首（A的检验第2项）。', 'D2', 'peer'),
+  'mil': ('C', 'Held its frontiers; the Chiang Mai campaign (1661-1662) a raid: held its own (§4.2 C).', '守其边境；清迈之役（1661—1662年）乃一掠而已：守土自保（§4.2 C）。', 'D1', 'held'),
+  'cult': ('B', "Narai's court poetry and its Persian and French embassies: one court's works (A test, 2-3).", '那莱之宫廷诗歌与波斯、法国使节往来：一廷之作（A的检验第2—3项）。', 'D3', 'court'),
+  'tech': ('C', 'Foreign gunners, cast cannon and brick forts are Military (G3.1): the ordinary toolkit of its age.', '外籍炮手、铸炮与砖堡属军事（G3.1）：当世通行技术。', 'D4', 'g31')})
+P('P01635-02', '0 0 0 0 0', "Tests ordinary: one kingdom over the Mahakam basin after Martapura's conquest; no strength or failure is recorded.",
+  '五项皆属一般：并马塔普拉后统一马哈坎河流域；未见突出或失败之记载。', {
+  'mil': ('C', 'Took the old kingdom of Martapura (1635) at the start; no main rival beaten after it (§4.2 C).', '阶段之初取旧国马塔普拉（1635年）；其后未败主要对手（§4.2 C）。', 'D1', 'most')})
+P('P00657-03', '+ 0 + 0 0', "Order: a 57-year reign without civil war (van Wuysthoff, Marini); Law: strict justice, the king's own son executed; the rest ordinary.",
+  '秩序：五十七年之治无内战（范·韦斯特霍夫、马里尼）；法令：执法严明，王子亦伏法；余项一般。', {
+  'econ': ('C', "Van Wuysthoff's gold, benzoin and lac trade (1641): one traveller's report of an inland trade (§4.1 C).", '范·韦斯特霍夫所记之黄金、安息香与紫胶贸易（1641年）：一旅人所记之内陆贸易（§4.1 C）。', 'D2', 'row'),
+  'cult': ('B', "Vientiane's monasteries drew monks from Siam and Cambodia: one court's Buddhist learning (A test, 2-3).", '万象诸寺吸引暹罗与柬埔寨之僧：一廷之佛学（A的检验第2—3项）。', 'D3', 'court')})
+P('P00755-06', '0 0 0 + -', 'Succession: four sultanahs in order, chosen with the orangkaya council; Integration weak: the west coast and peninsular states lost to the VOC.',
+  '更替：四女苏丹依序继位，与贵族议会共推；整合为弱：西海岸与半岛诸邦失于荷兰东印度公司。', {
+  'econ': ('B', 'Pepper of the north Sumatran coast sold to Gujaratis and the English: a rich regional port (§4.1 B).', '苏门答腊北岸胡椒售予古吉拉特人与英人：富庶之区域港口（§4.1 B）。', 'D2', 'fact'),
+  'cult': ('B', "Abdurrauf of Singkil's Malay Qur'an commentary: one scholar's work, read across the Malay lands (A test, 3).", '辛基尔之阿卜杜·拉乌夫之马来语《古兰经》注：一学者之作，读于马来诸地（A的检验第3项）。', 'D3', 'one')})
+P('P00728-04', '0 0 0 0 0', 'Tests ordinary: the ruma bichara of datus around the sultan; no strength or failure is recorded.',
+  '五项皆属一般：苏丹与诸拿督之议事会；未见突出或失败之记载。', {
+  'econ': ('B', "Jolo's trade in pearls, tortoiseshell and slaves with Chinese junks: a regional trade centre (§4.1 B).", '霍洛以珍珠、玳瑁与奴隶与中国帆船贸易：区域商贸中心（§4.1 B）。', 'D2', 'fact'),
+  'mil': ('B', 'Won the north-east coast of Borneo and fought Maguindanao: first among its neighbours (A test, 2).', '得婆罗洲东北沿海，与马京达瑙相争：称雄邻近（A的检验第2项）。', 'D1', 'peer')})
+P('P00800-03', '0 + 0 0 0', "Administration: Ageng's canals, new rice lands and port officials; the civil war with his son (1680-1683) came at the end (G4.1).",
+  '行政：阿贡之运河、新垦稻田与港务官；父子内战（1680—1683年）在阶段末（G4.1）。', {
+  'econ': ('B', 'Free trade with English, Danes and Chinese and new rice lands from Tanara to Anyer: a rich regional port (A test, 2).', '与英人、丹麦人及华人自由贸易，自塔纳拉至安耶尔新垦稻田：富庶之区域港口（A的检验第2项）。', 'D2', 'peer'),
+  'mil': ('C', 'The war against Batavia (1656-1659) ended in a truce: a defence held (§4.2 C).', '与巴达维亚之战（1656—1659年）以停战告终：守土而已（§4.2 C）。', 'D1', 'held'),
+  'cult': ('B', "The last flowering of Banten's court and the Great Mosque's learning: one court's works (§4.3 B).", '万丹宫廷与大清真寺学术之最后繁荣：一廷之作（§4.3 B）。', 'D3', 'court'),
+  'tech': ('C', 'Irrigation canals as on all Java\'s coasts; muskets and cannon bought from Europe (G3.1): the ordinary toolkit.', '灌溉渠同于爪哇沿海各地；火枪与火炮购自欧洲（G3.1）：当世通行技术。', 'D4', 'adopt')})
+P('P01618-01', '0 0 0 0 +', 'Integration: Panji Sakti united north Bali; the other tests ordinary: one strong test (G8.3).',
+  '整合：潘吉·萨克蒂统一巴厘北部；余项一般：仅一项为强（G8.3）。', {
+  'mil': ('B', 'United the north, took Jembrana and raided Blambangan (1697): first among its neighbours (A test, 2).', '统一北部，取任布拉纳，袭布兰巴甘（1697年）：称雄邻近（A的检验第2项）。', 'D1', 'peer')})
+P('P01608-05', '0 + 0 0 0', "Administration: Thalun's appointed governors and revenue rolls kept; the other tests ordinary: one strong test (G8.3).",
+  '行政：沿用他隆之委任总督与税册；余项一般：仅一项为强（G8.3）。', {
+  'econ': ('C', 'Steady trade with Dutch and Indian merchants at Syriam: ordinary exchange (§4.1 C).', '于沙廉与荷兰及印度商人之稳定贸易：一般交换（§4.1 C）。', 'D2', 'row'),
+  'cult': ('B', "Buddhist scholarship and chronicles at Ava's court, read within the kingdom (§4.3 B).", '阿瓦宫廷之佛学与编年史，限于境内（§4.3 B）。', 'D3', 'fact')})
+P('P01630-05', '0 0 0 0 0', "Tests ordinary: Arung Palakka's overlordship of the peninsula beside the VOC is vassal rule (G8.1).",
+  '五项皆属一般：阿隆·巴拉卡偕荷兰东印度公司对半岛之宗主权属附庸统治（G8.1）。', {
+  'econ': ('C', 'Tribute and labour from the subject kingdoms are Military (G3.1); rice farming ordinary.', '属国之贡赋与劳役属军事（G3.1）；稻作一般。', 'D2', 'conq'),
+  'mil': ('B', 'Arung Palakka broke Gowa with the VOC (1667-1669) and led expeditions to Java and Sumatra: first among its neighbours.', '阿隆·巴拉卡偕荷兰东印度公司破戈瓦（1667—1669年），远征爪哇与苏门答腊：称雄邻近。', 'D1', 'peer')})
+P('P00785-08', '0 0 0 0 0', "Tests ordinary: the Laksamana ruled for the sultan at Riau, from Batu Sawar's loss (1673) to Mahmud II's murder (1699).",
+  '五项皆属一般：海军都督代治廖内；失巴株沙瓦（1673年）始，马哈茂德二世遇弑（1699年）终。', {
+  'econ': ('B', 'Riau grew into a leading entrepôt of the Straits under the Laksamana: a regional trade centre (§4.1 B).', '廖内于海军都督治下成为海峡要港：区域商贸中心（§4.1 B）。', 'D2', 'fact')})
+# ---- West Africa
+P('P00822-05', '0 0 0 0 0', 'Tests ordinary: an imperial capital at Abankeseso over tributary towns is vassal rule (G8.1).',
+  '五项皆属一般：以阿班克塞索为都统辖纳贡诸镇属附庸统治（G8.1）。', {
+  'econ': ('B', 'The leading gold producer of the forest and the western routes to the forts: one resource, B at most (S416 D5).', '森林地带首要之产金国，掌通往诸堡之西路：单一资源，至多B（S416 D5）。', 'D2', 'oneres'),
+  'mil': ('B', 'Took Sefwi, Wassa and Aowin: first among its neighbours, short of the leaders (A test, 2).', '取塞夫维、瓦萨与阿奥温：称雄邻近，不及领先者（A的检验第2项）。', 'D1', 'peer')})
+P('P00806-05', '0 0 0 - 0', 'Succession weak: alaafins deposed or forced to die by the Oyo Mesi; the other tests ordinary.',
+  '更替为弱：阿拉芬为奥约梅西所废或被迫自尽；余项一般。', {
+  'econ': ('C', 'Tribute is Military (G3.1); the savanna and coast trade through Oyo ordinary (§4.1 C).', '贡赋属军事（G3.1）；经奥约之草原与海岸贸易一般（§4.1 C）。', 'D2', 'conq'),
+  'mil': ('B', 'Cavalry raids to the coast (1698) and Allada brought under Oyo: first among its neighbours (A test, 2).', '骑兵袭扰直抵海岸（1698年），令阿拉达臣服：称雄邻近（A的检验第2项）。', 'D1', 'peer')})
+P('P00809-02', '0 0 0 - 0', 'Succession weak: anarchy between reigns; the governors of 26 districts otherwise ordinary.',
+  '更替为弱：王位交替之际陷于无序；二十六区之长官余皆一般。', {
+  'econ': ('B', 'A principal slave market, about a thousand a month (1692-1700): one export trade, B at most (S416 D5).', '主要之奴隶市场，每月约千人（1692—1700年）：单一出口贸易，至多B（S416 D5）。', 'D2', 'oneres')})
+P('P00797-02', '0 0 0 0 0', 'Tests ordinary: joint rule after Ansa Sasraku; the tributary coast towns are vassal rule (G8.1).',
+  '五项皆属一般：安萨·萨斯拉库之后共治；纳贡之沿海诸镇属附庸统治（G8.1）。', {
+  'mil': ('B', 'Took Accra, Ladoku and Agona and seized Christiansborg (1693): first among its neighbours (A test, 2).', '取阿克拉、拉多库与阿戈纳，夺克里斯蒂安堡（1693年）：称雄邻近（A的检验第2项）。', 'D1', 'peer'),
+  'tech': ('C', 'Musketeers replacing archers is Military (G3.1); the muskets were bought: the ordinary toolkit.', '以火枪兵代弓手属军事（G3.1）；火枪为购入：当世通行技术。', 'D4', 'g31')})
+# ---- West Asia
+P('P01968-03', '- 0 0 - 0', 'Order weak: civil wars among the Gurieli; Succession weak: princes blinded or deposed in coups.',
+  '秩序为弱：古里埃利家族内战；更替为弱：君主遭刺目或政变被废。', {
+  'mil': ('D', 'Paid tribute to the Ottomans, whose pashas at Akhaltsikhe made and unmade princes (§4.2 D: patron named).', '向奥斯曼纳贡，阿哈尔齐赫之帕夏立废其君（§4.2 D：写明宗主）。', 'D1', 'patron')})
+P('P00445-16', '0 0 0 0 0', 'Tests ordinary: Muslim walis of the Mukhrani line ruled through the noble houses under the shah.',
+  '五项皆属一般：穆赫拉尼系穆斯林总督经诸贵族家族治理，臣属于沙阿。', {
+  'mil': ('D', 'Ruled by walis named by the Safavid shah (§4.2 D: patron named).', '由萨法维沙阿委任之总督统治（§4.2 D：写明宗主）。', 'D1', 'patron'),
+  'cult': ('C', "Vakhtang VI's press (1709) and his edition of the chronicles came at the end (G4.1); his code is Governance (G3.1).", '瓦赫坦六世之印刷所（1709年）与编年史校订在阶段末（G4.1）；其法典属治理（G3.1）。', 'D3', 'most')})
+P('P00813-04', '0 + 0 0 +', 'Administration: governors over the provinces; Integration: Yemen from Asir to Zafar under one imam; the other tests ordinary.',
+  '行政：诸省设总督；整合：自阿西尔至佐法尔之也门统于一伊玛目；余项一般。', {
+  'econ': ('B', "Mocha's coffee drew Dutch, English and Indian traders: one export, B at most (S416 D5).", '穆哈之咖啡吸引荷兰、英国与印度商人：单一出口，至多B（S416 D5）。', 'D2', 'oneres'),
+  'mil': ('B', 'Conquered Yemen from Asir to Zafar and Hadramawt (1658): first among its neighbours (A test, 2).', '征服自阿西尔至佐法尔之也门及哈德拉毛（1658年）：称雄邻近（A的检验第2项）。', 'D1', 'peer'),
+  'cult': ('B', "Zaydi scholarship and the mosques of Sana'a, read within Yemen (§4.3 B).", '栽德派学术与萨那诸清真寺，限于也门（§4.3 B）。', 'D3', 'fact')})
+P('P01969-04', '- 0 0 - 0', 'Order weak: wars with Imereti and Guria; Succession weak: the first Dadiani house ended in coups and short reigns.',
+  '秩序为弱：与伊梅列季及古里亚交战；更替为弱：达迪亚尼前系终于政变与短祚。', {
+  'mil': ('D', 'Paid tribute to the Ottomans and was invaded by Imereti (§4.2 D: patron named).', '向奥斯曼纳贡，屡遭伊梅列季入侵（§4.2 D：写明宗主）。', 'D1', 'patron')})
+P('P00686-05', '- 0 0 - 0', 'Order weak: civil wars and murders in the ruling house; Succession weak: short reigns under the Zaydi imams.',
+  '秩序为弱：王室内战与谋杀；更替为弱：栽德派伊玛目治下诸君短祚。', {
+  'mil': ('D', 'Ruled by the Zaydi imams from 1659 (§4.2 D: patron named).', '1659年起受栽德派伊玛目统治（§4.2 D：写明宗主）。', 'D1', 'patron'),
+  'cult': ('B', "Tarim's scholars and mosques: a centre of learning read in Hadramawt and its diaspora (§4.3 B).", '塔里姆之学者与清真寺：学术中心，影响及于哈德拉毛及其侨民（§4.3 B）。', 'D3', 'fact')})
+P('P00730-06', '- 0 0 - 0', "Order weak: the princes' wars over the crown; Succession weak: kings set up and deposed by the princes and the pasha of Akhaltsikhe.",
+  '秩序为弱：诸侯争夺王位之战；更替为弱：国王由诸侯与阿哈尔齐赫帕夏立废。', {
+  'mil': ('D', 'Paid tribute to the Ottomans, whose pashas installed its kings (§4.2 D: patron named).', '向奥斯曼纳贡，其帕夏扶立国王（§4.2 D：写明宗主）。', 'D1', 'patron')})
+P('P00735-06', '0 0 0 0 0', 'Tests ordinary: kings named by the shah ruled through the noble houses; a short phase read on what it shows.',
+  '五项皆属一般：沙阿所命之王经诸贵族家族治理；短阶段就其所见判读。', {
+  'mil': ('D', 'Its kings named and removed by the Safavid shah (§4.2 D: patron named).', '其王由萨法维沙阿任免（§4.2 D：写明宗主）。', 'D1', 'patron')})
+P('P00761-03', '0 0 0 0 0', 'Tests ordinary: government passed to the harem and court eunuchs, but no revolt broke the state before Kandahar (1709).',
+  '五项皆属一般：政归后宫与宦官，然坎大哈之变（1709年）前未有叛乱破国。', {
+  'econ': ('B', "Isfahan's silk and caravan trade with the VOC and Armenian merchants: above the ordinary, below the Mughals and Europe (§4.1 B).", '伊斯法罕与荷兰东印度公司及亚美尼亚商人之丝绸与商队贸易：高于一般，不及莫卧儿与欧洲（§4.1 B）。', 'D2', 'row'),
+  'cult': ('B', "Majlisi's Bihar al-Anwar and the Chahar Bagh school (1704-1714): one court's works (A test, 3).", '马吉利西之《光之海》与四园经学院（1704—1714年）：一廷之作（A的检验第3项）。', 'D3', 'court'),
+  'soc': ('C', 'Repression of Sunnis and Zoroastrians is not graded (G9); no famine or toll of about a tenth recorded.', '迫害逊尼派与琐罗亚斯德教徒不计入等级（G9）；未见饥荒或约十分之一之死亡。', 'D6', 'rep')})
+P('P00621-09', '- + 0 - 0', 'Order weak: the army revolt that deposed Mehmed IV (1687); Succession weak: three sultans in eight years; Administration: the Köprülü reforms.',
+  '秩序为弱：军队叛乱废穆罕默德四世（1687年）；更替为弱：八年三帝；行政：柯普吕律改革。', {
+  'econ': ('B', 'A large integrated market strained by war taxes; the life-term tax farms (1695): above the ordinary, below France and the Dutch.', '受战税所累之大型整合市场；终身包税制（1695年）：高于一般，不及法国与荷兰。', 'D2', 'row'),
+  'mil': ('C', 'Lost Hungary at Vienna (1683), Mohács (1687) and Zenta (1697), though Belgrade was retaken (1690): held its own at best.', '败于维也纳（1683年）、莫哈奇与森塔（1697年）而失匈牙利，虽复贝尔格莱德：至多守土。', 'D1', 'held'),
+  'cult': ('B', "Nabi's poetry and Evliya Çelebi's travels at one court, read within the empire (§4.3 B).", '纳比之诗与艾弗里雅·切莱比之游记，出于一廷，限于境内（§4.3 B）。', 'D3', 'court')})
+# ---- Western Europe
+P('P00339-15', '+ + + + +', 'Order: no revolt after the Fronde (1653); Administration: intendants; Law: the ordinances of 1667 and 1670; Succession by rule; Integration: provinces held.',
+  '秩序：投石党后无乱；行政：监察官；法令：1667、1670年敕令；更替依制；整合：诸省维持。', {
+  'econ': ('A', "Colbert's manufactures and companies and the Canal du Midi (1681): with the Dutch and England a leading economy of its age.", '柯尔贝尔之工场与公司及南运河（1681年）：与荷兰、英格兰并为当世领先之经济。', 'D2', 'cmp'),
+  'mil': ('A', "Europe's largest army and Vauban's fortresses fought all Europe to a draw (1688-1714): with the Ottomans the strongest of its age.", '欧洲最大之军队与沃邦之要塞与全欧战成平局（1688—1714年）：与奥斯曼同为当世最强。', 'D1', 'cmp'),
+  'cult': ('A', "Versailles, Molière and Racine; French became the language of Europe's courts: the leading cultural centre of its age.", '凡尔赛、莫里哀与拉辛；法语成为欧洲宫廷之语言：当世首要之文化中心。', 'D3', 'cmp'),
+  'tech': ('A', "The Académie des sciences (1666), the Observatory and the Canal du Midi's engineering: with England at the world frontier.", '科学院（1666年）、巴黎天文台与南运河之工程：与英格兰同处世界前沿。', 'D4', 'cmp'),
+  'soc': ('D', 'The famines of 1693-1694 and 1709-1710 killed over two million, about a tenth of the people; the phase ran on (G9.2).', '1693—1694与1709—1710年之饥荒致逾二百万人死亡，约十分之一；阶段延续（G9.2）。', 'D7', 'fr93')}, ('france_famines_1693',))
+P('P01429-01', '0 + 0 0 0', 'Administration: the monthly assessment and the excise kept a standing army and navy paid; the other tests ordinary in a four-year phase.',
+  '行政：月赋与消费税供养常备陆海军；四年之阶段中余项一般。', {
+  'econ': ('B', 'The Navigation Act (1651) against the Dutch carrying trade: a commercial measure above the ordinary (§4.1 B).', '针对荷兰转运贸易之《航海法》（1651年）：高于一般之商业举措（§4.1 B）。', 'D2', 'fact'),
+  'mil': ('A', 'Conquered Ireland and Scotland and beat the Dutch at sea (1652-1653): with France and Sweden the strongest arms of its years.', '征服爱尔兰与苏格兰，海上败荷兰（1652—1653年）：与法国、瑞典同为当时最强。', 'D1', 'cmp'),
+  'cult': ('B', "Hobbes's Leviathan (1651) and Milton's prose: one book and one writer (A test, 3).", '霍布斯之《利维坦》（1651年）与弥尔顿之散文：一书一作家（A的检验第3项）。', 'D3', 'one')})
+P('P01429-02', '+ + 0 0 +', 'Order: the risings of 1655 put down within weeks; Administration: the major-generals and assessments; Integration: England, Scotland and Ireland under one Parliament.',
+  '秩序：1655年之起事数周即平；行政：少将区制与赋税；整合：英格兰、苏格兰与爱尔兰同属一议会。', {
+  'econ': ('B', 'Colonial trade with Jamaica taken (1655) and the Navigation Act kept: above the ordinary, below the Dutch (§4.1 B).', '殖民贸易，取牙买加（1655年），维持《航海法》：高于一般，不及荷兰（§4.1 B）。', 'D2', 'row'),
+  'mil': ('A', "Blake's fleet at Santa Cruz (1657) and the Dunes (1658) with France, Jamaica taken (1655): with France and Sweden the strongest.", '布莱克之圣克鲁斯（1657年）与偕法之沙丘（1658年），取牙买加：与法、瑞同为最强。', 'D1', 'cmp'),
+  'cult': ('B', "Milton's Latin defences of the Commonwealth and Harrington's Oceana (1656): letters above the ordinary (§4.3 B).", '弥尔顿为共和国所作之拉丁文辩护与哈林顿之《大洋国》（1656年）：文字高于一般（§4.3 B）。', 'D3', 'fact')})
+P('P01429-03', '- 0 0 - 0', "Order weak: rival army juntas and parliaments; Succession weak: Richard Cromwell's fall left no settled government.",
+  '秩序为弱：军方集团与议会相争；更替为弱：理查德·克伦威尔下台后政府未定。')
+P('P00487-12', '0 + + 0 0', 'Administration: the Treasury and an excise service; Law: the common-law courts and the Habeas Corpus Act (1679); the 1688 flight came at the end.',
+  '行政：财政部与消费税署；法令：普通法院与《人身保护法》（1679年）；1688年国王出奔在阶段末。', {
+  'econ': ('B', "The Navigation Acts and London's colonial re-export trade: above the ordinary, below the Dutch (§4.1 B).", '《航海法》与伦敦之殖民地转口贸易：高于一般，不及荷兰（§4.1 B）。', 'D2', 'row'),
+  'mil': ('B', 'Took New York (1664) but suffered the Medway raid (1667) in drawn Dutch wars: first among its neighbours, short of France.', '取纽约（1664年），然于梅德韦遭袭（1667年），与荷兰之战胜负未分：称雄邻近，不及法国。', 'D1', 'peer'),
+  'cult': ('A', 'Paradise Lost (1667), Dryden and Wren, read and copied across Europe after (origin credit): with France and Italy a centre.', '《失乐园》（1667年）、德莱顿与雷恩，其后为全欧所读所仿（本源归属）：与法、意并为中心。', 'D3', 'twocont'),
+  'tech': ('B', "Newton's Principia (1687), Boyle and Hooke: science without a lasting advantage in these years is the B row (G3.1).", '牛顿《原理》（1687年）、玻意耳与胡克：此期无持久优势之科学属B档（G3.1）。', 'D4', 'sciB'),
+  'soc': ('C', 'The Great Plague (1665) killed about a fifth of London, a capital-only toll, a small share of the kingdom (G9.2 reading 2).', '大瘟疫（1665年）致伦敦约五分之一死亡，仅见于都城，占王国人口甚小（G9.2读法二）。', 'D6', 'cap2')})
+P('P00487-13', '+ + + + 0', 'Order: no rising after 1691; Administration: the Bank and the excise; Law: the Bill of Rights and judges\' tenure (1701); Succession by statute.',
+  '秩序：1691年后无乱；行政：银行与消费税；法令：《权利法案》与法官终身制（1701年）；更替依法。', {
+  'econ': ('A', 'The Bank of England (1694) and a funded national debt: with Amsterdam the leading financial system of its age.', '英格兰银行（1694年）与有担保之国债：与阿姆斯特丹并为当世领先之金融体系。', 'D2', 'cmp'),
+  'mil': ('A', "The Grand Alliance's wars and Marlborough's Blenheim (1704): with France the strongest arms of its age.", '大同盟之战与马尔伯勒之布伦海姆大捷（1704年）：与法国同为当世最强。', 'D1', 'cmp'),
+  'cult': ('A', "Locke's Two Treatises and Essay (1689-1690), taken up across Europe and America (origin credit): with France a centre.", '洛克《政府论》与《人类理解论》（1689—1690年）为欧美所取（本源归属）：与法国并为中心。', 'D3', 'twocont'),
+  'tech': ('A', "Savery's steam pump (1698), first of the engines that drained mines, and Newton's Opticks (1704): at the world frontier.", '萨弗里之蒸汽泵（1698年），矿井排水机之始，及牛顿《光学》（1704年）：处世界前沿。', 'D4', 'cmp'),
+  'soc': ('C', 'Parish poor relief under the old poor law; dearth in the 1690s, no famine of a tenth in England (G9.2).', '旧济贫法下之教区济贫；1690年代歉收，英格兰无十分之一死亡之饥荒（G9.2）。', 'D6', 'notoll')})
+
+# ================================================================ THE REST (151 phases), by rule
+REST = {}
+Q('P00825-03', '0 + 0 0 0', "Administration: Shyaam's titled offices and a council of the subgroups; the other tests ordinary: one strong test (G8.3).",
+  '行政：希亚姆所设之衔职与各支议事会；余项一般：仅一项为强（G8.3）。')
+Q('P00777-05', '0 0 0 0 0', 'Tests ordinary: tributaries under ngars are vassal rule (G8.1); court officials and guilds as elsewhere.',
+  '五项皆属一般：纳贡诸地之恩加尔属附庸统治（G8.1）；朝官与行会同于他处。')
+Q('P00679-09', '- 0 0 - -', 'Order weak: civil war at São Salvador; Succession weak: rival kings and murdered claimants; Integration weak: Soyo made the kings.',
+  '秩序为弱：圣萨尔瓦多之内战；更替为弱：诸王并立，争位者遇害；整合为弱：国王由索约所立。')
+Q('P00758-04', '0 0 0 + 0', 'Succession: positional succession and perpetual kinship gave a known rule; the other tests ordinary: one strong test (G8.3).',
+  '更替：位置继承与永久亲属制为既定规则；余项一般：仅一项为强（G8.3）。')
+Q('P01802-01', '0 0 0 0 0', "Tests ordinary: Mir Yar Beg and his sons held the valleys; the division among the sons (1708) came late (G4.1).",
+  '五项皆属一般：米尔·亚尔·伯克父子据诸河谷；诸子分国（1708年）在后期（G4.1）。')
+Q('P00804-05', '- - 0 0 -', "Order weak: Khmelnytsky's rising and the Deluge; Administration weak: the first liberum veto (1652); Integration weak: the Left Bank lost.",
+  '秩序为弱：赫梅利尼茨基起义与大洪水；行政为弱：首次自由否决（1652年）；整合为弱：失左岸。')
+Q('P00780-09', '0 + 0 0 0', "Administration: the Great Elector's officials over the estates of Königsberg (Kalckstein executed, 1672); the other tests ordinary.",
+  '行政：大选侯之官员制服柯尼斯堡等级会议（处决卡尔克施泰因，1672年）；余项一般。')
+Q('P00792-05', '0 0 0 0 0', 'Tests ordinary: noble castes and fiefs defined by the king at Antananarivo; no strength or failure is recorded.',
+  '五项皆属一般：塔那那利佛国王所定之贵族等级与封地；未见突出或失败之记载。')
+Q('P00627-07', '0 + 0 0 0', 'Administration: appointed chiefs over the conquered counties; the other tests ordinary: one strong test (G8.3).',
+  '行政：于所征服诸郡委任酋长；余项一般：仅一项为强（G8.3）。')
+Q('P00722-03', '0 0 0 0 0', 'Tests ordinary: the rival claimants of 1704 and the Sadacha conquest came at the end (G4.1).',
+  '五项皆属一般：1704年之争位与萨达查之征服皆在阶段末（G4.1）。')
+Q('P00828-01', '0 0 + 0 0', 'Law: the Mongol-Oirat Code (1640) bound the Oirat and Khalkha princes; the other tests ordinary: one strong test (G8.3).',
+  '法令：《蒙古—卫拉特法典》（1640年）约束卫拉特与喀尔喀诸王公；余项一般：仅一项为强（G8.3）。')
+Q('P00770-06', '- 0 0 - 0', 'Order weak: the Black and White Mountain khojas fought; Succession weak: khans made and unmade by the factions.',
+  '秩序为弱：黑山派与白山派和卓相攻；更替为弱：汗由各派立废。')
+Q('P00839-04', '- 0 0 - -', 'Order weak: war across the south-west; Succession weak: Sun Kewang held the emperor captive; Integration weak: the generals split (1657).',
+  '秩序为弱：西南全境战乱；更替为弱：孙可望挟持皇帝；整合为弱：诸将分裂（1657年）。')
+Q('P00835-05', '0 + 0 0 0', "Administration: the desi Sangye Gyatso governed Tibet; the Great Fifth's death was concealed fifteen years; one strong test (G8.3).",
+  '行政：第司桑结嘉措治理西藏；五世达赖之死秘不发丧十五年；仅一项为强（G8.3）。')
+Q('P02013-01', '0 + 0 0 0', "Administration: regiments and companies under the hetman's officers; the other tests ordinary in war (G8.3).",
+  '行政：盖特曼属下之团与连；战时余项一般（G8.3）。')
+Q('P02013-02', '- 0 0 0 0', "Order weak: officer rivalry and civil strife after Khmelnytsky's death (1657); the other tests ordinary.",
+  '秩序为弱：赫梅利尼茨基死后（1657年）军官相争，内乱不息；余项一般。')
+Q('P02013-03', '- 0 0 - 0', 'Order weak: war between the Right- and Left-Bank hetmans; Succession weak: rival hetmans contested the office.',
+  '秩序为弱：右岸与左岸盖特曼交战；更替为弱：盖特曼之位多人相争。')
+Q('P02019-03', '- 0 0 0 0', 'Order weak: civil wars among the princely houses; the other tests ordinary.',
+  '秩序为弱：诸王公家族内战；余项一般。')
+Q('P02011-04', '0 + 0 0 0', "Administration: Jacob's domain manufactories and fleet restored after the Swedish war; one strong test (G8.3).",
+  '行政：瑞典战后雅各布重建领地工场与船队；仅一项为强（G8.3）。')
+Q('P02252-03', '0 0 0 - 0', 'Succession weak: a usurper and a divided house; the other tests ordinary.',
+  '更替为弱：篡位者与分裂之王室；余项一般。')
+Q('P02251-02', '+ 0 0 + 0', "Order: Hammuda Bey's columns held the interior; Succession: the beylik passed from father to son (1666); the rest ordinary.",
+  '秩序：哈穆达贝伊之征税军控制内地；更替：贝伊之位父子相传（1666年）；余项一般。')
+Q('P01416-01', '0 0 0 - 0', 'Succession weak: four aghas, each killed in office; the other tests ordinary.',
+  '更替为弱：四任阿迦皆于任上被杀；余项一般。')
+Q('P01416-02', '0 0 0 - 0', 'Succession weak: deys elected and murdered by the militia; the other tests ordinary.',
+  '更替为弱：德伊由禁卫军推立又遭杀害；余项一般。')
+Q('P02251-03', '- 0 0 - 0', 'Order weak: civil war among the Muradid princes; Succession weak: the beylik fought over; Algiers invaded twice.',
+  '秩序为弱：穆拉德家族诸王子内战；更替为弱：争夺贝伊之位；阿尔及尔两度入侵。')
+Q('P02374-03', '- 0 0 - 0', "Order weak: civil war; Succession weak: the throne usurped after Queen Barbara's death (1666).",
+  '秩序为弱：内战；更替为弱：芭芭拉女王死后（1666年）王位被篡。')
+Q('P00892-08', '0 0 + 0 0', "Law: Ram Shah's codes of justice and weights, proverbial in the hills; the other tests ordinary: one strong test (G8.3).",
+  '法令：拉姆·沙阿之司法与度量法规，于山区传为美谈；余项一般：仅一项为强（G8.3）。')
+Q('P00530-05', '0 0 0 - 0', 'Succession weak: disputed successions within the Jadeja brotherhood; the other tests ordinary.',
+  '更替为弱：贾德贾宗族内继位相争；余项一般。')
+Q('P00756-05', '0 + 0 0 0', "Administration: Shivappa Nayaka's revenue settlement (shist); the other tests ordinary: one strong test (G8.3).",
+  '行政：希瓦帕·纳亚卡之田赋厘定；余项一般：仅一项为强（G8.3）。')
+Q('P00821-05', '0 + + 0 0', "Administration: penlops and dzongpons under the Desi; Law: the Tsa Yig upheld and Tenzin Rabgye's reforms; the rest ordinary.",
+  '行政：第司之下设本洛与宗本；法令：维持《察依》与丹增绕杰之改革；余项一般。')
+Q('P00737-07', '0 0 0 0 0', 'Tests ordinary: adigars and disavas over the provinces; the risings of 1664 and 1671 were put down.',
+  '五项皆属一般：阿迪加与迪萨瓦治理诸省；1664与1671年之叛乱皆平。')
+Q('P00771-08', '0 0 0 - 0', "Succession weak: the throne often fought over among the nobles' factions; the other tests ordinary.",
+  '更替为弱：贵族各派屡争王位；余项一般。')
+Q('P00786-05', '- 0 0 0 -', 'Order weak: ministerial mutinies; Integration weak: provinces lost to Mysore, the Marathas and the Sethupathis.',
+  '秩序为弱：大臣哗变；整合为弱：诸省失于迈索尔、马拉塔与塞图帕蒂。')
+Q('P00847-05', '0 + 0 0 0', "Administration: the Ashta Pradhan council, salaried officials and revenue assessment; Sambhaji's contested accession (1680) settled; one strong test.",
+  '行政：八大臣议事会、领俸官吏与田赋核定；桑巴吉继位之争（1680年）得解；仅一项为强。')
+Q('P00690-06', '0 + 0 0 0', "Administration: Chikka Devaraja's eighteen departments (attavana) and a postal service; the other tests ordinary: one strong test (G8.3).",
+  '行政：奇卡·德瓦拉贾之十八部（attavana）与驿传；余项一般：仅一项为强（G8.3）。')
+Q('P00702-15', '0 0 0 0 0', 'Tests ordinary: the civil war of 1639-1642 under the regency was short; Victor Amadeus II ruled firmly from 1684.',
+  '五项皆属一般：1639—1642年摄政期之内战短暂；维克多·阿马戴乌斯二世自1684年起有效统治。')
+Q('P00633-10', '0 0 0 - 0', 'Succession weak: the throne contested among the boyar houses after Matei Basarab; the other tests ordinary.',
+  '更替为弱：马泰·巴萨拉布之后诸波雅尔家族争位；余项一般。')
+Q('P02213-05', '- 0 0 - -', 'Order weak: Ottoman and Tatar invasions; Succession weak: princes deposed or installed by the Porte; Integration weak: Várad lost (1660).',
+  '秩序为弱：奥斯曼与鞑靼入侵；更替为弱：君主由奥斯曼朝廷废立；整合为弱：失瓦拉德（1660年）。')
+Q('P00297-13', '+ + + + 0', 'Order: no revolt; Administration and Law: the councils, magistracies and Quarantie; Succession: doges elected by rule; Integration ordinary.',
+  '秩序：无乱；行政与法令：诸议会、官署与四十人法院；更替：总督依制选出；整合一般。')
+Q('P00327-18', '- 0 0 - 0', 'Order weak: rival princes backed by Siam and the Nguyễn fought for Oudong; Succession weak: kings made by outside patrons.',
+  '秩序为弱：暹罗与阮氏扶持之诸王子争夺乌栋；更替为弱：国王由外力扶立。')
+Q('P00709-07', '0 0 0 0 0', "Tests ordinary: Narapati's usurpation opened the phase; risings in Chittagong did not break the state.",
+  '五项皆属一般：那罗波帝篡位开启本阶段；吉大港之乱未使国家破裂。')
+Q('P00810-06', '- 0 - 0 0', "Order weak: Trunajaya's rebellion (1674-1677); Law weak: Amangkurat I's massacres of ulama and nobles; the rest ordinary.",
+  '秩序为弱：特鲁纳查亚之乱（1674—1677年）；法令为弱：阿芒古拉特一世屠戮乌理玛与贵族。')
+Q('P00747-07', '- 0 0 0 0', "Order weak: the grandees' revolts put down only with the VOC's help; the other tests ordinary.",
+  '秩序为弱：权贵之叛赖荷兰东印度公司方平；余项一般。')
+Q('P01615-05', '- 0 0 - -', 'Order weak: the regional lords fought the usurper; Succession weak: Anglurah Agung seized the throne; Integration weak: the realm divided.',
+  '秩序为弱：各地领主与篡位者交战；更替为弱：安格卢拉·阿贡夺位；整合为弱：国土分裂。')
+Q('P00723-07', '0 0 0 0 0', "Tests ordinary: Saifuddin's gifts to the Papuan islands are vassal rule (G8.1); no failure is recorded.",
+  '五项皆属一般：赛夫丁赠礼于巴布亚诸岛属附庸统治（G8.1）；未见失败之记载。')
+Q('P00665-06', '- 0 0 - -', 'Order weak: the civil war of 1660-1673; Succession weak: two rival sultans; Integration weak: the north-east ceded to Sulu.',
+  '秩序为弱：1660—1673年之内战；更替为弱：两苏丹并立；整合为弱：东北部让予苏禄。')
+Q('P00781-06', '- 0 0 - 0', 'Order weak: civil war between Agung and Tahlilullah; Succession weak: two courts claimed the throne.',
+  '秩序为弱：阿贡与塔利卢拉内战；更替为弱：两朝廷并争王位。')
+Q('P00709-08', '- 0 0 - 0', 'Order weak: the palace guards made and unmade kings; Succession weak: many short reigns after 1684.',
+  '秩序为弱：宫廷卫队立废国王；更替为弱：1684年后诸王多短祚。')
+Q('P00819-07', '- 0 0 - -', 'Order and Integration weak: Jambi split between princes at Upper and Lower Jambi; Succession weak: two claimants.',
+  '秩序与整合为弱：占碑分裂，上下占碑各有其主；更替为弱：两人争位。')
+Q('P02322-01', '0 0 0 - 0', 'Succession weak: a long vacancy after Akinsewa Ogbolu; the other tests ordinary.',
+  '更替为弱：阿金塞瓦·奥博卢之后王位久虚；余项一般。')
+Q('P00815-05', '0 + 0 + 0', 'Administration: offices set by Houegbadja; Succession: the royal rule of succession kept from Houegbadja to Akaba; the rest ordinary.',
+  '行政：韦格巴贾所设之官职；更替：自韦格巴贾至阿卡巴依王位继承之制；余项一般。')
+Q('P02261-02', '- 0 0 - 0', 'Order weak: Arma factions fought over the city; Succession weak: over a hundred pashas, most for months.',
+  '秩序为弱：阿尔马各派争城；更替为弱：帕夏逾百，多仅数月。')
+Q('P00769-07', '- 0 0 - 0', 'Order weak: civil wars; Succession weak: no rule of succession among the Denianke.',
+  '秩序为弱：内战；更替为弱：德尼扬克家族无继承之制。')
+Q('P02274-01', '0 0 0 - 0', "Succession weak: contested successions after Jakpa's death; the other tests ordinary.",
+  '更替为弱：贾克帕死后继位相争；余项一般。')
+Q('P00822-03', '- 0 0 - 0', "Order weak: subject towns rose after Boa Amponsem's death; Succession weak: Ntim Gyakari's contested rule; Feyiase (1701) ended it.",
+  '秩序为弱：博阿·安蓬森死后属镇起事；更替为弱：恩廷·贾卡里之位有争；费耶阿塞之战（1701年）终之。')
+# -- Other cells read on the rules (grades and lines)
+SOCC = lambda e, z, k='livd': ('C', e, z, 'D10', k)
+ECC = lambda e, z, k='size': ('C', e, z, 'D10', k)
+MILC = lambda e, z, k='most': ('C', e, z, 'D10', k)
+REST_CELLS = {
+ 'P00825-03': {'cult': ('C', "Shyaam's founding legend and titled court are tradition; the ndop figures are later works (G4.2).", '希亚姆之立国传说与衔职宫廷属传说；恩多普雕像乃后世之作（G4.2）。', 'D10', 'g42')},
+ 'P00777-05': {'econ': ECC('Slaves and eunuchs from raids are Military (G3.1); ivory and cloth to Bornu ordinary (§4.1 C).', '掳得之奴隶与宦官属军事（G3.1）；售往博尔努之象牙与布匹一般（§4.1 C）。', 'conq')},
+ 'P00679-09': {'cult': ('C', 'Churches and letters in the common forms of the time; the capital in civil war (G10).', '教堂与文字循当时通行之式；都城陷于内战（G10）。', 'D10', 'lab')},
+ 'P00679-10': {'cult': ('C', "Kimpa Vita's Antonian movement (1704-1706) came at the end (G4.1); churches in the common forms before it.", '金帕·维塔之安东尼派运动（1704—1706年）在阶段末（G4.1）；此前教堂循通行之式。', 'D10', 'most')},
+ 'P00659-11': {'mil': MILC('A standing army (1682) and a contingent at Vienna (1683): one ally among many (§4.2 C).', '常备军（1682年）与维也纳之援军（1683年）：众盟军之一（§4.2 C）。', 'peer')},
+ 'P00804-05': {'soc': ('D', 'Wars, famine and plague of 1648-1660 cost Poland an estimated third of its people (G9.2).', '1648—1660年之战争、饥荒与瘟疫致波兰估计三分之一人口损失（G9.2）。', 'D10', 'dels')},
+ 'P00780-09': {'mil': ('C', 'Sovereignty won at Labiau and Wehlau (1656-1657) by treaty is not a military fact (§4.2).', '于拉比奥与韦劳（1656—1657年）以条约得主权，非军事事实（§4.2）。', 'D10', 'buy')},
+ 'P00722-03': {'econ': ECC('An economy cut off from the trade routes; small or poor is not a breakdown (G2).', '与商路隔绝之经济；狭小贫瘠不等于崩坏（G2）。'),
+               'mil': MILC('The Sadacha conquest (1710) came at the end (G4.1); the civil war is Governance (G3.1).', '萨达查之征服（1710年）在阶段末（G4.1）；内战属治理（G3.1）。')},
+ 'P00808-04': {'mil': MILC("Harar's break (1647) opened the phase; no later defeat recorded (§4.2 C).", '哈勒尔之分离（1647年）开启本阶段；其后未见败绩（§4.2 C）。')},
+ 'P00770-06': {'mil': MILC('The Dzungar conquest (1678-1680) came at the end (G4.1); the khojas\' wars are Governance (G3.1).', '准噶尔之征服（1678—1680年）在阶段末（G4.1）；和卓之争属治理（G3.1）。')},
+ 'P00826-01': {'econ': ('B', "The Zheng fleet's trade from Nagasaki to Batavia financed the regime: a rich maritime trade (§4.1 B).", '郑氏船队自长崎至巴达维亚之贸易供养其政权：富庶之海上贸易（§4.1 B）。', 'D9', 'reg')},
+ 'P00826-02': {'econ': ('B', "Sugar, deer hides and the Japan trade, and military farms that opened land on Taiwan: a rich regional trade (§4.1 B).", '蔗糖、鹿皮与对日贸易，屯田开垦台湾土地：富庶之区域贸易（§4.1 B）。', 'D9', 'reg')},
+ 'P02011-04': {'tech': ('C', 'Shipyards and ironworks worked by Dutch masters: received crafts (G3.1).', '荷兰工匠经营之船厂与铁厂：传入之工艺（G3.1）。', 'D10', 'adopt')},
+ 'P02249-02': {'econ': ECC('Corsairing is raiding, credited under Military (G3.1): no other trade of note (§4.1 C).', '海盗劫掠属军事（G3.1）：别无显著之贸易（§4.1 C）。', 'conq')},
+ 'P01416-01': {'econ': ECC('Corsair prizes and ransoms are raids, credited under Military (G3.1); the town trade ordinary.', '海盗所获与赎金属劫掠，计入军事（G3.1）；城市贸易一般。', 'conq')},
+ 'P01416-02': {'econ': ECC('Corsairing and the tribute of European states are Military (G3.1); the town trade ordinary.', '海盗劫掠与欧洲诸国之贡金属军事（G3.1）；城市贸易一般。', 'conq')},
+ 'P02251-03': {'soc': SOCC('Civil war and plague are named; no toll of about a tenth is recorded for the regency (G9.2).', '写明内战与瘟疫；本摄政国未见约十分之一死亡之记载（G9.2）。', 'notoll')},
+ 'P02416-01': {'econ': ECC('Farming in a forest refuge: small or poor is not a breakdown (G2).', '森林避难地之农耕：狭小贫瘠不等于崩坏（G2）。')},
+ 'P00690-06': {'econ': ECC("The revenue reform and the postal service are Governance (G3.1); farming and trade ordinary.", '田赋改革与驿传属治理（G3.1）；农耕与贸易一般。', 'g31')},
+ 'P00847-05': {'tech': ('C', 'Sea forts, the navy and the hill forts are Military (G3.1): the ordinary toolkit of its age.', '海堡、海军与山堡属军事（G3.1）：当世通行技术。', 'D10', 'g31')},
+ 'P00847-06': {'econ': ('D', 'Two decades of war devastated its lands and revenue came from raids: a breakdown (§4.1 D).', '二十年战争蹂躏其地，岁入出于劫掠：崩坏（§4.1 D）。', 'D9', 'reg'),
+               'soc': ('D', 'The famine of 1702-1704 killed some two million in the war-torn south; the phase ran on (G9.2).', '1702—1704年之饥荒致战乱之南方约二百万人死亡；阶段延续（G9.2）。', 'D10', 'decf')},
+ 'P00725-02': {'soc': ('D', 'The plague of 1630 took a fifth to a quarter in northern Italy, Modena included; the phase ran on to 1702.', '1630年之疫致意大利北部（含摩德纳）五分之一至四分之一人口死亡；阶段延续至1702年。', 'D10', 'itp')},
+ 'P00702-15': {'mil': MILC('The defence of Turin (1706) came at the end (G4.1); French tutelage before it.', '都灵保卫战（1706年）在阶段末（G4.1）；此前受法国监护。'),
+               'soc': ('D', 'The plague of 1630 took a fifth to a quarter in northern Italy and Piedmont, and the phase ran on (G9.2).', '1630年之疫致意大利北部与皮埃蒙特五分之一至四分之一人口死亡，阶段延续（G9.2）。', 'D10', 'itp')},
+ 'P02213-05': {'soc': ('D', 'The Ottoman and Tatar invasions of 1658 and 1661 burned whole districts and carried off captives by thousands.', '1658与1661年奥斯曼与鞑靼入侵焚毁整区，掳人以千计。', 'D10', 'tr58')},
+ 'P00660-05': {'soc': ('D', 'The earthquake of 1667 killed 3,000-5,000, about a tenth of the Republic, and half the nobility (G9.2).', '1667年地震致三千至五千人死亡，约共和国十分之一，贵族半数罹难（G9.2）。', 'D10', 'rag')},
+ 'P01644-01': {'tech': ('C', 'Western-style forts and cast cannon are Military (G3.1): the ordinary toolkit of its age.', '西式城堡与铸炮属军事（G3.1）：当世通行技术。', 'D10', 'g31')},
+ 'P01615-04': {'mil': MILC('The civil war and the lords\' secession are Governance (G3.1); no outside power overran it.', '内战与领主分离属治理（G3.1）；未遭外敌侵夺。', 'civ')},
+ 'P01629-05': {'tech': ('C', 'Firearms, cannon and brick forts are Military (G3.1), adopted from others: the ordinary toolkit.', '火器、火炮与砖堡属军事（G3.1），取自他处：当世通行技术。', 'D10', 'g31')},
+ 'P00709-08': {'mil': MILC("Chittagong lost to the Mughals (1666) at the start; the guards' coups are Governance (G3.1).", '阶段之初失吉大港于莫卧儿（1666年）；卫队政变属治理（G3.1）。', 'civ')},
+ 'P02094-01': {'econ': ECC('The ruin of war and plague came before the phase (G4.2); a restored duchy until the French return (1670).', '战争与瘟疫之破坏在本阶段之前（G4.2）；法军重来（1670年）前公国得复。', 'g42'),
+               'soc': SOCC('The loss of nearly half its people came in the war before the phase (G4.2); no later toll recorded.', '人口近半之损失在本阶段之前之战争（G4.2）；此后未见死亡记载。', 'g42')},
+ 'P00341-18': {'soc': ('D', 'The famine of the 1690s killed 5-15 % of the people, and the phase ran on to 1707 (G9.2).', '1690年代之饥荒致百分之五至十五人口死亡，阶段延续至1707年（G9.2）。', 'D10', 'scf')},
+}
+for _sid, _cells in REST_CELLS.items():
+    if _sid in REST:
+        t = REST[_sid]; REST[_sid] = (t[0], t[1], t[2], dict(t[3], **_cells), t[4])
+    else:
+        REST[_sid] = ('', '', '', _cells, ())
+for _sid, _s in (('P00804-05', ('north_famine_1695',)), ('P00847-06', ('north_famine_1695',)), ('P00341-18', ('north_famine_1695',)),
+                 ('P00725-02', ('italy_plague_1630',)), ('P00702-15', ('italy_plague_1630',)), ('P02213-05', ('transylvania_1658',)),
+                 ('P00660-05', ('dubrovnik_1667',))):
+    t = REST[_sid]; REST[_sid] = (t[0], t[1], t[2], t[3], _s)
+
+# ---------------------------------------------------------------- S422 additions (M1e-6, era E08, rubric 4.3)
+SES = 'S422'
+PART = 'M1e-6'
+RUBRIC = '4.3'
+TODAY = '2026-12-04'
+ERA = 'E08'
+PROBE = False
+RS.update({
+ 'prup': ('the plague of 1709-1711 killed 165,000-245,000 in East Prussia, over a third of the province and about a tenth of the kingdom, and the phase ran on: D by G9.2 reading 1 (S416 D4).',
+          '1709—1711年之疫致东普鲁士十六万五千至二十四万五千人死亡，逾该省三分之一、约王国十分之一，阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'hunp': ('the plague of 1708-1711 killed more than half a million in Hungary, well over a tenth of the people, and the phase ran on: D by G9.2 reading 1 (S416 D4).',
+          '1708—1711年之疫致匈牙利逾五十万人死亡，远逾十分之一，阶段延续其后：依G9.2读法一为D（S416 D4）。'),
+ 'rusG': ("the rung's Governance read on the five tests: Administration and Integration strong, the risings of 1704-1711 put down (Order ordinary), +2 gives B by G8.3; the ladder's A is listed for the M1e close (S393 D8; D7 a).",
+          '阶梯之一级之治理依五项检验判读：行政与整合为强，1704—1711年诸起事皆平（秩序一般），合计+2，依G8.3为B；阶梯之A列入M1e收尾。'),
+ 'gnwp': ('the plague of 1709-1711 took up to three-quarters in the new Baltic provinces but a small share of the empire: C with the plague named (G9.2; S416 D4).',
+          '1709—1711年之疫致新得之波罗的海诸省至多四分之三人口死亡，然占帝国人口甚小：C，写明疫病（G9.2；S416 D4）。'),
+ 'twoeco2': ('A test met with a second leading fact beside the export (S416 D5): the line names the comparison (G7).',
+             'A的检验通过：出口之外另有一项领先之事实（S416 D5）；理由写明比较对象（G7）。'),
+})
+SOURCES = [
+ ('prussia_plague_1709', 'enwiki "Great Northern War plague outbreak"; Z. Szultka, "Dynamika rozwoju zaludnienia Prus Ksiazecych (Wschodnich) w XVIII wieku", Komunikaty Mazursko-Warminskie 2004/2 (after Dieterici) (read through search extracts, S422)',
+  'https://en.wikipedia.org/wiki/Great_Northern_War_plague_outbreak',
+  'East Prussia had about 600,000-610,000 people before the plague of 1709-1711 and lost 165,000 (Dieterici) to more than 200,000 or up to 245,000 (enwiki), over a third; Konigsberg lost more than 9,500, about a quarter; the toll along the coast from Prussia to Estonia reached two-thirds or three-quarters in wide areas. Source for S422 D6 (Prussia 1701-1740, Social welfare C->D) and Russia 1682-1725 (the Baltic provinces, C).'),
+ ('hungary_plague_1709', 'Orvostorteneti Kozlemenyek, Supplementum 1997 (chronology of epidemics in Hungary: 1708-1711 country-wide plague, more than half a million dead) and 2000 (losses of 1708-1715 five times those of the war of independence) (Hungaricana; read through search extracts, S422)',
+  'https://library.hungaricana.hu/en/view/ORSZ_ORVO_OK_Suppl_1997_021/?pg=209',
+  'The country-wide plague of 1708-1711 killed more than half a million in Hungary; the epidemics of 1708-1715 killed five times as many as Rakoczi\'s war of 1703-1711; a later country-wide plague (1738-1742) followed. Source for S422 D10 (Hungary 1687-1790, Social welfare C->D; the Confederated Estates 1705-1711, D kept).'),
+ ('qing_granaries', 'P.-E. Will and R. Bin Wong, Nourish the People: The State Civilian Granary System in China, 1650-1850 (Michigan, 1991; OAPEN 2020); Britannica, "ever-normal granaries"; M. Hao and K. Liu, EHS blog (2020) (read through search extracts, S422)',
+  'https://library.oapen.org/handle/20.500.12657/41560',
+  'Under the Qing every county kept ever-normal granaries to stabilise prices and offset crop failures; famine relief, rare under Kangxi, became regular under Yongzheng and early Qianlong. Source for S422 D7 (Qing 1683-1735, Social welfare B, the rung).'),
+ ('russia_peter', 'Britannica, "Russian Empire: the reign of Peter the Great"; enwiki "Revision list", "Bulavin Rebellion" and "Bashkir rebellion of 1704-1711" (read through search extracts, S422)',
+  'https://www.britannica.com/place/Russian-Empire/The-reign-of-Peter-the-Great',
+  'The colleges were set up in 1718-1722; the census decreed in November 1718 counted 5.5 million men liable to the poll tax, which turned the deficit into a surplus by 1724; the Baltic fleet grew to 44 ships of the line by 1724; the Bulavin (1707-1708) and Bashkir (1704-1711) risings were put down. Source for S422 D7 (Russia 1682-1725, the rung; Governance B against the ladder\'s A).'),
+ ('newcomen_1733', 'enwiki "Thomas Newcomen" and "Newcomen atmospheric engine"; EBSCO Research Starters, "Steam engine is developed" (read through search extracts, S422)',
+  'https://en.wikipedia.org/wiki/Thomas_Newcomen',
+  'The first successful Newcomen engine worked near Dudley in 1712; by 1733 about 125 had been installed in the main mining districts of Britain and on the Continent (France, Belgium, Spain, Hungary, Sweden). Source for S422 D7 (Great Britain 1707-1763, Technology A, the rung).'),
+ ('bengal_textiles', 'Om Prakash, The Dutch East India Company and the Economy of Bengal, 1630-1720 (Princeton, 1985), table 6.1 as cited in S. Houghteling, JHNA 15:1 (2023); Om Prakash, GEHN papers (LSE) (read through search extracts, S422)',
+  'https://jhna.org/articles/filaments-of-textile-trade-subtle-and-broad-trends-in-exports-from-south-asia-maritime-southeast-asia/',
+  'Bengal supplied the largest share of the textiles and raw silk the Dutch and English companies carried from Asia to Europe; in Prakash\'s table the VOC bought 5.47 million Bengal pieces (16.4 million guilders) against 3.12 million from Coromandel and 1.31 million from Gujarat. Source for S422 D2 (the Bengal Subah 1717-1740, Economy A kept).'),
+]
+RUNGS = {'P00831-08', 'P00600-06', 'P00859-01', 'P01380-07'}
+ANCHORS = set()                        # no anchor has its mid-year in 1700-1739
+RUNGTXT = ('first set, all six dimensions read against the E08 rungs (Qing 1683-1735, France under Louis XIV, Britain 1707-1763, '
+           'the Dutch 1648-1713, Russia under Peter I, Edo 1651-1716, Prussia 1740-1772, the Ottomans 1703-1789, the Marathas 1749-1761, '
+           'Portugal 1706-1777, Dahomey, Ahom 1682-1769) and the late E07 rungs (the Mughals 1556-1707, the Ottomans 1451-1683).')
+RUNGTXT_ZH = '第一组，六项维度均对照E08阶梯及E07晚期阶梯判读。'
+LONGSET = {'P02057-03', 'P02058-01', 'P01750-03', 'P00606-02', 'P01422-02', 'P00841-01', 'P02260-02', 'P01067-12'}
+LONGNOTE = {'P01652-01': ('Long phase: no datable turning point between the first Takumasiva king and the Tongan raid of 1835; the chiefly families chose the Lavelua in turn. ',
+                          '长阶段：自首位塔库马西瓦王至1835年汤加人来袭，无可定年之转折；拉韦卢阿由诸酋长家族轮流推立。')}
+GOVNOTE = {'P00600-06': RS['rusG']}
+RULES.update({
+ ('tech', 'Firearms bought on the coast beside the standard Sahelian crafts.'):
+     ('Firearms bought on the coast beside the savanna crafts' + TK2[0], '沿海购入之火器与草原工艺' + TK2[1]),
+ ('cult', 'Limited evidence; Polynesian customs shared with Tonga.'): NOEV,
+})
+OVR = lambda e, z: ('D', e, z, 'D1', 'overrun')
+PAT = lambda e, z: ('D', e, z, 'D1', 'patron')
+
+# ================================================================ FIRST SET (57 phases; no anchor in the scope)
+FIRST = {}
+# ---- Caribbean
+P('P02428-01', '0 0 0 0 0', "Tests ordinary: Cudjoe's captains held the Cockpit towns; the treaty of 1739 kept his command.",
+  '五项皆属一般：卡乔之头领据守驾驶舱地诸镇；1739年条约保其统领。', {
+  'mil': ('B', 'Fought the colony to a standstill in the First Maroon War and won the treaty of 1739: first among its neighbours.', '第一次逃奴战争中与殖民地相持，赢得1739年条约：称雄邻近。', 'D1', 'peer'),
+  'tech': ('C', 'Captured muskets, the abeng horn and hill farming: the ordinary toolkit of its age (§4.4 D needs more).', '缴获之火枪、阿本号角与山地农耕：当世通行技术（§4.4之D须更甚）。', 'D4', 'def')})
+# ---- Central Africa
+P('P00679-11', '0 0 0 0 -', 'Integration weak: Soyo and the outer provinces only nominal; succession rotated between the Kinlaza and Kimpanzu by agreement.',
+  '整合为弱：索约与外省仅属名义；王位依约于金拉扎与金潘祖两系间轮替。', {
+  'cult': ('B', "São Salvador restored and the Christian crucifixes and saints' figures of Kongo's workshops: one kingdom's art (A test, 3).", '圣萨尔瓦多重建，刚果作坊之基督受难像与圣像：一国之艺术（A的检验第3项）。', 'D3', 'fact')})
+P('P00825-04', '0 + 0 0 0', "Administration: the nyim's titled officials and councils; the other tests ordinary: one strong test (G8.3).",
+  '行政：尼姆之衔职官员与议事会；余项一般：仅一项为强（G8.3）。', {
+  'cult': ('B', 'The ndop royal figures and raffia velvet: one court\'s art, read within the Kasai (A test, 3).', '恩多普王像与酒椰绒布：一廷之艺术，限于开赛河一带（A的检验第3项）。', 'D3', 'court'),
+  'tech': ('C', 'Carving and raffia weaving are art, credited under Culture (G3.1); smithing as elsewhere.', '雕刻与酒椰织造属艺术，计入文化（G3.1）；锻冶同于他处。', 'D4', 'g31')})
+# ---- Central Europe
+P('P00659-12', '0 0 0 0 0', 'Tests ordinary: the general excise (1703) and Brühl\'s debts; electors succeeded by rule; occupations are Military.',
+  '五项皆属一般：一般消费税（1703年）与布吕尔之债务；选侯依制继位；遭占领属军事。', {
+  'econ': ('B', "Meissen's porcelain manufactory (1710) and the Leipzig fairs: above the ordinary economy of its age (§4.1 B).", '迈森瓷厂（1710年）与莱比锡博览会：高于当世一般经济（§4.1 B）。', 'D2', 'fact'),
+  'mil': OVR('Overrun by Sweden (1706-1707) and Prussia (1745, 1756): repeatedly occupied by outside powers (§4.2 D).', '为瑞典（1706—1707年）与普鲁士（1745、1756年）所占：屡遭外敌占领（§4.2 D）。'),
+  'cult': ('B', "Dresden's Zwinger and court music and Bach at Leipzig: one court and one composer (A test, 3).", '德累斯顿之茨温格宫与宫廷音乐，及巴赫在莱比锡：一廷一作曲家（A的检验第3项）。', 'D3', 'court'),
+  'tech': ('B', "Böttger's hard-paste porcelain (1708), the first made in Europe: an invention of more than local importance (§4.4 B).", '伯特格尔之硬质瓷（1708年），欧洲首制：影响超出本地之发明（§4.4 B）。', 'D4', 'fact'),
+  'soc': ('C', 'The Prussian occupation of 1756-1763 came at the end (G4.1); no famine or toll of a tenth before it.', '1756—1763年普鲁士之占领在阶段末（G4.1）；此前未见饥荒或十分之一之死亡。', 'D6', 'cend')})
+P('P00726-11', '0 0 0 + 0', 'Succession: the Pragmatic Sanction (1713) accepted by the estates; the other tests ordinary: one strong test (G8.3).',
+  '更替：国事诏书（1713年）获诸等级接受；余项一般：仅一项为强（G8.3）。', {
+  'econ': ('B', 'The Ostend Company (1722) and Trieste\'s free port (1719): commercial measures above the ordinary (§4.1 B).', '奥斯坦德公司（1722年）与的里雅斯特自由港（1719年）：高于一般之商业举措（§4.1 B）。', 'D2', 'fact'),
+  'mil': ('A', 'Eugene won Blenheim, Turin (1706), Peterwardein and Belgrade (1717): with France and Britain the strongest arms of Europe.', '欧根胜于布伦海姆、都灵（1706年）、彼得罗瓦拉丁与贝尔格莱德（1717年）：与法、英同为欧洲最强。', 'D1', 'cmp'),
+  'cult': ('B', "The Karlskirche and Belvedere, Fux and Metastasio at Vienna: one court's baroque, below Paris and London (A test, 3).", '卡尔教堂与美景宫，富克斯与梅塔斯塔西奥在维也纳：一廷之巴洛克，不及巴黎与伦敦（A的检验第3项）。', 'D3', 'court'),
+  'soc': ('C', 'The plague of 1713 struck Vienna and Lower Austria; no toll of a tenth recorded for the lands (G9.2).', '1713年之疫袭维也纳与下奥地利；诸领地未见十分之一死亡之记载（G9.2）。', 'D6', 'notoll')})
+P('P00780-04', '+ + 0 + +', 'Order: no revolt; Administration: the General Directory (1723) and cantons; Succession by rule (1713); Integration: Cleves to Memel under one administration.',
+  '秩序：无乱；行政：总执行局（1723年）与征兵区；更替依制；整合：克莱沃至梅梅尔同一行政。', {
+  'econ': ('B', "Frederick William I's domains and excise paid for the army without debt and left a war chest: a fiscal system above the ordinary.", '腓特烈·威廉一世之王室领地与消费税供养军队而无债，并留战备金：高于一般之财政。', 'D2', 'fact'),
+  'mil': ('B', 'The fourth army of Europe (about 80,000 by 1740) fought only at Stralsund (1715): numbers without the leaders\' record.', '欧洲第四大军队（1740年约八万）仅战于施特拉尔松（1715年）：有其众而无领先者之战绩。', 'D1', 'row'),
+  'cult': ('B', "Leibniz's Academy of Sciences at Berlin (1700): one academy, a regional centre of learning (§4.3 B).", '莱布尼茨之柏林科学院（1700年）：一院而已，区域学术中心（§4.3 B）。', 'D3', 'one'),
+  'soc': ('D', 'The plague of 1709-1711 killed 165,000-245,000 in East Prussia, about a tenth of the kingdom; the phase ran on (G9.2).', '1709—1711年之疫致东普鲁士逾十六万人死亡，约王国十分之一；阶段延续（G9.2）。', 'D6', 'prup')}, ('prussia_plague_1709',))
+P('P02052-04', '0 0 0 0 0', "Tests ordinary: electors chosen by the chapter; the Schönborn chancery and the French occupation of 1688-1689 named.",
+  '五项皆属一般：选侯由教士团推选；舍恩博恩之秘书厅与1688—1689年法军占领。', {
+  'mil': PAT('Occupied by France (1688-1689) and kept by the Empire\'s armies and allies (§4.2 D: patron named).', '为法国所占（1688—1689年），赖帝国军队与盟友保全（§4.2 D：写明庇护者）。'),
+  'cult': ('B', 'The Schönborn palaces and churches and an Enlightenment university at Mainz: one court\'s works (A test, 3).', '舍恩博恩之宫殿与教堂及美因茨之启蒙大学：一廷之作（A的检验第3项）。', 'D3', 'court')})
+# ---- East Africa
+P('P00594-05', '0 + 0 0 0', 'Administration: the court governed through the social armies (ingabo) and their chiefs; the other tests ordinary: one strong test (G8.3).',
+  '行政：宫廷经由社会军团（ingabo）及其首领治理；余项一般：仅一项为强（G8.3）。', {
+  'soc': SOCK('Clientship bound cultivators to herders: bondage before 1800 counts against B, not as D (G9.1); no famine recorded.', '依附关系使农民从属于牧者：1800年前之人身依附减分而不成D（G9.1）；未见饥荒。')})
+P('P02355-02', '0 0 0 0 0', 'Tests ordinary: sultans with the council of the patrician lineages; the wars with Lamu did not break the state.',
+  '五项皆属一般：苏丹与贵族世系议事会共治；与拉穆之战未使国家破裂。', {
+  'econ': ('B', 'The archipelago\'s ivory and cloth trade, silk weaving and goldsmiths at Pate: a rich regional trade centre (§4.1 B).', '群岛之象牙与布匹贸易，帕泰之丝织与金匠：富庶之区域贸易中心（§4.1 B）。', 'D2', 'fact'),
+  'mil': ('C', 'Held Lamu and the islands against its neighbours: the C row, no main rival beaten (§4.2 C).', '对邻敌守住拉穆与诸岛：C档，未败主要对手（§4.2 C）。', 'D1', 'held'),
+  'cult': ('B', 'The Utendi wa Tambuka (1728) and Kiamu verse, read along the East African coast: one town\'s poetry (A test, 3).', '《坦布卡之诗》（1728年）与基阿穆诗歌，传诵于斯瓦希里沿岸：一城之诗（A的检验第3项）。', 'D3', 'one'),
+  'tech': ('C', 'Carved plaster and furniture are art, credited under Culture (G3.1); coral building and dhows in common use.', '雕饰灰泥与家具属艺术，计入文化（G3.1）；珊瑚石建筑与独桅帆船通行。', 'D4', 'g31')})
+P('P02358-01', '0 0 0 0 0', 'Tests ordinary: sultans at Domoni with the patrician lineages; no revolt or broken succession recorded.',
+  '五项皆属一般：多莫尼之苏丹与贵族世系共治；未见叛乱或继承破裂。', {
+  'tech': ('C', 'Coral-stone mosques are building, credited under Culture (G3.1); dhows in common use.', '珊瑚石清真寺属建筑，计入文化（G3.1）；独桅帆船通行。', 'D4', 'g31')})
+# ---- East Asia
+P('P00828-02', '+ 0 0 0 0', 'Order: no revolt under Tsewang Rabtan and Galdan Tseren; the other tests ordinary: one strong test (G8.3).',
+  '秩序：策妄阿拉布坦与噶尔丹策零治下无乱；余项一般：仅一项为强（G8.3）。', {
+  'econ': ('C', 'Herding with Tarim farming colonies and copper coins: tribute from the oases is Military (G3.1); an ordinary economy.', '畜牧兼塔里木屯田与铜钱：绿洲之贡赋属军事（G3.1）；一般经济。', 'D2', 'conq'),
+  'mil': ('B', 'Crushed the Kazakhs (1723), took Lhasa (1717) and beat the Qing at Hoton Nor (1731), then lost at Erdene Zuu: first among its neighbours.', '破哈萨克（1723年），取拉萨（1717年），和通淖尔败清（1731年），后败于光显寺：称雄邻近。', 'D1', 'peer'),
+  'tech': ('C', "Cannon cast with the Swedish prisoner Renat's help: a craft received from elsewhere (G3.1).", '借瑞典俘虏雷纳特之助铸炮：自外传入之工艺（G3.1）。', 'D4', 'adopt')})
+P('P00831-08', '+ + + 0 +', 'Order: no revolt of note after 1681; Administration: the Grand Council and palace memorials; Law: the Qing code; Integration: Taiwan, Khalkha, Tibet held.',
+  '秩序：1681年后无大乱；行政：军机处与奏折；法令：大清律；整合：台湾、喀尔喀、西藏皆维持。', {
+  'econ': ('A', "The tax reforms of 1712 and 1723-1729 and the Yangzi markets that drew the world's silver: with Britain and Bengal a leading economy.", '1712年与1723—1729年之赋役改革，长江诸市吸纳世界白银：与英国、孟加拉并为领先之经济。', 'D7', 'cmp'),
+  'mil': ('A', 'Beat Galdan (1696), held Albazin, took Khalkha (1691), Tibet (1720) and Qinghai (1724): with the Ottomans and France the strongest.', '败噶尔丹（1696年），守雅克萨，得喀尔喀、西藏与青海（1724年）：与奥斯曼、法国同为最强。', 'D7', 'cmp'),
+  'cult': ('A', 'The Kangxi Dictionary (1716) and the Gujin tushu jicheng (1726), a taste copied from Korea to Europe: with France a world centre.', '《康熙字典》（1716年）与《古今图书集成》，其风尚自朝鲜至欧洲皆仿：与法国并为世界中心。', 'D7', 'rungE8'),
+  'tech': ('B', "Jingdezhen porcelain and enamels and the Jesuit-surveyed atlas (1718): manufacture above the ordinary, behind Europe's new science.", '景德镇瓷器与珐琅及耶稣会士测绘之全图（1718年）：制造高于一般，不及欧洲新科学。', 'D7', 'rungE8'),
+  'soc': ('B', 'Ever-normal granaries in every county, with relief made regular under Yongzheng (Will and Wong): above the ordinary (§4.6 B).', '各县皆设常平仓，雍正时赈济成为常制（魏丕信与王国斌）：高于一般（§4.6 B）。', 'D7', 'rungE8')}, ('qing_granaries',))
+# ---- Eastern Europe
+P('P00600-06', '0 + 0 0 +', 'Administration: the colleges (1718-1722) and the census and poll tax of 1718-1724; Integration: the guberniyas held; the risings of 1704-1711 put down.',
+  '行政：诸院（1718年起）与人口登记及人头税；整合：诸省维持；1704—1711年诸乱皆平。', {
+  'econ': ('B', 'Urals ironworks, state manufactories and the Baltic ports from 1703: above the ordinary, below Britain and the Dutch (the rung).', '乌拉尔铁厂、官办工场与1703年起之波罗的海港口：高于一般，不及英、荷（阶梯）。', 'D7', 'rungE8'),
+  'mil': ('A', 'Poltava (1709), a Baltic fleet of 44 ships of the line by 1724 and Nystad (1721): with France and Austria among the strongest.', '波尔塔瓦（1709年），1724年波罗的海战列舰四十四艘，尼斯塔德和约：与法、奥同列最强。', 'D7', 'cmp'),
+  'cult': ('B', 'St Petersburg (1703), the civil script (1708) and the Academy decreed (1724): one court\'s westernising works (the rung).', '圣彼得堡（1703年）、民用字体（1708年）与诏设科学院（1724年）：一廷之西化之作（阶梯）。', 'D7', 'rungE8'),
+  'tech': ('B', 'Early mastery of western shipbuilding and Urals iron smelting, frontier techniques made elsewhere (§4.4 B; the rung).', '早得西方造船与乌拉尔冶铁之法，乃他处所创之前沿技术（§4.4 B；阶梯）。', 'D7', 'rungE8'),
+  'soc': ('C', 'Serfdom bound most peasants (G9.1); the plague of 1710 struck the new Baltic provinces, a small share of the empire.', '农奴制约束多数农民（G9.1）；1710年之疫袭新得之波罗的海诸省，占帝国人口甚小。', 'D6', 'gnwp')}, ('russia_peter', 'prussia_plague_1709'))
+P('P00827-06', '+ 0 0 0 0', "Order: no revolt in Ayuka's long reign; the zargo court and the uluses' taishis ordinary: one strong test (G8.3).",
+  '秩序：阿玉奇长期在位无乱；扎尔古法庭与各兀鲁思台吉皆一般：仅一项为强（G8.3）。', {
+  'econ': ('C', 'Horses and cattle traded to Russia, the Qing and Persia: an ordinary pastoral economy (§4.1 C).', '马牛售予俄国、清朝与波斯：一般游牧经济（§4.1 C）。', 'D2', 'row'),
+  'mil': ('B', 'Ayuka\'s cavalry at Azov (1696) and the Kuban expedition (1711), raiding the Nogais and Kazakhs: first among its neighbours.', '阿玉奇之骑兵战于亚速（1696年）与库班远征（1711年），掠诺盖与哈萨克：称雄邻近。', 'D1', 'peer'),
+  'cult': ('C', 'The Clear Script (1648) is credited to the Oirats where it was made (G3); monasteries in the common forms.', '托忒文（1648年）计入其创制之卫拉特（G3）；寺院循通行之式。', 'D3', 'g42')})
+P('P02021-02', '0 0 0 0 0', 'Tests ordinary: khans elected with the divan; Nader\'s invasions are Military.',
+  '五项皆属一般：汗与议事会共推；纳迪尔之入侵属军事。', {
+  'mil': ('B', 'Took Shamakhi (1721) and held Shirvan (1728-1734), then fought Nader: first among its neighbours (A test, 2).', '取舍马卡（1721年），据希尔万（1728—1734年），后与纳迪尔战：称雄邻近（A的检验第2项）。', 'D1', 'peer'),
+  'cult': ('B', "Kumukh's madrasas and Arabic scholarship drew students from Dagestan: a regional centre of learning (§4.3 B).", '库穆赫之经学院与阿拉伯文学术吸引达吉斯坦学子：区域学术中心（§4.3 B）。', 'D3', 'fact')})
+# ---- North Africa
+P('P00858-04', '0 0 0 - 0', "Succession weak: Ali Pasha's revolt (1728) against the designated heir; peace and the beylik's offices before it.",
+  '更替为弱：阿里帕夏（1728年）起兵反对所立之储；此前太平，贝伊诸官如常。', {
+  'econ': ('C', "Olive planting and the chechia and Mediterranean trade of Tunis: an ordinary economy of its age (§4.1 C).", '植橄榄与突尼斯之毡帽及地中海贸易：当世一般经济（§4.1 C）。', 'D2', 'row'),
+  'mil': ('C', "Repelled Algiers' siege (1705) and refused the Porte's envoy (1715): defended its territory, the C row.", '击退阿尔及尔之围（1705年），拒奥斯曼使者（1715年）：守土，C档。', 'D1', 'held'),
+  'cult': ('C', "Husayn's mosques and madrasas in the common Ottoman-Tunisian forms; no work of note (§4.3 C).", '侯赛因之清真寺与经学院循奥斯曼—突尼斯通行之式；无著名作品（§4.3 C）。', 'D3', 'row')})
+# ---- North America
+P('P02463-03', '+ 0 0 + +', 'Order: peace among the Six Nations under the Great Law; Succession: clan mothers chose the sachems; Integration: the Tuscarora admitted (1722).',
+  '秩序：大法之下六族和平；更替：氏族母选立酋长；整合：接纳塔斯卡罗拉（1722年）。', {
+  'econ': ('C', 'Furs traded at Albany and Niagara: one export, an ordinary economy (§4.1 C; S416 D5).', '于奥尔巴尼与尼亚加拉售毛皮：一项出口，一般经济（§4.1 C；S416 D5）。', 'D2', 'oneres'),
+  'mil': ('C', 'Neutral between France and Britain after the Great Peace (1701): diplomacy, not victories (§4.2 C).', '大和约（1701年）后中立于英法之间：外交而非战胜（§4.2 C）。', 'D1', 'held'),
+  'soc': ('C', 'Lands sold or lost to the colonies; no famine or toll of a tenth recorded in these years (G9.2).', '土地售予或失于殖民地；此期未见饥荒或十分之一之死亡（G9.2）。', 'D6', 'notoll')})
+# ---- Polynesia
+P('P01652-01', '0 0 0 0 0', 'Limited evidence; no test can be read (G5): the Lavelua chosen by the chiefly families in turn.',
+  '证据有限；五项无从判读（G5）：拉韦卢阿由诸酋长家族轮流推立。', {
+  'mil': ('C', 'Limited evidence; no invasion or defeat recorded before the Tongan raid of 1835 (§4.2 D needs more).', '证据有限；1835年汤加来袭前未见入侵或败绩（§4.2之D须更甚）。', 'D1', 'noD'),
+  'tech': ('C', 'Stone adzes, canoes and taro fields; no metal, wheel or script, set against the Pacific voyaging craft (G1).', '石锛、独木舟与芋田；无金属、车轮与文字，与太平洋航海之技相抵（G1）。', 'D4', 'world')})
+# ---- South Asia
+P('P00467-05', '0 0 0 0 0', "Tests ordinary: Jai Singh's restoration (1708) opened the phase; nobles held fiefs; his Mughal governorships lay outside.",
+  '五项皆属一般：杰伊·辛格复国（1708年）开启本阶段；贵族领封地；其莫卧儿总督之职在境外。', {
+  'econ': ('B', "Jaipur's planned bazaars drew bankers and traders from 1727: a rich regional trade centre (§4.1 B).", '1727年起斋浦尔规划之市集吸引银商与商贾：富庶之区域贸易中心（§4.1 B）。', 'D2', 'fact'),
+  'mil': ('C', 'Recovered Amber and Sambhar, then beaten by the Marathas at Mandsaur (1732): held its own (§4.2 C).', '收复安贝尔与桑珀尔，后于曼德索尔败于马拉塔（1732年）：守土而已（§4.2 C）。', 'D1', 'held'),
+  'cult': ('B', 'Jaipur (1727), a planned city on a grid: one city, its observatories credited under Technology (G3.1).', '斋浦尔（1727年），棋盘式规划之城：一城而已，其天文台计入科技（G3.1）。', 'D3', 'one'),
+  'tech': ('B', "The Jantar Mantar instruments and the Zij-i Muhammad Shahi tables: science without a lasting advantage (§4.4 B).", '简塔·曼塔天文仪器与《穆罕默德沙历表》：无持久优势之科学（§4.4 B）。', 'D4', 'sciB')})
+P('P00782-07', '- 0 0 - -', 'Order weak: kingmaker nobles and Farrukhsiyar killed (1719); Succession weak: wars of 1707 and 1712; Integration weak: Bengal, Awadh, Hyderabad autonomous.',
+  '秩序为弱：权臣废立，杀法鲁克西亚尔（1719年）；更替为弱：两度继承战；整合为弱：诸大省自立。', {
+  'econ': ('B', 'The textile and grain economy of Hindustan still above the ordinary, its revenue withheld by the provinces (§4.1 B).', '印度斯坦之纺织与粮食经济仍高于一般，岁入为诸省所扣（§4.1 B）。', 'D2', 'fact'),
+  'mil': OVR('Maratha armies overran Malwa and Gujarat and raided Delhi (1737); Nader routed it at Karnal (1739) (§4.2 D).', '马拉塔军侵夺马尔瓦与古吉拉特，掠德里（1737年）；纳迪尔败之于卡尔纳尔（§4.2 D）。'),
+  'cult': ('B', "Urdu poetry after Wali's Delhi visit and Sadarang's khayal at Muhammad Shah's court: one court's patronage (A test, 3).", '瓦利访德里后之乌尔都诗与穆罕默德沙宫廷中萨达朗之卡雅尔：一廷之赞助（A的检验第3项）。', 'D3', 'court'),
+  'tech': ('C', 'Artillery is Military (G3.1) and the crafts were inherited: the ordinary toolkit of its age (§4.4 C).', '火炮属军事（G3.1），工艺承自前代：当世通行技术（§4.4 C）。', 'D4', 'adopt'),
+  'soc': ('C', "Nader's massacre in Delhi (1739) came at the end (G4.1); no famine or toll of a tenth recorded before it.", '纳迪尔屠德里（1739年）在阶段末（G4.1）；此前未见饥荒或十分之一之死亡。', 'D6', 'cend')})
+P('P00847-02', '0 + 0 0 0', "Administration: the Peshwa's secretariat at Pune and the revenue shares under the sanads of 1719; Tarabai's war ended in Kolhapur's split.",
+  '行政：浦那之佩什瓦秘书厅与1719年敕令下之税收分成；塔拉巴伊之战以科尔哈布尔分立告终。', {
+  'econ': ('C', 'Chauth and sardeshmukhi levied by arms are Military (G3.1); its farming economy ordinary.', '以兵力征收之四一税与十一税属军事（G3.1）；其农业经济一般。', 'D2', 'conq'),
+  'mil': ('B', "Baji Rao routed the Nizam at Palkhed (1728) and Bhopal (1737) and raided Delhi: the leading power of India, below the world's best.", '巴吉·拉奥于帕尔赫德（1728年）与博帕尔（1737年）大败尼扎姆，掠德里：印度首强，不及世界最强。', 'D1', 'peer')})
+P('P01380-07', '+ + 0 0 0', 'Order: no revolt until the Moamoria (1769) at the end; Administration: the paik registers and khel units under the Bar-Barua and Bar-Phukan.',
+  '秩序：至末年之莫阿莫里亚之乱（1769年）前无乱；行政：派克名册与凯尔单位，隶于大巴鲁阿与大普坎。', {
+  'econ': ('C', 'Wet rice under the paik corvée, coinage and the Tibetan border trade: an ordinary economy of its age (the rung).', '派克徭役下之水稻、铸币与西藏边市：当世一般经济（阶梯）。', 'D7', 'rungE8'),
+  'mil': ('B', 'Subdued the Dimasa and Jaintia kingdoms (1706-1708) and held the Manas line: first among its neighbours (the rung).', '征服迪马萨与贾因蒂亚（1706—1708年），守马纳斯河一线：称雄邻近（阶梯）。', 'D7', 'rungE8'),
+  'cult': ('B', "The Rang Ghar, Sivasagar's temples and the buranji chronicles: one kingdom's works (the rung).", '朗加尔、锡沃萨格尔诸庙与布兰吉编年：一国之作（阶梯）。', 'D7', 'rungE8'),
+  'tech': ('C', 'Brick palaces and great tanks are building, credited under Culture (G3.1): the ordinary toolkit (the rung).', '砖砌宫殿与大池属建筑，计入文化（G3.1）：当世通行技术（阶梯）。', 'D7', 'rungE8'),
+  'soc': ('B', 'Each paik held two puras of rice land for his service: a livelihood fact of most of the phase (G9.3; the rung).', '每名派克以服役得二普拉稻田：贯穿多数年份之生计事实（G9.3；阶梯）。', 'D7', 'rungE8')})
+P('P01384-05', '0 0 0 0 0', 'Tests ordinary: the gyalpo with his kalon and district governors; tribute missions to Lhasa are not a test (G8.1).',
+  '五项皆属一般：国王与噶伦及地方长官；向拉萨之进贡使团非检验（G8.1）。', {
+  'econ': ('B', "Leh's caravan trade between Kashmir, Yarkand and Lhasa and the pashmina wool: a rich regional trade centre (§4.1 B).", '列城往来克什米尔、叶尔羌与拉萨之商队贸易及帕什米纳羊绒：富庶之区域贸易中心（§4.1 B）。', 'D2', 'fact'),
+  'cult': ('B', 'The gompas of Hemis and Lamayuru and the Ladakh Chronicles: one valley\'s Tibetan Buddhist art (A test, 3).', '赫米斯与拉玛玉如诸寺及《拉达克王统记》：一河谷之藏传佛教艺术（A的检验第3项）。', 'D3', 'one'),
+  'tech': ('C', 'Forts, matchlocks and estate militias are Military (G3.1): the ordinary toolkit of its age.', '城堡、火绳枪与庄园民兵属军事（G3.1）：当世通行技术。', 'D4', 'g31')})
+P('P01387-03', '0 0 0 0 0', 'Tests ordinary: kings ruling through the pradhans and kajis of the city; the Gorkha conquest came at the end.',
+  '五项皆属一般：国王经由城中普拉丹与卡吉治理；廓尔喀征服在阶段末。', {
+  'cult': ('B', "The Nyatapola temple (1702) and the palace of fifty-five windows: one city's Newar architecture (A test, 3).", '尼亚塔波拉塔（1702年）与五十五窗宫：一城之尼瓦尔建筑（A的检验第3项）。', 'D3', 'one'),
+  'tech': ('C', NEWT[0], NEWT[1], 'D4', 'g31'),
+  'soc': ('B', 'Guthi trusts kept temples, rest-houses and water spouts across the city: public works above the ordinary (§4.6 B).', '古提信托维持全城寺庙、旅舍与水口：高于一般之公共设施（§4.6 B）。', 'D6', 'fact')})
+P('P01389-02', '+ + 0 0 0', "Order: no revolt under the Nasiri nawabs; Administration: Murshid Quli's revenue settlement and khalsa lands; Alivardi's coup (1740) ended it.",
+  '秩序：纳西里诸纳瓦卜治下无乱；行政：穆尔希德·库里之田赋厘定与皇庄；阿利瓦迪政变终之。', {
+  'econ': ('A', "Bengal's muslin, silk and saltpetre, the European companies' largest Asian source, and Jagat Seth's banks: with Britain and the Yangzi a leading economy.", '孟加拉之细布、生丝与硝石为欧洲诸公司最大之亚洲货源，兼塞特银行：与英国、长江并为领先经济。', 'D2', 'twoeco2')}, ('bengal_textiles',))
+P('P01742-04', '- 0 0 0 -', 'Order weak: the Bednur invasions (1732-1737) and feuding princes regent; Integration weak: Kadathanad broke away (1749).',
+  '秩序为弱：贝德努尔入侵（1732—1737年），摄政王子相争；整合为弱：卡达塔纳德分离。', {
+  'econ': ('C', 'Pepper and cardamom sold through Tellicherry, revenues mortgaged to the Company: poor, not a breakdown (§4.1 D).', '胡椒与豆蔻经特利切里出售，岁入抵押于公司：贫弱而非崩坏（§4.1 D）。', 'D2', 'size'),
+  'mil': PAT('Overrun by Bednur (1732-1734) and saved only by the Company at Tellicherry (§4.2 D: patron named).', '为贝德努尔所侵（1732—1734年），赖特利切里之公司方得保全（§4.2 D：写明庇护者）。')})
+# ---- Southern Europe
+P('P00317-03', '0 0 0 0 0', 'Tests ordinary: elected popes with legates over the provinces; the bull against nepotism (1692) and mild reforms.',
+  '五项皆属一般：教皇选立，使节治理诸省；反裙带诏书（1692年）与温和改革。', {
+  'mil': OVR('Austrian troops took Comacchio (1708) and forced the pope to terms (1709); armies crossed it at will (§4.2 D).', '奥地利军取科马基奥（1708年），迫教皇议和（1709年）；诸军任意过境（§4.2 D）。'),
+  'cult': ('B', "The Spanish Steps (1725), the Trevi Fountain and the Grand Tour's academies: one city's art; Rome's antiquity is inherited (G3).", '西班牙阶梯（1725年）、特雷维喷泉与大旅行之学院：一城之艺术；罗马古迹承自前代（G3）。', 'D3', 'one')})
+P('P00539-12', '- 0 0 - -', 'Order weak: war between rival kings; Succession weak: Charles III against Philip V; Integration weak: Valencia and Aragon lost (1707).',
+  '秩序为弱：两王交战；更替为弱：查理三世对腓力五世；整合为弱：失瓦伦西亚与阿拉贡（1707年）。', {
+  'econ': ('D', 'The sieges of Barcelona (1705, 1713-1714) and the loss of the realms\' revenues: a breakdown inside the phase (§4.1 D).', '巴塞罗那之围（1705、1713—1714年）与诸王国岁入之丧失：阶段内之崩坏（§4.1 D）。', 'D2', 'fact'),
+  'mil': OVR('Beaten by the Bourbon and French armies at Almansa (1707) and Barcelona (1714) (§4.2 D).', '于阿尔曼萨（1707年）与巴塞罗那（1714年）为波旁与法军所败（§4.2 D）。')})
+P('P00579-07', '0 + 0 0 +', 'Administration: the secretaries of state and intendants (1718); Integration: the Nueva Planta united the Crown of Aragon to Castile\'s government.',
+  '行政：国务秘书与监察官（1718年）；整合：新基本法令使阿拉贡王冠并入卡斯蒂利亚之治理。', {
+  'mil': ('B', 'Won the succession war and took Naples and Sicily (1734) for the dynasty, but lost at Cape Passaro (1718): below France and Britain.', '赢得继承战争，为王朝取那不勒斯与西西里（1734年），然败于帕萨罗角（1718年）：不及英、法。', 'D1', 'peer')})
+P('P00606-02', '0 0 0 0 0', 'Tests ordinary: the Consell de la Terra under distant co-princes; no revolt or broken succession recorded.',
+  '五项皆属一般：远方共治亲王之下之土地议事会；未见叛乱或继承破裂。', {
+  'mil': PAT('A militia only, its neutrality kept by the co-princes of France and Urgell (§4.2 D: patron named).', '仅有民兵，其中立赖法国与乌赫尔共治亲王维持（§4.2 D：写明庇护者）。')})
+P('P00633-11', '0 0 0 - 0', "Succession weak: Brâncoveanu executed by the Porte (1714) and the throne made by Constantinople; the other tests ordinary.",
+  '更替为弱：布伦科维亚努为奥斯曼朝廷所杀（1714年），王位由君士坦丁堡定；余项一般。', {
+  'econ': ('C', 'A wealthy court is not productivity or trade; the grain and cattle economy of a tributary principality (§4.1 C).', '宫廷富有不等于生产与贸易；纳贡公国之粮畜经济（§4.1 C）。', 'D2', 'row'),
+  'mil': PAT('A tributary principality, its prince set up and removed by the Porte (§4.2 D: patron named).', '纳贡公国，其君由奥斯曼朝廷废立（§4.2 D：写明庇护者）。'),
+  'cult': ('B', 'The Brâncovenesc style of Hurezi and the presses in Romanian, Greek and Arabic: one court\'s works (A test, 3).', '胡雷济之布伦科维亚努风格与罗马尼亚文、希腊文、阿拉伯文印刷所：一廷之作（A的检验第3项）。', 'D3', 'court')})
+P('P00788-09', '0 0 0 0 0', "Tests ordinary: Cosimo III's long reign kept order; the succession settled by the powers (1718-1735) did not break the state.",
+  '五项皆属一般：科西莫三世长期在位，秩序维持；列强议定继承（1718—1735年）未使国家破裂。', {
+  'econ': ('C', "Livorno's free port flourished while Florence's silk declined: decline, not a breakdown (§4.1 D).", '里窝那自由港兴盛，佛罗伦萨丝业衰落：衰退而非崩坏（§4.1 D）。', 'D2', 'row'),
+  'mil': PAT('Its succession disposed of by the powers (1718) and Spanish garrisons sent in (1731) (§4.2 D: patron named).', '其继承由列强处置（1718年），西班牙驻军入境（1731年）（§4.2 D：写明庇护者）。'),
+  'soc': ('C', 'Beggars in Florence and a falling population, but no famine or toll of a tenth recorded (G9.2).', '佛罗伦萨乞丐众多，人口下降，然未见饥荒或十分之一之死亡（G9.2）。', 'D6', 'livd')})
+P('P00793-09', '0 0 0 0 0', 'Tests ordinary: a small court with its own administration; no revolt or broken succession recorded.',
+  '五项皆属一般：小朝廷自有行政；未见叛乱或继承破裂。', {
+  'mil': PAT('Imperial troops quartered on it and its succession fixed by the powers (1718) (§4.2 D: patron named).', '帝国军队驻扎其境，其继承由列强议定（1718年）（§4.2 D：写明庇护者）。')})
+P('P00793-10', '0 0 0 0 0', 'Tests ordinary in a five-year phase: a regency, then Charles\'s court (1732) until he left for Naples.',
+  '五年之阶段中五项皆属一般：先为摄政，后为卡洛斯之廷（1732年），至其往那不勒斯。', {
+  'mil': OVR('Occupied by Austria in 1731 and handed over to the Habsburgs (1736) (§4.2 D).', '1731年为奥地利所占，1736年交予哈布斯堡（§4.2 D）。')})
+P('P00854-03', '- - 0 0 -', 'Order weak: blood feuds and the Ottoman campaigns of 1712 and 1714; Administration weak: no offices beyond the vladika; Integration weak: tribes apart.',
+  '秩序为弱：血仇与1712、1714年奥斯曼之征讨；行政为弱：主教之外无官署；整合为弱：诸部各自为政。', {
+  'econ': ('C', 'Highland herding and terrace farming: small or poor is not a breakdown (G2, §4.1 D).', '山地畜牧与梯田耕作：狭小贫瘠不等于崩坏（G2、§4.1 D）。', 'D2', 'size'),
+  'cult': ('C', "Cetinje monastery rebuilt by Danilo and the oral epic: the common forms of its age (§4.3 C).", '达尼洛重建之采蒂涅修道院与口传史诗：当世通行之式（§4.3 C）。', 'D3', 'def'),
+  'tech': ('C', 'Muskets, stone houses and herding: the ordinary toolkit of a highland people (§4.4 D needs more).', '火枪、石屋与畜牧：山地民族通行技术（§4.4之D须更甚）。', 'D4', 'def'),
+  'soc': ('C', 'Blood feuds and the Ottoman raids of 1712 and 1714; no famine or toll of a tenth recorded (G9.2).', '血仇与1712、1714年奥斯曼之袭扰；未见饥荒或十分之一之死亡（G9.2）。', 'D6', 'livd')})
+P('P02217-06', '0 0 0 0 0', 'Tests ordinary: governors and the senate under a distant duke; no revolt recorded.',
+  '五项皆属一般：远方公爵之下之总督与元老院；未见叛乱。', {
+  'mil': PAT('Defended only by the emperor\'s armies; Alessandria and the Lomellina ceded to Savoy (1707) (§4.2 D: patron named).', '仅赖皇帝之军防卫；亚历山德里亚与洛梅利纳割予萨伏依（1707年）（§4.2 D：写明庇护者）。')})
+# ---- Southeast Asia
+P('P00655-12', '0 0 0 - 0', 'Succession weak: wars at the deaths of Phetracha (1703), Sua (1709) and Thai Sa (1733); the other tests ordinary.',
+  '更替为弱：碧陀罗阇（1703年）、素（1709年）与泰沙（1733年）死时之继承战；余项一般。', {
+  'econ': ('B', 'The rice trade with China through Chinese merchants: a rich entrepôt, first of the mainland, one trade (S416 D5).', '经华商与中国之稻米贸易：富庶之商埠，大陆东南之首，一项贸易（S416 D5）。', 'D2', 'oneres'),
+  'cult': ('C', 'Temple restoration and court letters in the common forms; the revival came under Borommakot (1733-1758, G4.2).', '修复寺庙与宫廷文学循通行之式；复兴在波隆摩谷时（1733—1758年，G4.2）。', 'D3', 'g42'),
+  'tech': ('C', GUNT[0], GUNT[1], 'D4', 'g31')})
+P('P00708-03', '0 0 0 0 0', 'Tests ordinary: the Trịnh lords ruled for the Lê; the risings of the 1740s were put down; most years at peace (G4.1).',
+  '五项皆属一般：郑主代黎治国；1740年代之起事皆平；多数年份太平（G4.1）。', {
+  'econ': ('C', 'Rice, the craft villages and Chinese-run mines in the north; Phố Hiến\'s trade declined: an ordinary economy (§4.1 C).', '北方之稻米、手工村与华人经营之矿；庯宪之贸易衰落：一般经济（§4.1 C）。', 'D2', 'row'),
+  'cult': ('B', "Lê Quý Đôn's encyclopaedic works: one scholar, read within Đại Việt (A test, 3).", '黎贵惇之类书：一位学者，读者限于大越（A的检验第3项）。', 'D3', 'one'),
+  'soc': ('C', 'Famines and peasant risings of the 1740s named; no toll of a tenth recorded, and most years were the Trịnh peace (G4.1).', '写明1740年代之饥荒与农民起事；未见十分之一之死亡，多数年份为郑氏太平（G4.1）。', 'D6', 'notoll')})
+P('P00917-07', '0 + 0 0 +', 'Administration: provinces organised with registers (Gia Định, 1698); Integration: Panduranga and the delta held; the rest ordinary.',
+  '行政：设府并造册（嘉定，1698年）；整合：宾童龙与三角洲皆维持；余项一般。', {
+  'econ': ('B', "Hội An's China and Japan trade and the new rice lands of the Mekong delta: a rich regional trade (§4.1 B).", '会安之对华对日贸易与湄公河三角洲之新垦稻田：富庶之区域贸易（§4.1 B）。', 'D2', 'fact'),
+  'mil': ('B', 'Absorbed Panduranga (1693) and took the Khmer delta: first among its neighbours (A test, 2).', '并宾童龙（1693年），取高棉三角洲：称雄邻近（A的检验第2项）。', 'D1', 'peer'),
+  'cult': ('C', "Nguyễn Phúc Chu's Buddhist revival with Thạch Liêm (1695): one court's piety in the common forms (§4.3 C).", '阮福淍偕石濂之佛教复兴（1695年）：一廷之信仰，循通行之式（§4.3 C）。', 'D3', 'row')})
+# ---- West Africa
+P('P00795-06', '0 0 0 0 0', "Tests ordinary: Lat Sukaabe's centralised court with the Geej matrilineage; the marabouts co-opted.",
+  '五项皆属一般：拉特·苏卡贝之集权朝廷与盖杰母系；马拉布特为其所用。', {
+  'econ': ('C', 'Royal control of the slave and gum trade with the French: tribute of one trade, an ordinary economy (§4.1 C).', '王室控制对法之奴隶与树胶贸易：一项贸易之抽成，一般经济（§4.1 C）。', 'D2', 'oneres'),
+  'mil': ('B', 'A firearms army of royal slaves (tyeddo) that ruled Cayor and Baol together: first among its neighbours.', '王室奴隶组成之火器军（tyeddo），兼领卡约尔与巴奥尔：称雄邻近。', 'D1', 'peer')})
+P('P00809-04', '0 0 0 0 0', 'Tests ordinary: the court at Savi among the company lodges; Dahomey\'s conquest (1727) ended it.',
+  '五项皆属一般：萨维之朝廷居诸公司商馆之间；达荷美之征服（1727年）终之。', {
+  'econ': ('B', "The slave market at Ouidah, where every company's ships waited on the king: one trade, B at most (S416 D5).", '维达之奴隶市场，各公司船只皆候王命：一项贸易，至多B（S416 D5）。', 'D2', 'oneres')})
+P('P00815-06', '0 + 0 + 0', "Administration: Agaja's standing army and royal officers over the conquests; Succession: the royal rule kept; Oyo's tribute is Military.",
+  '行政：阿加贾之常备军与王室官员治理所征之地；更替：王位继承之制维持；向奥约纳贡属军事。', {
+  'econ': ('C', "Ouidah's trade taken by conquest (1727) fell under the wars: plunder is Military (G3.1).", '以征服取得之维达贸易（1727年）因战事而衰：掠夺属军事（G3.1）。', 'D2', 'conq'),
+  'mil': ('B', 'A standing army took Allada (1724) and Whydah (1727), yet paid tribute to Oyo from 1730: first among its neighbours.', '常备军取阿拉达（1724年）与维达（1727年），然1730年起向奥约纳贡：称雄邻近。', 'D1', 'peer'),
+  'tech': ('C', 'Firearms and field fortifications are Military (G3.1): the ordinary toolkit of its age.', '火器与野战工事属军事（G3.1）：当世通行技术。', 'D4', 'g31')})
+P('P00865-04', '0 0 0 0 0', "Tests ordinary: Seku Watara's alliance of war houses; no revolt or broken succession before his death.",
+  '五项皆属一般：塞库·瓦塔拉之武家联盟；其死前未见叛乱或继承破裂。', {
+  'econ': ('B', 'Kong\'s Dyula merchants on the gold and kola routes from Djenné to the coast: a rich regional trade centre (§4.1 B).', '孔之迪尤拉商人行于自杰内至海岸之黄金与可乐果商路：富庶之区域贸易中心（§4.1 B）。', 'D2', 'fact'),
+  'mil': ('B', 'Took Sya (1737) and besieged Ségou for nine months (1739-1740): first among its neighbours (A test, 2).', '取锡亚（1737年），围塞古九月（1739—1740年）：称雄邻近（A的检验第2项）。', 'D1', 'peer')})
+P('P00866-01', '0 + 0 0 0', "Administration: Biton's tondjon army and his levy of cowries; the other tests ordinary: one strong test (G8.3).",
+  '行政：比通之通戎军与贝币征课；余项一般：仅一项为强（G8.3）。', {
+  'econ': ('C', 'The Niger trade and cowrie levies: taxation is Governance (G3.1); an ordinary economy (§4.1 C).', '尼日尔河贸易与贝币征课：赋税属治理（G3.1）；一般经济（§4.1 C）。', 'D2', 'g31'),
+  'mil': ('B', 'The tondjon army and war canoes beat Kong twice (1725, 1740) and took Djenné: first among its neighbours (A test, 2).', '通戎军与战舟两败孔（1725、1740年），取杰内：称雄邻近（A的检验第2项）。', 'D1', 'peer')})
+P('P00875-01', '0 0 0 0 0', 'Tests ordinary: the jihad founded a federation of nine diwe under an elected almamy.',
+  '五项皆属一般：圣战建立九迪瓦之联邦，由选立之阿尔马米统领。', {
+  'mil': ('B', 'Beat the Yalunka at Talansan (1727) and held the highlands: first among its neighbours (A test, 2).', '于塔兰桑败亚隆卡（1727年），据有高原：称雄邻近（A的检验第2项）。', 'D1', 'peer'),
+  'cult': ('C', "The jihad's Quranic schools in the common forms; Futa Jallon's fame for learning came later (G4.2).", '圣战之古兰经学校循通行之式；富塔贾隆之学名在后（G4.2）。', 'D3', 'g42')})
+P('P02269-01', '0 0 0 - 0', "Succession weak: the interregnum after Bubu Malick; the other tests ordinary.",
+  '更替为弱：布布·马利克死后之空位；余项一般。', {
+  'cult': ('C', 'A refuge for Muslim scholars is a label; no school or work of its own is named (G10).', '穆斯林学者之避难所属标签；未见自身之学校或著作（G10）。', 'D3', 'lab')})
+P('P02299-01', '0 0 0 0 0', 'Limited evidence; no test can be read (G5): the houses of Duke Monmouth and Duke Africa under short reigns.',
+  '证据有限；五项无从判读（G5）：短祚诸王之下之蒙茅斯公爵与非洲公爵诸家。', {
+  'econ': ('B', 'The slave port for Igboland where Barbot found English and Dutch ships (1699): a rich trading town, one trade (S416 D5).', '伊博地区之奴隶港，巴尔博见英荷之船（1699年）：富庶之商镇，一项贸易（S416 D5）。', 'D2', 'oneres')})
+P('P02308-02', '0 0 0 - 0', 'Succession weak: a run of short reigns from Gimba III to Lafiya II; the other tests ordinary.',
+  '更替为弱：自金巴三世至拉菲亚二世诸王短祚相继；余项一般。', {
+  'mil': ('C', 'Raided for slaves by its neighbours, but no invader overran it or took tribute (§4.2 D needs more).', '为邻国掠奴，然未遭侵夺或纳贡（§4.2之D须更甚）。', 'D1', 'noD')})
+# ---- West Asia
+P('P00721-04', '0 0 0 0 0', 'Limited evidence; no test can be read (G5): a town chief over kin and clients; no disorder recorded.',
+  '证据有限；五项无从判读（G5）：镇长统领亲族与依附者；未见失序。', {
+  'econ': ('C', 'A single oasis of dates and grain: small or poor is not a breakdown (G2, §4.1 D).', '一片椰枣与谷物之绿洲：狭小贫瘠不等于崩坏（G2、§4.1 D）。', 'D2', 'size'),
+  'mil': ('C', 'A small town force that held its own by alliances; no outside power overran it (§4.2 D needs more).', '小镇武力，借结盟守土；未遭外敌侵夺（§4.2之D须更甚）。', 'D1', 'noD')})
+P('P00730-07', '- 0 0 - -', 'Order weak: feuds with the Dadiani; Succession weak: Ottoman-backed coups (1741, 1746); Integration weak: Mingrelia and Guria apart.',
+  '秩序为弱：与达迪亚尼相争；更替为弱：奥斯曼所助之政变（1741、1746年）；整合为弱：二公国自立。', {
+  'econ': ('C', 'Farming and wine, with captives sold by princes: no breakdown of the economy recorded (§4.1 D).', '农耕与葡萄酒，诸侯售卖俘虏：未见经济崩坏之记载（§4.1 D）。', 'D2', 'row'),
+  'mil': PAT('Under Ottoman suzerainty, its kings set up by Ottoman-backed coups (§4.2 D: patron named).', '处奥斯曼宗主之下，国王由奥斯曼支持之政变所立（§4.2 D：写明庇护者）。')})
+P('P00761-09', '- - 0 - -', "Order weak: the Afghans held Isfahan; Administration weak: Tahmasp's court wandering in the north; Succession weak; Integration weak: the west lost.",
+  '秩序为弱：阿富汗人据伊斯法罕；行政为弱：塔赫马斯普之廷流徙于北方；更替为弱；整合为弱：失西部。', {
+  'econ': ('D', 'Isfahan in Afghan hands and the west under Ottoman and Russian armies: a breakdown inside the phase (§4.1 D).', '伊斯法罕落入阿富汗人之手，西部为奥斯曼与俄军所据：阶段内之崩坏（§4.1 D）。', 'D2', 'fact'),
+  'mil': OVR('The Afghans, Ottomans and Russians took Isfahan, the west and the Caspian provinces (1722-1724) (§4.2 D).', '阿富汗、奥斯曼与俄国取伊斯法罕、西部与里海诸省（1722—1724年）（§4.2 D）。'),
+  'soc': ('C', 'War and exactions are named; no toll of about a tenth is recorded for these years (G9.2).', '写明战争与苛敛；此期未见约十分之一死亡之记载（G9.2）。', 'D6', 'notoll')})
+P('P00761-10', '+ 0 0 0 +', "Order: Nader put down the revolts; Integration: Isfahan, the west and the Caucasus recovered; the other tests ordinary in a four-year phase.",
+  '秩序：纳迪尔平定诸叛；整合：收复伊斯法罕、西部与高加索；四年之阶段中余项一般。', {
+  'mil': ('A', 'Nader drove out the Afghans and beat the Ottomans at Yeghevard (1735); Russia gave back the Caspian lands: with the Ottomans the strongest of Asia.', '纳迪尔逐阿富汗人，于耶格瓦尔德败奥斯曼（1735年）；俄国归还里海诸地：与奥斯曼同为亚洲最强。', 'D1', 'cmp')})
+P('P00824-03', '- 0 0 - -', 'Order weak: civil war between the Ghafiri and Hinawi; Succession weak: Saif bin Sultan II four times enthroned; Integration weak: the coast lost.',
+  '秩序为弱：加菲里与希纳维两派内战；更替为弱：赛义夫·本·苏尔坦二世四度即位；整合为弱：失沿海。', {
+  'mil': OVR('Nader Shah\'s armies invaded (1737, 1742) and held Muscat and the coast (§4.2 D).', '纳迪尔沙之军入侵（1737、1742年），据马斯喀特与沿海（§4.2 D）。'),
+  'soc': ('C', 'The civil war and the Persian occupation are named; no toll of about a tenth is recorded (G9.2).', '写明内战与波斯占领；未见约十分之一死亡之记载（G9.2）。', 'D6', 'notoll')})
+P('P01067-12', '- 0 0 - 0', 'Order weak: fighting among the sharifs; Succession weak: frequent depositions by rival claimants and the governors.',
+  '秩序为弱：诸谢里夫相争；更替为弱：对立者与总督屡加废立。', {
+  'cult': ('C', "The haram's scholars came from the whole Muslim world, hosted, not created, by the sharifs (G3).", '禁寺之学者来自整个伊斯兰世界，为谢里夫所寄托而非所创（G3）。', 'D3', 'g3')})
+P('P01411-01', '0 0 0 0 0', 'Tests ordinary: royal rule through the great noble houses, with David II governing for his father.',
+  '五项皆属一般：王室经由大贵族之家治理，大卫二世代父理政。', {
+  'mil': PAT('A Safavid vassal, raided by the Dagestanis (§4.2 D: patron named).', '萨法维之附庸，遭达吉斯坦人袭扰（§4.2 D：写明庇护者）。')})
+# ---- Western Europe
+P('P00812-05', '+ 0 + 0 0', 'Order: no revolt until 1747; Law: provincial courts and secure contracts; Administration ordinary: the Generality stopped payments (1715).',
+  '秩序：1747年前无乱；法令：省级法院与契约有保障；行政一般：联省财政停付（1715年）。', {
+  'econ': ('A', "Amsterdam remained Europe's capital market, lending to Britain and the powers: with London a leading economy of its age.", '阿姆斯特丹仍为欧洲之资本市场，贷款予英国与列强：与伦敦并为当世领先之经济。', 'D2', 'cmp'),
+  'cult': ('B', "Boerhaave's clinical teaching and 's Gravesande's Newtonian physics drew students from all Europe to Leiden: one university.", '布尔哈夫之临床教学与斯赫拉弗桑德之牛顿物理吸引全欧学子至莱顿：一校而已。', 'D3', 'one'),
+  'tech': ('B', "Fahrenheit's mercury thermometer (1714) and Leiden's instrument makers: science without a lasting advantage (§4.4 B).", '华伦海特之水银温度计（1714年）与莱顿之仪器匠：无持久优势之科学（§4.4 B）。', 'D4', 'sciB'),
+  'soc': ('B', 'Town poor relief, orphanages and high literacy held in every province: livelihoods above the ordinary (§4.6 B).', '各省城市济贫、孤儿院与高识字率：生计高于一般（§4.6 B）。', 'D6', 'fact')})
+P('P00859-01', '+ + + + 0', 'Order: only the Jacobite risings of 1715 and 1745, put down within months; Administration: the excise and Treasury; Law: secure courts; Succession by statute.',
+  '秩序：仅1715与1745年詹姆斯党起事，数月即平；行政：消费税与财政部；法令：法院可靠；更替依法。', {
+  'econ': ('A', 'The Bank, a funded debt and the Atlantic re-export trade: with Amsterdam the leading economy and capital market of its age.', '英格兰银行、有担保之国债与大西洋转口贸易：与阿姆斯特丹并为当世领先之经济与资本市场。', 'D7', 'cmp'),
+  'mil': ('A', 'Command of the sea, Dettingen (1743), Plassey (1757) and Quebec (1759): with France the strongest arms of its age.', '制海权，德廷根（1743年）、普拉西（1757年）与魁北克（1759年）：与法国同为当世最强。', 'D7', 'cmp'),
+  'cult': ('A', "Hume, Johnson's Dictionary, Handel and the novels of Defoe, Richardson and Fielding, read across Europe: with France the leading centre.", '休谟、约翰逊之词典、亨德尔与笛福、理查森、菲尔丁之小说，全欧皆读：与法国并为首要中心。', 'D7', 'cmp'),
+  'tech': ('A', "Darby's coke smelting (1709) and about 125 Newcomen engines by 1733, copied on the Continent: at the world frontier, with a lasting edge.", '达比之焦炭炼铁（1709年）与至1733年约一百二十五台纽科门机，欧陆仿之：处世界前沿，具持久优势。', 'D7', 'cmp'),
+  'soc': ('B', 'Parish relief under the poor law and literacy of about 60 per cent of men: livelihoods above the ordinary (§4.6 B).', '济贫法下之教区救济与男子识字约六成：生计高于一般（§4.6 B）。', 'D7', 'rungE8')}, ('newcomen_1733',))
+
+# ================================================================ THE REST (153 phases), by rule
+REST = {}
+Q('P00301-11', '0 0 0 0 0', 'Tests ordinary: a long-lived court at Ngazargamu with fief-holders; no revolt or broken succession recorded.',
+  '五项皆属一般：恩加扎尔加穆之朝廷长存，领封者辅之；未见叛乱或继承破裂。')
+Q('P00542-09', '- 0 0 - -', 'Order weak: the civil war; Succession weak: the oba\'s authority defied; Integration weak: the chiefs ruled their own towns.',
+  '秩序为弱：内战；更替为弱：奥巴之权遭蔑视；整合为弱：诸酋长各治其镇。')
+Q('P00576-09', '- 0 0 - 0', 'Order weak: the war between Abhai Singh and Bakht Singh; Succession weak: Ajit Singh killed by his son (1724).',
+  '秩序为弱：阿拜·辛格与巴克特·辛格交战；更替为弱：阿吉特·辛格为其子所杀（1724年）。')
+Q('P00657-09', '- 0 0 - -', 'Order weak: civil wars after Sourigna Vongsa; Succession weak: usurpations; Integration weak: the partition of 1707.',
+  '秩序为弱：苏里亚旺萨之后内战；更替为弱：篡位相继；整合为弱：1707年之分裂。')
+Q('P00661-07', '- 0 0 - 0', 'Order weak: civil wars; Succession weak: rival buurbas installed by Cayor and the claimants.',
+  '秩序为弱：内战；更替为弱：卡约尔与诸争位者扶立之对立君主。')
+Q('P00680-04', '0 + 0 + 0', 'Administration: the council of state and provincial governors; Succession: kings chosen by the council from the royal clan; the rest ordinary.',
+  '行政：国务议事会与地方长官；更替：议事会于王族中选立国王；余项一般。')
+Q('P00774-03', '- 0 0 - 0', 'Order weak: five decades of factional fighting; Succession weak: rulers made and unmade by the factions.',
+  '秩序为弱：五十年派系争斗；更替为弱：君主由派系废立。')
+Q('P00785-02', '- 0 0 - -', 'Order weak: the Bugis and Raja Kecil fought for the throne; Succession weak: a new house and a usurper; Integration weak.',
+  '秩序为弱：布吉斯人与拉惹吉吉争位；更替为弱：新王室与篡位者；整合为弱。')
+Q('P00786-06', '- 0 0 0 -', 'Order weak: rule by palace ministers and their feuds; Integration weak: breakaway palegars and Ramnad lost (1702).',
+  '秩序为弱：宫廷大臣专权相争；整合为弱：诸领主分离，失拉姆纳德（1702年）。')
+Q('P00804-07', '- 0 0 - -', 'Order weak: civil war between the confederations; Succession weak: two kings (Augustus II, Stanisław); Integration weak: the lands occupied.',
+  '秩序为弱：诸联盟内战；更替为弱：两王并立（奥古斯特二世、斯坦尼斯瓦夫）；整合为弱：国土被占。')
+Q('P00810-08', '- 0 0 - -', 'Order weak: repeated revolts; Succession weak: kings installed with VOC help; Integration weak: the north coast under the Company.',
+  '秩序为弱：叛乱屡起；更替为弱：国王借荷兰东印度公司之力即位；整合为弱：北海岸属公司。')
+Q('P00817-05', '- 0 0 - 0', 'Order weak: fratricidal wars; Succession weak: the sons of Bukr fought for the throne.',
+  '秩序为弱：兄弟相残之战；更替为弱：布克尔诸子争位。')
+Q('P00835-03', '- 0 0 0 -', "Order weak: Lhazang's coup and the deposition of the Sixth Dalai Lama split Tibet; Integration weak: the Tibetans' loyalty lost.",
+  '秩序为弱：拉藏汗之政变与废黜六世达赖分裂西藏；整合为弱：失藏人之效忠。')
+Q('P00857-04', '0 0 + 0 +', "Law: Okomfo Anokye's laws for the union; Integration: the states held under the Golden Stool; the rest ordinary.",
+  '法令：奥孔佛·阿诺奇为联盟所定之法；整合：诸邦归于金凳之下；余项一般。')
+Q('P00862-05', '- 0 0 - 0', 'Order weak: a war of conquest in progress; Succession weak: Mahmud killed his uncle to take power (1717).',
+  '秩序为弱：征战未已；更替为弱：马哈茂德杀叔夺位（1717年）。')
+Q('P00864-01', '0 0 0 - 0', "Succession weak: Dost Ali fell (1740) and two nawabs were murdered (1742, 1744); Saadatullah's long reign before it.",
+  '更替为弱：多斯特·阿里阵亡（1740年），两纳瓦卜遇害（1742、1744年）；此前萨阿杜拉久在位。')
+Q('P00872-04', '+ + 0 0 0', "Order: Saadat Khan subdued the zamindars; Administration: his revenue settlement; the other tests ordinary.",
+  '秩序：萨阿达特汗制服诸地主；行政：其田赋厘定；余项一般。')
+Q('P00874-04', '+ + 0 0 0', 'Order: Asaf Jah held the six southern subahs; Administration: the Mughal revenue system under his diwan; the other tests ordinary.',
+  '秩序：阿萨夫·贾领德干六省；行政：其迪万主持莫卧儿税制；余项一般。')
+Q('P01417-03', '+ 0 0 0 +', 'Order: the Turkish officers removed (1711) and no revolt after; Integration: the Fezzan and Cyrenaica brought under; the rest ordinary.',
+  '秩序：除土耳其军官（1711年），此后无乱；整合：费赞与昔兰尼加归附；余项一般。')
+Q('P01728-03', '- 0 0 0 -', 'Order weak: court intrigue and rebellious jagirdars; Integration weak: forts lost to its neighbours.',
+  '秩序为弱：宫廷阴谋与叛乱之领地主；整合为弱：诸堡失于邻邦。')
+Q('P01731-01', '+ 0 0 0 +', 'Order: Bakht Buland brought order and settled villages (Jenkins); Integration: Hindus and Muslims in his service; the rest ordinary.',
+  '秩序：巴赫特·布兰德建立秩序、安置村落（詹金斯）；整合：印度教徒与穆斯林皆为其用；余项一般。')
+Q('P01735-01', '0 0 0 - 0', 'Succession weak: Budh Singh deposed by Jaipur and a nominee installed (1729); the other tests ordinary.',
+  '更替为弱：布德·辛格为斋浦尔所废，另立其所举之人（1729年）；余项一般。')
+Q('P02095-01', '+ + + 0 0', 'Order: peace restored after the French occupation; Administration: a reformed administration; Law: the Code Léopold (1701).',
+  '秩序：法军占领后恢复太平；行政：改革之行政；法令：《利奥波德法典》（1701年）。')
+Q('P02367-01', '0 0 + 0 +', 'Law: common laws over the allied chiefs; Integration: 200 miles of coast held for four decades; the rest ordinary.',
+  '法令：同盟诸酋共守之法；整合：二百英里海岸维持四十年；余项一般。')
+Q('P02374-04', '0 0 0 0 0', 'Tests ordinary: queens and kings of the Guterres line; the civil wars of the 1750s came late.',
+  '五项皆属一般：古特雷斯系之女王与国王；1750年代之内战在后。')
+Q('P00602-16', '0 0 0 - 0', 'Succession weak: Tekle Haymanot I killed (1708) and Dawit III poisoned (1721); the other tests ordinary.',
+  '更替为弱：特克勒·海马诺特一世被杀（1708年），达维特三世被毒（1721年）；余项一般。')
+Q('P00772-05', '0 0 0 - 0', 'Succession weak: wars between rival seats; the other tests ordinary.',
+  '更替为弱：对立王座之间交战；余项一般。')
+Q('P01630-06', '0 0 0 - 0', 'Succession weak: contested successions; personal unions with Soppeng and Gowa; the other tests ordinary.',
+  '更替为弱：继位相争；与索彭及戈瓦共主；余项一般。')
+Q('P01618-02', '0 0 0 - 0', "Succession weak: struggles for power after the founder's death; the other tests ordinary.",
+  '更替为弱：开国者死后争权；余项一般。')
+Q('P00718-03', '0 0 0 - 0', 'Succession weak: khans replaced by the Porte; the other tests ordinary.',
+  '更替为弱：可汗由奥斯曼朝廷更换；余项一般。')
+Q('P02266-03', '0 0 0 - 0', 'Succession weak: short reigns of the early eighteenth century; the other tests ordinary.',
+  '更替为弱：十八世纪初诸王短祚；余项一般。')
+Q('P02287-03', '0 0 0 - 0', 'Succession weak: short reigns among four branches; the other tests ordinary.',
+  '更替为弱：四支之间诸王短祚；余项一般。')
+Q('P02291-01', '0 0 0 0 -', 'Integration weak: subject towns lost; an abdication did not break the state.',
+  '整合为弱：失所属诸镇；一次逊位未使国家破裂。')
+Q('P01639-03', '0 0 0 0 0', "Tests ordinary: Mahmud Iskandar's long reign; the civil wars of the 1740s came at the end (G4.1).",
+  '五项皆属一般：马哈茂德·伊斯坎达尔长期在位；1740年代之内战在阶段末（G4.1）。')
+Q('P00649-03', '0 0 0 0 -', 'Integration weak: power divided between the courts of Suruaso and Sungai Tarab; the other tests ordinary.',
+  '整合为弱：权分于苏鲁阿索与双溪达拉两廷；余项一般。')
+Q('P00754-02', '0 0 0 0 0', 'Tests ordinary: the Maad Saloum and his council; the short reigns of the 1760s came late.',
+  '五项皆属一般：萨卢姆王与其议事会；1760年代之短祚在后。')
+Q('P02055-05', '0 0 0 0 0', 'Tests ordinary: an absent court at Düsseldorf; no revolt or broken succession recorded.',
+  '五项皆属一般：朝廷远在杜塞尔多夫；未见叛乱或继承破裂。')
+# -- Other cells read on the rules (grades and lines)
+REST_CELLS = {
+ 'P02429-01': {'tech': ('C', 'Captured muskets, the abeng and mountain farming: the ordinary toolkit of its age (§4.4 D needs more).', '缴获之火枪、阿本号角与山地农耕：当世通行技术（§4.4之D须更甚）。', 'D10', 'def')},
+ 'P00301-11': {'soc': SOCC('The droughts and famines of the late seventeenth and eighteenth centuries are named; no toll of a tenth recorded (G9.2).', '写明十七世纪末与十八世纪之旱灾与饥荒；未见十分之一之死亡（G9.2）。', 'notoll')},
+ 'P00830-05': {'soc': SOCC("A great drought under Ya'qub Arus is named; no toll of a tenth recorded (G9.2).", '写明叶尔孤卜·阿鲁斯时之大旱；未见十分之一之死亡（G9.2）。', 'notoll')},
+ 'P00862-02': {'soc': SOCC('The massacre of Safavid princes and notables (1726) is repression; no toll of a tenth recorded (G9).', '屠戮萨法维诸王子与显贵（1726年）属镇压；未见十分之一之死亡（G9）。', 'rep')},
+ 'P00367-17': {'soc': ('D', 'The plague of 1708-1711 killed more than half a million in Hungary, over a tenth; the phase ran on (G9.2).', '1708—1711年之疫致匈牙利逾五十万人死亡，逾十分之一；阶段延续（G9.2）。', 'D10', 'hunp')},
+ 'P02059-01': {'soc': ('D', 'The plague of 1708-1711, which killed more than half a million in Hungary, and the war fill the phase (G9.2).', '1708—1711年之疫（匈牙利死者逾五十万）与战争贯穿本阶段（G9.2）。', 'D10', 'hunp')},
+ 'P00823-09': {'mil': MILC("Austria's occupation of 1742-1745 came at the end (G4.1); the restored electorate held its own before it.", '1742—1745年奥地利之占领在阶段末（G4.1）；此前复国之选侯国守土。')},
+ 'P02055-05': {'econ': ECC('The French devastation of 1689 came in the first years; the economy recovered after 1697 (G4.1).', '1689年法军之蹂躏在阶段初；1697年后经济恢复（G4.1）。', 'most'),
+               'soc': SOCC('Religious strife and emigration are named; no famine or toll of a tenth recorded (G9).', '写明宗教纷争与移民；未见饥荒或十分之一之死亡（G9）。', 'rep')},
+ 'P00835-03': {'mil': MILC("The Dzungar conquest of Lhasa (1717) came at the end (G4.1); the khanate held Tibet before it.", '准噶尔取拉萨（1717年）在阶段末（G4.1）；此前汗国据有西藏。')},
+ 'P01417-03': {'econ': ECC('Corsairing is raiding, credited under Military (G3.1); the Saharan caravan trade ordinary (§4.1 C).', '海盗劫掠属军事（G3.1）；撒哈拉商队贸易一般（§4.1 C）。', 'conq')},
+ 'P00756-03': {'mil': MILC("The loss of Bidanur to Hyder Ali (1763) came at the end (G4.1); the kingdom held its own before it.", '失比达努尔于海德尔·阿里（1763年）在阶段末（G4.1）；此前王国守土。')},
+ 'P00786-06': {'mil': MILC("Ramnad's secession is Governance (G3.1) and Chanda Sahib's conquest (1736) came at the end (G4.1).", '拉姆纳德之分离属治理（G3.1），昌达·萨希卜之征服（1736年）在阶段末（G4.1）。', 'civ'),
+               'cult': ('C', "Mangammal's roads and choultries are public works, not culture (G3.1); temple grants in the common forms.", '曼加马尔之道路与驿舍属公共工程，非文化（G3.1）；寺庙赐地循通行之式。', 'D10', 'g31')},
+ 'P01750-03': {'mil': MILC('The Mughal occupation (1634-1637) and the Dogra conquest (1840) fall at the ends (G4.1); it held its valleys between.', '莫卧儿之占领（1634—1637年）与多格拉之征服（1840年）皆在两端（G4.1）；其间守其河谷。')},
+ 'P00549-06': {'econ': ECC('A fishing town: small or poor is not a breakdown (G2, §4.1 D).', '渔镇：狭小贫瘠不等于崩坏（G2、§4.1 D）。')},
+ 'P00649-03': {'cult': ('B', "The prestige of the Minangkabau royal house, sought by Negeri Sembilan's chiefs for their rulers: a regional court culture.", '米南加保王室之声望，森美兰诸酋为其君主所求：区域宫廷文化。', 'D9', 'reg')},
+ 'P00810-08': {'econ': ECC('Rice, timber and coffee delivered to the VOC are tribute, not a breakdown of the economy (§4.1 D).', '向荷兰东印度公司交纳之稻米、木材与咖啡属贡纳，非经济崩坏（§4.1 D）。', 'row')},
+ 'P00610-05': {'mil': ('B', "The brak's army was the strongest of the lower Senegal in the 1730s: first among its neighbours (A test, 2).", '1730年代布拉克之军为塞内加尔河下游最强：称雄邻近（A的检验第2项）。', 'D9', 'reg')},
+ 'P00754-02': {'econ': ('B', 'Salt of the Saloum delta and the river trade with the Europeans: a rich trading kingdom (§4.1 B).', '萨卢姆三角洲之盐与对欧河运贸易：富庶之商贸王国（§4.1 B）。', 'D9', 'reg')},
+ 'P00797-04': {'econ': ECC('Tribute from Whydah to Winneba is Military (G3.1); the gold and slave trade ordinary.', '自维达至温内巴之贡赋属军事（G3.1）；黄金与奴隶贸易一般。', 'conq'),
+               'tech': ('C', 'Musket armies of 25,000 or more are Military (G3.1): the ordinary toolkit of its age.', '二万五千以上之火枪军属军事（G3.1）：当世通行技术。', 'D10', 'g31')},
+ 'P00851-01': {'econ': ('B', 'Majunga\'s trade with Arab, Indian and European ships in slaves and cattle: a rich regional trade centre (§4.1 B).', '马任加与阿拉伯、印度及欧洲船只之奴隶与牛只贸易：富庶之区域贸易中心（§4.1 B）。', 'D9', 'reg')},
+ 'P00874-04': {'econ': ('B', "The revenue of six subahs and Golconda's diamonds and cloth: above the ordinary economy of its age (§4.1 B).", '六省之岁入与戈尔康达之钻石与布匹：高于当世一般经济（§4.1 B）。', 'D9', 'reg')},
+}
+for _sid, _cells in REST_CELLS.items():
+    if _sid in REST:
+        t = REST[_sid]; REST[_sid] = (t[0], t[1], t[2], dict(t[3], **_cells), t[4])
+    else:
+        REST[_sid] = ('', '', '', _cells, ())
+for _sid, _s in (('P00367-17', ('hungary_plague_1709',)), ('P02059-01', ('hungary_plague_1709',))):
+    t = REST[_sid]; REST[_sid] = (t[0], t[1], t[2], t[3], _s)
+
+# ---------------------------------------------------------------- S423 additions (M1e-7, era E08, rubric 4.3)
+SES = 'S423'
+PART = 'M1e-7'
+RUBRIC = '4.3'
+TODAY = '2026-12-04'
+ERA = 'E08'
+PROBE = False
+RS.update({
+ 'prusD': ("the Seven Years' War cost Prussia about a tenth of its people (Routledge), and the phase ran on to 1772: D by G9.2 reading 1 (S416 D4); the ladder's B is listed for the M1e close (D7 a).",
+           '七年战争致普鲁士约十分之一人口损失，阶段延续至1772年：依G9.2读法一为D（S416 D4）；阶梯之B列入M1e收尾（D7 a）。'),
+ 'bohf': ('the famine of 1770-1772 killed about 250,000 in Bohemia, a tenth there but a small share of the monarchy: C with the famine named, as for the Baltic plague in Russia (S422); the school ordinance of 1774 came at the end (G9.3).',
+          '1770—1772年之饥荒致波希米亚约二十五万人死亡，占该地十分之一，然占全君主国甚小：C，写明饥荒，同S422俄国波罗的海之疫；1774年学校令在阶段末（G9.3）。'),
+ 'lisb': ('the earthquake of 1755 killed 30,000-40,000 of some three million, about one in a hundred: C, B at most (G9.2).',
+          '1755年地震致三四万人死亡，约占三百万人口百分之一：C，至多B（G9.2）。'),
+ 'marG': ("the rung's Governance read on the five tests: Administration strong (the Peshwa's daftar), Integration ordinary (the sardars held their own lands), +1 gives C by G8.3; the ladder's B is listed for the M1e close (S393 D8; D7 a).",
+          '阶梯之一级之治理依五项检验判读：行政为强（佩什瓦档案处），整合一般（诸萨达尔各据其地），合计+1，依G8.3为C；阶梯之B列入M1e收尾（D7 a）。'),
+ 'dzg': ('the Qing conquest and smallpox killed 70-80 per cent of the Dzungars (enwiki, after Clarke): D kept, the toll named (G9.2).',
+         '清之征服与天花致准噶尔人百分之七十至八十死亡（英文维基，据克拉克）：D维持，写明死亡人数（G9.2）。'),
+})
+SOURCES = [
+ ('prussia_syw_losses', "Routledge (Taylor & Francis) chapter on the end of the Seven Years' War, abstract: Prussia 'had lost 10 percent of her population' (read through search extracts, S423)",
+  'https://www.taylorfrancis.com/books/9781135975104/chapters/10.4324/9781315063683-10',
+  "Prussia survived the Seven Years' War intact but had lost about 10 per cent of its population and was near economic breakdown. Source for S423 D6 (Prussia 1740-1772, the rung, Social welfare B->D)."),
+ ('bohemia_famine_1771', 'R. Brazdil, H. Valasek, J. Luterbacher and J. Mackova, "Die Hungerjahre 1770-1772 in den boehmischen Laendern", OeZG; enwiki "Famines in the Czech lands"; Czech Technical University historical atlas of the Czech lands (read through search extracts, S423)',
+  'https://cha.fsv.cvut.cz/en/mapp.php?map=4Ab',
+  'The crop failures of 1770-1772 killed about 250,000 in Bohemia, about a tenth of its people (the atlas; enwiki gives 12 per cent of the Czech lands, up to 500,000); Moravia lost less. Source for S423 D6 (Austria 1740-1780, Social welfare B->C, the famine named).'),
+ ('lisbon_1755', 'enwiki "1755 Lisbon earthquake" (A. Pereira: 30,000-40,000 killed of about 200,000 in Lisbon); EBSCO Research Starters, "Lisbon earthquake" (Portugal almost 3 million) (read through search extracts, S423)',
+  'https://en.wikipedia.org/wiki/1755_Lisbon_earthquake',
+  'The earthquake, tsunami and fire of 1 November 1755 killed about 30,000-40,000 in Lisbon of a kingdom of almost three million, about one in a hundred. Source for S423 D7 (Portugal 1706-1777, the rung, Social welfare C).'),
+ ('dzungar_genocide', 'enwiki "Dzungar genocide" (after M. Clarke 2004 and others) (read through search extracts, S423)',
+  'https://en.wikipedia.org/wiki/Dzungar_genocide',
+  'About 70-80 per cent of the Dzungars, some 420,000-480,000 people, were killed by war and disease during and after the Qing conquest of 1755-1757. Source for S423 D10 (the Dzungar civil war and Qing conquest 1745-1757, Social welfare D kept).'),
+ ('sweden_literacy', 'enwiki "Swedish Church Law 1686"; E. Johansson, "Popular literacy in Scandinavia about 1600-1900", Historical Social Research 10:2 (1985); Springer chapter on household instruction before the school act of 1842 (read through search extracts, S423)',
+  'https://en.wikipedia.org/wiki/Swedish_Church_Law_1686',
+  'The Church Law of 1686 made the clergy examine every household in reading and the catechism (husforhor) and keep registers; household instruction made most Swedes able to read in the eighteenth century. Source for S423 D6 (Sweden 1718-1772, Social welfare C->B).'),
+ ('tripoli_plague_1785', "Qantara.de review of Miss Tully's Narrative of a Ten Years' Residence at Tripoli in Africa (1816) (read through search extracts, S423)",
+  'https://en.qantara.de/content/libya-miss-tullys-narrative-of-a-ten-year-residence-at-tripoli-in-africa',
+  "In the plague of 1785 a quarter of Tripoli's 14,000 inhabitants died within two months, after the famine of 1784. Source for S423 D10 (Karamanli Tripolitania 1745-1793, Social welfare D->C, a toll measured in the capital)."),
+]
+RUNGS = {'P00621-10', 'P00528-12', 'P00831-09', 'P00780-10', 'P00847-07'}
+ANCHORS = set()                        # no anchor has its mid-year in 1740-1769
+RUNGTXT = ('first set, all six dimensions read against the E08 rungs (Qing 1683-1735 and 1735-1796, France under Louis XIV, Britain 1707-1763, '
+           'the Dutch 1648-1713, Russia under Peter I, Edo 1651-1716, Prussia 1740-1772, the Ottomans 1703-1789, the Marathas 1749-1761, '
+           'Portugal 1706-1777, Dahomey, Ahom 1682-1769).')
+RUNGTXT_ZH = '第一组，六项维度均对照E08阶梯判读。'
+LONGSET = {'P00653-02', 'P00704-05', 'P00760-02'}      # each has its "Long phase:" note already
+LONGNOTE = {}
+GOVNOTE = {'P00847-07': RS['marG']}
+RULES.update({})
+OVR = lambda e, z: ('D', e, z, 'D1', 'overrun')
+PAT = lambda e, z: ('D', e, z, 'D1', 'patron')
+PEER = lambda e, z: ('B', e, z, 'D1', 'peer')
+G31T = lambda e, z: ('C', e, z, 'D4', 'g31')
+
+# ================================================================ FIRST SET (60 phases; no anchor in the scope)
+FIRST = {}
+# ---- Central Asia
+P('P00883-04', '0 0 0 0 0', 'Tests ordinary: a council of Durrani chiefs and fiefs for service; the Punjab lost to the Sikhs by 1765 lay at the edge.',
+  '五项皆属一般：杜兰尼诸酋议事，以封地酬功；1765年前旁遮普失于锡克人，在边缘。', {
+  'econ': ('C', 'Plunder from India is booty, not productivity; the caravan trade of Kandahar and Kabul ordinary (§4.1 C).', '掠自印度之财属战利，非生产；坎大哈与喀布尔之商队贸易一般（§4.1 C）。', 'D2', 'booty'),
+  'mil': ('A', "Sacked Delhi (1757) and broke the Marathas at Panipat (1761), one of the century's largest battles: with Qing and Russia among the strongest.", '劫德里（1757年），于帕尼帕特大破马拉塔（1761年），为本世纪最大会战之一：与清、俄同列最强。', 'D1', 'cmp'),
+  'cult': ('B', "Ahmad Shah's own Pashto poems and the Kandahar court: one court's letters (A test, 3).", '艾哈迈德沙自作之普什图诗与坎大哈宫廷：一廷之文学（A的检验第3项）。', 'D3', 'court'),
+  'tech': G31T('Matchlocks and camel-borne swivel guns are Military (G3.1); the rest in common use; no technique of its own recorded.', '火绳枪与驼载回旋炮属军事（G3.1）；余皆通行；未见自身之技术。')})
+# ---- Central Europe
+P('P00726-12', '0 + 0 0 +', "Administration: Haugwitz's Directorium (1749) and the Theresian cadastre; Integration: Hungary held by the Diet of 1741, Lombardy and the Netherlands kept.",
+  '行政：豪格维茨总署（1749年）与特蕾西亚土地册；整合：1741年议会保匈牙利，伦巴第、尼德兰皆存。', {
+  'cult': ('A', "Gluck's reform opera (Orfeo, 1762) and Haydn's symphonies and quartets, taken up from Paris to London: with France and Britain a leading centre.", '格鲁克之改革歌剧（1762年）与海顿之交响曲、四重奏，巴黎至伦敦皆采用：与法、英同为领先中心。', 'D3', 'cmp'),
+  'soc': ('C', 'The famine of 1770-1772 killed about a tenth of Bohemia, a small share of the monarchy; the school ordinance (1774) came late.', '1770—1772年饥荒致波希米亚约十分之一人口死亡，占全君主国甚小；学校令（1774年）在后。', 'D6', 'bohf')}, ('bohemia_famine_1771',))
+P('P00780-10', '+ + + 0 +', "Order: no revolt; Administration: the General Directory and cantons; Law: Cocceji's courts (1747-1755); Integration: Silesia and East Frisia held.",
+  '秩序：无乱；行政：总执行局、征兵区；法令：科克采伊之司法改革；整合：西里西亚、东弗里斯兰皆固。', {
+  'econ': ('B', 'Silesian linen and the canals and colonisation of the Oder marshes: above the ordinary, below Britain and the Dutch (the rung).', '西里西亚亚麻布与奥得河沼泽之运河与垦殖：高于一般，不及英、荷（阶梯）。', 'D7', 'rungE8'),
+  'mil': ('A', "Held off Austria, France and Russia in the Seven Years' War (1756-1763): with Britain and Russia the strongest arms of its age.", '七年战争（1756—1763年）中独抗奥、法、俄：与英、俄同为当世最强。', 'D1', 'cmp'),
+  'cult': ('B', "Sanssouci, the Berlin Academy under Maupertuis and Frederick's French letters: one court's works (A test, 3; the rung).", '无忧宫、莫佩尔蒂主持之柏林科学院与腓特烈之法文著述：一廷之作（A的检验第3项；阶梯）。', 'D7', 'rungE8'),
+  'soc': ('D', "The Seven Years' War cost Prussia about a tenth of its people and the phase ran on to 1772 (G9.2); the school code (1763).", '七年战争致普鲁士约十分之一人口损失，阶段延续至1772年（G9.2）；另有乡村学校令（1763年）。', 'D6', 'prusD')}, ('prussia_syw_losses',))
+P('P00823-10', '0 0 + 0 0', "Law: Kreittmayr's codes (1751-1756); the other tests ordinary: one strong test (G8.3).",
+  '法令：克赖特迈尔诸法典（1751—1756年）；余项一般：仅一项为强（G8.3）。', {
+  'mil': ('C', 'Neutral after the peace of Füssen (1745); no invasion until the war of 1778: held its own (§4.2 C).', '富森和约（1745年）后中立；至1778年之战未遭入侵：守土（§4.2 C）。', 'D1', 'noD')})
+P('P00852-02', '0 0 0 0 0', 'Tests ordinary: a privy council governed for the absent king; no revolt or broken succession recorded.',
+  '五项皆属一般：枢密院代远在之国王理政；未见叛乱或继承破裂。', {
+  'cult': ('B', 'Göttingen University (1734), a leading academy of Enlightenment learning: one university (A test, 3).', '哥廷根大学（1734年），启蒙学术之重镇：一校而已（A的检验第3项）。', 'D3', 'one')})
+P('P01430-08', '0 0 0 0 -', 'Integration weak: thirteen cantons and their subject lands without a common administration; the other tests ordinary.',
+  '整合为弱：十三州及其属地无共同行政；余项一般。', {
+  'econ': ('B', 'Watchmaking and cotton spinning and printing in Zurich, Basel and the Jura: above the ordinary, below Britain and the Dutch.', '苏黎世、巴塞尔与汝拉之钟表制造与棉纺、印花：高于一般，不及英、荷。', 'D2', 'row'),
+  'cult': ('B', "Haller's poem Die Alpen and Bodmer's Zurich circle: a regional centre of letters; the Bernoullis' mathematics is Technology (G3.1).", '哈勒之诗《阿尔卑斯山》与博德默之苏黎世文社：区域文学中心；伯努利家族之数学计入科技（G3.1）。', 'D3', 'sciT'),
+  'tech': ('B', "Daniel Bernoulli's Hydrodynamica (1738) and Jura watchmaking: science and craft above the ordinary (§4.4 B).", '丹尼尔·伯努利之《流体力学》（1738年）与汝拉钟表：科学与工艺高于一般（§4.4 B）。', 'D4', 'fact'),
+  'soc': ('B', "Parish schools of the Protestant cantons taught most children to read; Pestalozzi's work came late (G4.1).", '新教诸州教区学校使多数儿童识字；裴斯泰洛齐之事业在后（G4.1）。', 'D6', 'fact')})
+P('P02053-04', '0 0 0 0 0', "Tests ordinary: electors chosen by the chapter; Joseph Clemens's exile under the imperial ban (1702-1714) did not break the state.",
+  '五项皆属一般：选侯由教士团推选；约瑟夫·克莱门斯遭帝国禁令流亡（1702—1714年）未使国家破裂。', {
+  'mil': PAT('Occupied by the allies under the imperial ban (1702-1714) and kept by the Empire and France in turn (§4.2 D: patron named).', '帝国禁令期间为盟军所占（1702—1714年），先后赖帝国与法国保全（§4.2 D：写明庇护者）。'),
+  'cult': ('B', "The Brühl palaces and the Bonn court music in which the young Beethoven grew up: one court's works (A test, 3).", '布吕尔诸宫与波恩宫廷音乐（少年贝多芬成长于此）：一廷之作（A的检验第3项）。', 'D3', 'court')})
+P('P02055-06', '0 0 0 0 0', "Tests ordinary: Charles Theodore's court at Mannheim governed the Palatinate and Jülich-Berg; no revolt or broken succession.",
+  '五项皆属一般：卡尔·特奥多尔之曼海姆宫廷治普法尔茨与于利希-贝格；无乱，继承未断。', {
+  'mil': PAT("A small army; the electorate relied on France and the Empire's alliances in the wars of 1741-1763 (§4.2 D: patron named).", '军力薄弱；1741—1763年诸战中赖法国与帝国同盟（§4.2 D：写明庇护者）。'),
+  'cult': ('B', "The Mannheim orchestra and its symphonists and the Mannheim academy: one court's school (A test, 3).", '曼海姆乐团及其交响曲作曲家与曼海姆学院：一廷之流派（A的检验第3项）。', 'D3', 'court')})
+P('P02056-03', '0 0 0 0 0', 'Tests ordinary: the Mediation of 1738 settled the councils; the disputes of 1762-1768 did not break the state.',
+  '五项皆属一般：1738年调停议定诸议会；1762—1768年之争未使国家破裂。', {
+  'econ': ('B', "Watchmaking employed a third of the men and its bankers lent to France: one city's trade and finance (A test, 3).", '钟表业雇男丁三分之一，银行家放贷于法国：一城之商业与金融（A的检验第3项）。', 'D2', 'one'),
+  'mil': ('C', 'Walls and militia under the guarantee of France, Bern and Zurich; the troops of 1782 came at the end (G3.1, G4.1).', '城墙与民兵，在法国、伯尔尼与苏黎世保证之下；1782年外军在阶段末（G3.1、G4.1）。', 'D1', 'civ'),
+  'cult': ('B', "Rousseau, a citizen, wrote in France and his books were burned at Geneva; Voltaire's Ferney lay in France (G3): a regional centre.", '卢梭虽为公民，著述于法国，其书在日内瓦遭焚；伏尔泰之费尔奈在法国（G3）：区域中心。', 'D3', 'g3'),
+  'tech': ('B', "Saussure's Alpine geology and instruments and Genevan watch movements: science and craft above the ordinary (§4.4 B).", '索绪尔之阿尔卑斯地质与仪器及日内瓦表芯：科学与工艺高于一般（§4.4 B）。', 'D4', 'fact'),
+  'soc': ('B', "The Calvinist city's schools taught most citizens to read and the Hôpital général cared for the poor (§4.6 B).", '加尔文城之学校使多数公民识字，总医院济贫（§4.6 B）。', 'D6', 'fact')})
+# ---- East Africa
+P('P00792-06', '- 0 0 - -', 'Order weak: war among four principalities; Succession weak: rival kings; Integration weak: the kingdom divided.',
+  '秩序为弱：四邦交战；更替为弱：诸王并立；整合为弱：王国分裂。', {
+  'mil': ('C', 'War among the four principalities is civil strife, read under Governance (G3.1); no outside invader recorded.', '四邦交战属内乱，于治理中判读（G3.1）；未见外敌入侵。', 'D1', 'civ')})
+P('P00851-04', '0 0 0 - -', 'Succession weak: the royal line split with short reigns; Integration weak: Marovoay and Majunga apart; no civil war over most of the land.',
+  '更替为弱：王系分裂，在位短促；整合为弱：马罗沃艾与马任加分立；大部地区未见内战。')
+P('P02358-02', '0 0 0 - 0', 'Succession weak: contested reigns; the other tests ordinary.', '更替为弱：王位相争；余项一般。', {
+  'tech': G31T('Coral-stone mosques and houses are Culture and dhows are in common use (G3.1): the ordinary toolkit of its age.', '珊瑚石清真寺与宅第属文化，独桅帆船为通行之器（G3.1）：当世通行技术。')})
+P('P02359-01', '0 0 0 0 0', 'Tests ordinary: the mugabe ruled with Hima chiefs; no revolt or broken succession recorded.',
+  '五项皆属一般：穆加贝与希马诸酋共治；未见叛乱或继承破裂。', {
+  'soc': ('C', 'Clientship binding cultivators to herders is bondage before 1800: it counts against B and A only (G9.1).', '耕者依附牧者之庇护关系属1800年前之人身依附：仅为评B、A之减分（G9.1）。', 'D6', 'bond')})
+# ---- East Asia
+P('P00681-08', '0 + + 0 0', 'Administration: the equal-service law (1750) recast the military-cloth levy; Law: the Sok daejeon (1746) and Daejeon tongpyeon (1785).',
+  '行政：均役法（1750年）改革军布征收；法令：《续大典》（1746年）与《大典通编》（1785年）。', {
+  'tech': G31T("Hwaseong (1796), built with Jeong Yak-yong's cranes, is a fortress and came at the end (G3.1, G4.1); crafts in common use.", '华城（1796年）用丁若镛之起重机筑成，属城塞且在阶段末（G3.1、G4.1）；工艺皆通行。')})
+P('P00816-05', '+ + + + +', 'Order: no war or rising of note; Administration: the census of 1721; Law: the Kujikata osadamegaki (1742); Succession by rule; Integration: alternate attendance.',
+  '秩序：无战乱；行政：1721年户口调查；法令：《公事方御定书》；更替依制；整合：参勤交代。', {
+  'econ': ('A', "The Dōjima rice futures (1730), Osaka's merchant houses and Edo of a million: with Britain and Qing a leading economy of its age.", '堂岛米期货（1730年）、大坂商家与百万之江户：与英、清同为当世领先经济。', 'D2', 'large'),
+  'tech': ('C', 'Rangaku translated European anatomy (1774) and sweet potatoes were spread: received learning and crops (G3.1).', '兰学译欧洲解剖学（1774年），推广甘薯：所受之学与作物（G3.1）。', 'D4', 'adopt'),
+  'soc': ('B', "Temple schools spread reading and Yoshimune's granaries and free clinic (1722) gave relief; the Tenmei famine came at the end.", '寺子屋普及读写，吉宗之仓储与小石川养生所（1722年）施救；天明饥荒在阶段末。', 'D6', 'livup')})
+P('P00831-09', '+ + + + +', 'Order: no revolt of note before 1774; Administration: the Grand Council; Law: the Qing code; Succession by rule; Integration: Xinjiang and Tibet held.',
+  '秩序：1774年前无重大叛乱；行政：军机处；法令：大清律例；更替依制；整合：新疆、西藏皆固。', {
+  'econ': ('A', "The Yangzi and Canton markets that drew the world's silver and a population passing 300 million: with Britain the leading economy.", '长江与广州之市场吸纳世界白银，人口逾三亿：与英国同为领先经济。', 'D2', 'cmp'),
+  'mil': ('A', 'The Ten Great Campaigns took Dzungaria and Altishahr (1755-1759), though Burma and Vietnam failed: with Russia and Britain the strongest.', '十全武功平准噶尔与回部（1755—1759年），缅甸、越南之役失利：与俄、英同为最强。', 'D1', 'cmp'),
+  'cult': ('A', 'The Siku quanshu, evidential scholarship and Dream of the Red Chamber, read from Korea to Vietnam: with France and Britain a world centre.', '《四库全书》、考据学与《红楼梦》，朝鲜至越南皆读：与法、英同为世界文化中心。', 'D3', 'cmp'),
+  'tech': ('B', "Porcelain and silk manufacture and the Qianlong atlas: manufacture above the ordinary, behind Europe's new science (the rung).", '瓷器与丝织及乾隆舆图：制造高于一般，落后于欧洲新科学（阶梯）。', 'D7', 'rungE8'),
+  'soc': ('B', 'Ever-normal granaries, regular relief and tax remissions under Qianlong: above the ordinary, though living standards did not rise (§4.6 B).', '常平仓、常规赈济与乾隆蠲免钱粮：高于一般，惟生活水平未升（§4.6 B）。', 'D6', 'fact')}, ('qing_granaries',))
+# ---- Eastern Europe
+P('P00600-07', '0 + 0 - +', 'Administration: the Senate and the provincial reform (1775); Integration: Ukraine and the Baltic held; Succession weak: the palace coups of 1741 and 1762.',
+  '行政：枢密院与1775年省制改革；整合：乌克兰、波罗的海皆固；更替为弱：1741、1762年政变。', {
+  'econ': ('B', "Urals iron, the world's largest output by mid-century, and grain from the south: one export, B at most (S416 D5).", '乌拉尔之铁至世纪中叶产量居世界之首，兼南方谷物：单一出口至多为B（S416 D5）。', 'D2', 'oneres'),
+  'mil': ('A', 'Beat Prussia at Kunersdorf (1759), took Berlin (1760) and won Kagul and Chesma (1770): with Britain and Qing the strongest.', '1759年胜普鲁士于库讷斯多夫，1760年入柏林，1770年胜于卡古尔与切什梅：与英、清同列最强。', 'D1', 'cmp')})
+# ---- North Africa
+P('P01416-03', '0 0 0 0 0', "Tests ordinary: deys chosen by the janissary divan, several murdered before Muhammad ben Osman's long reign (1766-1791).",
+  '五项皆属一般：德伊由禁卫军议会推举，穆罕默德·本·奥斯曼长期在位（1766—1791年）前数人遇害。', {
+  'econ': ('C', 'Tribute from European states is Military (G3.1); grain exports to Marseille ordinary (§4.1 C).', '欧洲诸国之贡金属军事（G3.1）；输往马赛之谷物一般（§4.1 C）。', 'D2', 'conq'),
+  'cult': ('C', 'Mosques and palaces of Algiers in the common Ottoman forms; no work of its own beyond them.', '阿尔及尔之清真寺与宫殿循奥斯曼通行之式；别无自身之作。', 'D3', 'row')})
+# ---- Northern Europe
+P('P00409-20', '+ + + 0 +', 'Order: no revolt; Administration: the colleges (V-Dem capacity 92nd percentile); Law: Danske Lov; Integration: Norway and the duchies held.',
+  '秩序：无乱；行政：诸院（V-Dem能力第92百分位）；法令：《丹麦法典》；整合：挪威与诸公国皆固。')
+P('P00432-16', '0 + + 0 0', 'Administration: the Tabellverket, the first national population returns (1749); Law: the Code of 1734; the other tests ordinary.',
+  '行政：人口统计局（1749年），首创全国人口统计；法令：1734年法典；余项一般。', {
+  'cult': ('B', "Dalin's prose and Bellman's early songs, read within Sweden; Linnaeus and Celsius are science, credited under Technology (G3.1).", '达林之散文与贝尔曼早期歌谣，读者限于瑞典；林奈与摄尔修斯属科学，计入科技（G3.1）。', 'D3', 'sciT'),
+  'tech': ('B', "Linnaeus's classification (1735), adopted worldwide, and Celsius's scale beside Swedish bar iron: science above the ordinary (§4.4 B).", '林奈之分类法（1735年）通行世界，摄尔修斯温标与瑞典条铁：科学高于一般（§4.4 B）。', 'D4', 'sciB'),
+  'soc': ('B', 'Household examinations under the Church Law of 1686 taught most Swedes to read: a livelihood fact of the whole phase (G9.3).', '依1686年教会法之家庭考问使多数瑞典人识字：贯穿本阶段之生计事实（G9.3）。', 'D6', 'livup')}, ('sweden_literacy',))
+# ---- Southern Africa
+P('P00844-05', '0 0 0 0 0', "Tests ordinary: the mambo with the dale council; the tributary chiefs' shifting loyalty lies outside its own lands (G8.1).",
+  '五项皆属一般：曼博与达莱议事会；属邦诸酋之向背在自有领土之外（G8.1）。', {
+  'econ': ('B', 'Gold of the plateau sold at the Zumbo fair and cattle loans: the richest state of the Zimbabwe plateau (§4.1 B).', '高原之金售于宗博集市，兼以牛只借贷：津巴布韦高原最富之国（§4.1 B）。', 'D2', 'lead'),
+  'tech': G31T('Mortarless stone walling is building, credited under Culture (G3.1), and an older craft of the plateau: the ordinary toolkit.', '干砌石墙属建筑，计入文化（G3.1），且为高原旧有之艺：通行技术。')})
+# ---- South America
+P('P02417-01', '- 0 0 - 0', "Order weak: Coffij's and Accabre's men fought each other; Succession weak: Coffij's death (1763) and a rival leader.",
+  '秩序为弱：科菲与阿卡布雷之众相攻；更替为弱：科菲之死（1763年）与对立首领。', {
+  'soc': ('C', 'A year of war in the captured plantations; freedom from slavery is a status, not a measured livelihood (G9, G10).', '据种植园作战一年；脱离奴役为身份，非可衡量之生计（G9、G10）。', 'D6', 'lab')})
+# ---- South Asia
+P('P00847-07', '0 + 0 0 0', "Administration: the Peshwa's daftar of revenue records; Integration ordinary: Scindia, Holkar and the Bhonsles held their own lands; one strong test.",
+  '行政：佩什瓦档案处存田赋簿籍；整合一般：辛迪亚、霍尔卡与本斯勒各据其地；仅一项为强。', {
+  'mil': ('A', 'Raised chauth across most of India and reached Attock (1758); Panipat (1761) came at the end: with Qing and Russia among the strongest.', '征税遍及印度大半，兵抵阿托克（1758年）；帕尼帕特（1761年）在阶段末：与清、俄同列最强。', 'D1', 'cmp')})
+P('P00892-09', '0 + 0 0 0', 'Administration: standing companies paid by land assignments and the trade of the passes controlled; the other tests ordinary.',
+  '行政：常备连队以授地供养，控制山口贸易；余项一般。', {
+  'mil': PEER('Standing gulma companies took Nuwakot (1744), blockaded the valley and took Kathmandu (1768): first among its neighbours (A test, 2).', '常备连队取努瓦科特（1744年），封锁河谷，取加德满都（1768年）：称雄邻近（A的检验第2项）。'),
+  'tech': G31T('Muskets from Banaras and companies on the European model are Military and received (G3.1): the ordinary toolkit.', '购自贝拿勒斯之火枪与仿欧式连队属军事且为外来（G3.1）：通行技术。')})
+P('P01386-06', '- 0 0 - 0', "Order weak: the nobles' revolt; Succession weak: Jaya Prakash deposed and restored (1746-1750).",
+  '秩序为弱：贵族叛乱；更替为弱：贾亚·普拉卡什被废又复位（1746—1750年）。', {
+  'econ': ('C', 'The Gorkha blockade (1757-1768) cut the trade of its last decade; graded on most of its years (G4.1).', '廓尔喀之封锁（1757—1768年）断其末十年之贸易；按大部分年份评分（G4.1）。', 'D2', 'most'),
+  'tech': G31T('Newar metal-casting, brick and woodcarving are art and building, credited under Culture (G3.1): the ordinary toolkit.', '尼瓦尔铸金、砖作与木雕属艺术与建筑，计入文化（G3.1）：通行技术。')})
+P('P01388-03', '- 0 0 - 0', "Order weak: the kajis' feuds; Succession weak: the kajis made and unmade kings.",
+  '秩序为弱：诸卡吉相争；更替为弱：诸卡吉废立国王。', {
+  'tech': G31T("Newar metal-casting, brick and woodcarving are the city's art and building, credited under Culture (G3.1).", '尼瓦尔铸金、砖作与木雕为本城之艺术与建筑，计入文化（G3.1）。')})
+P('P01390-09', '+ + 0 0 +', 'Order: the Ettuveetil nobles broken and no revolt after; Administration: revenue departments and a land survey; Integration: the annexed kingdoms held.',
+  '秩序：八家贵族既平，此后无乱；行政：税务诸司与土地丈量；整合：所并诸国皆固。', {
+  'mil': PEER('Beat the Dutch at Colachel (1741) and annexed its neighbours with a drilled army: first among its neighbours (A test, 2).', '科拉切尔败荷兰（1741年），以操练之军兼并邻邦：称雄邻近（A的检验第2项）。'),
+  'tech': G31T('European drill and artillery under De Lannoy are Military and received (G3.1): the ordinary toolkit of its age.', '德兰诺伊所授欧式操练与火炮属军事且为外来（G3.1）：当世通行技术。')})
+P('P01760-02', '- 0 0 - 0', 'Order and Succession weak: rapid successions by fratricide and wars between the Kator and Khushwaqt lines.',
+  '秩序与更替为弱：兄弟相残，迭相继位，卡托尔与胡什瓦克特两系交战。', {
+  'econ': ('C', 'Valley farming and herding with the slave and caravan trade: small or poor is not a breakdown (G2, §4.1 D).', '河谷农牧兼奴隶与商队贸易：狭小贫瘠不等于崩坏（G2、§4.1 D）。', 'D2', 'size'),
+  'mil': OVR('Invaded by Badakhshan (1751) and its throne taken by Kashgari-backed claimants (§4.2 D: invaders named).', '为巴达赫尚所侵（1751年），王位为喀什噶尔所扶之争位者所夺（§4.2 D：写明入侵者）。'),
+  'soc': ('C', 'Slave raiding and the sale of captives count against B and A before 1800, not as D (G9.1); no famine toll recorded.', '掠卖人口于1800年前仅为评B、A之减分，不构成D（G9.1）；未见饥荒死亡之记载。', 'D6', 'bond')})
+# ---- Southern Europe
+P('P00528-12', '0 + 0 0 +', "Administration: Pombal's Royal Treasury (1761) and trading companies; Integration: Brazil and Minas held; the Távora trial (1759) a single purge.",
+  '行政：庞巴尔之王室财政部（1761年）与贸易公司；整合：巴西皆固；塔沃拉案（1759年）仅一次清洗。', {
+  'econ': ('B', "Brazilian gold and diamonds passed through Lisbon to Britain; Pombal's companies came late: one resource (S416 D5; the rung).", '巴西金与钻石经里斯本流入英国；庞巴尔之公司在后：单一资源（S416 D5；阶梯）。', 'D7', 'oneres'),
+  'soc': ('C', 'The Lisbon earthquake (1755) killed 30,000-40,000 of some three million, about one in a hundred (G9.2: B at most).', '里斯本地震（1755年）致三四万人死亡，约占三百万人口百分之一（G9.2：至多B）。', 'D6', 'lisb')}, ('lisbon_1755',))
+P('P00615-05', '0 0 0 0 0', "Tests ordinary: the captains regent and a council co-opting its members; Alberoni's occupation (1739-1740) came before the phase.",
+  '五项皆属一般：执政官与自行增补之议会；阿尔贝罗尼之占领（1739—1740年）在本阶段前。', {
+  'mil': PAT("A militia; its independence restored by the pope (1740) and kept under the Papal States' protection (§4.2 D: patron named).", '民兵而已；独立由教皇恢复（1740年），赖教皇国保护存续（§4.2 D：写明庇护者）。')})
+P('P00702-03', '+ + + 0 0', 'Order: no revolt; Administration: the cadastre (1731) and intendants; Law: the Royal Constitutions (1723, 1729, 1770).',
+  '秩序：无乱；行政：土地册（1731年）与总监；法令：《王国法典》（1723、1729、1770年）。')
+P('P00788-10', '0 0 0 0 0', "Tests ordinary: Richecourt's regency council for an absent grand duke; no revolt or broken succession.",
+  '五项皆属一般：里什古尔之摄政会代远在之大公理政；无乱，继承未断。', {
+  'mil': PAT('No army of weight; held for the Habsburg grand duke by Austrian garrisons (§4.2 D: patron named).', '无足轻重之军；赖奥地利驻军为哈布斯堡大公守之（§4.2 D：写明庇护者）。')})
+P('P00793-11', '0 + 0 0 0', "Administration: Du Tillot's reforms of the fisc and of Church lands; the other tests ordinary: one strong test (G8.3).",
+  '行政：杜蒂洛改革财政与教产；余项一般：仅一项为强（G8.3）。', {
+  'mil': PAT('No army of weight; the duchy given by the peace of 1748 and kept by France and Spain (§4.2 D: patron named).', '无足轻重之军；1748年和约所予，赖法、西保全（§4.2 D：写明庇护者）。'),
+  'cult': ('B', "Du Tillot's court drew Condillac as the prince's tutor: one court's Enlightenment (A test, 3).", '杜蒂洛之宫廷延孔狄亚克为王子师：一廷之启蒙（A的检验第3项）。', 'D3', 'court')})
+P('P00854-04', '- 0 0 0 -', 'Order weak: blood feuds among the clans; Integration weak: the tribes outside the bishops\' reach; an impostor tsar (1767-1773).',
+  '秩序为弱：诸氏族血仇；整合为弱：诸部不受主教节制；冒名沙皇（1767—1773年）。', {
+  'econ': ('C', 'Pastoral and subsistence farming in the mountains: small or poor is not a breakdown (G2, §4.1 D).', '山地畜牧与自给农耕：狭小贫瘠不等于崩坏（G2、§4.1 D）。', 'D2', 'size'),
+  'cult': ('C', "Vasilije's History of Montenegro (1754) and the Cetinje monastery: letters in the common Orthodox forms.", '瓦西里耶之《黑山史》（1754年）与采蒂涅修道院：文字循东正教通行之式。', 'D3', 'fact'),
+  'tech': ('C', 'Mountain farming, arms and stone houses in common use: not clearly behind its age (§4.4 D needs more).', '山地农耕、兵器与石屋皆通行：未明显落后于当世（§4.4之D须更甚）。', 'D4', 'def'),
+  'soc': ('C', 'Blood feuds and poverty are named; no famine or toll of a tenth recorded (G9.3).', '写明血仇与贫困；未见饥荒或十分之一之死亡（G9.3）。', 'D6', 'livd')})
+P('P00870-01', '0 + 0 0 0', "Administration: Bogino's reforms (1759-1773), the reopened universities and grain banks; the other tests ordinary.",
+  '行政：博吉诺之改革（1759—1773年），重开大学，设谷仓；余项一般。', {
+  'econ': ('C', 'A poor island of herding and feudal estates: small or poor is not a breakdown (G2, §4.1 D).', '畜牧与封建庄园之贫岛：狭小贫瘠不等于崩坏（G2、§4.1 D）。', 'D2', 'size'),
+  'soc': ('C', 'Feudal dues are named and the revolt of 1793-1796 came at the end (G4.1); no famine toll of a tenth recorded.', '写明封建赋役，1793—1796年之乱在阶段末（G4.1）；未见十分之一之饥荒死亡。', 'D6', 'livd')})
+P('P00877-04', '0 + 0 0 0', "Administration: Tanucci's reforms and the catasto onciario (1741); the other tests ordinary: one strong test (G8.3).",
+  '行政：塔努奇之改革与盎司土地册（1741年）；余项一般：仅一项为强（G8.3）。')
+P('P02217-07', '0 + 0 0 0', "Administration: the Theresian cadastre (1760) and Firmian's government; the other tests ordinary: one strong test (G8.3).",
+  '行政：特蕾西亚土地册（1760年）与菲尔米安之治；余项一般：仅一项为强（G8.3）。', {
+  'mil': PAT('No army of its own; held as a Habsburg province by Austrian troops (§4.2 D: patron named).', '无自有之军；为哈布斯堡之省，赖奥军镇守（§4.2 D：写明庇护者）。'),
+  'cult': ('B', "Beccaria's On Crimes and Punishments (1764), read across Europe, with Verri and Parini: one city's circle (A test, 3).", '贝卡里亚之《论犯罪与刑罚》（1764年）传遍欧洲，兼韦里与帕里尼：一城之文社（A的检验第3项）。', 'D3', 'one')})
+# ---- Southeast Asia
+P('P00655-13', '0 0 0 - 0', "Succession weak: the princes' war of 1733 and Uthumphon's abdication for Ekkathat (1758); the other tests ordinary until the invasions.",
+  '更替为弱：1733年诸王子之争与乌通蓬让位于厄伽陀（1758年）；入侵前余项一般。', {
+  'mil': ('C', 'The Burmese invasions of 1759-1760 and 1765-1767 came in its last years (G4.1); it held its own before them.', '缅军1759—1760年与1765—1767年之入侵在末年（G4.1）；此前守土。', 'D1', 'most'),
+  'cult': ('B', "Borommakot's Sangha revival and the monks sent to restore ordination in Kandy (1753): one court's revival (A test, 3).", '波隆摩谷之僧团复兴，遣僧赴康提恢复戒统（1753年）：一廷之复兴（A的检验第3项）。', 'D3', 'one'),
+  'tech': G31T('Foreign gunners, cast cannon and brick forts are Military (G3.1): the ordinary toolkit of its age.', '外籍炮手、铸炮与砖堡属军事（G3.1）：当世通行技术。')})
+P('P00755-07', '0 0 0 0 -', 'Integration weak: the uleebalang chiefs ruled their own districts; rival sultans did not split the state for long.',
+  '整合为弱：诸乌勒巴朗各治其地；对立苏丹未久分国家。', {
+  'mil': ('C', 'Civil wars between rival sultans are Governance (G3.1); no outside invader recorded: held its own.', '对立苏丹之内战属治理（G3.1）；未见外敌入侵：守土。', 'D1', 'civ')})
+P('P00781-08', '0 0 0 - 0', "Succession weak: Tamjidillah's house displaced the rightful line with VOC backing; the other tests ordinary.",
+  '更替为弱：塔姆吉迪拉之系借荷兰东印度公司之力取代正系；余项一般。')
+P('P00785-03', '0 0 0 0 0', 'Tests ordinary: the sultans reigned and the Bugis viceroys ruled by the oath of 1722; no revolt or broken succession.',
+  '五项皆属一般：苏丹在位，布吉斯副王依1722年盟誓理政；无乱，继承未断。', {
+  'cult': ('C', "Malay court letters in the common forms; Riau's literary flowering came in the next century (G4.2).", '马来宫廷文学循通行之式；廖内之文学兴盛在下一世纪（G4.2）。', 'D3', 'g42')})
+P('P00887-04', '+ 0 0 0 +', 'Order: Alaungpaya reunited the kingdom and put down the Mon; Integration: Lower Burma held after Pegu (1757); the rest ordinary.',
+  '秩序：雍籍牙统一王国，平孟人；整合：取勃固（1757年）后下缅甸皆固；余项一般。', {
+  'mil': PEER('Reunified Burma, took Pegu (1757) and invaded Manipur and Siam (1760): first among its neighbours (A test, 2).', '统一缅甸，取勃固（1757年），侵曼尼普尔与暹罗（1760年）：称雄邻近（A的检验第2项）。'),
+  'tech': G31T('Portuguese and Indian gunners, cast cannon and forts are Military (G3.1): the ordinary toolkit of its age.', '葡萄牙与印度炮手、铸炮与城堡属军事（G3.1）：当世通行技术。')})
+# ---- West Africa
+P('P00542-10', '+ 0 0 + 0', 'Order: the civil war ended under Akenzua II; Succession: obas succeeded by primogeniture, Akengbuda reigning 54 years.',
+  '秩序：阿肯祖阿二世时内战平息；更替：奥巴依长子继承，阿肯布达在位五十四年。', {
+  'econ': ('C', "Akenzua's wealth from the European trade is one court's; the Benin river trade ordinary (§4.1 C).", '阿肯祖阿得自欧洲贸易之财属一廷；贝宁河贸易一般（§4.1 C）。', 'D2', 'one')})
+P('P00806-06', '0 0 - - 0', "Law weak: Bashorun Gaha's tyranny; Succession weak: alaafins forced to suicide; order held, Dahomey tributary.",
+  '法令为弱：巴肖伦·加哈之暴政；更替为弱：阿拉芬被迫自尽；秩序尚存，达荷美称臣。', {
+  'econ': ('B', "Markets of Oyo-Ile and the slave trade through Porto-Novo: above the ordinary; Dahomey's tribute is Military (G3.1).", '奥约-伊莱之市场与经波多诺伏之奴隶贸易：高于一般；达荷美之贡属军事（G3.1）。', 'D2', 'conq'),
+  'mil': PEER('Eleven cavalry invasions made Dahomey tributary (1726-1748): first among its neighbours (A test, 2).', '十一次骑兵入侵使达荷美称臣（1726—1748年）：称雄邻近（A的检验第2项）。')})
+P('P00829-04', '0 0 0 0 0', 'Tests ordinary: the Massassi held the army and a fixed capital; no revolt or broken succession recorded.',
+  '五项皆属一般：马萨西掌军，定都一处；未见叛乱或继承破裂。', {
+  'mil': PEER('Made Diarra and Khasso pay tribute and raided to the Senegal: first among its neighbours (A test, 2).', '使迪亚拉与卡索纳贡，掠至塞内加尔河：称雄邻近（A的检验第2项）。')})
+P('P00857-01', '0 + 0 0 +', "Administration: Opoku Ware's treasury and appointed officials; Integration: Bono, Akyem and eastern Gonja made provinces.",
+  '行政：奥波库·瓦雷之国库与委任官员；整合：博诺、阿基姆与东贡贾划为行省。', {
+  'mil': PEER('Conquered Bono (1723), Akyem (1742) and eastern Gonja: first among its neighbours (A test, 2).', '征服博诺（1723年）、阿基姆（1742年）与东贡贾：称雄邻近（A的检验第2项）。')})
+P('P02262-04', '0 0 0 0 0', 'Tests ordinary: sarauta officials; tribute to Bornu ended under Agwaragi; no revolt or broken succession recorded.',
+  '五项皆属一般：萨劳塔官制；阿格瓦拉吉时止向博尔努纳贡；未见叛乱或继承破裂。', {
+  'econ': ('B', "The chief commercial city of the Hausa, with quarters for each trading people: one city's trade (A test, 3).", '豪萨商业首城，各商族分坊而居：一城之贸易（A的检验第3项）。', 'D2', 'one'),
+  'cult': ('B', 'Scholars who preferred Katsina to Timbuktu and refined Hausa letters: a regional centre of learning (§4.3 B).', '学者舍廷巴克图而就卡齐纳，豪萨文辞精雅：区域学术中心（§4.3 B）。', 'D3', 'local'),
+  'soc': ('C', "Barth's praise of its manners and a city of perhaps 100,000 are not livelihood facts (G9.3).", '巴尔特赞其礼俗、城中或有十万人，皆非生计事实（G9.3）。', 'D6', 'liv')})
+P('P02263-03', '0 0 0 0 0', 'Tests ordinary: a new capital at Alkalawa; no revolt or broken succession recorded.',
+  '五项皆属一般：新都阿尔卡拉瓦；未见叛乱或继承破裂。', {
+  'mil': PEER('Destroyed Birnin Zamfara (1762) and became the strongest of the Hausa kingdoms: first among its neighbours (A test, 2).', '毁赞法拉城（1762年），成豪萨诸国最强：称雄邻近（A的检验第2项）。')})
+P('P02278-01', '0 0 0 0 0', 'Tests ordinary: kings of the Allada line; one interregnum did not break the state.',
+  '五项皆属一般：阿拉达系诸王；一次空位未使国家破裂。', {
+  'mil': ('C', 'Limited evidence; a tributary of Oyo, which kept Dahomey off it; no war of its own recorded.', '证据有限；奥约之属邦，赖之阻达荷美；未见自身战事之记载。', 'D1', 'def')})
+P('P02310-02', '0 0 0 0 0', 'Tests ordinary: brothers succeeded in turn by custom; no civil war recorded.',
+  '五项皆属一般：兄弟依俗相继；未见内战。', {
+  'econ': ('C', 'Slaves and gold sold to the French posts on the Senegal: one trade, ordinary (§4.1 C).', '向塞内加尔河法国商站出售奴隶与黄金：单一贸易，一般（§4.1 C）。', 'D2', 'oneres')})
+# ---- West Asia
+P('P00621-10', '0 0 0 0 -', "Integration weak: ayan notables, the Baghdad mamluks and Ali Bey's Egypt ruled their own; the Patrona Halil revolt (1730) put down.",
+  '整合为弱：地方显贵、巴格达马穆鲁克与阿里贝伊之埃及各自为政；帕特罗纳·哈利勒之乱（1730年）既平。')
+P('P00879-01', '0 0 - 0 0', 'Law weak: confiscations and terror in the last years; order held until the revolts of 1744-1747; the other tests ordinary.',
+  '法令为弱：末年之没收与恐怖；1744—1747年诸乱前秩序尚存；余项一般。', {
+  'mil': ('A', 'Karnal (1739), the sack of Delhi and the conquest of Bukhara and Khiva (1740): with Qing and Russia the strongest arms of its age.', '卡尔纳尔（1739年）、劫德里、征布哈拉与希瓦（1740年）：与清、俄同为当世最强。', 'D1', 'cmp'),
+  'tech': G31T('The artillery train and the Caspian and Gulf fleets are Military (G3.1): the ordinary toolkit of its age.', '炮兵辎重与里海、海湾舰队属军事（G3.1）：当世通行技术。'),
+  'soc': ('C', 'Exactions, blindings and revolts are named; no famine or toll of a tenth is recorded (G9).', '写明苛敛、刺目与叛乱；未见饥荒或十分之一之死亡（G9）。', 'D6', 'rep')})
+P('P00879-03', '- 0 0 - -', 'Order weak: civil war; Succession weak: Adil Shah, Ibrahim and Shahrukh in three years; Integration weak: the provinces lost.',
+  '秩序为弱：内战；更替为弱：三年间阿迪勒沙、易卜拉欣与沙赫鲁赫相继；整合为弱：诸省皆失。', {
+  'mil': OVR('Ahmad Shah Durrani took Herat and besieged Mashhad (1750) while the army broke up among the claimants (§4.2 D: invader named).', '艾哈迈德沙·杜兰尼取赫拉特，围马什哈德（1750年），军队分属诸争位者（§4.2 D：写明入侵者）。'),
+  'soc': ('C', 'A three-year phase read on what it shows: war and exactions are named, but no toll of a tenth is recorded (G9.2).', '三年之阶段就其所见判读：写明战争与苛敛，未见十分之一之死亡（G9.2）。', 'D6', 'livd')})
+P('P01411-03', '0 0 0 0 0', "Tests ordinary: Teimuraz II ruled through the great noble houses under Nader's suzerainty.",
+  '五项皆属一般：泰穆拉兹二世在纳迪尔宗主之下经由诸大贵族理政。', {
+  'mil': PAT("Ruled under Nader Shah's suzerainty with Persian garrisons (§4.2 D: patron named).", '处纳迪尔沙宗主之下，有波斯驻军（§4.2 D：写明宗主）。')})
+P('P01968-04', '- 0 0 - 0', 'Order weak: wars among the princes and nobles; Succession weak: princes deposed by rivals before Katsia II.',
+  '秩序为弱：诸侯与贵族交战；更替为弱：卡齐亚二世前诸侯屡为对手所废。', {
+  'econ': ('C', 'The slave trade and raids are named; no recorded breakdown of farming or trade (§4.1 D).', '写明奴隶贸易与劫掠；未见农商崩坏之记载（§4.1 D）。', 'D2', 'row'),
+  'mil': PAT('Held as a vassal of Imereti and under Ottoman pressure on the coast (§4.2 D: patron named).', '为伊梅列季之藩属，沿海受奥斯曼威压（§4.2 D：写明宗主）。')})
+P('P01970-02', '0 0 0 0 0', 'Tests ordinary: hereditary princes over the nobility; no civil war recorded.',
+  '五项皆属一般：世袭公爵统领贵族；未见内战。', {
+  'cult': ('C', 'Churches and chronicles in the common Georgian forms; a mainly oral culture is not shown (§4.3 D).', '教堂与编年循格鲁吉亚通行之式；未见以口述为主（§4.3 D）。', 'D3', 'def')})
+P('P01975-01', '0 0 0 0 0', 'Tests ordinary: a hereditary khan with his begs; no revolt or broken succession recorded.',
+  '五项皆属一般：世袭汗与诸伯克；未见叛乱或继承破裂。', {
+  'mil': ('C', 'No overlord or invader is named: a hereditary khanate holding its own (§4.2 D needs more).', '未写明宗主或入侵者：世袭汗国守土（§4.2之D须更甚）。', 'D1', 'noD')})
+P('P01980-01', '- 0 0 0 0', "Order weak: a warlord's shifting alliances in Azerbaijan; the other tests ordinary in five years.",
+  '秩序为弱：阿扎德汗于阿塞拜疆分合无常；五年之间余项一般。', {
+  'cult': ('C', 'Limited evidence; Persian letters and mosques in the common forms (§4.3 D needs more).', '证据有限；波斯文学与清真寺循通行之式（§4.3之D须更甚）。', 'D3', 'def'),
+  'soc': ('C', 'War and exactions are named; no famine or toll of a tenth recorded (G9.2).', '写明战争与苛敛；未见饥荒或十分之一之死亡（G9.2）。', 'D6', 'livd')})
+P('P01981-01', '- 0 0 0 0', "Order weak: a warlord's shifting alliances around Urmia; the other tests ordinary in four years.",
+  '秩序为弱：乌尔米耶一带分合无常；四年之间余项一般。', {
+  'cult': ('C', 'Limited evidence; Persian letters and mosques in the common forms (§4.3 D needs more).', '证据有限；波斯文学与清真寺循通行之式（§4.3之D须更甚）。', 'D3', 'def')})
+# ---- Western Europe
+P('P00339-08', '+ 0 0 + +', 'Order: no civil war from 1715 to 1789; Succession by rule (1715, 1774); Integration: Lorraine and Corsica absorbed; Administration ordinary: chronic deficits.',
+  '秩序：1715—1789年无内战；更替依制；整合：并洛林、科西嘉；行政一般：长期赤字。', {
+  'econ': ('A', "Atlantic trade and Saint-Domingue's sugar made France the largest colonial trader by 1780: with Britain the leading economy of its age.", '大西洋贸易与圣多明各之糖使法国至1780年为最大殖民贸易国：与英国同为当世领先经济。', 'D2', 'cmp'),
+  'cult': ('A', 'Montesquieu, Voltaire, Rousseau and the Encyclopédie, read from Lisbon to St Petersburg: with Britain the leading centre of its age.', '孟德斯鸠、伏尔泰、卢梭与《百科全书》，自里斯本至圣彼得堡皆读：与英国同为当世领先中心。', 'D3', 'cmp'),
+  'tech': ('A', "The Ponts et Chaussées school (1747) and roads, Vaucanson's loom, Lavoisier and the balloon (1783): with Britain at the world frontier.", '路桥学校（1747年）与道路、沃康松之织机、拉瓦锡与气球（1783年）：与英国并居世界前沿。', 'D4', 'cmp')})
+
+# ================================================================ THE REST (141 phases), by rule
+REST = {}
+Q('P00327-19', '- 0 0 - -', 'Order weak: civil wars; Succession weak: kings installed alternately by Siam and the Nguyễn; Integration weak: the delta lost.',
+  '秩序为弱：内战；更替为弱：国王由暹罗与阮氏交替扶立；整合为弱：失湄公河三角洲。')
+Q('P00467-06', '- 0 0 - 0', 'Order weak: the war of Ishwari and Madho Singh; Succession weak: Ishwari Singh driven to suicide (1750).',
+  '秩序为弱：伊什瓦里与马多·辛格之战；更替为弱：伊什瓦里·辛格被迫自尽（1750年）。')
+Q('P00660-03', '+ 0 + + 0', "Order: no revolt; Law: the republic's statutes and courts; Succession: a monthly rector chosen by rule; the rest ordinary.",
+  '秩序：无乱；法令：共和国之法规与法庭；更替：每月依制选任执政；余项一般。')
+Q('P00694-12', '- 0 0 - -', 'Order weak: Shamsher Gazi seized the lowlands; Succession weak: rival princes enthroned by Bengal officials; Integration weak: Udaipur lost.',
+  '秩序为弱：沙姆谢尔·加齐据低地；更替为弱：孟加拉官员扶立对立王子；整合为弱：失乌代布尔。')
+Q('P00758-05', '0 + 0 0 +', 'Administration: titled officials and kilolo who collected tribute; Integration: a widening ring of title-holders bound to the mwaant yav.',
+  '行政：衔职官员与基洛洛征收贡赋；整合：日广之衔职者效忠于姆万特·亚夫。')
+Q('P00771-09', '- 0 0 - -', 'Order weak: assassinations at court; Succession weak: child kings and a Bhutanese envoy in charge; Integration weak: northern lands lost.',
+  '秩序为弱：宫廷刺杀；更替为弱：幼主在位，不丹使臣专权；整合为弱：失北方之地。')
+Q('P00782-08', '- 0 0 - -', "Order weak: the wazirs' wars at Delhi; Succession weak: emperors deposed and blinded (1754, 1759); Integration weak: provinces gone to governors.",
+  '秩序为弱：维齐尔于德里交战；更替为弱：皇帝被废刺目（1754、1759年）；整合为弱：诸省归总督。')
+Q('P00821-06', '- 0 0 - -', "Order weak: civil war among the penlops; Succession weak: the Desi's office contested; Integration weak.",
+  '秩序为弱：诸本洛内战；更替为弱：第悉之位相争；整合为弱。')
+Q('P00828-03', '- 0 0 - -', 'Order weak: civil war (1745-1755); Succession weak: usurpations and murders among the princes; Integration weak: the tribes went over to the Qing.',
+  '秩序为弱：内战（1745—1755年）；更替为弱：诸王子篡弑相继；整合为弱：诸部降清。')
+Q('P00843-02', '+ 0 0 + 0', 'Order: no revolt of note; Succession: long reigns passed by rule from Mahmud Badaruddin I; the rest ordinary.',
+  '秩序：无重大叛乱；更替：自马哈茂德·巴达鲁丁一世以来依制传位；余项一般。')
+Q('P00848-02', '- 0 0 - 0', 'Order weak: the succession war; Succession weak: five rulers in three years and a usurpation.',
+  '秩序为弱：继承战争；更替为弱：三年五主，并有篡位。')
+Q('P00864-02', '- 0 0 - -', 'Order weak: the Carnatic wars; Succession weak: rival nawabs backed by France and Britain; Integration weak.',
+  '秩序为弱：卡纳蒂克战争；更替为弱：法、英各扶对立纳瓦卜；整合为弱。')
+Q('P00866-04', '- 0 0 - 0', 'Order weak: the tondjon slave soldiers ruled; Succession weak: faamas assassinated and deposed.',
+  '秩序为弱：通琼奴兵专权；更替为弱：法马遇刺被废。')
+Q('P00872-05', '+ + 0 0 0', 'Order: Shuja held Awadh and its zamindars; Administration: the revenue rebuilt to pay the indemnity of 1765; the rest ordinary.',
+  '秩序：舒贾控奥德及诸地主；行政：重建田赋以付1765年赔款；余项一般。')
+Q('P00874-05', '- 0 0 - 0', 'Order weak: murders at court; Succession weak: three nizams in four years, made by the French.',
+  '秩序为弱：宫廷谋杀；更替为弱：四年三尼扎姆，由法国人扶立。')
+Q('P01389-03', '0 + 0 0 0', "Administration: Alivardi's revenue and Jagat Seth's treasury; Order ordinary under the Maratha raids; the succession quarrel of 1756-1757 came at the end.",
+  '行政：阿利瓦尔迪之田赋与贾加特·塞特之金库；马拉塔劫掠下秩序一般；继位之争在末年。')
+Q('P01607-02', '0 0 - 0 0', 'Law weak: captives executed and Burmans persecuted; the other tests ordinary in ten years.',
+  '法令为弱：处决俘虏，迫害缅人；十年间余项一般。')
+Q('P01608-02', '- 0 0 0 -', 'Order weak: the Mon revolt of 1740; Integration weak: Lower Burma lost to Pegu.',
+  '秩序为弱：1740年孟人起事；整合为弱：失下缅甸于勃固。')
+Q('P01611-02', '0 0 0 0 0', "Tests ordinary: a short phase read on what it shows (G8.1); Ong Chan's rule and one failed revolt.",
+  '五项皆属一般：短阶段就其所见判读（G8.1）；翁占之治与一次失败之起事。')
+Q('P01615-07', '0 0 0 - 0', 'Succession weak: a king deposed with outside help; the other tests ordinary.',
+  '更替为弱：国王借外力被废；余项一般。')
+Q('P01618-04', '0 0 0 0 -', 'Integration weak: the realm split between Sukasada and Singaraja; no civil war recorded.',
+  '整合为弱：国分苏卡萨达与新加拉惹；未见内战。')
+Q('P01641-01', '0 + 0 0 0', "Administration: Mansur I's ordered government; the other tests ordinary: one strong test (G8.3).",
+  '行政：曼苏尔一世之有序治理；余项一般：仅一项为强（G8.3）。')
+Q('P01732-03', '0 0 - 0 0', 'Law weak: the ruler killed his own dewan; the other tests ordinary.',
+  '法令为弱：君主杀其迪万；余项一般。')
+Q('P01738-03', '0 0 0 - 0', 'Succession weak: a disputed succession settled by Hyder Ali; the other tests ordinary.',
+  '更替为弱：继位之争由海德尔·阿里裁定；余项一般。')
+Q('P01796-02', '0 0 0 - -', 'Succession weak: rival khans; Integration weak: tribes leaving the khan; no civil war recorded.',
+  '更替为弱：对立诸汗；整合为弱：诸部离汗；未见内战。')
+Q('P01985-01', '0 + 0 0 +', "Administration: the mamluk household's trained officials; Integration: Baghdad, Basra and Shahrizor held together.",
+  '行政：马穆鲁克家族训练之官员；整合：巴格达、巴士拉与沙赫里佐尔合而治之。')
+Q('P02016-04', '0 0 0 - 0', 'Succession weak: rival shamkhals and contested successions; the other tests ordinary.',
+  '更替为弱：对立沙姆哈尔与继位之争；余项一般。')
+Q('P02269-02', '+ 0 0 0 0', 'Order: central authority restored under Maka Jiba; the other tests ordinary: one strong test (G8.3).',
+  '秩序：马卡·吉巴恢复中央权威；余项一般：仅一项为强（G8.3）。')
+Q('P02272-02', '0 + 0 0 0', 'Administration: court ministers and provinces under dimas at the new capital; the other tests ordinary: one strong test (G8.3).',
+  '行政：新都之朝臣与迪马所辖诸省；余项一般：仅一项为强（G8.3）。')
+Q('P02289-02', '0 0 0 0 0', "Tests ordinary: councils rotating among the houses and a women's council; no revolt or broken succession recorded.",
+  '五项皆属一般：诸家轮值议事与妇女议事会；未见叛乱或继承破裂。')
+Q('P02365-03', '- 0 0 - 0', 'Order weak: civil war at each death; Succession weak: rival heirs.',
+  '秩序为弱：每逢王死即内战；更替为弱：继承人相争。')
+Q('P00798-02', '0 0 0 - 0', 'Succession weak: long interregna under the council; the other tests ordinary.',
+  '更替为弱：议事会治下久虚王位；余项一般。')
+Q('P00858-05', '0 0 0 - 0', 'Succession weak: Ali Pasha took power from his uncle and fell to his cousins (1756); the other tests ordinary.',
+  '更替为弱：阿里帕夏夺其叔之权，1756年为堂兄弟所推翻；余项一般。')
+Q('P01417-04', '0 0 0 - 0', "Succession weak: war between Ali's sons; the other tests ordinary before the civil war of 1790-1795.",
+  '更替为弱：阿里诸子相争；1790—1795年内战前余项一般。')
+Q('P00795-07', '0 0 0 - 0', 'Succession weak: succession wars; tribute to the Trarza is Military (G3.1).',
+  '更替为弱：继承战争；向特拉尔扎纳贡属军事（G3.1）。')
+Q('P00833-05', '0 0 0 - 0', 'Succession weak: disputed successions settled with Moroccan backing; the other tests ordinary.',
+  '更替为弱：继位之争借摩洛哥之助而定；余项一般。')
+Q('P01631-05', '0 0 0 - 0', 'Succession weak: long vacancies after 1770; the other tests ordinary for most of the phase.',
+  '更替为弱：1770年后长期空位；大部分年份余项一般。')
+Q('P01635-03', '0 0 0 - 0', 'Succession weak: a regency and a disputed succession; the other tests ordinary.',
+  '更替为弱：摄政与继位之争；余项一般。')
+Q('P00917-08', '0 0 0 0 0', "Tests ordinary: the Nguyễn lords' administration; Trương Phúc Loan's heavy taxes came in the last years.",
+  '五项皆属一般：阮主之行政；张福峦之重税在末年。')
+Q('P00723-08', '0 0 0 - -', 'Succession weak: the sultan deposed by the VOC; Integration weak: East Seram ceded.',
+  '更替为弱：苏丹为荷兰东印度公司所废；整合为弱：割让东塞兰。')
+Q('P00709-09', '0 0 0 - 0', 'Succession weak: usurpers after order was restored; the other tests ordinary.',
+  '更替为弱：秩序恢复后篡位者相继；余项一般。')
+Q('P00297-14', '0 0 0 0 0', 'Tests ordinary: the patrician councils governed the Terraferma without revolt; reform failed but nothing broke.',
+  '五项皆属一般：贵族诸议会治陆地领土而无乱；改革未成，亦无崩坏。')
+Q('P01393-02', '0 0 0 - 0', 'Succession weak: a disputed succession after Panipat; the other tests ordinary.',
+  '更替为弱：帕尼帕特后继位之争；余项一般。')
+Q('P01986-02', '0 0 0 - 0', "Succession weak: his sons' revolts; the other tests ordinary.", '更替为弱：诸子叛乱；余项一般。')
+Q('P00767-07', '0 0 0 0 0', 'Tests ordinary: factions within the ruling house; no civil war recorded.', '五项皆属一般：王室内部有派系；未见内战。')
+Q('P01395-03', '0 0 0 0 0', "Tests ordinary: Janoji's rule; the succession war of 1772 came after the end.", '五项皆属一般：贾诺吉之治；1772年继承战争在阶段之后。')
+Q('P00440-06', '0 0 0 0 0', 'Tests ordinary: a council of state with Fulani seats; the jihad that overthrew it came at the end (G4.1).',
+  '五项皆属一般：设富拉尼席位之国务议事会；推翻之之圣战在阶段末（G4.1）。')
+# -- Other cells read on the rules (grades and lines)
+SOCC = lambda e, z, k='livd': ('C', e, z, 'D10', k)
+ECC = lambda e, z, k='size': ('C', e, z, 'D10', k)
+MILC = lambda e, z, k='most': ('C', e, z, 'D10', k)
+REST_CELLS = {
+ 'P00758-05': {'econ': ECC('Tribute from title-holders is Military (G3.1); salt, copper and the caravan trade ordinary (§4.1 C).', '衔职者之贡赋属军事（G3.1）；盐、铜与商队贸易一般（§4.1 C）。', 'conq')},
+ 'P00768-10': {'mil': MILC('Khans expelled by their own begs is civil strife (G3.1); the Yomut raids came from within its lands.', '汗为本部伯克所逐属内乱（G3.1）；约穆特人之劫掠出自境内。', 'civ')},
+ 'P00804-08': {'mil': ('D', 'An army of 24,000 could not stop the Russian armies of 1733-1735 and 1764 that made its kings (§4.2 D: invader named).', '二万四千之军无力阻俄军（1733—1735年、1764年）扶立国王（§4.2 D：写明入侵者）。', 'D10', 'overrun')},
+ 'P00704-05': {'mil': MILC('Breakaways and succession wars are civil strife, read under Governance (G3.1); no outside invader recorded.', '分离与继承战争属内乱，于治理中判读（G3.1）；未见外敌。', 'civ')},
+ 'P00828-03': {'soc': ('D', 'Smallpox and the Qing massacres killed 70-80 per cent of the Dzungars, about 420,000-480,000 (G9.2).', '天花与清军屠戮致准噶尔人百分之七十至八十死亡，约四十二万至四十八万（G9.2）。', 'D10', 'dzg')},
+ 'P00845-06': {'mil': MILC('Sultans made and unmade by the Bukhari army is civil strife, read under Governance (G3.1); no outside invader.', '布哈里军废立苏丹属内乱，于治理中判读（G3.1）；无外敌。', 'civ'),
+               'soc': SOCC('The famine of 1737-1738 and the plague of 1742-1744 are named; no toll of a tenth recorded (G9.2).', '写明1737—1738年饥荒与1742—1744年瘟疫；未见十分之一之死亡（G9.2）。', 'notoll')},
+ 'P00858-05': {'cult': ('C', "Ali Pasha's madrasas in Tunis in the common Ottoman forms: one ruler's foundations (§4.3 C).", '阿里帕夏于突尼斯所建经学院循奥斯曼通行之式：一君之兴建（§4.3 C）。', 'D10', 'one'),
+               'soc': SOCC('Twelve years of civil war are named; no famine or toll of a tenth recorded (G9.2).', '写明十二年内战；未见饥荒或十分之一之死亡（G9.2）。', 'notoll')},
+ 'P01417-04': {'soc': SOCC("The plague of 1785 killed about a quarter of the capital's 14,000, a small share of the land (G9.2 reading 2).", '1785年之疫致都城一万四千人中约四分之一死亡，占全境甚小（G9.2读法二）。', 'cap2')},
+ 'P00467-06': {'soc': SOCC('Maratha raids and exactions are named; no famine or toll of a tenth recorded (G9.2).', '写明马拉塔之劫掠与苛索；未见饥荒或十分之一之死亡（G9.2）。', 'notoll')},
+ 'P00694-12': {'mil': ('D', "Lost its lowlands to the Nawab of Bengal's men and Udaipur to Shamsher Gazi (§4.2 D: invaders named).", '失低地于孟加拉纳瓦卜之众，失乌代布尔于沙姆谢尔·加齐（§4.2 D：写明入侵者）。', 'D10', 'overrun')},
+ 'P00737-08': {'mil': MILC('The Dutch burning of Kandy (1765) came at the end (G4.1); the kingdom held its own before it.', '荷兰人焚康提（1765年）在阶段末（G4.1）；此前王国守土。'),
+               'soc': SOCC('The near-famine after the Dutch devastation of 1764-1765 came at the end (G4.1); no toll of a tenth recorded.', '1764—1765年荷兰蹂躏后之近饥荒在阶段末（G4.1）；未见十分之一之死亡。', 'bdend')},
+ 'P00771-09': {'soc': SOCC("The famine of 1770 came in the phase's last years and no toll is recorded for the kingdom (G4.1, G9.2).", '1770年饥荒在阶段末年，王国未见死亡之记载（G4.1、G9.2）。', 'bdend')},
+ 'P00782-08': {'soc': SOCC('The sacks of Delhi (1739, 1757) killed tens of thousands in the capital, a small share of the empire (G9.2 reading 2).', '德里两遭劫掠（1739、1757年），都城死者数万，占帝国人口甚小（G9.2读法二）。', 'cap2')},
+ 'P00782-09': {'soc': SOCC('War and dislocation around Delhi are named; no famine or toll of a tenth recorded (G9.2).', '写明德里周边之战乱流离；未见饥荒或十分之一之死亡（G9.2）。', 'notoll')},
+ 'P00836-05': {'mil': MILC('The Bhutanese occupation (1700-1708) and the Gorkha invasion (1788) fall at the ends (G4.1); it held its own between.', '不丹之占领（1700—1708年）与廓尔喀之入侵（1788年）皆在两端（G4.1）；其间守土。')},
+ 'P00848-04': {'econ': ECC('Fixed tribute to the Nawab of Arcot is Military (G3.1); the farming of the Kaveri delta ordinary.', '向阿尔果德纳瓦卜之定额贡赋属军事（G3.1）；高韦里三角洲农耕一般。', 'conq')},
+ 'P00864-02': {'soc': SOCC('The devastation of two decades of war is named; no famine or toll of a tenth recorded (G9.2).', '写明二十年战乱之蹂躏；未见饥荒或十分之一之死亡（G9.2）。', 'notoll')},
+ 'P01385-09': {'econ': ECC('An indemnity it could not pay (1756) is debt, not a breakdown of the pepper trade (§4.1 D).', '无力支付之赔款（1756年）属债务，非胡椒贸易之崩坏（§4.1 D）。', 'row'),
+               'tech': ('C', "Feudal levies against Mysore's drilled army are Military (G3.1); its toolkit was not behind its age.", '以封建征兵敌迈索尔之操练军属军事（G3.1）；其技术未落后于当世。', 'D10', 'def')},
+ 'P01721-03': {'mil': MILC('The Ahom sack of the capital (1707) came in the first years (G4.1); the kingdom held its own after it.', '阿洪人劫都城（1707年）在阶段初（G4.1）；此后王国守土。'),
+               'econ': ('C', 'Lime quarries, trade with the Surma lowlands and its own coinage: an ordinary economy (§4.1 C).', '石灰矿、与苏尔玛低地之贸易及自铸钱币：一般经济（§4.1 C）。', 'D9', 'reg')},
+ 'P01728-04': {'econ': ECC('Four lakhs a year to the Sagar Marathas is tribute, Military (G3.1); no breakdown recorded.', '每年四十万卢比纳于萨格尔马拉塔人属贡赋，计入军事（G3.1）；未见崩坏。', 'conq'),
+               'soc': SOCC('Maratha raids and exactions are named; no famine or toll of a tenth recorded (G9.2).', '写明马拉塔之劫掠与苛索；未见饥荒或十分之一之死亡（G9.2）。', 'notoll')},
+ 'P01732-03': {'soc': SOCC('Maratha exactions of two-thirds of the revenue are named; no famine or toll of a tenth recorded (G9.2).', '写明马拉塔索取三分之二岁入；未见饥荒或十分之一之死亡（G9.2）。', 'notoll')},
+ 'P01738-03': {'mil': MILC('The land and tribute ceded to Hyder Ali (1770) came in the last decade (G4.1); it held its own before.', '割地纳贡于海德尔·阿里（1770年）在末十年（G4.1）；此前守土。')},
+ 'P01739-03': {'mil': MILC('Taken by Hyder Ali (1779) at the end (G4.1); it held its own before.', '为海德尔·阿里所取（1779年），在阶段末（G4.1）；此前守土。')},
+ 'P01740-02': {'mil': MILC('The partition with Sivaganga (1730) is Governance and the conquest of 1772 came at the end (G3.1, G4.1).', '与锡瓦甘加分治（1730年）属治理，1772年之征服在阶段末（G3.1、G4.1）。', 'civ')},
+ 'P01741-05': {'mil': ('D', "Lost its north to the Zamorin and survived by Travancore's protection (1762) (§4.2 D: patron named).", '北部失于扎莫林，赖特拉凡科尔之保护存续（1762年）（§4.2 D：写明庇护者）。', 'D10', 'patron')},
+ 'P01746-06': {'mil': ('D', 'Almora sacked by the Rohillas (1743-1744), the lowlands lost and conquered by Garhwal (1779) (§4.2 D: invaders named).', '阿尔莫拉遭罗希拉人劫掠（1743—1744年），失低地，1779年为加瓦尔所并（§4.2 D）。', 'D10', 'overrun')},
+ 'P00297-14': {'mil': MILC('An armed neutrality with a fleet that bombarded the Barbary ports (1784-1786); no invasion until 1797 (§4.2 D needs more).', '武装中立，舰队炮击北非诸港（1784—1786年）；1797年前未遭入侵（§4.2之D须更甚）。', 'noD')},
+ 'P02176-01': {'econ': ECC('A poor island at war is named; no recorded breakdown of farming or trade (§4.1 D).', '写明战时之贫岛；未见农商崩坏之记载（§4.1 D）。', 'size'),
+               'cult': ('C', "The university of Corte (1765) and fame through Boswell and Rousseau: the constitution's fame is Governance (G3.1).", '科尔泰大学（1765年）与因博斯韦尔、卢梭而得之声名：宪法之声名属治理（G3.1）。', 'D10', 'g31')},
+ 'P00709-09': {'mil': MILC('The Burmese conquest (1785) came at the end (G4.1); it held its own before.', '缅甸之征服（1785年）在阶段末（G4.1）；此前守土。')},
+ 'P00860-01': {'mil': MILC('The Thonburi conquest (1778-1779) came at the end (G4.1); it held its own before.', '吞武里之征服（1778—1779年）在阶段末（G4.1）；此前守土。')},
+ 'P00868-05': {'mil': MILC('The Thonburi conquest (1778-1779) came at the end (G4.1); the principality held its own before.', '吞武里之征服（1778—1779年）在阶段末（G4.1）；此前公国守土。')},
+ 'P01607-02': {'soc': SOCC('Forced earrings and haircuts on the Burmans are repression; no famine or toll of a tenth recorded (G9).', '强令缅人穿耳剃发属镇压；未见饥荒或十分之一之死亡（G9）。', 'rep')},
+ 'P01608-02': {'mil': ('D', 'Manipuri raids reached Sagaing (1738-1749) and Pegu took Ava (1752) (§4.2 D: invaders named).', '曼尼普尔之劫掠至实皆（1738—1749年），勃固取阿瓦（1752年）（§4.2 D：写明入侵者）。', 'D10', 'overrun')},
+ 'P01631-05': {'cult': ('C', 'The Ammana Gappa code of commerce and navigation is law, credited under Governance (G3.1); letters in the common Bugis forms.', '《阿玛纳·加帕》商航法典属法令，计入治理（G3.1）；文字循布吉斯通行之式。', 'D10', 'law')},
+ 'P00769-03': {'soc': SOCC('Farmers left open to Moorish raids are named; no famine or toll of a tenth recorded (G9.2).', '写明农民受摩尔人劫掠；未见饥荒或十分之一之死亡（G9.2）。', 'notoll')},
+ 'P02289-02': {'soc': SOCC('A political role for women is not a livelihood fact (G9.3); none above the ordinary recorded.', '妇女之政治地位非生计事实（G9.3）；未见高于一般之记载。', 'liv')},
+ 'P02290-01': {'econ': ECC('Ivory carving for the Benin court is art, credited under Culture (G3.1); farming and trade ordinary.', '为贝宁宫廷雕象牙属艺术，计入文化（G3.1）；农商一般。', 'g31')},
+ 'P02293-01': {'econ': ('B', 'Anomabo, the busiest slave and gold port between Elmina and Accra: a rich trading centre (§4.1 B).', '阿诺马布为埃尔米纳与阿克拉之间最繁忙之奴隶与黄金港：富庶之商贸中心（§4.1 B）。', 'D9', 'reg')},
+ 'P01598-02': {'econ': ('B', "Hà Tiên's free port and the settlement of land to Cà Mau: a rich trading centre (§4.1 B).", '河仙之自由港与开垦至金瓯之地：富庶之商贸中心（§4.1 B）。', 'D9', 'reg')},
+ 'P00759-06': {'mil': ('C', 'Wars with Bornu and the Wandala lowland peoples: held its own (§4.2 C).', '与博尔努及曼达拉低地诸族交战：守土（§4.2 C）。', 'D9', 'reg')},
+ 'P00660-03': {'cult': ('B', "Baroque churches rebuilt after the earthquake and the republic's letters; Bošković's physics is Technology, done abroad (G3, G3.1).", '地震后重建之巴洛克教堂与共和国之文学；博什科维奇之物理属科技，且成于国外（G3、G3.1）。', 'D10', 'sciT')},
+ 'P01389-03': {'soc': SOCC('The Maratha raids of 1742-1751 wasted western Bengal, a small share of the province; no famine toll of a tenth (G9.2).', '1742—1751年马拉塔劫掠蹂躏西孟加拉，占全省甚小；未见十分之一之饥荒死亡（G9.2）。', 'notoll')},
+}
+for _sid, _cells in REST_CELLS.items():
+    if _sid in REST:
+        t = REST[_sid]; REST[_sid] = (t[0], t[1], t[2], dict(t[3], **_cells), t[4])
+    else:
+        REST[_sid] = ('', '', '', _cells, ())
+for _sid, _s in (('P00828-03', ('dzungar_genocide',)), ('P01417-04', ('tripoli_plague_1785',))):
+    t = REST[_sid]; REST[_sid] = (t[0], t[1], t[2], t[3], _s)
+
+
+# ================================================================ APPLY
+for sid, cit, url, note in SOURCES:
+    d.add_source(sid, cit, url, TODAY, note)
+
+
+def rule(tests, sid=''):
+    t = tests.split(); tot = sum({'+': 1, '0': 0, '-': -1}[c] for c in t); weak = t.count('-')
+    if sid in NAMEONLY: return 'D', tot
+    if tot >= 4 and weak == 0: return 'A', tot
+    if tot >= 2 and t[0] != '-': return 'B', tot
+    if t[0] == '-' and tot <= -2: return 'D', tot
+    return 'C', tot
+
+
+# ---------------- D8: Long phase notes where missing (no datable turning point)
+PH = {p['phase_id']: p for p in d.t['phases']}
+for sid, (ne, nz) in LONGNOTE.items():
+    p = PH[sid]
+    assert not p['note_en'].startswith('Long phase'), sid
+    d.set_phase(sid, source='enwiki', reason=f'"Long phase:" note (G4.6; {SES} D8 a)', note_en=ne + p['note_en'], note_zh=nz + p['note_zh'])
+
+# The seventh session of M1e (era E08) = phases with their mid-year from 1740 up to, not including, 1770 (no anchor in the scope)
+RV = {r['scope_id']: r['rubric_version'] for r in d.t['ratings']}
+SCOPE = sorted(p['phase_id'] for p in d.t['phases']
+               if p['end'] and 1740 <= (int(p["start"]) + int(p["end"])) / 2 < 1770
+               and p['phase_id'] not in ANCHORS and RV[p['phase_id']] not in ('4.0', '4.1', '4.2', '4.3'))
+assert len(SCOPE) == 201, len(SCOPE)
+assert len(FIRST) == 60 or PROBE, len(FIRST)
+FS = {r['phase_id'] for r in __import__('csv').DictReader(open(os.path.join('..', 'notes', 'review', 'S416-M1e-first-set.csv'), encoding='utf-8-sig')) if r['first_set'] == 'True'}
+assert PROBE or set(FIRST) == (FS & set(SCOPE)), (sorted(set(FIRST) - FS), sorted((FS & set(SCOPE)) - set(FIRST)))
+assert PROBE or RUNGS <= set(FIRST)
+assert not (set(FIRST) & set(REST))
+assert (set(FIRST) | set(REST)) <= set(SCOPE), sorted((set(FIRST) | set(REST)) - set(SCOPE))
+ratings = {r['scope_id']: dict(r) for r in d.t['ratings']}
+log = []
+for sid in SCOPE:
+    first = sid in FIRST
+    tests, gov_en, gov_zh, cells, srcs = FIRST[sid] if first else REST.get(sid, ('', '', '', {}, ()))
+    old = ratings[sid]
+    f = {k: old[k] for k in old if k.endswith('_why_en') or k.endswith('_why_zh') or k in DIMS}
+    en_parts = [f'{SES} {PART} (rubric {RUBRIC}): ' + (RUNGTXT if first else
+                'read by rule (no A or S, outside the top 30, no label fault): Governance on the five tests, wording to the world frame; other cells kept.')]
+    zh_parts = [f'{SES} {PART}（评分标准{RUBRIC}）：' + (RUNGTXT_ZH if first else
+                '按规则处理（无A、S，不在前三十，无标签问题）：治理依五项检验，措辞改为世界参照；余项维持。')]
+    if sid in RUNGS:
+        en_parts.append(f'Ladder rung of {ERA}, read to the ladder (D7 a); the ladder is closed at the M1e close.'); zh_parts.append(f'{ERA}阶梯之一级，依阶梯判读（D7 a）；阶梯于M1e收尾时定稿。')
+    if sid in LONGSET:
+        en_parts.append(f'Long phase kept whole: {RS["long"][0]}'); zh_parts.append(f'长阶段保留：{RS["long"][1]}')
+    if sid in LONGNOTE:
+        en_parts.append('"Long phase:" note added to the phase (D8 a).'); zh_parts.append('阶段备注增“长阶段：”（D8 a）。')
+    done = set()
+    for dim, (grade, l_en, l_zh, dn, rkey) in cells.items():
+        r_en, r_zh = RS[rkey]
+        a = old[dim]
+        f[dim], f[f'{dim}_why_en'], f[f'{dim}_why_zh'] = grade, l_en, l_zh
+        g_en, g_zh = DN[dim]
+        if a != grade:
+            en_parts.append(f'Changed {g_en} {a}->{grade} ({dn} a): {r_en}')
+            zh_parts.append(f'改{g_zh}{a}->{grade}（{dn} a）：{r_zh}')
+        else:
+            assert old[f'{dim}_why_en'] != l_en, (sid, dim, 'line unchanged')
+            en_parts.append(f'{g_en} {grade} kept, line re-worded ({dn} a): {r_en}')
+            zh_parts.append(f'{g_zh}{grade}维持，理由改写（{dn} a）：{r_zh}')
+        log.append((sid, dim, a, grade, dn, 'first' if first else 'rest'))
+        done.add(dim)
+    for dim in DIMS:
+        if dim in done or dim == 'gov':
+            continue
+        new_line = reword(dim, old[f'{dim}_why_en']) if old[dim] == 'C' else None
+        if old[dim] != 'C' and WIDE.search(old[f'{dim}_why_en']):
+            MISS.append(('non-C ' + sid + ' ' + dim, old[f'{dim}_why_en']))
+        if new_line:
+            n_en, n_zh = new_line
+            f[f'{dim}_why_en'], f[f'{dim}_why_zh'] = n_en, n_zh
+            en_parts.append(f'{DN[dim][0]} C kept, line re-worded (D9 a): {RS["reg"][0]}')
+            zh_parts.append(f'{DN[dim][1]}C维持，理由改写（D9 a）：{RS["reg"][1]}')
+            log.append((sid, dim, 'C', 'C', 'D9', 'rule'))
+    a = old['gov']
+    dn = 'D5' if first else 'D10'
+    if tests:
+        grade, tot = rule(tests, sid)
+        f['gov'], f['gov_why_en'], f['gov_why_zh'] = grade, gov_en, gov_zh
+    elif TESTS.search(old['gov_why_en']):
+        grade, tot, tests = a, None, ''
+    else:
+        if a != 'C':
+            MISS.append(('gov needs tests ' + sid, a + ' ' + old['gov_why_en'])); grade = a
+        tests, grade, tot = '0 0 0 0 0', 'C', 0
+        o_en, o_zh = old['gov_why_en'], old['gov_why_zh']
+        if o_en in GOVC:
+            f['gov_why_en'], f['gov_why_zh'] = GOVC[o_en]
+        elif o_en.startswith('Limited evidence; '):
+            f['gov_why_en'] = 'Limited evidence; no test can be read (G5): ' + o_en[len('Limited evidence; '):]
+            f['gov_why_zh'] = '证据有限；五项无从判读（G5）：' + o_zh.split('；', 1)[1]
+        else:
+            f['gov_why_en'] = 'Tests ordinary on balance: ' + o_en
+            f['gov_why_zh'] = '五项大体一般：' + o_zh
+    if tests:
+        t = tests.split()
+        en_parts.append('Governance tests ' + ' '.join(f'{k}{v}' for k, v in zip('OALSI', t)) +
+                        f' (+ strong, 0 ordinary, - weak; total {tot:+d}) -> {grade} by G8.3.'.replace('total +0', 'total 0'))
+        zh_parts.append('治理五项 ' + ' '.join(f'{ZT[k]}{v}' for k, v in zip('OALSI', t)) + f'（+强、0一般、-弱；合计{tot:+d}），按G8.3为{grade}。'.replace('合计+0', '合计0'))
+        if a != grade:
+            en_parts.append(f'Changed Gov {a}->{grade} ({dn} a): {RS["tests"][0]}')
+            zh_parts.append(f'改治理{a}->{grade}（{dn} a）：{RS["tests"][1]}')
+        else:
+            en_parts.append(f'Gov {grade} kept, line in the five-test form ({dn} a, G7).')
+            zh_parts.append(f'治理{grade}维持，理由改为五项检验式（{dn} a，G7）。')
+        if sid in GOVNOTE:
+            en_parts.append(f'Governance against the ladder ({dn} a): {GOVNOTE[sid][0]}'); zh_parts.append(f'治理与阶梯（{dn} a）：{GOVNOTE[sid][1]}')
+        log.append((sid, 'gov', a, grade, dn, 'first' if first else 'rest'))
+    src = 'enwiki' + ''.join(';' + s for s in srcs)
+    en_parts.append(f'Source: {src}.'); zh_parts.append(f'来源：{src}。')
+    for dim in DIMS:
+        if len(f[f'{dim}_why_en'].split()) > 25 or len(f[f'{dim}_why_zh']) > 50:
+            MISS.append(('LEN ' + sid + ' ' + dim, f"{len(f[f'{dim}_why_en'].split())}w {len(f[f'{dim}_why_zh'])}c {f[f'{dim}_why_en']} | {f[f'{dim}_why_zh']}"))
+        assert f[f'{dim}_why_en'] and f[f'{dim}_why_zh'], (sid, dim)
+    note_en, note_zh = ' '.join(en_parts), ''.join(zh_parts)
+    if old['note_en']: note_en = old['note_en'] + ' ' + note_en
+    if old['note_zh']: note_zh = old['note_zh'] + note_zh
+    f['note_en'], f['note_zh'] = note_en, note_zh
+    if DRY:
+        continue
+    d.set_rating(sid, source=src, rubric_version=RUBRIC, prompt_version=old['prompt_version'] or 'rating-v1',
+                 method=old['method'] if old['method'] != 'legacy' else 'ai_assisted', rated_on=TODAY, **f)
+    new = next(r for r in d.t['ratings'] if r['scope_id'] == sid)
+    for q in ('dur', 'area', 'pop'):
+        assert new[q] == old[q], (sid, q, old[q], new[q])
+
+if MISS:
+    print('MISSES:'); [print('  ', *m) for m in MISS]
+    if not DRY:
+        raise SystemExit('fix the misses first')
+ch = [x for x in log if x[2] != x[3]]
+print(f'{SES}: {len(SCOPE)} rows rewritten; {len(log)} cells re-read or re-worded; {len(ch)} grade changes')
+for sid, dim, a, b, dn, kind in ch:
+    print(f'  {sid} {dim}: {a} -> {b}  ({dn}, {kind})')
+if not DRY:
+    d.save()
+
+

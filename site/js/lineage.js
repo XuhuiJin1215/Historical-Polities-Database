@@ -1,6 +1,6 @@
 // Lineages and personal unions (S386; redesigned S387). Both live under Explore.
 import { S, t, L, other, route, core, load, loadPolity, esc, fr, fy, term, en, linScale, timeScale, scoreColor, scoreBlock, svgEl, tip, sheet, TOUCH, polityCard,
-         avatar, nameHtml, plink, contId, fmtNum, scrub, firstSentences, PRESENT, endOf } from './app.js';
+         avatar, nameHtml, plink, contId, fmtNum, firstSentences, PRESENT, endOf } from './app.js';
 import { subnav } from './explore.js';
 
 const has = v => v !== null && v !== undefined;
@@ -78,14 +78,14 @@ route(/^\/lineage\/(L\d{4})$/, async (m, main, live) => {
       const rel = (b.relations || []).find(r => r.to === a.id || r.from === a.id) || (a.relations || []).find(r => r.to === b.id || r.from === b.id);
       const gap = b.start - endOf(a.end);
       const kind = gap > 0 ? 'gap' : gap < 0 ? 'overlap' : 'direct';
-      const reason = scrub(L(rel, 'note')) || firstSentences(L(b.spans[0], 'note'), 2);
+      const reason = L(rel, 'note') || firstSentences(L(b.spans[0], 'note'), 2);
       chain += `<div class="brk k-${kind}"><span class="brk-tag">${gap > 0 ? t('lin.gap', gap) : gap < 0 ? t('lin.overlap', -gap) : t('lin.direct')}</span>
         <span class="brk-y num">${gap ? fr(Math.min(endOf(a.end), b.start), Math.max(endOf(a.end), b.start)) : fy(b.start)}</span>${reason ? `<p>${esc(reason)}</p>` : ''}</div>`;
     }
     chain += card(b, i);
   });
   const s = Math.min(...ms.map(p => p.start)), open = ms.some(p => p.end === undefined), e = Math.max(...ms.map(p => endOf(p.end)));
-  const ruled = ms.reduce((a, p) => a + p.duration, 0), note = scrub(L(l, 'note'));
+  const ruled = ms.reduce((a, p) => a + p.duration, 0), note = L(l, 'note');
   document.title = `${L(l)} · Historical Polities`;
   main.innerHTML = `<div class="page">${subnav('lineages')}
     <header class="xhero"><div><h1>${esc(L(l))}</h1><div class="p-alt">${esc(other(l))}</div>${note ? `<p class="lede">${esc(note)}</p>` : ''}</div>
@@ -124,7 +124,7 @@ route(/^\/union\/(U\d{4})$/, async (m, main, live) => {
     const r = c.filter(r => Math.max(r.start, u.start) <= y && y < (r.end ?? PRESENT() + 1) && ranges[ms[i].id].some(([a, b]) => a <= y && y <= endOf(b))).sort((a, b) => b.start - a.start)[0];
     const isStart = r && Math.max(r.start, u.start) === y;
     return `<td class="${r ? (isStart ? 'new' : 'same') : 'out'}">${r ? (isStart ? `<b>${esc(L(r))}</b><span>${esc(term('titles', r.title))}</span>` : '〃') : ''}</td>`; }).join('')}</tr>`).join('');
-  const note = scrub(L(u, 'note'));
+  const note = L(u, 'note');
   document.title = `${L(u)} · Historical Polities`;
   main.innerHTML = `<div class="page">${subnav('unions')}
     <header class="xhero"><div><h1>${esc(L(u))}</h1><div class="p-alt">${esc(other(u))}</div>${note ? `<p class="lede">${esc(note)}</p>` : ''}</div>

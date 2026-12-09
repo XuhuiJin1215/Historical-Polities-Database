@@ -1,6 +1,8 @@
 // Polity page: everything about one polity (S386; redesigned S387)
 import { S, t, L, other, route, core, load, loadPolity, esc, fr, fy, frRuler, term, en, linScale, scoreColor, textOn, gchip, gstrip, gradeTiles, scoreBlock, DIMS,
-         svgEl, tip, TOUCH, replaceHash, fmtNum, fmtArea, fmtPop, avatar, plink, nameHtml, contId, scrub, internalNote, splitNote, PRESENT, endOf } from './app.js';
+         svgEl, tip, TOUCH, replaceHash, fmtNum, fmtArea, fmtPop, avatar, plink, nameHtml, contId, PRESENT, endOf } from './app.js';
+// a ruler's remark and source note are stored apart since S448 (standards v1.70 A.1)
+const rnote = r => ({ text: L(r, 'note'), cite: L(r, 'source_note') });
 
 const ROLE_ORDER = ['monarch', 'head_of_state', 'effective_ruler', 'party_leader', 'head_of_government', 'regent', 'governor_general', 'rival_claimant'];
 const EV_FAMILY = { 'evt.political': 'pol', 'evt.constitutional': 'pol', 'evt.military': 'war', 'evt.territorial': 'ter',
@@ -59,7 +61,7 @@ function header(P) {
         <div class="chips">${lin}${uni}${ext.join('')}</div>
       </div></div>
     ${scoreBox}</header>${nb}
-    ${note && !internalNote(P.note_en) ? `<p class="note-box">${esc(scrub(note))}</p>` : ''}`;
+    ${note ? `<p class="note-box">${esc(note)}</p>` : ''}`;
 }
 
 // ---------- chronicle band ----------
@@ -192,7 +194,7 @@ function ratings(P) {
 function whyHtml(P, phId, d) {
   const ph = P.phases.find(p => p.id === phId); const w = ph.why?.[d];
   return `<div class="why-h">${gchip(ph.grades[d])}<b>${esc(en('dimension', d))}</b><span>${esc(L(ph) || t('p.phase'))}, ${fr(ph.start, ph.end)}</span></div>
-    <p>${esc(scrub(w ? (w[S.lang] || w.en) : '') || t('r.nowhy'))}</p>`;
+    <p>${esc(w ? (w[S.lang] || w.en) : '' || t('r.nowhy'))}</p>`;
 }
 
 // ---------- profile: what the polity was, period by period (S387) ----------
@@ -208,7 +210,7 @@ function profile(P) {
     const rows = [...(P.attributes?.[attr] || [])]; if (!rows.length) continue;
     rows.sort(kind === 'seq' ? ((a, b) => (a.start ?? s0) - (b.start ?? s0) || rank(a) - rank(b)) : ((a, b) => rank(a) - rank(b) || (a.start ?? s0) - (b.start ?? s0)));
     out += `<section class="pf pf-${attr}"><h3>${esc(en('attribute', attr))}<span class="n">${rows.length > 1 ? rows.length : ''}</span></h3><ul>${rows.map(r => {
-      const a = r.start ?? s0, whole = a <= s0 && endOf(r.end) >= s1, note = scrub(L(r, 'note')), val = term(voc, r.value);
+      const a = r.start ?? s0, whole = a <= s0 && endOf(r.end) >= s1, note = L(r, 'note'), val = term(voc, r.value);
       const role = r.role ? en('attribute_role', r.role).split(' (')[0].split('（')[0] : '';
       return `<li><div class="pf-main"><b class="pf-val">${esc(val)}</b>${role ? `<span class="rolet b-${r.role}">${esc(role)}</span>` : ''}${has(r.share_pct) ? `<span class="share">${fmtNum(r.share_pct, 0)}%${r.share_year ? ` <i>${fy(r.share_year)}</i>` : ''}</span>` : ''}</div>
         <div class="pf-when">${whole ? `<span class="whole">${t('pf.whole')}</span>` : `<span class="num">${fr(a, r.end, r.start_precision, r.end_precision)}</span><span class="spark"><i style="left:${pct(a)}%;width:${Math.max(3, pct(endOf(r.end)) - pct(a))}%"></i></span>`}</div>
@@ -230,7 +232,7 @@ function rulers(P) {
 }
 const rkey = r => r.start ?? r.end ?? 1e9;
 function rulerLine(P, r, o) {       // one office-holder, as shown in a column cell
-  const inc = incumbent(P, r), n = o.notes || o.src ? splitNote(L(r, 'note')) : null, len = has(r.start) && (has(r.end) || inc) ? endOf(r.end) - r.start : null;
+  const inc = incumbent(P, r), n = rnote(r), len = has(r.start) && (has(r.end) || inc) ? endOf(r.end) - r.start : null;
   return `<div class="ru${inc ? ' now' : ''}"><b>${esc(L(r))}</b>${other(r) ? ` <span class="alt">${esc(other(r))}</span>` : ''}${r.acting ? ` <span class="acting">${t('p.acting')}</span>` : ''}
     <div class="ry"><span class="num">${frRuler(r, inc)}</span>${len > 0 ? ` · ${t('ru.len', len)}` : ''} · ${esc(term('titles', r.title) || en('ruler_role', r.role))}</div>
     ${L(r, 'alt_name') ? `<div class="alt">${esc(L(r, 'alt_name'))}</div>` : ''}${o.notes && n.text ? `<p>${esc(n.text)}</p>` : ''}${o.src && n.cite ? `<div class="cite">${esc(n.cite)}</div>` : ''}</div>`;
@@ -267,7 +269,7 @@ function wireRulers(P, root) {
     if (cols) { const g = rulerGrid(P, rs, roles, o, lim); out.innerHTML = g.html; left = g.left; }
     else {
       out.innerHTML = `<div class="tbl-wrap"><table class="tbl rulers"><thead><tr><th>${t('col.years')}</th><th>${t('col.name')}</th><th>${t('col.title')}</th><th>${t('col.note')}</th></tr></thead><tbody>${rs.slice(0, lim).map(r => {
-        const inc = incumbent(P, r), n = splitNote(L(r, 'note')), len = has(r.start) && (has(r.end) || inc) ? endOf(r.end) - r.start : null;
+        const inc = incumbent(P, r), n = rnote(r), len = has(r.start) && (has(r.end) || inc) ? endOf(r.end) - r.start : null;
         return `<tr class="${inc ? 'now' : ''}"><td class="yrs"><b>${frRuler(r, inc)}</b>${len > 0 ? `<span class="len">${t('ru.len', len)}</span>` : ''}</td>
         <td><span class="ruler-name">${esc(L(r))}</span>${other(r) ? ` <span class="alt">${esc(other(r))}</span>` : ''}${r.acting ? ` <span class="acting">${t('p.acting')}</span>` : ''}${L(r, 'alt_name') ? `<div class="alt">${esc(L(r, 'alt_name'))}</div>` : ''}</td>
         <td><span class="role r-${r.role}">${esc(term('titles', r.title) || en('ruler_role', r.role))}</span></td>
@@ -298,7 +300,7 @@ function relations(P) {
   const yr = r => r.start ?? (S.byId[r.o] ? (['before'].includes(GROUP[r.dir][r.type]) ? S.byId[r.o].end ?? 1e9 : S.byId[r.o].start) : 0);
   const RANGE = ['vassal_of', 'member_of'];
   const li = r => `<li><span class="ry num">${has(r.start) ? (RANGE.includes(r.type) ? fr(r.start, r.end) : fy(r.start)) : ''}</span><span class="rn2">${plink(r.o)}</span><span class="rt rt-${r.type}">${esc(relLabel(r.type, r.dir))}</span>
-    ${scrub(L(r, 'note')) ? `<p>${esc(scrub(L(r, 'note')))}</p>` : ''}</li>`;
+    ${L(r, 'note') ? `<p>${esc(L(r, 'note'))}</p>` : ''}</li>`;
   const box = k => grp[k].length ? `<section class="rel rel-${k}"><h3>${t('rel.' + k)}<span class="n">${grp[k].length}</span></h3><ul>${grp[k].sort((a, b) => yr(a) - yr(b)).map(li).join('')}</ul></section>` : '';
   const flow = (grp.before.length || grp.after.length) ? `<div class="rel-flow${grp.before.length ? '' : ' nob'}${grp.after.length ? '' : ' noa'}">${box('before')}<div class="rel-self">${grp.before.length ? '<span class="arr">→</span>' : ''}<b>${esc(label(P))}</b>${grp.after.length ? '<span class="arr">→</span>' : ''}</div>${box('after')}</div>` : '';
   return `${flow}<div class="rel-two">${box('up')}${box('down')}${box('absorbed')}</div>`;
@@ -306,7 +308,7 @@ function relations(P) {
 function unionsBlock(P) {
   return `<section class="rel rel-union"><h3>${t('sec.unions')}<span class="n">${P.unions.length}</span></h3><ul>${P.unions.map(u => `<li><span class="ry num">${(u.ranges || []).map(r => fr(r.start, r.end)).join(', ')}</span>
     <span class="rn2"><a href="#/union/${u.id}">${esc(L(u))}</a></span><span class="rt">${t('u.with')} ${(u.partners || []).map(x => plink(x.id)).join(S.lang === 'zh' ? '、' : ', ')}</span>
-    ${scrub(L(u, 'note')) ? `<p>${esc(scrub(L(u, 'note')))}</p>` : ''}</li>`).join('')}</ul></section>`;
+    ${L(u, 'note') ? `<p>${esc(L(u, 'note'))}</p>` : ''}</li>`).join('')}</ul></section>`;
 }
 
 // ---------- events, with the milestones the record itself implies ----------
@@ -338,7 +340,7 @@ function events(P) {
     const ph = phs.slice().reverse().find(p => p.start <= e.year) || phs[0];
     let row;
     if (e.kind === 'event') {
-      const note = scrub(L(e, 'note'));
+      const note = L(e, 'note');
       row = `<div class="ev" id="ev-${e.id}"><div class="when"><b>${fr(e.year, e.end ?? e.year)}</b></div><span class="mk ek-${evKind(e.type)}"></span><div>
         <div class="nm">${esc(L(e))}</div><div class="meta">${esc(term('event_types', e.type))}${e.role === 'affected' ? ' · ' + esc(en('event_role', 'affected')) : ''}${e.marks ? ' · ' + esc(en('event_marks', e.marks)) : ''}</div>
         ${note ? `<p class="note">${esc(note)}</p>` : ''}</div></div>`;
@@ -360,7 +362,7 @@ function names(P) {
   return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('col.name')}</th><th>${t('col.type')}</th><th>${t('col.years')}</th><th>${t('col.note')}</th></tr></thead><tbody>
     ${[...P.names].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || (a.start ?? -1e9) - (b.start ?? -1e9)).map(n => `<tr>
       <td><span class="ruler-name">${esc(L(n))}</span>${other(n) ? ` <span class="alt">${esc(other(n))}</span>` : ''}</td><td><span class="role nt-${n.type}">${esc(en('name_type', n.type).replace(/ name$/, ''))}</span></td>
-      <td class="yrs">${has(n.start) ? `<b>${fr(n.start, n.end)}</b>` : ''}</td><td class="rn">${internalNote(n.note_en) ? '' : esc(scrub(L(n, 'note')))}</td></tr>`).join('')}
+      <td class="yrs">${has(n.start) ? `<b>${fr(n.start, n.end)}</b>` : ''}</td><td class="rn">${esc(L(n, 'note'))}</td></tr>`).join('')}
     </tbody></table></div>`;
 }
 function flags(P) {
@@ -368,11 +370,11 @@ function flags(P) {
   return `<div class="flag-grid">${P.flags.map(f => `<figure>
     <div class="flag-frame">${f.image ? `<img src="${esc(f.image)}" alt="${esc(L(f))}" loading="lazy" onerror="this.parentNode.classList.add('none');this.remove()">` : ''}</div>
     <figcaption><b>${esc(L(f) || t('ch.flag'))}</b><span class="num">${fr(f.start, f.end)}</span><span class="dim">${esc(en('flag_evidence', f.evidence).split(' (')[0].split('（')[0])}</span>
-    ${scrub(L(f, 'note')) ? `<p>${esc(scrub(L(f, 'note')))}</p>` : ''}</figcaption></figure>`).join('')}</div>`;
+    ${L(f, 'note') ? `<p>${esc(L(f, 'note'))}</p>` : ''}</figcaption></figure>`).join('')}</div>`;
 }
 function sources(P) {
   const ss = Object.entries(P.sources || {}); if (!ss.length) return '';
-  return `<details class="fold"><summary>${t('p.spannotes')}</summary>${P.spans.map(s => `<p class="note-box"><b class="num">${fr(s.start, s.end, s.start_precision, s.end_precision)}</b> ${esc(scrub(L(s, 'note')))}</p>`).join('')}</details>
+  return `<details class="fold"><summary>${t('p.spannotes')}</summary>${P.spans.map(s => `<p class="note-box"><b class="num">${fr(s.start, s.end, s.start_precision, s.end_precision)}</b> ${esc(L(s, 'note'))}</p>`).join('')}</details>
     <details class="fold"><summary>${t('p.srclist', ss.length)}</summary><ol class="src">${ss.map(([k, s]) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.citation || s.url)}</a>` : esc(s.citation)}${s.accessed ? ` <span class="faint">(${esc(s.accessed)})</span>` : ''}</li>`).join('')}</ol></details>
     ${P.cliopatria?.length ? `<p class="small dim">${t('p.clio')}: ${P.cliopatria.map(c => `${esc(c.name)} <span class="faint">(${esc(en('crosswalk_relation', c.relation))})</span>`).join('; ')}</p>` : ''}`;
 }
@@ -391,7 +393,7 @@ route(/^\/polity\/(P\d{5})(?:\/(-?\d+))?(?:\/([a-z]+))?$/, async (m, main, live)
   if (!live()) return;
   document.title = `${label(P)} · Historical Polities`;
   const parts = {
-    chron: `<p class="hint-scroll">${t('hint.chron')}</p><div class="chron" id="chron"></div><div class="readout" id="readout" aria-live="polite"></div>`,
+    chron: `<p class="hint-scroll">${t('hint.chron')}</p><div class="chron" id="chron" tabindex="0" role="region" aria-label="${t('sec.chron')}"></div><div class="readout" id="readout" aria-live="polite"></div>`,
     rating: ratings(P),
     profile: profile(P),
     rulers: rulers(P),

@@ -1,6 +1,6 @@
 // Explore: the hub for lineages, personal unions, events, today's countries and the candidates not included (S387)
 import { S, t, L, CONTINENTS, continentOf, contId, regionRank, inRegions, regionPicker, wireRegionPicker, route, core, load, esc, fr, fy, term, en, timeScale, linScale, scoreColor,
-         scoreBlock, svgEl, tip, sheet, TOUCH, polityCard, avatar, nameHtml, plink, fmtNum, scrub, PRESENT, endOf } from './app.js';
+         scoreBlock, svgEl, tip, sheet, TOUCH, polityCard, avatar, nameHtml, plink, fmtNum, PRESENT, endOf } from './app.js';
 import { evKind } from './polity.js';
 
 const has = v => v !== null && v !== undefined;
@@ -39,7 +39,7 @@ route(/^\/events$/, async (m, main, live) => {
     let lastC = null;
     list.innerHTML = rs.slice(0, EV.shown).map(({ id, e, kind }) => {
       const cen = Math.floor((e.start < 0 ? e.start : e.start - 1) / 100), head = cen !== lastC ? `<h3 class="cen">${t('e.century', cen)}</h3>` : ''; lastC = cen;
-      const note = scrub(L(e, 'note'));
+      const note = L(e, 'note');
       return `${head}<div class="ev"><div class="when"><a href="#/year/${e.start}"><b>${has(e.end) && e.end !== e.start ? fr(e.start, e.end) : fy(e.start) + (S.lang === 'zh' ? '年' : '')}</b></a></div><span class="mk ek-${kind}"></span><div>
         <div class="nm">${esc(L(e))}</div><div class="meta">${esc(term('event_types', e.type))}${e.ongoing ? ' · ' + t('e.ongoing') : ''}</div>
         <div class="meta who">${(e.polities || []).slice(0, 8).map(x => plink(x.id)).join(S.lang === 'zh' ? '、' : ', ')}</div>${note ? `<p class="note">${esc(note)}</p>` : ''}</div></div>`; }).join('') || `<p class="dim">${t('e.none')}</p>`;
@@ -137,7 +137,7 @@ route(/^\/excluded$/, async (m, main, live) => {
   await core();
   main.innerHTML = `<div class="page">${subnav('excluded')}<p class="loading">${t('loading')}</p></div>`;
   const X = await load('exclusions'); if (!live()) return;
-  const rows = X.map(x => ({ x, why: XO[x.outcome] || 'dep', txt: ((x.name_en || '') + ' ' + (x.name_zh || '')).toLowerCase() }))
+  const rows = X.map(x => ({ x, why: XO[x.outcome] || 'dep', txt: [x.name_en, x.name_zh, x.reason_en, x.reason_zh].filter(Boolean).join(' ').toLowerCase() }))   // S455 D3: member lists moved into the reason stay findable
     .sort((a, b) => regionRank(a.x.region) - regionRank(b.x.region) || (a.x.start ?? 9e9) - (b.x.start ?? 9e9));
   const cats = ['dep', 'brief', 'evid', 'small', 'nonp', 'removed'];
   main.innerHTML = `<div class="page">${subnav('excluded')}<p class="lede">${t('xc.lede')}</p>
@@ -151,7 +151,7 @@ route(/^\/excluded$/, async (m, main, live) => {
     const rs = rows.filter(r => (!XF.why || r.why === XF.why) && (!XF.regions.size || XF.regions.has(r.x.region)) && (!q || r.txt.includes(q)));
     main.querySelector('#x-n').textContent = t('f.count', rs.length);
     list.innerHTML = rs.slice(0, XF.shown).map(({ x, why }) => {
-      const reason = scrub(L(x, 'reason'));
+      const reason = L(x, 'reason');
       return `<details class="xrow"><summary><b class="xn">${esc(L(x) || x.id)}</b><span class="num xy">${has(x.start) ? fr(x.start, x.end, x.start_precision, x.end_precision) : ''}</span>
         ${x.region ? `<span class="rtag c-${contId(x.region)}">${esc(term('regions', x.region))}</span>` : '<span></span>'}<span class="xw w-${why}">${t('xc.' + why)}</span></summary>
         <div class="xbody"><p>${esc(reason)}</p><p class="small dim">${esc(en('exclusion_outcome', x.outcome) || '')}${x.related && S.byId[x.related] ? ` · ${t('xc.see')} ${plink(x.related)}` : ''}</p></div></details>`; }).join('') || `<p class="dim">${t('y.none')}</p>`;

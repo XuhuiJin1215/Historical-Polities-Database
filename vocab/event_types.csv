@@ -3,7 +3,7 @@ evt.annexation,Annexation,吞并,evt.territorial,Annexation of a territory or po
 evt.assassination,Assassination,刺杀,evt.political,Killing of a ruler or leading figure for political ends,出于政治目的杀害君主或要人,type
 evt.battle,Battle,战役,evt.military,A single battle,单次战役,type
 evt.civil_war,Civil war,内战,evt.political,War between organised parties within one polity,同一政权内有组织各方之间的战争,type
-evt.congress,Congress or summit,会议,evt.diplomatic,"Congress, conference or summit of polities",各国会议、会谈或峰会,type
+evt.congress,Congress or summit,会议或峰会,evt.diplomatic,"Congress, conference or summit of polities",各国会议、会谈或峰会,type
 evt.constitution,Constitution or fundamental law,宪法或根本法,evt.constitutional,"A constitution, charter or fundamental law",宪法、宪章或根本法,type
 evt.constitutional,Constitutional and legal,制度与法律,,,,family
 evt.conversion,Conversion,改宗,evt.religious_cultural,Conversion of the ruler or adoption of a state religion,君主改宗或确立国教,type
@@ -25,7 +25,7 @@ evt.political,Political,政治,,,,family
 evt.reform,Reform,改革,evt.constitutional,"Administrative, legal, fiscal, military or social reform",行政、法律、财政、军事或社会改革,type
 evt.religious,"Religious council, schism or reform",宗教会议、分裂或改革,evt.religious_cultural,"Council, schism or religious reform with a state role",国家参与的宗教会议、分裂或宗教改革,type
 evt.religious_cultural,Religious and cultural,宗教与文化,,,,family
-evt.restoration,Restoration,复辟,evt.political,Return of a former regime or ruling house (S76 §5),旧政权或旧王室复位（S76 §5）,type
+evt.restoration,Restoration,复辟,evt.political,Return of a former regime or ruling house,旧政权或旧王室复位,type
 evt.revolt,Revolt or rebellion,起义或叛乱,evt.political,Armed rising against the government that did not become a civil war,反抗政府的武装起事，未发展为内战,type
 evt.revolution,Revolution,革命,evt.political,Overthrow of a regime or order by a broad movement,由广泛运动推翻政权或秩序,type
 evt.siege,Siege,围城,evt.military,A siege,围城战,type

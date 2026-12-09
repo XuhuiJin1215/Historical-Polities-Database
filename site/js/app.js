@@ -178,17 +178,27 @@ export function gradeTiles(grades) {
 // sequential ramp for scores (20 = all D … 100 = all S): pale → ochre → madder
 const RAMP_L = [[20, [221, 216, 204]], [40, [196, 184, 146]], [55, [205, 148, 44]], [70, [183, 72, 40]], [90, [122, 22, 30]]];
 const RAMP_D = [[20, [60, 63, 69]], [40, [111, 122, 107]], [55, [207, 161, 74]], [70, [212, 116, 79]], [90, [200, 67, 75]]];
-export function scoreColor(s) {
-  if (s === null || s === undefined) return 'var(--rule)';
+function scoreRgb(s) {
   const R = document.documentElement.dataset.theme === 'dark' ? RAMP_D : RAMP_L;
-  if (s <= R[0][0]) return `rgb(${R[0][1]})`;
+  if (s <= R[0][0]) return R[0][1];
   for (let i = 1; i < R.length; i++) if (s <= R[i][0]) {
     const [a, ca] = R[i - 1], [b, cb] = R[i], u = (s - a) / (b - a);
-    return `rgb(${ca.map((c, j) => Math.round(c + (cb[j] - c) * u)).join(',')})`;
+    return ca.map((c, j) => Math.round(c + (cb[j] - c) * u));
   }
-  return `rgb(${R[R.length - 1][1]})`;
+  return R[R.length - 1][1];
 }
-export const textOn = s => (s !== null && s !== undefined && s >= 60) ? '#fff' : '#14171F';
+export function scoreColor(s) {
+  if (s === null || s === undefined) return 'var(--rule)';
+  return `rgb(${scoreRgb(s).join(',')})`;
+}
+// text on a score colour: white or black, whichever contrasts more (WCAG luminance; with pure black one of the two
+// always reaches 4.5:1, which near-black does not on the mid-ramp oranges; S518 accessibility pass)
+const lum = rgb => { const [r, g, b] = rgb.map(c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+export const textOn = s => {
+  if (s === null || s === undefined) return '#14171F';
+  const L = lum(scoreRgb(s));
+  return 1.05 / (L + .05) >= (L + .05) / .05 ? '#fff' : '#000';
+};
 export const scoreBlock = (s, cls = '') => `<span class="sb ${cls}" style="background:${scoreColor(s)};color:${s === null || s === undefined ? 'var(--ink-3)' : textOn(s)}">${s ?? '–'}</span>`;
 
 // ---------- numbers ----------
@@ -214,49 +224,10 @@ export function fmtPop(m) {
   return sig(n, 0);
 }
 
-// ---------- notes: keep the project's working references off the page (S387) ----------
-// Session numbers, batch names, decision and rule codes are bookkeeping; they are stripped at display, the data is unchanged.
-const CODE = /\bS3-G\d+|\bS\d{2,3}[a-z]?\b|§|\bD\d+ ?[a-c]\b|\b[RIVTPAC]\d{1,3}(?:[a-z]\b| [a-c]\b|\b)|\bPh\d|\b[XUAEPL]\d{4,5}\b|\bv\d\.\d+|\bW\d{1,2}\b|screening|rubric anchor|legacy list/i;
-export function scrub(s) {
-  if (!s) return '';
-  let o = String(s);
-  o = o.replace(/^\s*(?:S3-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*|[A-Z]\d{1,2}[a-z]?)\s*[（(]S\d{2,3}[a-z]?[)）]\s*[:：]\s*/, '');      // "S3-G12-B1 (S285): "
-  o = o.replace(/^\s*(?:Tested|Screening|Codes)\s*[（(][^()（）]*[)）]\s*[:：]\s*/i, '');                                     // "Tested (S262, screening C073): "
-  o = o.replace(/([（(])([^()（）]*)([)）])/g, (m, a, inner, b) => {
-    if (!CODE.test(inner)) return m;
-    const keep = inner.split(/[;；]\s*/).map(seg => seg.split(/[,，]\s+/).filter(x => !CODE.test(x)).join(', ')).filter(Boolean);
-    return keep.length ? a + keep.join('; ') + b : '';
-  });
-  o = o.replace(/\s+([.,;:。；，])/g, '$1').replace(/\s{2,}/g, ' ').replace(/^[\s:：;；,，.]+/, '').trim();
-  return o ? o[0].toUpperCase() + o.slice(1) : '';
-}
-// whole notes that are only bookkeeping (e.g. "Codes (S101): …", "Screening C105 (S250), D4 a (S276)")
-export const internalNote = s => !s || /^\s*(Codes|Screening|Renamed|No enwiki|Also the display name)\b/i.test(s) || /^[\s\w(),.;:§-]*$/.test(s) && CODE.test(s) && s.length < 60;
-// Ruler notes mix remarks with source citations (drift across Stage 3). Split them: `text` is the remark, `cite` the rest.
-const CITE = /\b[a-z]{2,3}wiki\b|WorldStatesmen|Wikipedia|Britannica|Bosworth|英文维基|中文维基|维基|列表|checked|核对|日期同/i;
-const datesOnly = x => x.replace(/[\d\s年月日至—–\-,;.，；：:()（）?]|c\.|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|uary|ruary|ch|il|e|y|ust|tember|ober|ember/g, '').length <= 6;
-function topColon(s) {      // the first colon outside brackets and quotation marks
-  let depth = 0, quote = false;
-  for (let i = 0; i < s.length; i++) {
-    const c = s[i];
-    if ('(（['.includes(c)) depth++; else if (')）]'.includes(c)) depth = Math.max(0, depth - 1);
-    else if (c === '"') quote = !quote; else if (c === '“') quote = true; else if (c === '”') quote = false;
-    else if ((c === '：' || (c === ':' && s[i + 1] === ' ')) && !depth && !quote) return i;
-  }
-  return -1;
-}
-export function splitNote(s) {
-  s = scrub(s); if (!s) return { text: '', cite: '' };
-  if (!CITE.test(s)) return datesOnly(s) ? { text: '', cite: s } : { text: s, cite: '' };
-  const i = topColon(s);
-  if (i > 0) {
-    const head = s.slice(0, i).trim(), tail = s.slice(i + 1).trim();
-    if (CITE.test(head) && tail && !CITE.test(tail) && !datesOnly(tail)) return { text: tail[0].toUpperCase() + tail.slice(1), cite: head };
-  }
-  return { text: '', cite: s };
-}
+// ---------- notes ----------
+// Displayed texts are stored clean (Stage M1g, S445–S450): the site shows them as they are, with no display-time filtering.
 export function firstSentences(s, n = 2) {
-  s = scrub(s); if (!s) return '';
+  if (!s) return '';
   const parts = s.split(/(?<=[^\s.]{3}[.!?])\s+(?=[A-Z"“(])|(?<=[。！？])/);
   return parts.slice(0, n).join(' ');
 }
