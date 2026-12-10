@@ -58,7 +58,7 @@ VOCAB_SHEETS = {  # list name -> sheet holding the ids in column A
 }
 # column -> (list name, strict?)   strict=False lets a value outside the list through with a warning (e.g. "enwiki;zhwiki")
 DROPDOWNS = {
-    'polities': {'region_id': ('regions', 1), 'region2_id': ('regions', 1), 'lineage_id': ('lineages', 1),
+    'polities': {'region_id': ('regions', 1), 'lineage_id': ('lineages', 1),
                  'evidence_tier': ('evidence_tier', 1)},
     'spans': {'polity_id': ('polities', 1)},
     'phases': {'polity_id': ('polities', 1)},

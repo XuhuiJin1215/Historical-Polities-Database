@@ -30,6 +30,11 @@ attribute_role,minimal,Under 5% (with a status),不足5%（具官方或统治地
 certainty,certain,Certain,确定,35
 certainty,probable,Probable,很可能,36
 certainty,disputed,Disputed,有争议,37
+continent,africa,Africa,非洲,1
+continent,america,America,美洲,2
+continent,asia,Asia,亚洲,3
+continent,europe,Europe,欧洲,4
+continent,oceania,Oceania,大洋洲,5
 crosswalk_relation,same,Same entity,同一实体,1
 crosswalk_relation,part,Part of the Cliopatria entity,为其一部分,2
 crosswalk_relation,contains,Contains the Cliopatria entity,包含该实体,3
@@ -84,6 +89,8 @@ name_type,official,Official name,正式名称,27
 name_type,conventional,Conventional name,通称,28
 name_type,historiographic,Historiographic name,史学名称,29
 name_type,alternative,Alternative name,别称,30
+note_place,page,On the polity page,显示于政权页,1
+note_place,sources,With the sources,显示于来源,2
 precision,exact,Exact,确切,31
 precision,circa,Circa,约,32
 precision,decade,Decade,年代,33

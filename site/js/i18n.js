@@ -16,6 +16,10 @@ export const T = {
   'dim.dur': { en: 'Duration', zh: '存续' }, 'dim.area': { en: 'Area', zh: '疆域' }, 'dim.pop': { en: 'People', zh: '人口' }, 'dim.econ': { en: 'Economy', zh: '经济' },
   'dim.mil': { en: 'Military', zh: '军事' }, 'dim.cult': { en: 'Culture', zh: '文化' }, 'dim.tech': { en: 'Tech', zh: '科技' }, 'dim.gov': { en: 'Govern.', zh: '治理' }, 'dim.soc': { en: 'Welfare', zh: '民生' },
 
+  // dimension heads of the overview table (S520 D3 a): two letters, one character
+  'dim2.dur': { en: 'Du', zh: '存' }, 'dim2.area': { en: 'Ar', zh: '疆' }, 'dim2.pop': { en: 'Pe', zh: '人' }, 'dim2.econ': { en: 'Ec', zh: '经' }, 'dim2.mil': { en: 'Mi', zh: '军' },
+  'dim2.cult': { en: 'Cu', zh: '文' }, 'dim2.tech': { en: 'Te', zh: '科' }, 'dim2.gov': { en: 'Go', zh: '治' }, 'dim2.soc': { en: 'We', zh: '民' },
+
   // overview
   'ov.view': { en: 'View', zh: '视图' }, 'ov.chart': { en: 'Stream of time', zh: '时间长河' }, 'ov.table': { en: 'Table', zh: '表格' },
   'ov.chart.aria': { en: 'Timeline of all polities by continent and region', zh: '各大洲、各地区政权时间线' },
@@ -50,8 +54,21 @@ export const T = {
   'sec.names': { en: 'Names', zh: '名称' }, 'sec.flags': { en: 'Flags', zh: '旗帜' }, 'sec.sources': { en: 'Sources', zh: '资料' }, 'sec.unions': { en: 'Personal unions', zh: '共主邦联' },
   'ch.aria': { en: 'Chronicle of the polity: phases, rulers, flags and events', zh: '政权编年：阶段、统治者、旗帜与事件' },
   'ch.phases': { en: 'Phases', zh: '阶段' }, 'ch.flags': { en: 'Flags', zh: '旗帜' }, 'ch.flag': { en: 'Flag', zh: '旗帜' }, 'ch.events': { en: 'Events', zh: '事件' },
+  'r.pick': { en: 'Select a grade to read its reasons.', zh: '点选一项评级，查看评级理由。' },
   'r.none': { en: 'No phase ratings recorded.', zh: '暂无阶段评级。' }, 'r.nowhy': { en: 'No justification recorded.', zh: '未记录评级理由。' }, 'r.peak': { en: 'best phase', zh: '最高阶段' },
   'pf.whole': { en: 'throughout', zh: '始终' },
+  // profile bands, rulers time scale, relations timeline (S521 prototypes, built S522)
+  'pf.share': { en: 'Share of the population', zh: '人口占比' }, 'pf.status': { en: 'status (official, ruling …)', zh: '地位（官方、统治等）' },
+  'pf.pick': { en: 'Select a band to read its note.', zh: '点选色带查看说明。' },
+  'rt.in': { en: 'Zoom in', zh: '放大' }, 'rt.out': { en: 'Zoom out', zh: '缩小' }, 'rt.fit': { en: 'Fit', zh: '适中' },
+  'rt.scale': { en: k => `Scale: ${k} px a year. Blocks are as long as the reign; reigns too short to show are grouped (click to open).`,
+                zh: k => `比例：每年${k}像素。色块长度与在位时间成正比；过短者合并（点按展开）。` },
+  'rt.undated': { en: n => `${n} without dates are in the list view.`, zh: n => `${n}位无年代者见列表。` },
+  'rt.n': { en: n => `${n} rulers`, zh: n => `${n}位` },
+  'rl.none': { en: 'none recorded', zh: '无记录' },
+  'rl.legend': { en: 'Faint bar: the other polity’s own lifetime. Solid bar or mark: the relation. The shaded column is this polity’s lifetime. Click a row to open that polity.',
+                 zh: '浅色条：对方政权的存续期；深色条或标记：关系存续期；底色列为本政权存续期。点按一行打开该政权。' },
+  'rl.notes': { en: n => `Notes on these relations (${n})`, zh: n => `关系说明（${n}）` },
   'ru.none': { en: 'No rulers recorded.', zh: '暂无统治者记录。' }, 'ru.offices': { en: 'Offices shown', zh: '显示的职位' }, 'ru.find': { en: 'Find a ruler', zh: '查找统治者' },
   'ru.cols': { en: 'Side by side', zh: '分栏对照' }, 'ru.list': { en: 'One list', zh: '合并列表' }, 'ru.notes': { en: 'Notes', zh: '备注' }, 'ru.src': { en: 'Sources', zh: '出处' },
   'hint.cols': { en: 'Swipe sideways to see every office.', zh: '左右滑动查看全部职位。' }, 'ru.len': { en: n => `${n} y`, zh: n => `${n}年` },
@@ -64,7 +81,6 @@ export const T = {
   'rel.out.vassal_of': { en: 'Overlord', zh: '宗主' }, 'rel.in.vassal_of': { en: 'Vassal', zh: '藩属' },
   'rel.out.member_of': { en: 'Member of', zh: '所属联盟' }, 'rel.in.member_of': { en: 'Member', zh: '成员' },
   'rel.out.claims_succession_of': { en: 'Claims to continue', zh: '自称继承' }, 'rel.in.claims_succession_of': { en: 'Succession claimed by', zh: '自称其继承者' },
-  'ev.all': { en: 'Events and milestones', zh: '事件与节点' }, 'ev.only': { en: n => `Events only (${n})`, zh: n => `仅事件（${n}）` },
   'ek.pol': { en: 'Political', zh: '政治' }, 'ek.war': { en: 'Military', zh: '军事' }, 'ek.ter': { en: 'Territorial', zh: '领土' }, 'ek.dip': { en: 'Diplomatic', zh: '外交' },
   'ek.soc': { en: 'Society and economy', zh: '社会与经济' }, 'ek.der': { en: 'Milestone from the record', zh: '由记录推出的节点' },
   'tl.start': { en: 'The polity begins', zh: '政权建立' }, 'tl.end': { en: 'The polity ends', zh: '政权终结' }, 'tl.gap': { en: 'Interrupted', zh: '政权中断' }, 'tl.restored': { en: 'Restored', zh: '政权恢复' },
@@ -75,7 +91,7 @@ export const T = {
   'u.with': { en: 'with', zh: '与' },
 
   // query by year
-  'y.year': { en: 'Year', zh: '年份' }, 'y.slider': { en: 'Choose a year', zh: '选择年份' },
+  'y.year': { en: 'Year', zh: '年份' }, 'y.era': { en: 'Era', zh: '纪年' }, 'y.bce': { en: 'BCE', zh: '前' }, 'y.ce': { en: 'CE', zh: '公元' }, 'y.slider': { en: 'Choose a year', zh: '选择年份' },
   'y.count': { en: n => `${n} polities`, zh: n => `${n}个政权` }, 'y.count2': { en: (a, n) => `${a} of ${n} polities`, zh: (a, n) => `${n}个政权中的${a}个` }, 'y.group': { en: 'Order', zh: '排序' },
   'y.g.region': { en: 'By region', zh: '按地区' }, 'y.g.score': { en: 'Phase score', zh: '阶段得分' }, 'y.g.name': { en: 'Name', zh: '名称' }, 'y.g.start': { en: 'Start year', zh: '起始年' },
   'y.expand': { en: 'Open all', zh: '全部展开' }, 'y.collapse': { en: 'Close all', zh: '全部收起' }, 'y.none': { en: 'Nothing matches these filters.', zh: '没有符合条件的条目。' },
@@ -85,6 +101,8 @@ export const T = {
   'y.moreev': { en: n => `and ${n} more`, zh: n => `另有${n}条` },
   'y.note': { en: 'In a year when one phase ends and the next begins, a polity is shown in the phase that starts last: its state at the end of the year.',
              zh: '若某年一个阶段结束、下一阶段开始，按年末状态显示，即取当年最后开始的阶段。' },
+  'y.t.start': { en: 'Begins', zh: '建立' }, 'y.t.end': { en: 'Ends', zh: '终结' }, 'y.t.back': { en: 'Restored', zh: '恢复' }, 'y.t.gap': { en: 'Interrupted', zh: '中断' },
+  'y.edge': { en: (y, n) => `Begin or end in ${y} (${n})`, zh: (y, n) => `${y}年建立或终结（${n}）` },
   'y.admins': { en: 'Territories under outside rule', zh: '受外来统治的领土' }, 'y.show': { en: 'Show the list', zh: '显示列表' },
 
   // explore

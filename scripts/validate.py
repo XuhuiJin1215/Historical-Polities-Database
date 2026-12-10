@@ -1,4 +1,4 @@
-"""Validator for the Historical Polities v2 data (schema v1.23, §4 checks V1–V53 (V49, V50 in S448; V51 in S449; V48 extended and V48, V50 errors in S450; V52 in S452; V53 in S457); V44 narrowed in S126; V46 added in S138b; V47 and
+"""Validator for the Historical Polities v2 data (schema v1.26 (S521: one region per polity, polities.note_place, countries.continent); v1.23, §4 checks V1–V53 (V49, V50 in S448; V51 in S449; V48 extended and V48, V50 errors in S450; V52 in S452; V53 in S457); V44 narrowed in S126; V46 added in S138b; V47 and
 docs/accepted-warnings.csv added in S367; V48 and V29 through the accepted-warnings list in S445).
 
 Standard library only, so it runs anywhere (locally and in GitHub Actions).
@@ -15,8 +15,9 @@ import zh_names                                      # S452: Chinese name form r
 REQ, OPT = True, False
 SPEC = {  # file -> [(column, required)]
     'data/polities.csv': [('polity_id', REQ), ('name_en', REQ), ('name_zh', REQ), ('qualifier_en', OPT), ('qualifier_zh', OPT),
-        ('lineage_id', OPT), ('region_id', REQ), ('region2_id', OPT), ('present_day_codes', REQ), ('founder_en', OPT),
-        ('founder_zh', OPT), ('evidence_tier', REQ), ('wikidata', OPT), ('enwiki', OPT), ('note_en', OPT), ('note_zh', OPT)],   # v1.11 (S84)
+        ('lineage_id', OPT), ('region_id', REQ), ('present_day_codes', REQ), ('founder_en', OPT),
+        ('founder_zh', OPT), ('evidence_tier', REQ), ('wikidata', OPT), ('enwiki', OPT), ('note_en', OPT), ('note_zh', OPT),
+        ('note_place', OPT)],   # v1.11 (S84); v1.26 (S521): the second region dropped (S520 D2), note_place added (S520 D4)
     'data/spans.csv': [('polity_id', REQ), ('span_no', REQ), ('start', REQ), ('end', OPT), ('start_precision', OPT),
         ('end_precision', OPT), ('certainty', OPT), ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
     'data/polity_names.csv': [('polity_id', REQ), ('name_type', REQ), ('name_en', OPT), ('name_zh', OPT), ('start', OPT),
@@ -143,7 +144,7 @@ def display_key(path, r):
     return r[first]
 VOCAB = {  # file -> (id prefix, extra columns)
     'regions': ('reg.', [('sort', OPT)]),
-    'countries': ('', [('is_current', REQ)]),
+    'countries': ('', [('is_current', REQ), ('continent', REQ)]),             # continent: v1.26 (S521; UN M49, S520 D10)
     'ethnic_groups': ('eth.', [('level', OPT), ('wikidata', OPT)]),
     'languages': ('lang.', [('level', OPT), ('iso639_3', OPT), ('glottocode', OPT), ('wikidata', OPT)]),
     'religions': ('rel.', [('level', OPT), ('wikidata', OPT)]),
@@ -179,6 +180,8 @@ ENUM = {
     'exclusion_outcome': {'i1', 'i2_t1', 'i2_t2', 'i2_t3', 'i3', 'i4', 'i5_v1', 'i5_v2', 'i5_v3', 'filter', 'non_polity',
                           'defer'},                                                             # v1.10 (S81 D2/D3)
     'crosswalk_relation': {'same', 'part', 'contains', 'composite'},                            # v1.10 (S81 D7)
+    'note_place': {'page', 'sources'},                                                          # v1.26 (S520 D4)
+    'continent': {'africa', 'america', 'asia', 'europe', 'oceania'},                            # v1.26 (S520 D10; UN M49)
     'bool': {'true', 'false'},
 }
 ATTR_VOCAB = {'ethnic_group': 'ethnic_groups', 'language': 'languages', 'religion': 'religions', 'ideology': 'ideologies',
@@ -341,7 +344,6 @@ def main():
     for i, r in enumerate(D('polities'), start=2):
         f = 'data/polities.csv'
         fk(f, i, 'region_id', r['region_id'], vocab_ids['regions'], 'regions')
-        fk(f, i, 'region2_id', r['region2_id'], vocab_ids['regions'], 'regions')
         fk(f, i, 'lineage_id', r['lineage_id'], lineages, 'lineages')
         for c in r['present_day_codes'].split(';') if r['present_day_codes'] else []:
             fk(f, i, 'present_day_codes', c, vocab_ids['countries'], 'countries')
@@ -460,7 +462,13 @@ def main():
             if r[d] and r[d] not in GRADES:
                 R.err('V4', f'data/ratings.csv:{i} {d} {r[d]!r} is not a grade S–D')
     for i, t in enumerate(Vv('titles'), start=2): en('vocab/titles.csv', i, 'gender', t['gender'], 'gender', 'gender')
-    for i, t in enumerate(Vv('countries'), start=2): en('vocab/countries.csv', i, 'is_current', t['is_current'], 'bool')
+    for i, t in enumerate(Vv('countries'), start=2):
+        en('vocab/countries.csv', i, 'is_current', t['is_current'], 'bool')
+        en('vocab/countries.csv', i, 'continent', t['continent'], 'continent', 'continent')          # v1.26 (S521)
+    for i, r in enumerate(D('polities'), start=2):                                                    # v1.26 (S521): a note has a place
+        en('data/polities.csv', i, 'note_place', r['note_place'], 'note_place', 'note_place')
+        if bool(r['note_en'] or r['note_zh']) != bool(r['note_place']):
+            R.err('V4', f"data/polities.csv:{i} {r['polity_id']} note_place must be set exactly when the polity has a note")
     for i, t in enumerate(Vv('government_types'), start=2):
         for ro in t['roles'].split(';'):
             if ro not in ENUM['ruler_role']:
@@ -636,7 +644,7 @@ def main():
     # ---------- V12: unused vocabulary ----------
     used = collections.defaultdict(set)
     for r in D('polities'):
-        used['regions'] |= {r['region_id'], r['region2_id']}
+        used['regions'].add(r['region_id'])
         used['countries'] |= set(r['present_day_codes'].split(';'))
     for r in D('polity_attributes'):
         used[ATTR_VOCAB.get(r['attribute'], '')].add(r['value_id'])

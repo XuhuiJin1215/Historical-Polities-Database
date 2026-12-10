@@ -119140,3 +119140,307 @@ S518,8250,set_text,P02122-03,"data/ratings.csv mil_why_en was: The largest army 
 S518,8251,set_text,P02122-03,"data/ratings.csv mil_why_zh was: 希腊世界最大的陆海军，与迦太基在西西里相持：区域霸权。. M1i I3: label-screen wording, grade unchanged (S517 D8) (S518)",
 S518,8252,set_text,P02116-03,"data/ratings.csv cult_why_en was: A leading school of Hellenistic sculpture and of rhetoric: a regional centre of art and learning.. M1i I3: label-screen wording, grade unchanged (S517 D8) (S518)",
 S518,8253,set_text,P02116-03,"data/ratings.csv cult_why_zh was: 希腊化雕塑与修辞的重要学派：区域性的艺术与学术中心。. M1i I3: label-screen wording, grade unchanged (S517 D8) (S518)",
+S521,1,add_source,un_m49,"United Nations Statistics Division, Standard country or area codes for statistical use (M49): geographic regions",
+S521,2,set_region2_id,P00229,"polities region2_id was: reg.central_europe. One region per polity; reg.south_europe kept, column dropped (schema v1.26, S520 D2)",
+S521,3,set_region2_id,P00250,"polities region2_id was: reg.central_asia. One region per polity; reg.east_asia kept, column dropped (schema v1.26, S520 D2)",
+S521,4,set_region2_id,P00257,"polities region2_id was: reg.central_europe. One region per polity; reg.south_europe kept, column dropped (schema v1.26, S520 D2)",
+S521,5,set_region2_id,P00294,"polities region2_id was: reg.central_asia. One region per polity; reg.east_asia kept, column dropped (schema v1.26, S520 D2)",
+S521,6,set_region2_id,P01604,"polities region2_id was: reg.east_asia. One region per polity; reg.southeast_asia kept, column dropped (schema v1.26, S520 D2)",
+S521,7,set_region2_id,P01773,"polities region2_id was: reg.east_asia. One region per polity; reg.central_asia kept, column dropped (schema v1.26, S520 D2)",
+S521,8,set_region2_id,P01777,"polities region2_id was: reg.south_asia. One region per polity; reg.central_asia kept, column dropped (schema v1.26, S520 D2)",
+S521,9,set_region2_id,P01786,"polities region2_id was: reg.south_asia. One region per polity; reg.central_asia kept, column dropped (schema v1.26, S520 D2)",
+S521,10,set_region2_id,P01788,"polities region2_id was: reg.south_asia. One region per polity; reg.central_asia kept, column dropped (schema v1.26, S520 D2)",
+S521,11,set_region2_id,P01794,"polities region2_id was: reg.south_asia. One region per polity; reg.central_asia kept, column dropped (schema v1.26, S520 D2)",
+S521,12,set_region2_id,P02014,"polities region2_id was: reg.north_asia. One region per polity; reg.east_europe kept, column dropped (schema v1.26, S520 D2)",
+S521,13,set_region2_id,P02129,"polities region2_id was: reg.central_europe. One region per polity; reg.south_europe kept, column dropped (schema v1.26, S520 D2)",
+S521,14,set_region2_id,P02371,"polities region2_id was: reg.east_africa. One region per polity; reg.south_africa kept, column dropped (schema v1.26, S520 D2)",
+S521,15,set_region2_id,P02372,"polities region2_id was: reg.east_africa. One region per polity; reg.south_africa kept, column dropped (schema v1.26, S520 D2)",
+S521,16,set_region2_id,P02373,"polities region2_id was: reg.east_africa. One region per polity; reg.south_africa kept, column dropped (schema v1.26, S520 D2)",
+S521,17,set_region2_id,P02385,"polities region2_id was: reg.east_africa. One region per polity; reg.south_africa kept, column dropped (schema v1.26, S520 D2)",
+S521,18,set_note_place,P00009,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,19,set_note_place,P00019,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,20,set_note_place,P00038,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,21,set_note_place,P00039,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,22,set_note_place,P00044,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,23,set_note_place,P00047,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,24,set_note_place,P00049,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,25,set_note_place,P00051,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,26,set_note_place,P00052,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,27,set_note_place,P00094,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,28,set_note_place,P00095,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,29,set_note_place,P00096,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,30,set_note_place,P00121,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,31,set_note_place,P00161,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,32,set_note_place,P00165,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,33,set_note_place,P00171,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,34,set_note_place,P00219,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,35,set_note_place,P00303,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,36,set_note_place,P00315,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,37,set_note_place,P00399,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,38,set_note_place,P00426,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,39,set_note_place,P00519,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,40,set_note_place,P00663,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,41,set_note_place,P00678,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,42,set_note_place,P00710,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,43,set_note_place,P00768,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,44,set_note_place,P00787,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,45,set_note_place,P00826,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,46,set_note_place,P00831,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,47,set_note_place,P01032,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,48,set_note_place,P01092,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,49,set_note_place,P01362,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,50,set_note_place,P01365,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,51,set_note_place,P01367,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,52,set_note_place,P01369,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,53,set_note_place,P01370,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,54,set_note_place,P01371,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,55,set_note_place,P01398,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,56,set_note_place,P01437,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,57,set_note_place,P01438,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,58,set_note_place,P01440,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,59,set_note_place,P01441,polities note_place was: ∅. Note shown on the page (S520 D4),
+S521,60,set_note_place,P02177,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,61,set_note_place,P02178,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,62,set_note_place,P02179,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,63,set_note_place,P02184,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,64,set_note_place,P02186,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,65,set_note_place,P02192,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,66,set_note_place,P02193,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,67,set_note_place,P02195,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,68,set_note_place,P02196,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,69,set_note_place,P02199,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,70,set_note_place,P02206,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,71,set_note_place,P02207,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,72,set_note_place,P02209,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,73,set_note_place,P02211,polities note_place was: ∅. Note shown with the sources (S520 D4),
+S521,74,set_continent,ABW,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,75,set_continent,AFG,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,76,set_continent,AGO,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,77,set_continent,AIA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,78,set_continent,ALB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,79,set_continent,AND,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,80,set_continent,ARE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,81,set_continent,ARG,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,82,set_continent,ARM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,83,set_continent,ATG,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,84,set_continent,AUS,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,85,set_continent,AUT,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,86,set_continent,AZE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,87,set_continent,BDI,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,88,set_continent,BEL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,89,set_continent,BEN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,90,set_continent,BES,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,91,set_continent,BFA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,92,set_continent,BGD,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,93,set_continent,BGR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,94,set_continent,BHR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,95,set_continent,BHS,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,96,set_continent,BIH,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,97,set_continent,BLM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,98,set_continent,BLR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,99,set_continent,BLZ,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,100,set_continent,BMU,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,101,set_continent,BOL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,102,set_continent,BRA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,103,set_continent,BRB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,104,set_continent,BRN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,105,set_continent,BTN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,106,set_continent,BWA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,107,set_continent,CAF,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,108,set_continent,CAN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,109,set_continent,CHE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,110,set_continent,CHL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,111,set_continent,CHN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,112,set_continent,CIV,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,113,set_continent,CMR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,114,set_continent,COD,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,115,set_continent,COG,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,116,set_continent,COK,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,117,set_continent,COL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,118,set_continent,COM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,119,set_continent,CPV,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,120,set_continent,CRI,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,121,set_continent,CUB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,122,set_continent,CUW,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,123,set_continent,CYM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,124,set_continent,CYP,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,125,set_continent,CZE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,126,set_continent,DEU,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,127,set_continent,DJI,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,128,set_continent,DMA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,129,set_continent,DNK,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,130,set_continent,DOM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,131,set_continent,DZA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,132,set_continent,ECU,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,133,set_continent,EGY,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,134,set_continent,ERI,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,135,set_continent,ESH,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,136,set_continent,ESP,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,137,set_continent,EST,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,138,set_continent,ETH,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,139,set_continent,FIN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,140,set_continent,FJI,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,141,set_continent,FLK,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,142,set_continent,FRA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,143,set_continent,FSM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,144,set_continent,GAB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,145,set_continent,GBR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,146,set_continent,GEO,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,147,set_continent,GHA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,148,set_continent,GIB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,149,set_continent,GIN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,150,set_continent,GLP,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,151,set_continent,GMB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,152,set_continent,GNB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,153,set_continent,GNQ,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,154,set_continent,GRC,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,155,set_continent,GRD,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,156,set_continent,GTM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,157,set_continent,GUY,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,158,set_continent,HND,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,159,set_continent,HRV,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,160,set_continent,HTI,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,161,set_continent,HUN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,162,set_continent,IDN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,163,set_continent,IMN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,164,set_continent,IND,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,165,set_continent,IRL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,166,set_continent,IRN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,167,set_continent,IRQ,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,168,set_continent,ISL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,169,set_continent,ISR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,170,set_continent,ITA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,171,set_continent,JAM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,172,set_continent,JOR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,173,set_continent,JPN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,174,set_continent,KAZ,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,175,set_continent,KEN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,176,set_continent,KGZ,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,177,set_continent,KHM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,178,set_continent,KIR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,179,set_continent,KNA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,180,set_continent,KOR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,181,set_continent,KWT,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,182,set_continent,LAO,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,183,set_continent,LBN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,184,set_continent,LBR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,185,set_continent,LBY,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,186,set_continent,LCA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,187,set_continent,LIE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,188,set_continent,LKA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,189,set_continent,LSO,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,190,set_continent,LTU,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,191,set_continent,LUX,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,192,set_continent,LVA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,193,set_continent,MAF,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,194,set_continent,MAR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,195,set_continent,MCO,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,196,set_continent,MDA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,197,set_continent,MDG,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,198,set_continent,MDV,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,199,set_continent,MEX,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,200,set_continent,MHL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,201,set_continent,MKD,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,202,set_continent,MLI,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,203,set_continent,MLT,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,204,set_continent,MMR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,205,set_continent,MNE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,206,set_continent,MNG,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,207,set_continent,MOZ,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,208,set_continent,MRT,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,209,set_continent,MSR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,210,set_continent,MTQ,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,211,set_continent,MUS,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,212,set_continent,MWI,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,213,set_continent,MYS,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,214,set_continent,NAM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,215,set_continent,NER,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,216,set_continent,NGA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,217,set_continent,NIC,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,218,set_continent,NIU,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,219,set_continent,NLD,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,220,set_continent,NOR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,221,set_continent,NPL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,222,set_continent,NRU,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,223,set_continent,NZL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,224,set_continent,OMN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,225,set_continent,PAK,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,226,set_continent,PAN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,227,set_continent,PER,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,228,set_continent,PHL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,229,set_continent,PLW,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,230,set_continent,PNG,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,231,set_continent,POL,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,232,set_continent,PRI,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,233,set_continent,PRK,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,234,set_continent,PRT,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,235,set_continent,PRY,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,236,set_continent,PSE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,237,set_continent,QAT,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,238,set_continent,ROU,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,239,set_continent,RUS,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,240,set_continent,RWA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,241,set_continent,SAU,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,242,set_continent,SDN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,243,set_continent,SEN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,244,set_continent,SGP,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,245,set_continent,SLB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,246,set_continent,SLE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,247,set_continent,SLV,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,248,set_continent,SMR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,249,set_continent,SOM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,250,set_continent,SPM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,251,set_continent,SRB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,252,set_continent,SSD,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,253,set_continent,STP,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,254,set_continent,SUR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,255,set_continent,SVK,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,256,set_continent,SVN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,257,set_continent,SWE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,258,set_continent,SWZ,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,259,set_continent,SXM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,260,set_continent,SYC,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,261,set_continent,SYR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,262,set_continent,TCA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,263,set_continent,TCD,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,264,set_continent,TGO,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,265,set_continent,THA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,266,set_continent,TJK,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,267,set_continent,TKM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,268,set_continent,TLS,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,269,set_continent,TON,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,270,set_continent,TTO,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,271,set_continent,TUN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,272,set_continent,TUR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,273,set_continent,TUV,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,274,set_continent,TWN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,275,set_continent,TZA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,276,set_continent,UGA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,277,set_continent,UKR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,278,set_continent,URY,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,279,set_continent,USA,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,280,set_continent,UZB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,281,set_continent,VAT,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,282,set_continent,VCT,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,283,set_continent,VEN,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,284,set_continent,VGB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,285,set_continent,VIR,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,286,set_continent,VNM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,287,set_continent,VUT,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,288,set_continent,WSM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,289,set_continent,XKX,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,290,set_continent,YEM,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,291,set_continent,ZAF,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,292,set_continent,ZMB,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,293,set_continent,ZWE,vocab/countries continent was: ∅. UN M49 continent (S520 D10),un_m49
+S521,294,add_enum,continent.africa,"vocab/enums: Africa / 非洲 (schema v1.26, S521)",un_m49
+S521,295,add_enum,continent.america,"vocab/enums: America / 美洲 (schema v1.26, S521)",un_m49
+S521,296,add_enum,continent.asia,"vocab/enums: Asia / 亚洲 (schema v1.26, S521)",un_m49
+S521,297,add_enum,continent.europe,"vocab/enums: Europe / 欧洲 (schema v1.26, S521)",un_m49
+S521,298,add_enum,continent.oceania,"vocab/enums: Oceania / 大洋洲 (schema v1.26, S521)",un_m49
+S521,299,add_enum,note_place.page,"vocab/enums: On the polity page / 显示于政权页 (schema v1.26, S521)",
+S521,300,add_enum,note_place.sources,"vocab/enums: With the sources / 显示于来源 (schema v1.26, S521)",
+S522,1,set_text,P01437,"data/polities.csv note_en was: A state of the Baidi (White Di), often treated as the successor of Xianyu; on the Zhou filter list (the member and vassal tests table). Working wording replaced by reader wording (S521 D4 a)",
+S522,2,set_text,P01437,data/polities.csv note_zh was: 白狄所建之国，常被视为鲜虞之延续；列入周代诸侯之公认名单. Working wording replaced by reader wording (S521 D4 a),
+S522,3,set_text,P01369,"data/polities.csv note_en was: Kenesary, Ablai’s grandson, was proclaimed khan of the three jüzes in 1841 during his rising against Russia; killed 1847 (gap 60 years > 25). Working wording replaced by reader wording (S521 D4 a)",
+S522,4,set_text,P01369,data/polities.csv note_zh was: 阿布赉之孙克涅萨雷于反俄起义中于1841年被三玉兹推为汗；1847年被杀（间隔60年>25）. Working wording replaced by reader wording (S521 D4 a),

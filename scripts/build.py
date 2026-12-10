@@ -31,7 +31,7 @@ import changelog                              # S449: the change log in parts
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fetch_media import media_filename, commons_url      # v1.9: same local names as the fetch script
-SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.25', '1.78', '4.7'
+SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.26', '1.78', '4.7'
 ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}   # standards §7b
 METHOD_ZH = {'census': '普查', 'published': '文献', 'gis': '地图测算', 'derived': '推算', 'estimate': '估计'}
 DIMS = ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')
@@ -400,7 +400,7 @@ def main():
         index.append(slim({
             'id': pid, 'en': lab_en, 'zh': lab_zh, 'start': start, 'end': end, 'duration': duration,
             'qen': p['qualifier_en'], 'qzh': p['qualifier_zh'],          # S387: the site shows the qualifier faded beside the name
-            'region': p['region_id'], 'region2': p['region2_id'], 'countries': countries, 'tier': p['evidence_tier'],
+            'region': p['region_id'], 'countries': countries, 'tier': p['evidence_tier'],
             'lineage': p['lineage_id'],
             'unions': sorted({m['union_id'] for m in memberships[pid]}) or None,
             **{k: primary.get(k) for k in ATTRS},
@@ -423,10 +423,10 @@ def main():
             'spans': [slim({'start': int(s['start']), 'end': yr(s['end']), 'start_precision': s['start_precision'],
                             'end_precision': s['end_precision'], 'certainty': s['certainty'], 'source': s['source'],
                             'note_en': s['note_en'], 'note_zh': s['note_zh']}) for s in sp],
-            'region': p['region_id'], 'region2': p['region2_id'], 'countries': countries,
+            'region': p['region_id'], 'countries': countries,
             'founder_en': p['founder_en'], 'founder_zh': p['founder_zh'], 'evidence_tier': p['evidence_tier'],
             'wikidata': p['wikidata'], 'enwiki': p['enwiki'],                        # v1.11 (S84)
-            'note_en': p['note_en'], 'note_zh': p['note_zh'],
+            'note_en': p['note_en'], 'note_zh': p['note_zh'], 'note_place': p['note_place'],   # v1.26 (S520 D4)
             'lineage': slim({'id': p['lineage_id'], 'name_en': lineages[p['lineage_id']]['name_en'],
                              'name_zh': lineages[p['lineage_id']]['name_zh'],
                              'note_en': lineages[p['lineage_id']]['note_en'], 'note_zh': lineages[p['lineage_id']]['note_zh'],

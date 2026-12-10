@@ -59,11 +59,12 @@ function byCountry(index) {
   for (const p of index) for (const c of (p.countries || [])) (m[c] ??= []).push(p);
   return m;
 }
-const homeCont = ps => { const n = {}; for (const p of ps) { const c = contId(p.region); n[c] = (n[c] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; };
+// each of today's countries sits in its UN M49 continent (vocab/countries.csv, S520 D10 a), not where most of its polities were
+const homeCont = (code, ps) => S.data.vocab?.countries?.[code]?.continent || contId(ps[0].region);
 route(/^\/countries$/, async () => {
   const { index } = await core();
   const M = byCountry(index), groups = {};
-  for (const [code, ps] of Object.entries(M)) (groups[homeCont(ps)] ??= []).push({ code, ps, name: term('countries', code) });
+  for (const [code, ps] of Object.entries(M)) (groups[homeCont(code, ps)] ??= []).push({ code, ps, name: term('countries', code) });
   return `<div class="page">${subnav('countries')}<p class="lede">${t('c.lede')}</p>
     ${CONTINENTS.map(c => groups[c.id] ? `<section class="cgroup c-${c.id}"><h2><span>${c[S.lang]}</span><span class="n">${groups[c.id].length}</span></h2><div class="cgrid">${groups[c.id].sort((a, b) => a.name.localeCompare(b.name, S.lang === 'zh' ? 'zh-CN' : 'en'))
       .map(g => `<a href="#/country/${g.code}"><b>${esc(g.name)}</b><span class="num">${g.ps.length}</span></a>`).join('')}</div></section>` : '').join('')}</div>`;

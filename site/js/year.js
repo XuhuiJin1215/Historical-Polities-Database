@@ -1,16 +1,16 @@
 // Query by Year: every polity that existed in a given year, with that year's name, phase, grades, rulers and status (S386; S387)
-import { S, t, CONTINENTS, inRegions, regionPicker, wireRegionPicker, contId, L, route, core, load, esc, fr, fy, term, en, timeScale, gstrip, gradeTiles, scoreBlock, svgEl, tip,
+import { S, t, DIMS, gchip, loadPolity, CONTINENTS, inRegions, regionPicker, wireRegionPicker, contId, L, route, core, load, esc, fr, fy, term, en, timeScale, gstrip, gradeTiles, scoreBlock, svgEl, tip,
          avatar, nameHtml, plink, PRESENT, endOf, replaceHash } from './app.js';
 import { evKind } from './polity.js';
 
-const Q = { group: 'score', regions: new Set(), q: '', open: new Set() };      // one ranking by phase score is the default (S387)
+const Q = { group: 'score', regions: new Set(), q: '', open: new Set(), edge: false };      // one ranking by phase score is the default (S387)
 let densCache = null;
 const alive = (Y, y) => (Y.s || []).some(([a, b]) => a <= y && y <= (b ?? PRESENT()));
 const at = (rows, y) => (rows || []).filter(r => (r[0] ?? -1e9) <= y && y <= (r[1] ?? PRESENT()));
 
 function parseYear(v) {
   v = String(v).trim().toLowerCase();
-  const m = v.match(/^(?:前\s*)?(-?\d+)\s*(bce|bc|b\.c\.|前)?\s*(ce|ad)?$/) || v.match(/^前\s*(\d+)/);
+  const m = v.match(/^(?:前\s*)?([-+]?\d+)\s*(bce|bc|b\.c\.|前)?\s*(ce|ad)?$/) || v.match(/^前\s*(\d+)/);
   if (!m) return null;
   let y = parseInt(m[1], 10);
   if ((m[2] || v.startsWith('前')) && y > 0) y = -y;
@@ -58,6 +58,18 @@ function slider(host, Ys, year, onPick) {
   return y => { mk.setAttribute('transform', `translate(${x(y)},0)`); svg.setAttribute('aria-valuenow', y); svg.setAttribute('aria-valuetext', fy(y)); year = y; };
 }
 
+// a polity whose record begins or ends in the year is tagged (Xuhui, S522): the first start and the last end of its spans;
+// a start or end between two spans is a restoration or an interruption
+function edges(Y, y) {
+  const s = Y.s || [], out = [];
+  s.forEach(([a, b], i) => {
+    if (a === y) out.push(i === 0 ? 'start' : 'back');
+    if (b !== null && b !== undefined && b === y) out.push(i === s.length - 1 ? 'end' : 'gap');
+  });
+  return out;
+}
+const edgeTags = (r, year) => r.edge.map(k => `<span class="ytag yt-${k}" title="${esc(t('y.t.' + k))} · ${fy(year)}">${esc(t('y.t.' + k))}</span>`).join('');
+
 function rowsFor(year, YD, index) {
   const out = [];
   for (const p of index) {
@@ -65,7 +77,7 @@ function rowsFor(year, YD, index) {
     const ph = at(Y.p, year).at(-1);
     const nm = at(Y.n, year).at(-1);
     const fl = (p.flags || []).filter(f => f[0] <= year && year <= (f[1] ?? PRESENT())).at(-1);
-    out.push({ p, Y, ph, nm, flag: fl ? fl[2] : null, score: ph ? ph[2] : p.overall });
+    out.push({ p, Y, ph, nm, flag: fl ? fl[2] : null, score: ph ? ph[2] : p.overall, edge: edges(Y, year) });
   }
   out.sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.p.start - b.p.start);
   let rank = 0, prev = null;
@@ -91,7 +103,7 @@ function box(r, year, roles) {
   const open = Q.open.has(p.id);
   return `<details class="pbox c-${contId(p.region)}" data-id="${p.id}"${open ? ' open' : ''}><summary>
     <span class="rank">${r.rank}</span>${avatar(p, r.flag, 'sm')}
-    <div class="pb-txt"><div class="pb-name">${yn && yn !== p[S.lang] ? `${esc(yn)}<span class="q">${esc(p[S.lang])}</span>` : nameHtml(p)}</div>
+    <div class="pb-txt"><div class="pb-name">${yn && yn !== p[S.lang] ? `${esc(yn)}<span class="q">${esc(p[S.lang])}</span>` : nameHtml(p)}${edgeTags(r, year)}</div>
       <div class="pb-sub">${leadTxt ? `<b>${esc(leadTxt)}</b>` : ''}${leadTxt && phTxt ? '<i></i>' : ''}${phTxt ? esc(phTxt) : ''}${!leadTxt && !phTxt ? fr(p.start, p.end) : ''}</div></div>
     <span class="rtag c-${contId(p.region)}">${esc(term('regions', p.region))}</span>
     ${ph && ph[3] ? gstrip(ph[3]) : '<span></span>'}${scoreBlock(r.score)}
@@ -105,7 +117,8 @@ function body(r, year, roles) {
   const gov = at(Y.g, year).map(g => term('government_types', g[2])), cap = at(Y.c, year).map(c => term('places', c[2]));
   const over = at(Y.v, year), uni = at(Y.u, year);
   return `<div class="pb-body">
-    <div class="pb-ph"><div class="pb-phn"><b>${ph ? esc((S.lang === 'zh' ? ph[5] : ph[4]) || t('p.phase')) : '–'}</b>${ph ? `<span class="num">${fr(ph[0], ph[1])}</span>` : ''}</div>${ph && ph[3] ? gradeTiles(ph[3]) : ''}</div>
+    <div class="pb-ph"><div class="pb-phn"><b>${ph ? esc((S.lang === 'zh' ? ph[5] : ph[4]) || t('p.phase')) : '–'}</b>${ph ? `<span class="num">${fr(ph[0], ph[1])}</span>` : ''}</div>${ph && ph[3] ? gradeButtons(ph[3], p.id, ph[0]) : ''}
+      <div class="pb-why" aria-live="polite"></div></div>
     <dl class="kv">
       <dt>${t('p.gov')}</dt><dd>${esc(gov.join(sep) || '–')}</dd><dt>${t('p.capital')}</dt><dd>${esc(cap.join(sep) || '–')}</dd>
       ${over.length ? `<dt>${t('y.status')}</dt><dd>${over.map(v => `${esc(t('rel.out.' + v[2]))}: ${plink(v[3])}`).join('<br>')}</dd>` : ''}
@@ -115,6 +128,20 @@ function body(r, year, roles) {
     </dl>
     <a class="btn" href="#/polity/${p.id}/${year}">${t('y.open', fy(year))}</a>
   </div>`;
+}
+
+// the grade tiles are buttons: the reasons come from the polity's own file, loaded on the first click (S520 D9 a)
+function gradeButtons(g, pid, phStart) {
+  return `<div class="gtiles">${DIMS.map((d, i) => `<button type="button" class="gt g-${g[i]}" data-pid="${pid}" data-ph="${phStart}" data-d="${d}" aria-pressed="false" title="${esc(en('dimension', d))}"><b>${g[i] || '–'}</b> <span>${t('dim.' + d)}</span></button>`).join('')}</div>`;
+}
+async function showWhy(btn) {
+  const host = btn.closest('.pb-ph').querySelector('.pb-why'), d = btn.dataset.d;
+  btn.closest('.gtiles').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  host.innerHTML = `<p class="faint small">${t('loading')}</p>`;
+  const P = await loadPolity(btn.dataset.pid), ph = P?.phases?.find(x => x.start === +btn.dataset.ph);
+  if (btn.getAttribute('aria-pressed') !== 'true') return;
+  const w = ph?.why?.[d];
+  host.innerHTML = `<div class="why-h">${gchip(ph?.grades?.[d])}<b>${esc(en('dimension', d))}</b></div><p>${esc(w ? (w[S.lang] || w.en) : t('r.nowhy'))}</p>`;
 }
 
 async function sidePanel(host, year, live) {
@@ -145,7 +172,9 @@ route(/^\/year(?:\/(-?\d+))?$/, async (m, main, live) => {
   const opt = (v, lab) => `<option value="${v}"${Q.group === v ? ' selected' : ''}>${lab}</option>`;
   main.innerHTML = `<div class="page wide">
     <div class="qy-head">
-      <div class="qy-year"><input id="yr" inputmode="numeric" aria-label="${t('y.year')}" value=""><span class="era" id="era"></span><span class="qy-count" id="ycount"></span></div>
+      <div class="qy-year"><input id="yr" inputmode="numeric" aria-label="${t('y.year')}" value="">${S.lang === 'zh' ? '<span class="era">年</span>' : ''}
+        <div class="seg era-sw" role="group" aria-label="${t('y.era')}"><button data-era="bce" aria-pressed="false">${t('y.bce')}</button><button data-era="ce" aria-pressed="false">${t('y.ce')}</button></div>
+        <span class="qy-count" id="ycount"></span></div>
       <div class="qy-steps">${[-100, -10, -1].map(d => `<button data-d="${d}">${d}</button>`).join('')}${[1, 10, 100].map(d => `<button data-d="${d}">+${d}</button>`).join('')}</div>
     </div>
     <div class="qy-slider" id="slider"></div>
@@ -153,18 +182,22 @@ route(/^\/year(?:\/(-?\d+))?$/, async (m, main, live) => {
       <label class="fld"><span class="k">${t('y.group')}</span><select id="grp">${opt('score', t('y.g.score'))}${opt('region', t('y.g.region'))}${opt('name', t('y.g.name'))}${opt('start', t('y.g.start'))}</select></label>
       ${regionPicker('y-reg', Q.regions)}
       <label class="fld grow"><input type="search" id="yq" value="${esc(Q.q)}" placeholder="${t('f.find.ph')}" aria-label="${t('f.find.ph')}"></label>
+      <label class="chk" id="edge-l"><input type="checkbox" id="edge"${Q.edge ? ' checked' : ''}> <span></span></label>
       <button class="btn ghost" id="xall">${t('y.expand')}</button><button class="btn ghost" id="call">${t('y.collapse')}</button>
     </div>
     <p class="faint small qy-note">${t('y.note')}</p>
     <div class="qy-grid"><div id="list"></div><aside class="side" id="side"></aside></div></div>`;
   const inp = main.querySelector('#yr'), list = main.querySelector('#list'), side = main.querySelector('#side');
   let rows = [];
+  // the number is shown without its era; the switch beside it says BCE or CE (前/公元) and turns one into the other (S520 #13)
   const showYear = () => {
-    inp.value = S.lang === 'zh' ? (year < 0 ? '前' + -year : year) : Math.abs(year);
-    main.querySelector('#era').textContent = S.lang === 'zh' ? '年' : (year < 0 ? 'BCE' : 'CE');
+    inp.value = Math.abs(year);
+    main.querySelectorAll('[data-era]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.era === 'bce') === (year < 0)));
   };
   const renderList = () => {
-    const rs = rows.filter(r => inRegions(Q.regions, r.p) && (!Q.q || (r.p.en + r.p.zh + (r.nm ? r.nm[2] + r.nm[3] : '')).toLowerCase().includes(Q.q.toLowerCase())));
+    const nEdge = rows.filter(r => r.edge.length).length;
+    main.querySelector('#edge-l span').textContent = t('y.edge', fy(year), nEdge);
+    const rs = rows.filter(r => inRegions(Q.regions, r.p) && (!Q.edge || r.edge.length) && (!Q.q || (r.p.en + r.p.zh + (r.nm ? r.nm[2] + r.nm[3] : '')).toLowerCase().includes(Q.q.toLowerCase())));
     main.querySelector('#ycount').textContent = rs.length === rows.length ? t('y.count', rows.length) : t('y.count2', rs.length, rows.length);
     const none = `<p class="dim">${t('y.none')}</p>`;
     if (Q.group === 'region') {
@@ -175,6 +208,7 @@ route(/^\/year(?:\/(-?\d+))?$/, async (m, main, live) => {
     }
     list.classList.toggle('by-region', Q.group === 'region');
   };
+  list.addEventListener('click', ev => { const b = ev.target.closest('.pb-ph button.gt'); if (b) showWhy(b); });
   list.addEventListener('toggle', ev => {
     const d = ev.target; if (!d.matches?.('details.pbox')) return;
     const id = d.dataset.id;
@@ -189,12 +223,20 @@ route(/^\/year(?:\/(-?\d+))?$/, async (m, main, live) => {
     showYear(); renderList(); setMark?.(year); sidePanel(side, year, live);
   };
   setMark = slider(main.querySelector('#slider'), YD.polities, year, y => setYear(y));
-  inp.addEventListener('change', () => { const y = parseYear(inp.value); if (y !== null) setYear(year < 0 && y > 0 && !/ce|ad/i.test(inp.value) && S.lang === 'en' && !inp.value.startsWith('+') ? -y : y); else showYear(); });
+  // a plain number keeps the era shown on the switch; "-200", "200 BCE" or 前200 mean BCE, "+200", "200 CE" or 公元200 mean CE
+  inp.addEventListener('change', () => {
+    const v = inp.value.trim(), y = parseYear(v.replace(/^公元\s*/, ''));
+    if (y === null) return showYear();
+    const marked = /^[-+前公]|bc|ce|ad/i.test(v);
+    setYear(!marked && year < 0 ? -Math.abs(y) : y);
+  });
+  main.querySelectorAll('[data-era]').forEach(b => b.onclick = () => { const bce = b.dataset.era === 'bce'; if (bce !== (year < 0)) setYear(-year); });
   inp.addEventListener('keydown', ev => { if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') { ev.preventDefault(); setYear(year + (ev.key === 'ArrowUp' ? 1 : -1)); } });
   main.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { let y = year + +b.dataset.d; if (year > 0 && y <= 0) y -= 1; if (year < 0 && y >= 0) y += 1; setYear(y); });
   main.querySelector('#grp').onchange = e => { Q.group = e.target.value; renderList(); };
   wireRegionPicker(main, 'y-reg', Q.regions, renderList);
   main.querySelector('#yq').oninput = e => { Q.q = e.target.value; renderList(); };
+  main.querySelector('#edge').onchange = e => { Q.edge = e.target.checked; renderList(); };
   main.querySelector('#xall').onclick = () => { list.querySelectorAll('details.pbox').forEach(d => d.open = true); };
   main.querySelector('#call').onclick = () => { Q.open.clear(); list.querySelectorAll('details.pbox').forEach(d => d.open = false); };
   setYear(year);

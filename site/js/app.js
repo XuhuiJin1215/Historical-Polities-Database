@@ -34,7 +34,8 @@ export async function core() {
 // ---------- language ----------
 export const t = (k, ...a) => { const e = T[k]; if (!e) return k; const s = e[S.lang] ?? e.en; return typeof s === 'function' ? s(...a) : s; };
 export const L = (o, base = 'name') => o ? (o[`${base}_${S.lang}`] || o[`${base}_en`] || o[S.lang] || o.en || '') : '';
-export const other = (o, base = 'name') => o ? (o[`${base}_${S.lang === 'en' ? 'zh' : 'en'}`] || o[S.lang === 'en' ? 'zh' : 'en'] || '') : '';
+// the name in the other language: the 中文 page shows the English beside the Chinese; the English page shows no Chinese (S520 #14)
+export const other = (o, base = 'name') => o && S.lang === 'zh' ? (o[`${base}_en`] || o.en || '') : '';
 export function term(group, id) {
   const v = S.data.vocab?.[group]?.[id];
   return v ? (v[S.lang] || v.en) : (id || '');
@@ -121,7 +122,7 @@ export function regionsSorted(vocab) {
   return ks.sort((a, b) => rank(a) - rank(b)).map(k => [k, vocab.regions[k]]);
 }
 export const regionRank = reg => { const i = REGION_ORDER.indexOf(reg); return i < 0 ? 99 : i; };
-export const inRegions = (set, p) => !set.size || set.has(p.region) || (p.region2 && set.has(p.region2));
+export const inRegions = (set, p) => !set.size || set.has(p.region);          // one region per polity (S520 D2)
 
 // A continent → region picker with multiple selection. `sel` is a Set of region ids; empty means all.
 export function regionPicker(id, sel) {
@@ -232,25 +233,27 @@ export function firstSentences(s, n = 2) {
   return parts.slice(0, n).join(' ');
 }
 
-// ---------- flags and seals ----------
-// Most polities have no flag: instead of an empty frame each gets a seal — its initial on its continent's colour (S387).
+// ---------- flags ----------
+// Most polities have no flag. In lists they get a blank slot of the flag's width, so names stay aligned and nothing
+// looks like a flag (S520 D1 a; the coloured initial "seal" of S387 is gone); the polity page shows no slot at all.
+// initial() is kept for the lineage cards' numbering and other uses.
 const GENERIC = /^(?:the |grand |great |united |first |second |third |later |former |northern |southern |eastern |western |upper |lower |old |new )*(?:kingdom|empire|sultanate|duchy|principality|republic|county|emirate|khanate|caliphate|state|states|imamate|confederation|federation|union|shogunate|dynasty|taifa|lordship|margraviate|landgraviate|bishopric|archbishopric|electorate|commonwealth|city|free city|chiefdom|despotate|beylik|viceroyalty|province|provinces|imamate|sharifate|nawabs?|house|crown|dominion|polity|league|order) of (?:the )?/i;
 export function initial(p) {
   if (S.lang === 'zh') return [...(p.zh || p.label_zh || '?')][0];
   const n = (p.en || p.label_en || '?').replace(GENERIC, '');
   return ([...n].find(ch => /\p{L}/u.test(ch)) || '?').toUpperCase();
 }
-export const seal = (p, cls = '') => `<span class="seal c-${contId(p.region)} ${cls}" aria-hidden="true">${esc(initial(p))}</span>`;
-// a flag is shown whole (never cropped), in a box of fixed height; a missing or broken image falls back to the seal
+export const seal = (p, cls = '') => `<span class="fl none ${cls}" aria-hidden="true"></span>`;
+// a flag is shown whole (never cropped), in a box of fixed height; a missing or broken image leaves the blank slot
 export function avatar(p, src, cls = '') {
   if (!src) return seal(p, cls);
-  return `<span class="fl ${cls}"><img src="${esc(src)}" alt="" loading="lazy" data-seal="${esc(initial(p))}|${contId(p.region)}|${cls}"></span>`;
+  return `<span class="fl ${cls}"><img src="${esc(src)}" alt="" loading="lazy" data-slot="1"></span>`;
 }
 addEventListener('error', ev => {
-  const im = ev.target; if (!(im instanceof HTMLImageElement) || !im.dataset.seal) return;
-  const [ch, c, cls] = im.dataset.seal.split('|');
-  const s = Object.assign(document.createElement('span'), { className: `seal c-${c} ${cls}`, textContent: ch }); s.setAttribute('aria-hidden', 'true');
-  (im.closest('.fl') || im).replaceWith(s);
+  const im = ev.target; if (!(im instanceof HTMLImageElement) || !im.dataset.slot) return;
+  const box = im.closest('.fl'); if (!box) return im.remove();
+  if (box.classList.contains('xl')) { box.closest('.hero-id')?.classList.add('noflag'); box.remove(); return; }    // the page: no slot
+  box.classList.add('none'); im.remove();
 }, true);
 export const plink = (id, txt) => `<a href="#/polity/${id}">${txt !== undefined ? esc(txt) : nameHtml(S.byId?.[id]) || id}</a>`;
 export function svgEl(tag, attrs = {}) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
@@ -313,6 +316,7 @@ export function replaceHash(h) { history.replaceState(null, '', h); }
 function applyLang() {
   document.documentElement.lang = S.lang === 'zh' ? 'zh-Hans' : 'en';
   document.getElementById('lang').textContent = S.lang === 'zh' ? 'EN' : '中文';
+  document.getElementById('lang').setAttribute('aria-label', S.lang === 'zh' ? 'EN · 切换为英文' : '中文 · Switch to Chinese');   // the name starts with the visible text (S522, axe)
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
   document.querySelectorAll('[data-ta]').forEach(e => e.setAttribute('aria-label', t(e.dataset.ta)));

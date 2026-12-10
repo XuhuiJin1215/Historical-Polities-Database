@@ -220,7 +220,7 @@ def main():
         rows.append({
             'polity_id': pid, 'label_en': label[pid],
             'label_zh': p['name_zh'] + (f'（{p["qualifier_zh"]}）' if p['qualifier_zh'] else ''),
-            'region': p['region_id'][4:] + (f' / {p["region2_id"][4:]}' if p['region2_id'] else ''),
+            'region': p['region_id'][4:],
             'codes': p['present_day_codes'], 'tier': p['evidence_tier'], 'spans': spans_txt, 'precision': prec,
             'span_source': '; '.join(s['source'] for s in sp if s['source']),
             'phases': PH[pid], 'rulers': len(rs),

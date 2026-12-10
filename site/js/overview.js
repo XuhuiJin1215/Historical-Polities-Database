@@ -1,5 +1,5 @@
 // Overview: the stream of time (all polities by continent and region across 5,000 years) and the sortable table (S386; S387)
-import { S, t, CONTINENTS, inRegions, regionPicker, wireRegionPicker, regionRank, contId, route, core, esc, fr, fy, term, timeScale, scoreColor, gstrip, svgEl, tip, sheet, TOUCH,
+import { S, t, en, gchip, DIMS, CONTINENTS, inRegions, regionPicker, wireRegionPicker, regionRank, contId, route, core, esc, fr, fy, term, timeScale, scoreColor, gstrip, svgEl, tip, sheet, TOUCH,
          polityCard, go, fmtNum, fmtArea, fmtPop, avatar, nameHtml, scoreBlock, PRESENT } from './app.js';
 
 const F = { q: '', regions: new Set(), era: '', gov: '', min: '' };   // shared filters
@@ -161,11 +161,16 @@ const COLS = [
   ['overall', 'col.overall', p => p.overall ?? -1], ['peak', 'col.peak', p => p.peak ?? -1],
   ['area', 'col.area', p => p.area ?? -1], ['pop', 'col.pop', p => p.pop ?? -1],
 ];
+// one narrow sortable column per dimension, short heads with the full name on hover and in the legend (S520 D3 a)
+const GR = { S: 5, A: 4, B: 3, C: 2, D: 1 };
+for (const d of DIMS) COLS.push(['g_' + d, 'dim2.' + d, p => GR[p.grades?.[d]] ?? 0, 0, d]);
+const gradeLegend = () => `<p class="g-legend small dim">${DIMS.map(d => `<b>${t('dim2.' + d)}</b> ${esc(en('dimension', d))}`).join(' · ')}</p>`;
 route(/^\/table$/, async (m, main) => {
   const { index, vocab } = await core();
   main.innerHTML = `<div class="page wide">${filterBar(vocab, 'table')}<div class="tbl-wrap"><table class="tbl big"><thead><tr>
-    ${COLS.map(([k, lab, , txt]) => `<th scope="col" data-k="${k}" class="${txt ? '' : 'r'}"${k === 'name' ? ' colspan="2"' : ''}>${t(lab)}</th>`).join('')}<th scope="col">${t('col.grades')}</th>
-    </tr></thead><tbody></tbody></table></div><div class="more"></div></div>`;
+    ${COLS.map(([k, lab, , txt, d]) => d ? `<th scope="col" data-k="${k}" class="gd" title="${esc(en('dimension', d))}"><abbr title="${esc(en('dimension', d))}">${t(lab)}</abbr></th>`
+      : `<th scope="col" data-k="${k}" class="${txt ? '' : 'r'}"${k === 'name' ? ' colspan="2"' : ''}>${t(lab)}</th>`).join('')}
+    </tr></thead><tbody></tbody></table></div>${gradeLegend()}<div class="more"></div></div>`;
   const tb = main.querySelector('tbody'), more = main.querySelector('.more');
   const render = () => {
     const col = COLS.find(c => c[0] === sort.k), f = col[2];
@@ -178,12 +183,12 @@ route(/^\/table$/, async (m, main) => {
       <td class="r">${fy(p.start)}</td><td class="r">${p.end === undefined ? t('present') : fy(p.end)}</td><td class="r">${fmtNum(p.duration, 0)}</td>
       <td><span class="rtag c-${contId(p.region)}">${esc(term('regions', p.region))}</span></td>
       <td class="r">${scoreBlock(p.overall)}</td><td class="r dimnum">${p.peak ?? '–'}</td>
-      <td class="r">${fmtArea(p.area)}</td><td class="r">${fmtPop(p.pop)}</td><td>${gstrip(p.grades)}</td></tr>`).join('');
+      <td class="r">${fmtArea(p.area)}</td><td class="r">${fmtPop(p.pop)}</td>${DIMS.map(d => `<td class="gd">${gchip(p.grades?.[d])}</td>`).join('')}</tr>`).join('');
     more.innerHTML = rows.length > shown ? `<button class="btn ghost" id="more">${t('tbl.more', rows.length - shown)}</button>` : '';
     const b = more.querySelector('#more'); if (b) b.onclick = () => { shown += 400; render(); };
   };
   main.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
-    sort = { k: th.dataset.k, dir: sort.k === th.dataset.k ? -sort.dir : (['overall', 'peak', 'area', 'pop', 'duration'].includes(th.dataset.k) ? -1 : 1) };
+    sort = { k: th.dataset.k, dir: sort.k === th.dataset.k ? -sort.dir : (['overall', 'peak', 'area', 'pop', 'duration'].includes(th.dataset.k) || th.dataset.k.startsWith('g_') ? -1 : 1) };
     render();
   });
   wireFilters(main, render);
