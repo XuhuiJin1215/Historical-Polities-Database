@@ -42,10 +42,7 @@ V43,place.linan,also on,"a historical name of the same city as place.hangzhou: s
 V43,place.nanjing,also on,"a historical name of the same city as place.jinling: separate terms by design (names by period), one Wikidata item",S367
 V43,place.tianjing,also on,"a historical name of the same city as place.jinling: separate terms by design (names by period), one Wikidata item",S367
 V43,place.ulaanbaatar,also on,"a historical name of the same city as place.niislel_khuree: separate terms by design (names by period), one Wikidata item",S367
-V43,place.bono_manso,no coordinates,Wikidata has no coordinates; entered by hand in Stage 5 Maps (S366 D9 a: place QIDs and coordinates belong to the maps stage),S367
-V43,place.culhuacan,no coordinates,Wikidata has no coordinates; entered by hand in Stage 5 Maps (S366 D9 a: place QIDs and coordinates belong to the maps stage),S367
-V43,place.njimi,no coordinates,Wikidata has no coordinates; entered by hand in Stage 5 Maps (S366 D9 a: place QIDs and coordinates belong to the maps stage),S367
-V43,place.onondaga_village,no coordinates,Wikidata has no coordinates; entered by hand in Stage 5 Maps (S366 D9 a: place QIDs and coordinates belong to the maps stage),S367
+V43,place.kota_batu,also on,"an earlier name and site of the same capital as place.bandar_seri_begawan: separate terms by design (names by period), one Wikidata item",S526
 V31,P00582,first code MLI,"Niani (GIN) is the conventional capital, but the empire is named for and centred on Manden across the Mali–Guinea border and most of its territory lies in Mali; the core code stays MLI",S367
 V31,P02028,first code DNK,the seat is itinerant; Hedeby (DEU) is a secondary capital in the then Danish south of Jutland; the kingdom's core is Denmark,S367
 V35,P00503-02,starts 1200,"archaeological periodisation (second wall and naturalistic heads, c. 1200): no datable event or reign exists; the phase note says so",S367

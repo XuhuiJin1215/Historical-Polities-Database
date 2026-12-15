@@ -27,6 +27,7 @@ attribute_role,major,Major (20–49%),较大少数（20—49%）,14
 attribute_role,minor,Minor (10–19%),少数（10—19%）,15
 attribute_role,small,Small (5–9%),较小少数（5—9%）,16
 attribute_role,minimal,Under 5% (with a status),不足5%（具官方或统治地位）,17
+attribute_role,centre,Centre of the realm (no known capital),政权中心地区（首都不详）,18
 certainty,certain,Certain,确定,35
 certainty,probable,Probable,很可能,36
 certainty,disputed,Disputed,有争议,37
@@ -35,6 +36,11 @@ continent,america,America,美洲,2
 continent,asia,Asia,亚洲,3
 continent,europe,Europe,欧洲,4
 continent,oceania,Oceania,大洋洲,5
+coord_precision,approx,Approximate position,大致位置,1
+coord_precision,region,Region only (site not located),仅示所在地区（地点不详）,2
+crosswalk_draw,fill,Filled: the polity's territory,填充：本政权疆域,1
+crosswalk_draw,outline,Outline only: a larger entity,仅轮廓：更大的实体,2
+crosswalk_draw,colony,Hatched: colonies and dependencies,斜线：殖民地与属地,3
 crosswalk_relation,same,Same entity,同一实体,1
 crosswalk_relation,part,Part of the Cliopatria entity,为其一部分,2
 crosswalk_relation,contains,Contains the Cliopatria entity,包含该实体,3

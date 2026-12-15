@@ -16,12 +16,16 @@ Output:
     events.json          every stored event (schema v1.8) with its polity links, for Query by Year and event pages
     lineages.json        every lineage with its members in order (S386, Stage 4)
     years.json           compact per-polity rows for Query by Year: spans, dated names, phases, rulers, government, capital,
-                         overlords, unions (S386)
+                         overlords, unions (S386); leading religion `l` for the Year map (S527)
     retired.json         retired polity ID -> its replacement, for redirects of old links (S386)
     exclusions.json      candidates screened out (schema v1.10) merged with the polities removed since Stage 2 (retired IDs
                          without a replacement), for a "Not included" list (S81 D3; display decided in Stage 4)
+    maps.json            v1.27 (S524): per polity, the map mode of each run of years (Cliopatria shapes, nearest-year shapes,
+                         circle, pin or none), outlines and the crosswalk classes, label points `lp` (S527); read with geo/
+                         (scripts/maps.py)
     polity/P00001.json   everything about one polity (spans, attributes, phases, ratings, rulers, relations, names, lineage, unions,
-                         and `timeline`: entries derived from the tables merged with the stored events, standards §4a D3)
+                         and `timeline`: entries derived from the tables merged with the stored events, standards §4a D3;
+                         `map` (S528, Stage 5f): the Map tab's key years, Cliopatria areas and outline names, from maps.py)
 All computed values (start/end, durations, phase scores, Overall, peak phase score) exist only here, never in the CSVs.
 """
 import argparse, csv, collections, datetime, json, os, shutil, subprocess, sys
@@ -31,7 +35,7 @@ import changelog                              # S449: the change log in parts
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fetch_media import media_filename, commons_url      # v1.9: same local names as the fetch script
-SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.26', '1.78', '4.7'
+SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.30', '1.79', '4.7'
 ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}   # standards §7b
 METHOD_ZH = {'census': '普查', 'published': '文献', 'gis': '地图测算', 'derived': '推算', 'estimate': '估计'}
 DIMS = ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')
@@ -345,6 +349,11 @@ def main():
                                   'width': num(m['width']) if m['width'] else None, 'height': num(m['height']) if m['height'] else None})
 
     os.makedirs(out, exist_ok=True)
+    # Stage 5 maps (S524): one resolver for maps.json and the polity files' `map` block (S528, 5f)
+    R_maps = None
+    if os.path.exists(os.path.join(repo, 'geo', 'manifest.json')):
+        import maps
+        R_maps = maps.Resolver(repo, present, D, V)
     pdir = os.path.join(out, 'polity')
     if os.path.isdir(pdir):
         shutil.rmtree(pdir)          # no stale files for retired IDs
@@ -464,8 +473,9 @@ def main():
             'timeline': timeline_of(pid),
             'flags': [flag_json(r) for r in flags_of[pid]] or None,                  # v1.9 (S79; standards §7c)
             'cliopatria': [slim({'name': r['cliopatria_name'], 'relation': r['relation'], 'wikidata': r['wikidata'],
-                                 'release': r['release']}) for r in crosswalk[pid]] or None,   # v1.10 (S82; Stage 6 crosswalk)
+                                 'release': r['release'], 'draw': r['draw'], 'hatch': r['hatch_years'] or None}) for r in crosswalk[pid]] or None,   # v1.10 (S82); draw v1.28 (S525); hatch v1.30 (S529)
             'sources': {s: slim(sources[s]) for s in sorted(used_sources) if s in sources},
+            'map': (R_maps.page(pid) or None) if R_maps else None,        # S528 (5f): key years, shape areas and names for the Map tab
         })
         with open(os.path.join(pdir, f'{pid}.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(record, f, ensure_ascii=False, separators=(',', ':'))
@@ -480,6 +490,7 @@ def main():
                                       'members': sorted(lineage_members[lid], key=lambda x: first_start[x])})
                            for lid, l in lineages.items()})
     ROLE_CODE = {r: i for i, r in enumerate(ROLE_ORDER)}
+    REL_RANK = {r: i for i, r in enumerate(('official', 'majority', 'predominant', 'major', 'ruling'))}
     def gstr(g):
         return ''.join(g[d] for d in DIMS)
     years = {}
@@ -499,6 +510,9 @@ def main():
                      + ([1] if r['is_acting'] == 'true' else []) for r in ruler_order(rulers[q])]
         rows['g'] = [[yr(r['start']), yr(r['end']), r['value_id']] for r in attrs[q] if r['attribute'] == 'government_type']
         rows['c'] = [[yr(r['start']), yr(r['end']), r['value_id']] for r in attrs[q] if r['attribute'] == 'capital']
+        # S527 (5e): the leading religion for the Year map's "Colour by religion"; rank 0 official … 4 ruling (minor/small left out)
+        rows['l'] = [[yr(r['start']), yr(r['end']), r['value_id'], REL_RANK[r['role']]] for r in attrs[q]
+                     if r['attribute'] == 'religion' and r['role'] in REL_RANK]
         rows['v'] = [[yr(r['start']), yr(r['end']), r['type'], r['to_id']] for r in rel_out[q]
                      if r['type'] in ('vassal_of', 'member_of')]
         rows['u'] = [[int(m['start']), yr(m['end']), m['union_id']] for m in memberships[q]]
@@ -532,6 +546,12 @@ def main():
              for r in D['retired_ids'] if r['id'].startswith('P') and not r['replaced_by']]
     dump('exclusions.json', excl)
     dump('media.json', media_out)               # v1.9 (S79): flag images and their credits             # v1.8 (S77): stored events with their polity links
+    # ---------- maps.json (v1.27, S524, Stage 5b): map mode per polity and year from geo/ (built by build_maps.py) ----------
+    n_maps = 0
+    if R_maps:
+        mj = R_maps.json()
+        dump('maps.json', mj)
+        n_maps = sum(1 for p in mj['polities'].values() if any(s[2] in 'fn' for s in p['s']))
     meta = {'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'present_year': present,
             'schema_version': SCHEMA_VERSION, 'standards_version': STANDARDS_VERSION, 'rubric_version': RUBRIC_VERSION,
             'counts': {'polities': len(pol), 'phases': len(D['phases']), 'rulers': len(D['rulers']),
@@ -539,7 +559,8 @@ def main():
                                                                          'events': len(events_out), 'flags': len(D['flags']),
                                                                          'flag_images': len(media_out),
                                                                          'exclusions': len(D['exclusions']),
-                                                                         'crosswalk_cliopatria': len(D['crosswalk_cliopatria'])}}
+                                                                         'crosswalk_cliopatria': len(D['crosswalk_cliopatria']),
+                                                                         'mapped_polities': n_maps}}
     dump('meta.json', meta)
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(out) for f in fs)
     print(f'Built {out}: index.json ({len(index)} polities), unions.json ({len(union_rows)}), vocab.json, meta.json, {len(pol)} polity files; '

@@ -4546,6 +4546,7 @@ P00588,ethnic_group,eth.romanian,predominant,1277,,1279,,,,false,probable,enwiki
 P00588,ethnic_group,eth.romanian,ruling,1277,,1279,,,,true,probable,enwiki;enwiki_romania_b18;diaconescu_1998_litovoi,Litovoi and the Vlach (Romanian) kenezes,利托沃伊与弗拉赫（罗马尼亚）克内兹
 P00588,language,lang.romanian,predominant,1277,,1279,,,,true,probable,enwiki;enwiki_romania_b18;diaconescu_1998_litovoi,"Old Romanian, unwritten in the period",古罗马尼亚语，当时尚无书面形式
 P00588,religion,rel.eastern_orthodoxy,official,1277,,1279,,,,true,probable,enwiki;enwiki_romania_b18;diaconescu_1998_litovoi,"Orthodox Christianity (the diploma's ""schismatic"" Vlachs)",东正教（特许状所称“分裂派”的弗拉赫人）
+P00588,capital,place.jiu_valley,centre,1277,circa,1279,circa,,,true,probable,enwiki,,
 P00588,government_type,gov.mon.feudal,,1277,,1279,,,,true,probable,enwiki;enwiki_romania_b18;diaconescu_1998_litovoi,A voivode over the kenezes of the Vlach valleys,沃伊沃德统领弗拉赫诸谷地的克内兹
 P00589,ethnic_group,eth.rus,ruling,1247,circa,1485,circa,,,true,probable,ruwiki;enwiki,The Rus' (Rurikid princes and Rus' boyars),罗斯人（留里克诸王公与罗斯贵族）
 P00589,language,lang.church_slavonic,liturgical,1247,circa,1485,circa,,,false,probable,ruwiki;enwiki,Church Slavonic,教会斯拉夫语
@@ -4590,6 +4591,7 @@ P00594,ethnic_group,eth.hutu,majority,1650,circa,1897,,,,false,probable,enwiki;e
 P00594,ethnic_group,eth.tutsi,ruling,1650,circa,1897,,,,true,probable,enwiki;enwiki_rwanda_g15b6;vansina_nyiginya;worldstatesmen_rwanda_burundi,The Nyiginya and the Tutsi lineages of the court,尼吉尼亚家族与宫廷的图西世系
 P00594,language,lang.kinyarwanda,predominant,1650,circa,1897,,,,true,certain,enwiki;enwiki_rwanda_g15b6;vansina_nyiginya;worldstatesmen_rwanda_burundi,Kinyarwanda,卢旺达语
 P00594,religion,rel.traditional_rwandan_religion,official,1650,circa,1897,,,,true,probable,enwiki;enwiki_rwanda_g15b6;vansina_nyiginya;worldstatesmen_rwanda_burundi,"The cult of Imana, the royal rituals of the abiru and the kubandwa",伊玛纳崇拜、阿比鲁的王室仪式与库班德瓦
+P00594,capital,place.nyanza_rwanda,centre,1650,circa,1897,circa,,,true,probable,enwiki,,
 P00594,government_type,gov.mon,,1650,circa,1897,,,,true,probable,enwiki;enwiki_rwanda_g15b6;vansina_nyiginya;worldstatesmen_rwanda_burundi,"Abami with the queen mother, the abiru ritualists and the chiefs of land, cattle and armies",阿巴米与王太后、阿比鲁仪式官及土地、牛群与军队的酋长
 P00595,ethnic_group,eth.wolaytta,ruling,1600,circa,1894,exact,,,true,certain,enwiki;enwiki_wolaita_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,The Wolaytta,沃莱塔人
 P00595,language,lang.wolaytta,official,1600,circa,1894,exact,,,true,certain,enwiki;enwiki_wolaita_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,Wolaytta,沃莱塔语
@@ -5406,6 +5408,7 @@ P00689,language,lang.oirat,official,1399,,1634,,,,true,probable,enwiki,Spoken la
 P00689,religion,rel.tengrism,official,1399,,1616,,,,true,probable,enwiki,Shamanism and the cult of Heaven,萨满信仰与祭天
 P00689,religion,rel.vajrayana_buddhism,official,1616,,1634,,,,false,probable,enwiki,The Oirat princes accepted Gelug Buddhism (1615–1616),卫拉特诸台吉皈依格鲁派（1615—1616年）
 P00689,capital,place.itinerant,seat,1399,,1634,,,,true,,enwiki,"The Oirat chiefs' camps in western Mongolia, the Altai and Dzungaria",卫拉特诸首领于蒙古西部、阿尔泰与准噶尔的营地
+P00689,capital,place.west_mongolia,centre,1399,circa,1634,circa,,,false,probable,enwiki,,
 P00689,government_type,gov.confed.tribal,,1399,,1634,,,,true,,enwiki,"The four Oirat tribes under a leading taishi, with a common assembly (chuulgan)",四卫拉特诸部由首领太师统率，有共同的会盟（丘尔干）
 P00690,ethnic_group,eth.kannadiga,ruling,1610,circa,1799,circa,,,true,probable,enwiki,The Wodeyar house,沃德亚尔家族
 P00690,language,lang.kannada,official,1610,circa,1799,circa,,,true,probable,enwiki,Kannada,卡纳达语
@@ -6633,6 +6636,7 @@ P00850,ethnic_group,eth.ganwa,ruling,1680,circa,1903,,,,true,certain,enwiki;enwi
 P00850,ethnic_group,eth.hutu,majority,1680,circa,1903,,,,false,probable,enwiki;enwiki_burundi_g15b6;worldstatesmen_rwanda_burundi,"The Hutu cultivators, the majority",胡图农人，占多数
 P00850,language,lang.kirundi,predominant,1680,circa,1903,,,,true,certain,enwiki;enwiki_burundi_g15b6;worldstatesmen_rwanda_burundi,Kirundi,基隆迪语
 P00850,religion,rel.burundian_traditional_religion,official,1680,circa,1903,,,,true,probable,enwiki;enwiki_burundi_g15b6;worldstatesmen_rwanda_burundi,The cult of Imana and the royal Muganuro festival,伊玛纳崇拜与王室穆加努罗节
+P00850,capital,place.muramvya,centre,1680,circa,1903,circa,,,true,probable,enwiki,,
 P00850,government_type,gov.mon,,1680,circa,1903,,,,true,probable,enwiki;enwiki_burundi_g15b6;worldstatesmen_rwanda_burundi,"Abami ruling the centre directly, with Ganwa princes holding the outer provinces",阿巴米直辖中心，加恩瓦王子据外省
 P00851,ethnic_group,eth.sakalava,ruling,1690,circa,1824,,,,true,certain,enwiki;enwiki_sakalava_g15b8;worldstatesmen_madagascar_native;sakalava_independent,The Maroserana (Zafimbolamena) kings of the northern Sakalava,北萨卡拉瓦的马罗塞拉纳（扎芬博拉梅纳）诸王
 P00851,language,lang.malagasy,predominant,1690,circa,1824,,,,true,certain,enwiki;enwiki_sakalava_g15b8;worldstatesmen_madagascar_native;sakalava_independent,"Malagasy, the language of the court and of almost all subjects",马达加斯加语，宫廷与几乎全体臣民的语言
@@ -10637,6 +10641,7 @@ P01369,language,lang.chagatai_turkic,official,1841,,1846,,,,true,probable,enwiki
 P01369,language,lang.kazakh,predominant,1841,,1846,,,,false,probable,enwiki,"Kazakh, spoken by the tribes",诸部所操的哈萨克语
 P01369,religion,rel.sunni_islam,official,1841,,1846,,,,true,probable,enwiki,"Sunni Islam (Hanafi), with steppe customary law and older beliefs",逊尼派伊斯兰教（哈乃斐派），兼草原习惯法与旧有信仰
 P01369,capital,place.itinerant,seat,1841,,1846,,,,true,probable,enwiki,"The khan's camp in the Turgai and Syr Darya steppe, later Semirechye",汗的营帐，在图尔盖与锡尔河草原，后在七河
+P01369,capital,place.turgai,centre,1841,circa,1846,circa,,,false,probable,enwiki,,
 P01369,government_type,gov.confed.tribal,,1841,,1846,,,,true,probable,enwiki,"A khan elected by the clans of the three jüz, with a council and his own officials",三玉兹诸部所推的汗，有议事会与官员
 P01370,ethnic_group,eth.tamil,ruling,560,circa,920,circa,,,true,probable,enwiki,,
 P01370,ethnic_group,eth.tamil,ruling,946,circa,966,circa,,,false,probable,enwiki,,
@@ -10659,6 +10664,7 @@ P01371,government_type,gov.mon.absolute,,1216,circa,1345,circa,,,true,probable,e
 P01372,ethnic_group,eth.saka,ruling,35,circa,124,circa,,,true,probable,enwiki,,
 P01372,language,lang.shauraseni_prakrit,official,35,circa,124,circa,,,true,probable,enwiki,"Prakrit inscriptions (Nasik, Karla)",俗语铭文（纳西克、卡尔拉）
 P01372,religion,rel.brahmanism,official,35,circa,124,circa,,,true,probable,enwiki,"Brahmanical gifts of Uṣavadāta beside Buddhist cave endowments (Nasik, Karla)",乌沙伐达多的婆罗门施舍，并有佛教石窟布施（纳西克、卡尔拉）
+P01372,capital,place.junnar,centre,35,circa,124,circa,,,true,probable,enwiki,,
 P01372,government_type,gov.mon.absolute,,35,circa,124,circa,,,true,probable,enwiki,Saka satraps and great satraps with royal titles (rājan),称王（罗阇）的塞种总督与大总督
 P01373,ethnic_group,eth.tamil,ruling,844,circa,1124,circa,,,true,disputed,enwiki,Kerala's people before a separate Malayali identity is attested,喀拉拉人，其时尚无独立的马拉雅利人身份的记载
 P01373,language,lang.sanskrit,official,844,circa,1124,circa,,,false,probable,enwiki,Sanskrit praśastis in bilingual grants,双语铜版中的梵语颂铭
@@ -11151,6 +11157,7 @@ P01446,government_type,gov.mon,,-323,circa,-194,,,,true,,enwiki,Kings with a min
 P01447,ethnic_group,eth.dian,majority,-279,circa,-109,,,,true,probable,enwiki,No share is recorded; the ruling house claimed descent from Zhuang Qiao of Chu,无比例记载；王族自称楚将庄蹻的后裔
 P01447,capital,place.dian,seat,-279,circa,-109,,,,true,probable,enwiki,,
 P01447,government_type,gov.mon,,-279,circa,-109,,,,true,,enwiki,"Kings over the Mimo peoples, with chiefs of allied tribes (Laojin, Mimo); nothing more specific is attested",王统靡莫诸部，劳浸、靡莫等部为同盟；未见更具体的记载
+P01448,capital,place.west_guizhou,centre,-300,circa,-111,circa,,,true,probable,enwiki,,
 P01448,government_type,gov.mon,,-300,circa,-111,,,,true,,enwiki,"A ruler styled marquis (侯) by Han, king from 111 BCE; nothing more specific is attested",汉称其君为侯，前111年后为王；未见更具体的记载
 P01449,ethnic_group,eth.baiyue,ruling,-192,,-138,,,,true,,enwiki,,
 P01449,language,lang.old_chinese,official,-192,,-138,,,,true,probable,enwiki,Chinese writing for dealings with Han; the Ou language is unrecorded,与汉往来用汉字；瓯越语无记载
@@ -11161,6 +11168,7 @@ P01450,ethnic_group,eth.yemaek,ruling,-200,circa,494,,,,true,probable,enwiki,,
 P01450,capital,place.buyeo,seat,-200,circa,346,,,,true,disputed,enwiki,The early royal seat near Jilin City; moved west towards Nong'an in the 4th century,早期王城在今吉林市附近；4世纪西迁农安一带
 P01450,government_type,gov.mon.feudal,,-200,circa,494,,,,true,,enwiki,A king with the four ga (加) lords ruling the provinces (Sanguozhi ch. 30),王下诸加分主诸道（《三国志》卷三十）
 P01451,ethnic_group,eth.wa,ruling,180,circa,266,circa,,,true,,enwiki,,
+P01451,capital,place.makimuku,centre,180,circa,266,circa,,,true,disputed,enwiki,,
 P01451,government_type,gov.mon,,180,circa,266,circa,,,true,,enwiki,"A queen who ""occupied herself with magic and sorcery"", with her brother assisting in government, and an inspector over the northern states at Ito (Wei zhi)",女王“事鬼道，能惑众”，有男弟佐治国，于伊都国置一大率检察诸国（《魏志》）
 P01452,ethnic_group,eth.han,ruling,197,,199,,,,true,,enwiki,,
 P01452,language,lang.old_chinese,official,197,,199,,,,true,,enwiki,,
@@ -11175,6 +11183,7 @@ P01453,ideology,ideo.confucianism,official,237,,238,,,,true,,enwiki,,
 P01453,capital,place.xiangping,seat,237,,238,,,,true,,enwiki,,
 P01453,government_type,gov.mon.absolute,,237,,238,,,,true,,enwiki,A king with officials and an era name of his own,自置百官、自建年号的王
 P01454,ethnic_group,eth.donghu,ruling,-300,circa,-206,,,,true,,enwiki,,
+P01454,capital,place.xar_moron,centre,-300,circa,-206,circa,,,true,probable,enwiki,,
 P01454,government_type,gov.confed.tribal,,-300,circa,-206,,,,true,,enwiki,A king over a confederation of nomadic peoples,一王统率的游牧部落联盟
 P01455,ethnic_group,eth.huaiyi,ruling,-944,circa,-512,,,,true,probable,enwiki,,
 P01455,language,lang.old_chinese,official,-944,circa,-512,,,,true,probable,enwiki,The written language of its bronzes; the spoken language of Xu is unknown (perhaps related to the Yue languages),其铜器铭文所用的书面语；徐人口语不详（或与越语相关）
@@ -11262,6 +11271,8 @@ P01470,religion,rel.tengrism,official,487,,516,,,,true,probable,enwiki,,
 P01470,religion,rel.tengrism,official,520,,541,,,,false,probable,enwiki,,
 P01470,capital,place.itinerant,seat,487,,516,,,,true,,enwiki;weishu103_ws,"Two hordes, Afuzhiluo in the north and Qiongqi in the south, in Dzungaria",两部分立，阿伏至罗居北、穷奇居南，在准噶尔一带
 P01470,capital,place.itinerant,seat,520,,541,,,,false,,enwiki;weishu103_ws,"Two hordes, Afuzhiluo in the north and Qiongqi in the south, in Dzungaria",两部分立，阿伏至罗居北、穷奇居南，在准噶尔一带
+P01470,capital,place.north_tianshan,centre,487,circa,516,circa,,,false,probable,enwiki,,
+P01470,capital,place.north_tianshan,centre,520,circa,541,circa,,,false,probable,enwiki,,
 P01470,government_type,gov.confed.tribal,,487,,516,,,,true,,enwiki;weishu103_ws,A king of the Fufuluo over twelve Gaoche clans,副伏罗氏的王统领高车十二姓
 P01470,government_type,gov.confed.tribal,,520,,541,,,,false,,enwiki;weishu103_ws,A king of the Fufuluo over twelve Gaoche clans,副伏罗氏的王统领高车十二姓
 P01471,ethnic_group,eth.tamna,ruling,476,,1105,,,,true,,enwiki,,
@@ -11453,6 +11464,7 @@ P01497,ethnic_group,eth.khitan,ruling,730,,907,,,,true,,jiutangshu199b_ws,The Ya
 P01497,language,lang.khitan,official,730,,907,,,,true,probable,enwiki,Spoken language of the confederation; the Khitan scripts were created only in 920 and 925,联盟的口语；契丹文字迟至920、925年始创
 P01497,religion,rel.tengrism,official,730,,907,,,,true,probable,enwiki;jiutangshu199b_ws,The Khitan cults of Heaven and the sun and the sacred Mount Muye,契丹祭天、拜日及木叶山的祭祀
 P01497,capital,place.itinerant,seat,730,,907,,,,true,,jiutangshu199b_ws,"The khagan's camps on the Huang (Xar Moron) and Tuhezhen (Laoha) rivers, moving with the seasons",可汗牙帐在潢水、土护真水间，随季迁徙
+P01497,capital,place.xar_moron,centre,730,circa,907,circa,,,false,probable,enwiki,,
 P01497,government_type,gov.confed.tribal,,730,,907,,,,true,,enwiki;xintangshu219_ws,"An elected khagan of the Yaonian lineage, a military chief (yilijin) with the real power, and tribal chiefs replaced every three years",遥辇氏推举的可汗，实权在夷离堇，八部大人三岁一代
 P01498,ethnic_group,eth.saka,ruling,436,circa,730,circa,,,true,probable,xintangshu221a_ws,"""People and speech like Khotan"" (Xin Tangshu): an Eastern Iranian people",“貌、言如于阗”（《新唐书》）：东伊朗语民族
 P01498,religion,rel.buddhism,official,436,circa,730,circa,,,true,probable,enwiki,Buddhist monasteries and stupas described by Xuanzang (c. 644),玄奘所记的佛寺与佛塔（约644年）
@@ -11540,6 +11552,7 @@ P01508,government_type,gov.mon.absolute,,895,,896,,,,true,,xintangshu225c_ws,"An
 P01509,ethnic_group,eth.xi,ruling,755,,885,,,,true,,xintangshu219_ws,"The five tribes: Ahui, Chuhe, Aoshi, Duji and Yuansizhe (Xin Tangshu)",五部：阿会、处和、奥失、度稽、元俟折（《新唐书》）
 P01509,religion,rel.tengrism,official,755,,885,,,,true,probable,enwiki;xintangshu219_ws,"""The same customs as the Turks"" (Xin Tangshu); no cult is described",“与突厥同俗”（《新唐书》）；祭祀无载
 P01509,capital,place.itinerant,seat,755,,885,,,,true,,xintangshu219_ws;jiutangshu199b_ws,"The king's camp of felt tents and wagons on the Tuhezhen (Laoha) River, in summer at the Lengxing hills",王牙毡庐环车为营，多依土护真水，盛夏徙保冷陉山
+P01509,capital,place.laoha_valley,centre,755,circa,885,circa,,,false,probable,enwiki,,
 P01509,government_type,gov.confed.tribal,,755,,885,,,,true,,xintangshu219_ws;jiutangshu199b_ws,"A king with a standing guard over five tribes, each under an irkin",王统五部，部置俟斤，牙中常五百人持兵
 P01510,ethnic_group,eth.han,ruling,907,,929,,,,true,,xinwudaishi39_ws,,
 P01510,language,lang.literary_chinese,official,907,,929,,,,true,,enwiki,,
@@ -11787,16 +11800,19 @@ P01545,ethnic_group,eth.mongol,ruling,1596,,1688,,,,true,,enwiki;zhwiki,The Khal
 P01545,language,lang.mongolian,official,1596,,1688,,,,true,,enwiki;zhwiki,Mongolian in the Uyghur-derived script,以回鹘式蒙古文书写
 P01545,religion,rel.vajrayana_buddhism,official,1596,,1688,,,,true,,enwiki;zhwiki,"Gelug Buddhism, as among all the Khalkha after Abtai's conversion",阿巴岱皈依后，喀尔喀皆奉格鲁派
 P01545,capital,place.itinerant,seat,1596,,1688,,,,true,,enwiki;zhwiki;qingshigao521_ws,The khan's ordo moved between seasonal pastures,汗的斡耳朵随季节游牧
+P01545,capital,place.zavkhan,centre,1596,circa,1688,circa,,,false,probable,enwiki,,
 P01545,government_type,gov.confed.tribal,,1596,,1688,,,,true,,enwiki;zhwiki;qingshigao521_ws,"A Chinggisid khan over his otog and their noyans, without a fixed capital",黄金家族的汗统其鄂托克及诺颜，无固定都城
 P01546,ethnic_group,eth.mongol,ruling,1634,,1688,,,,true,,enwiki;zhwiki,The Khalkha Mongols,喀尔喀蒙古
 P01546,language,lang.mongolian,official,1634,,1688,,,,true,,enwiki;zhwiki,Mongolian in the Uyghur-derived script,以回鹘式蒙古文书写
 P01546,religion,rel.vajrayana_buddhism,official,1634,,1688,,,,true,,enwiki;zhwiki,"Gelug Buddhism, as among all the Khalkha",喀尔喀皆奉格鲁派
 P01546,capital,place.itinerant,seat,1634,,1688,,,,true,,enwiki;zhwiki;qingshigao521_ws,The khan's ordo moved between seasonal pastures,汗的斡耳朵随季节游牧
+P01546,capital,place.kherlen,centre,1634,circa,1688,circa,,,false,probable,enwiki,,
 P01546,government_type,gov.confed.tribal,,1634,,1688,,,,true,,enwiki;zhwiki;qingshigao521_ws,"A Chinggisid khan over his otog and their noyans, without a fixed capital",黄金家族的汗统其鄂托克及诺颜，无固定都城
 P01547,ethnic_group,eth.mongol,ruling,1609,,1682,,,,true,,enwiki;zhwiki,The Khalkha Mongols,喀尔喀蒙古
 P01547,language,lang.mongolian,official,1609,,1682,,,,true,,enwiki;zhwiki,Mongolian in the Uyghur-derived script,以回鹘式蒙古文书写
 P01547,religion,rel.vajrayana_buddhism,official,1609,,1682,,,,true,,enwiki;zhwiki,"Gelug Buddhism, as among all the Khalkha",喀尔喀皆奉格鲁派
 P01547,capital,place.itinerant,seat,1609,,1682,,,,true,,enwiki;zhwiki;qingshigao521_ws,The khan's ordo moved between seasonal pastures,汗的斡耳朵随季节游牧
+P01547,capital,place.uvs_lake,centre,1609,circa,1682,circa,,,false,probable,enwiki,,
 P01547,government_type,gov.confed.tribal,,1609,,1682,,,,true,,enwiki;zhwiki;qingshigao521_ws,A Chinggisid khong tayiji over the Khotogoid and the Uriankhai,黄金家族的珲台吉统和托辉特及乌梁海
 P01548,ethnic_group,eth.kazakh,majority,1944,,1946,,,,false,,enwiki;zhwiki,Over half of the population was Kazakh (enwiki),人口过半为哈萨克人（英文维基）
 P01548,ethnic_group,eth.uyghur,ruling,1944,,1946,,,,true,,enwiki;zhwiki,"A slight Uyghur majority in the government, with Kazakh, Uzbek and Russian members",政府中维吾尔人略多，另有哈萨克、乌兹别克、俄罗斯人
@@ -12016,6 +12032,7 @@ P01581,capital,place.okamoto_awa,seat,1578,,1590,,,,false,probable,enwiki;jawiki
 P01581,government_type,gov.mon.feudal,,1534,,1590,,,,true,,enwiki;jawiki;kb_satomi,"A hereditary lord ruling through vassals holding fiefs for military service, with his own laws and courts",世袭领主以负军役的受封家臣统治，自有法令与裁判
 P01582,ethnic_group,eth.malay,ruling,455,,563,,,,true,probable,enwiki,,
 P01582,religion,rel.buddhism,official,455,,563,,,,true,probable,liangshu54_ws,The king's Buddhist letters to the Liang emperor (Liang shu),其王致梁帝的佛教表文（《梁书》）
+P01582,capital,place.se_sumatra,centre,455,circa,563,circa,,,true,probable,enwiki,,
 P01582,government_type,gov.mon,,455,,563,,,,true,probable,enwiki,Kings of Indian name known only from embassy records,仅见于遣使记载的天竺名诸王
 P01583,language,lang.sanskrit,official,350,,450,,,,true,,enwiki,The yūpa inscriptions are in Sanskrit,祭柱碑铭用梵文
 P01583,religion,rel.hinduism,official,350,,450,,,,true,,enwiki,Vedic sacrifices and gifts to Brahmins,吠陀祭祀，施予婆罗门
@@ -12024,9 +12041,11 @@ P01583,government_type,gov.mon,,350,,450,,,,true,probable,enwiki,"A king (""lord
 P01584,ethnic_group,eth.javanese,ruling,640,,716,,,,true,probable,enwiki,,
 P01584,religion,rel.buddhism,major,640,,716,,,,false,,enwiki,The monk Jnanabhadra translated scriptures with Huining (664–667),若那跋陀罗与会宁合译佛经（664—667年）
 P01584,religion,rel.hinduism,official,640,,716,,,,true,probable,enwiki,Shaivite Tukmas inscription,湿婆派图克马斯碑
+P01584,capital,place.central_java_coast,centre,640,circa,716,circa,,,true,probable,enwiki,,
 P01584,government_type,gov.mon,,640,,716,,,,true,probable,xintangshu222c_ws,A ruler over 28 small states with 32 great officers (Xin Tangshu),统二十八小国，置三十二大夫（《新唐书》）
 P01585,ethnic_group,eth.malay,ruling,645,,692,,,,true,,enwiki,,
 P01585,religion,rel.buddhism,official,645,,692,,,,true,probable,enwiki,Yijing: Hinayana with some Mahayana in Malayu,义净：末罗瑜行小乘，兼有大乘
+P01585,capital,place.muaro_jambi,centre,645,circa,692,circa,,,true,probable,enwiki,,
 P01585,government_type,gov.mon,,645,,692,,,,true,probable,enwiki,"A king of a river port, known from Chinese records",见于中国记载的河港国王
 P01586,ethnic_group,eth.malay,ruling,1028,,1347,,,,true,,enwiki,,
 P01586,language,lang.old_malay,official,1028,,1347,,,,true,,enwiki,,
@@ -12104,6 +12123,7 @@ P01598,capital,place.ha_tien,seat,1708,,1771,,,,true,,enwiki,,
 P01598,government_type,gov.mon,,1708,,1771,,,,true,probable,enwiki,A hereditary Chinese commander-prince under Nguyễn suzerainty,阮主宗主下的世袭华人总兵公国
 P01599,religion,rel.buddhism,official,424,,637,,,,false,probable,enwiki,"Monasteries, and the king's letters in Buddhist terms",有佛寺，王的表文用佛教语
 P01599,religion,rel.hinduism,official,424,,637,,,,true,probable,enwiki,Brahmans honoured at court,朝中尊婆罗门
+P01599,capital,place.bandon_bay,centre,424,circa,637,circa,,,true,probable,enwiki,,
 P01599,government_type,gov.mon,,424,,637,,,,true,probable,enwiki,A king on a golden dragon throne with four ranks of officers,王坐金龙床，置四等官
 P01600,religion,rel.buddhism,official,495,,568,,,,true,probable,enwiki,Buddhist memorial of 515; Buddhist structures at Yarang,515年的佛教表文；也冷的佛教建筑
 P01600,religion,rel.hinduism,major,495,,568,,,,false,disputed,enwiki,Hindu objects at Yarang,也冷的印度教遗物
@@ -12111,6 +12131,7 @@ P01600,capital,place.yarang,seat,495,,568,,,,true,disputed,enwiki,"The brick-wal
 P01600,government_type,gov.mon,,495,,568,,,,true,probable,enwiki,A king riding an elephant under a white parasol with an armed guard,王乘象，罩白盖，兵卫甚设
 P01601,religion,rel.buddhism,official,591,,610,,,,true,certain,enwiki,"""They honour the Buddha"" (Sui shu)",“其俗敬佛”（《隋书》）
 P01601,religion,rel.hinduism,major,591,,610,,,,false,probable,enwiki,"""and especially brahmans"" (Sui shu)",“尤重婆罗门”（《隋书》）
+P01601,capital,place.songkhla,centre,591,circa,610,circa,,,true,disputed,enwiki,,
 P01601,government_type,gov.mon,,591,,610,,,,true,certain,enwiki,"A king with three councillors, a judge and town officials (nayaka, pati)",王下有三执政、一掌刑法及诸城那邪迦、钵帝
 P01602,religion,rel.hinduism,official,1001,,1156,,,,true,probable,enwiki,Vaishnava and Shaiva court,毗湿奴派与湿婆派宫廷
 P01602,religion,rel.theravada_buddhism,official,1156,,1272,,,,false,probable,enwiki,"Under the Padmavamsa kings (from 1156 at the latest), with Sinhalese monks",莲花世系诸王时（最迟1156年起），有僧伽罗僧人
@@ -12520,11 +12541,13 @@ P01667,government_type,gov.rep.oligarchic,,-150,circa,350,circa,,,true,probable,
 P01668,ethnic_group,eth.indo_aryan,ruling,-100,circa,350,circa,,,true,probable,enwiki,,
 P01668,language,lang.shauraseni_prakrit,official,-100,circa,350,circa,,,true,probable,enwiki,Middle Indo-Aryan (Prakrit) in Brāhmī on the coins,钱币上婆罗米文的中古印度-雅利安语（俗语）
 P01668,religion,rel.brahmanism,official,-100,circa,350,circa,,,true,disputed,enwiki,"Brahmanical and popular cults (Śiva, Kārttikeya, Lakṣmī on the coins) beside Buddhism",婆罗门教与民间信仰（钱币上的湿婆、鸠摩罗、吉祥天女），与佛教并存
+P01668,capital,place.bharatpur,centre,-100,circa,350,circa,,,true,probable,enwiki,,
 P01668,government_type,gov.rep.oligarchic,,-100,circa,350,circa,,,true,probable,enwiki,"A gaṇa (republic) of the warrior clans, its coins issued in the people's name",尚武诸氏族的伽那（共和国），以族名铸币
 P01669,ethnic_group,eth.indo_aryan,ruling,-150,circa,-1,circa,,,true,probable,enwiki,,
 P01669,language,lang.gandhari,official,-150,circa,-1,circa,,,false,disputed,enwiki,Kharoṣṭhī legends on the reverses,背面的佉卢文铭文
 P01669,language,lang.shauraseni_prakrit,official,-150,circa,-1,circa,,,true,probable,enwiki,Middle Indo-Aryan (Prakrit) in Brāhmī on the coins,钱币上婆罗米文的中古印度-雅利安语（俗语）
 P01669,religion,rel.brahmanism,official,-150,circa,-1,circa,,,true,disputed,enwiki,"Śaivism: the Mahādeva legend, the temple and trident-axe on the coins",湿婆信仰：钱币上的“大天”铭文、神庙与三叉戟斧
+P01669,capital,place.hoshiarpur,centre,-150,circa,-1,circa,,,true,probable,enwiki,,
 P01669,government_type,gov.rep.oligarchic,,-150,circa,-1,circa,,,true,probable,enwiki,"A republic whose chiefs struck coins as ""raña"" (Handa: a republican state)",其首领以“王”名铸币的共和国（汉达：共和国）
 P01670,ethnic_group,eth.indo_aryan,ruling,-150,circa,-60,circa,,,true,probable,enwiki,,
 P01670,language,lang.shauraseni_prakrit,official,-150,circa,-60,circa,,,true,probable,enwiki,Middle Indo-Aryan (Prakrit) in Brāhmī on the coins,钱币上婆罗米文的中古印度-雅利安语（俗语）
@@ -12598,6 +12621,7 @@ P01682,government_type,gov.mon.absolute,,249,circa,315,circa,,,true,probable,enw
 P01683,ethnic_group,eth.indo_aryan,ruling,415,circa,550,circa,,,true,probable,enwiki,,
 P01683,language,lang.sanskrit,official,415,circa,550,circa,,,true,probable,enwiki,Sanskrit copper plates,梵语铜版
 P01683,religion,rel.hinduism,official,415,circa,550,circa,,,true,probable,enwiki,Vaishnava royal religion; Dahrasena's aśvamedha,毗湿奴派王家宗教；达诃罗犀那的马祭
+P01683,capital,place.aparanta,centre,415,circa,550,circa,,,true,probable,enwiki,,
 P01683,government_type,gov.mon.absolute,,415,circa,550,circa,,,true,probable,enwiki,Hereditary kings,世袭国王
 P01684,ethnic_group,eth.indo_aryan,ruling,490,circa,545,circa,,,true,probable,enwiki,,
 P01684,language,lang.sanskrit,official,490,circa,545,circa,,,true,probable,enwiki,Sanskrit inscriptions dated in the Mālava era,以摩腊婆纪元纪年的梵语铭文
@@ -12653,6 +12677,7 @@ P01693,government_type,gov.mon.absolute,,620,circa,760,circa,,,true,probable,enw
 P01694,ethnic_group,eth.indo_aryan,ruling,550,circa,620,circa,,,true,probable,enwiki,,
 P01694,language,lang.sanskrit,official,550,circa,620,circa,,,true,probable,enwiki,Sanskrit inscriptions and grants,梵语铭文与赐地
 P01694,religion,rel.hinduism,official,550,circa,620,circa,,,true,probable,enwiki,Śaiva royal religion,湿婆派王家宗教
+P01694,capital,place.mekala_hills,centre,550,circa,620,circa,,,true,probable,enwiki,,
 P01694,government_type,gov.mon.absolute,,550,circa,620,circa,,,true,probable,enwiki,Hereditary kings,世袭国王
 P01695,ethnic_group,eth.indo_aryan,ruling,450,circa,575,circa,,,true,disputed,enwiki,,
 P01695,language,lang.sanskrit,official,450,circa,575,circa,,,true,probable,enwiki,Sanskrit inscriptions and grants,梵语铭文与赐地
@@ -13076,6 +13101,7 @@ P01762,government_type,gov.mon.absolute,,1839,circa,1891,circa,,,true,probable,e
 P01763,ethnic_group,eth.pashtun,ruling,1849,circa,1857,circa,,,true,probable,enwiki,Yusufzai tribes under a Sayyid king,赛义德国王统辖的优素福扎伊诸部
 P01763,language,lang.pashto,official,1849,circa,1857,circa,,,true,probable,enwiki,Pashto; Persian in correspondence,普什图语；书信用波斯语
 P01763,religion,rel.sunni_islam,official,1849,circa,1857,circa,,,true,probable,enwiki,Sunni; Sharia courts,逊尼派；教法法庭
+P01763,capital,place.saidu_sharif,centre,1849,circa,1857,circa,,,true,probable,enwiki,,
 P01763,government_type,gov.mon.elective,,1849,circa,1857,circa,,,true,probable,enwiki,King chosen by the tribal jirga at the Akhund's proposal,经阿洪德提议由部落会议推举的国王
 P01764,ethnic_group,eth.pashtun,ruling,1915,circa,1926,circa,,,true,probable,enwiki,The Miangul house over the Yusufzai of Swat,米安古尔家族统治斯瓦特优素福扎伊人
 P01764,language,lang.pashto,official,1915,circa,1926,circa,,,true,probable,enwiki,Pashto; Urdu and Persian in records,普什图语；文书用乌尔都语与波斯语
@@ -13111,6 +13137,7 @@ P01770,government_type,gov.mon.absolute,,1215,circa,1255,circa,,,true,probable,e
 P01771,ethnic_group,eth.sinhala,ruling,1521,circa,1538,circa,,,true,probable,enwiki,Sinhalese royal houses,僧伽罗诸王室
 P01771,language,lang.sinhala,official,1521,circa,1538,circa,,,true,probable,enwiki,Sinhala,僧伽罗语
 P01771,religion,rel.theravada_buddhism,official,1521,circa,1538,circa,,,true,probable,enwiki,"Theravada Buddhism, the sangha closely tied to the crown",上座部佛教，僧团与王权紧密相连
+P01771,capital,place.raigama,centre,1521,circa,1538,circa,,,true,probable,enwiki,,
 P01771,government_type,gov.mon.absolute,,1521,circa,1538,circa,,,true,probable,enwiki,"King with ministers, sub-kings and provincial governors",国王与大臣、副王及地方长官
 P01772,capital,place.gonur_depe,seat,-2300,century,-1700,century,,,true,probable,enwiki;ahs_gonur,,
 P01773,ethnic_group,eth.yuezhi,ruling,-220,circa,30,circa,,,true,probable,enwiki,,
@@ -13237,6 +13264,7 @@ P01796,ethnic_group,eth.kazakh,ruling,1718,,1786,,,,true,probable,enwiki,Kazakh 
 P01796,language,lang.chagatai_turkic,official,1718,,1786,,,,true,probable,enwiki,Turki (Chagatai) of the khans' letters and chancery,诸汗书信与文书所用突厥语（察合台语）
 P01796,language,lang.kazakh,predominant,1718,,1786,,,,false,probable,enwiki,"Kazakh, spoken by the tribes",诸部所操的哈萨克语
 P01796,religion,rel.sunni_islam,official,1718,,1786,,,,true,probable,enwiki,"Sunni Islam (Hanafi), with steppe customary law and older beliefs",逊尼派伊斯兰教（哈乃斐派），兼草原习惯法与旧有信仰
+P01796,capital,place.emba_ural,centre,1718,circa,1786,circa,,,false,probable,enwiki,,
 P01796,capital,place.itinerant,seat,1718,,1786,,,,true,probable,enwiki,The khan's mobile orda in the western steppe; no fixed seat,西部草原上汗的流动斡耳朵；无固定驻地
 P01796,government_type,gov.confed.tribal,,1718,,1786,,,,true,probable,enwiki,"Elected Chinggisid (töre) khans over the tribes, with the sultans and the councils of biys",由成吉思汗系（托列）诸汗统领诸部，辅以诸苏丹与比伊议事会
 P01797,ethnic_group,eth.kazakh,ruling,1718,,1815,,,,true,probable,enwiki,Kazakh tribes under khans of the töre (Chinggisid) house,托列（成吉思汗系）诸汗统领的哈萨克诸部
@@ -13483,6 +13511,7 @@ P01835,capital,place.kummanni,seat,-1530,circa,-1450,circa,,,true,disputed,enwik
 P01835,government_type,gov.mon.absolute,,-1530,circa,-1450,circa,,,true,probable,enwiki,"Hereditary kingship; Isputahsu a great king, later kings bound by treaties with Hatti and Mitanni",世袭王权；伊什普塔赫舒为大王，后来诸王受与赫梯及米坦尼所订条约约束
 P01836,language,lang.akkadian,official,-1400,circa,-1180,circa,,,true,probable,enwiki,"Akkadian in its letters; the local language, written in Cypro-Minoan, is unread",其书信用阿卡德语；本地语言以塞浦路斯-米诺斯文字书写，尚未释读
 P01836,religion,rel.ancient_near_eastern,official,-1400,circa,-1180,circa,,,true,probable,enwiki,Late Bronze Age Cypriot cults (the horned god of Enkomi); no closer term in the vocabulary,晚期青铜时代塞浦路斯诸神（恩科米的有角神）；词表无更切的项
+P01836,capital,place.enkomi,centre,-1400,circa,-1180,circa,,,true,disputed,enwiki,,
 P01836,government_type,gov.mon,,-1400,circa,-1180,circa,,,true,probable,enwiki,"A king with governors (the ""governor of Alashiya"" writes beside him)",国王与总督（“阿拉西亚总督”与王同致书）
 P01837,ethnic_group,eth.akkadian,ruling,-1153,circa,-729,circa,,,true,probable,enwiki;cdli_rulers,"Babylonians; kings of Kassite, Elamite and Chaldean descent at times",巴比伦人；有时为加喜特、埃兰与迦勒底血统的王
 P01837,ethnic_group,eth.chaldean,ruling,-732,circa,-729,circa,,,false,probable,enwiki,Nabu-mukin-zeri of Bit-Amukani,比特-阿穆卡尼的纳布-穆金-泽里
@@ -13649,6 +13678,7 @@ P01865,government_type,gov.mon.absolute,,-760,circa,-710,circa,,,true,probable,e
 P01866,ethnic_group,eth.luwian,ruling,-740,circa,-710,circa,,,true,probable,enwiki;weeden_2010_tuwati,,
 P01866,language,lang.luwian,official,-740,circa,-710,circa,,,true,probable,enwiki;weeden_2010_tuwati,"Hieroglyphic Luwian, the language of the royal inscriptions",象形卢维语，王室铭文的语言
 P01866,religion,rel.anatolian_polytheism,official,-740,circa,-710,circa,,,true,probable,enwiki;weeden_2010_tuwati,Tarhunza and Runtiya (Kurti's stele),塔尔浑扎与伦提亚（库尔提碑）
+P01866,capital,place.atuna,centre,-740,circa,-710,circa,,,true,probable,enwiki,,
 P01866,government_type,gov.mon.absolute,,-740,circa,-710,circa,,,true,probable,enwiki;weeden_2010_tuwati,Hereditary kingship,世袭王权
 P01867,ethnic_group,eth.sabaean,ruling,120,circa,275,circa,,,true,probable,enwiki;arbach_schiettecatte_2021_saba,,
 P01867,language,lang.sabaic,official,120,circa,275,circa,,,true,probable,enwiki;arbach_schiettecatte_2021_saba,"Sabaic, the language of the inscriptions",示巴语，铭文的语言
@@ -13674,6 +13704,7 @@ P01870,capital,place.shabwa,seat,-685,circa,296,circa,,,true,probable,enwiki;neb
 P01870,government_type,gov.mon.absolute,,-685,circa,296,circa,,,true,probable,enwiki;nebes_2017_yithaamar,Hereditary kingship,世袭王权
 P01871,language,lang.qatabanian,official,-715,circa,-685,circa,,,true,disputed,enwiki;nebes_2017_yithaamar,Qatabanian (the script and language of the Awsanite texts),盖特班语（奥桑文本的文字与语言）
 P01871,religion,rel.south_arabian_polytheism,official,-715,circa,-685,circa,,,true,probable,enwiki;nebes_2017_yithaamar,"Balu, the god of Awsan",奥桑的神巴卢
+P01871,capital,place.wadi_markha,centre,-715,circa,-685,circa,,,true,probable,enwiki,,
 P01871,government_type,gov.mon.absolute,,-715,circa,-685,circa,,,true,probable,enwiki;nebes_2017_yithaamar,Mukarribs and kings of Awsan,奥桑的穆卡里布与王
 P01872,ethnic_group,eth.arab,ruling,-525,circa,-275,circa,,,true,probable,enwiki;leiden_dadanitic_thesis,,
 P01872,language,lang.dadanitic,official,-525,circa,-275,circa,,,true,probable,enwiki;leiden_dadanitic_thesis,Dadanitic; Aramaic at Tayma,底但语；泰马用阿拉姆语
@@ -13737,6 +13768,7 @@ P01882,government_type,gov.mon.absolute,,-189,circa,-130,circa,,,true,probable,e
 P01883,ethnic_group,eth.lycian,ruling,-168,circa,43,circa,,,true,probable,enwiki;historia_numorum_lycia,,
 P01883,language,lang.ancient_greek,official,-168,circa,43,circa,,,true,probable,enwiki;historia_numorum_lycia,"Greek, the language of the coins and inscriptions",希腊语，钱币与铭文的语言
 P01883,religion,rel.ancient_greek_polytheism,official,-168,circa,43,circa,,,true,probable,enwiki;historia_numorum_lycia,"Leto and Apollo at the Letoon, the federal sanctuary",莱顿的勒托与阿波罗，联邦圣所
+P01883,capital,place.xanthos,centre,-168,circa,43,circa,,,true,probable,enwiki,,
 P01883,government_type,gov.rep,,-168,circa,43,circa,,,true,probable,enwiki;historia_numorum_lycia,"A federal league of cities with an assembly, votes by size and an annually elected Lyciarch",诸城的联邦同盟，设议会，依城的大小定票数，每年选举吕基亚执政
 P01884,ethnic_group,eth.arab,ruling,-132,circa,116,circa,,,true,probable,enwiki;iranica_abgar,The Abgarid house of Nabataean Arab origin (Segal),纳巴泰阿拉伯出身的阿布加尔家（西格尔）
 P01884,ethnic_group,eth.arab,ruling,123,circa,163,circa,,,false,probable,enwiki;iranica_abgar,The Abgarid house of Nabataean Arab origin (Segal),纳巴泰阿拉伯出身的阿布加尔家（西格尔）
@@ -13773,6 +13805,7 @@ P01888,ethnic_group,eth.elamite,ruling,-82,circa,221,circa,,,true,disputed,enwik
 P01888,ethnic_group,eth.parthian,ruling,75,circa,221,circa,,,false,probable,enwiki;iranica_elymais,"The Arsacid line of Orodes I, a cadet branch of the Parthian house (from c. 75 CE)",奥罗德斯一世的阿萨息斯一系，安息王室旁支（约75年起）
 P01888,language,lang.ancient_greek,official,-82,circa,221,circa,,,true,probable,enwiki;iranica_elymais,Greek on the coins; Aramaic (Elymaic) legends under the Arsacid line,钱币用希腊语；阿萨息斯一系兼用阿拉姆文（埃利迈斯文）
 P01888,religion,rel.mesopotamia_polytheism,official,-82,circa,221,circa,,,true,disputed,enwiki;iranica_elymais,Semitic gods with Elamite deities; the reliefs of Tang-e Sarvak and Shami,闪米特诸神与埃兰神祇；坦格萨尔瓦克与沙米的浮雕
+P01888,capital,place.susa,centre,-82,circa,221,circa,,,true,probable,enwiki,,
 P01888,government_type,gov.mon.absolute,,-82,circa,221,circa,,,true,probable,enwiki;iranica_elymais,Hereditary kingship under Parthian suzerainty,安息宗主下的世袭王权
 P01889,ethnic_group,eth.persian,ruling,-150,circa,210,circa,,,true,probable,enwiki;iranica_frataraka,,
 P01889,language,lang.middle_persian,official,-150,circa,210,circa,,,true,probable,enwiki;iranica_frataraka,Persian in the Aramaic script on the coins,钱币以阿拉姆字母书写的波斯语
@@ -14642,6 +14675,7 @@ P02018,government_type,gov.mon,,1460,,1803,,,,true,probable,enwiki;ruwiki,Heredi
 P02019,ethnic_group,eth.kabardian,ruling,1440,,1822,,,,true,probable,enwiki,"Kabardians, with Abazins, Balkars, Ossetians and Ingush as dependants",卡巴尔达人，以阿巴扎人、巴尔卡尔人、奥塞梯人与印古什人为附属
 P02019,language,lang.kabardian,official,1440,,1822,,,,true,probable,enwiki,Kabardian (East Circassian),卡巴尔达语（东切尔克斯语）
 P02019,religion,rel.sunni_islam,official,1440,,1822,,,,true,disputed,enwiki,"Islam among the princes from the 15th century (Minbolet), spreading to the people in the 17th–18th; Circassian traditional religion and Christian survivals before",15世纪起诸公信奉伊斯兰教（明博列特），17—18世纪传入民间；此前为切尔克斯传统宗教与基督教遗存
+P02019,capital,place.kabarda,centre,1440,circa,1822,circa,,,true,probable,enwiki,,
 P02019,government_type,gov.mon.elective,,1440,,1822,,,,true,probable,enwiki;ruwiki,The grand prince chosen by seniority in the house of Inal and confirmed by the khasa; princes (pshi) with their own villages,大公依伊纳尔家族长幼次序推选，经哈萨确认；诸公（普希）各有自己的村庄
 P02020,ethnic_group,eth.dargin,ruling,1600,,1819,,,,true,probable,enwiki,Dargins,达尔金人
 P02020,language,lang.dargwa,official,1600,,1819,,,,true,probable,enwiki,"Dargin, with Arabic as the written language",达尔金语，以阿拉伯文为书面语
@@ -14710,6 +14744,7 @@ P02031,government_type,gov.mon,,-170,,-16,,,,true,probable,enwiki,A king over a 
 P02032,ethnic_group,eth.suebi,ruling,-9,,19,,,,true,probable,enwiki,"Marcomanni, a Suebian people",马科曼尼人，苏维汇之一族
 P02032,language,lang.suebi,official,-9,,19,,,,true,probable,enwiki,"Suebian (Germanic), unattested",苏维汇语（日耳曼语），无存
 P02032,religion,rel.germanic_paganism,official,-9,,19,,,,true,probable,enwiki,Germanic paganism,日耳曼多神教
+P02032,capital,place.bohemia,centre,-9,circa,19,circa,,,true,probable,enwiki,,
 P02032,government_type,gov.mon,,-9,,19,,,,true,probable,enwiki,"A kingship with a royal seat and a standing army over a Suebian league (Velleius, Strabo)",有王都与常备军、统辖苏维汇同盟的王权（维莱伊乌斯、斯特拉波）
 P02033,ethnic_group,eth.rugian,ruling,467,,488,,,,true,probable,enwiki,"Rugii, ruling Romans of the Noricum towns",鲁吉人，统辖诺里库姆诸城的罗马人
 P02033,language,lang.germanic,official,467,,488,,,,true,probable,enwiki,"East Germanic, unattested",东日耳曼语，无存
@@ -14733,6 +14768,7 @@ P02036,government_type,gov.mon,,789,,844,,,,true,probable,enwiki,"Princes (reges
 P02037,ethnic_group,eth.polabian_slav,ruling,789,,823,,,,true,probable,enwiki,Wilzi (Veleti),维尔齐人（韦莱蒂人）
 P02037,language,lang.polabian,official,789,,823,,,,true,probable,enwiki,Polabian Slavic,易北斯拉夫语
 P02037,religion,rel.slavic_paganism,official,789,,823,,,,true,probable,enwiki,Slavic paganism,斯拉夫多神教
+P02037,capital,place.peene_oder,centre,789,circa,823,circa,,,true,probable,enwiki,,
 P02037,government_type,gov.mon,,789,,823,,,,true,probable,enwiki,"A paramount king over the Wilzi tribes, chosen within one house by the people (823)",统辖维尔齐诸部的最高君王，由人民在一个家族内选立（823年）
 P02038,ethnic_group,eth.polabian_slav,ruling,954,,1160,,,,true,probable,enwiki,Obotrites,奥博德里特人
 P02038,language,lang.polabian,official,954,,1160,,,,true,probable,enwiki,Polabian (Obotrite) Slavic,易北（奥博德里特）斯拉夫语
@@ -14744,6 +14780,7 @@ P02038,government_type,gov.mon,,954,,1160,,,,true,probable,enwiki,"Princes of th
 P02039,ethnic_group,eth.polabian_slav,ruling,983,,1057,,,,true,probable,enwiki,"Redarii, Circipani, Kessini and Tollensians",雷达里人、齐尔奇帕尼人、凯西尼人与托伦斯人
 P02039,language,lang.polabian,official,983,,1057,,,,true,probable,enwiki,Polabian Slavic,易北斯拉夫语
 P02039,religion,rel.slavic_paganism,official,983,,1057,,,,true,probable,enwiki,Slavic paganism; the temple of Svarozhich at Riedegost,斯拉夫多神教；里德戈斯特的斯瓦罗日奇神庙
+P02039,capital,place.rethra,centre,983,circa,1057,circa,,,true,probable,enwiki,,
 P02039,government_type,gov.rep.oligarchic,,983,,1057,,,,true,probable,enwiki,"An assembly of the tribes' nobles, priests and free men at Rethra, deciding by consensus, without a prince (Thietmar)",雷特拉的诸部贵族、祭司与自由民集会，以共识决断，无诸侯（蒂特马尔）
 P02040,ethnic_group,eth.german,small,1320,,1569,,,,false,disputed,enwiki,"German burghers of Kraków and the towns, and of Royal Prussia from 1466",克拉科夫与各城的德意志市民，1466年起还有王室普鲁士的德意志市民
 P02040,ethnic_group,eth.pole,ruling,1320,,1569,,,,true,probable,enwiki,The Piast and Jagiellonian kings and the Polish nobility,皮雅斯特与雅盖隆诸王及波兰贵族
@@ -14898,6 +14935,7 @@ P02058,government_type,gov.rep,,1634,,1798,,,,true,probable,enwiki,Federal repub
 P02059,ethnic_group,eth.magyar,ruling,1705,,1711,,,,true,probable,enwiki,"Magyars, with Slovak and Ruthenian kurucs",马扎尔人，另有斯洛伐克与鲁塞尼亚库鲁茨
 P02059,language,lang.latin,official,1705,,1711,,,,true,probable,enwiki,Latin of the diets and chancery; Hungarian in the manifestos,议会与文书院的拉丁语；宣言用匈牙利语
 P02059,religion,rel.catholicism,official,1705,,1711,,,,true,probable,enwiki,Catholic prince; the Diet of Szécsény guaranteed Protestant worship,天主教亲王；塞切尼议会保障新教礼拜
+P02059,capital,place.sarospatak,centre,1705,circa,1711,circa,,,true,probable,enwiki,,
 P02059,government_type,gov.mon.elective,,1705,,1711,,,,true,probable,enwiki,Ruling prince elected by the confederated estates with a senate; the Diet of Ónod dethroned the Habsburgs (1707),联合等级选出的执政亲王，设元老院；奥诺德议会废黜哈布斯堡家族（1707年）
 P02060,ethnic_group,eth.german,ruling,1813,,1867,,,,true,probable,enwiki,Germans,德意志人
 P02060,language,lang.german,official,1813,,1867,,,,true,probable,enwiki,German,德语
@@ -14984,11 +15022,13 @@ P02074,ethnic_group,eth.welsh,ruling,540,,905,,,,true,probable,enwiki,Britons of
 P02074,language,lang.latin,liturgical,540,,905,,,,false,probable,enwiki,"Latin, the language of the Church and the charters",拉丁语，教会与特许状的语言
 P02074,language,lang.old_welsh,official,540,,905,,,,true,probable,enwiki,"Welsh (Primitive and Old Welsh), the language of the laws and poetry",威尔士语（原始与古威尔士语），法律与诗歌的语言
 P02074,religion,rel.catholicism,official,540,,905,,,,true,probable,enwiki,"Christian (the British church, Roman Easter from 768, under Canterbury from the 12th century)",基督教（不列颠教会，768年起行罗马复活节，12世纪起归坎特伯雷）
+P02074,capital,place.pembrokeshire,centre,540,circa,905,circa,,,true,probable,enwiki,,
 P02074,government_type,gov.mon,,540,,905,,,,true,probable,enwiki,"Kings of an Irish (Déisi) line, later Hyfaidd's",爱尔兰（德伊西人）裔诸王，后为海法伊德一系
 P02075,ethnic_group,eth.celtic_briton,ruling,540,,838,,,,true,probable,enwiki,Britons (the Defnas to the English),布立吞人（英格兰人称德夫纳斯人）
 P02075,language,lang.common_brittonic,official,540,,838,,,,true,probable,enwiki,"Brittonic, becoming South-Western Brittonic (Cornish)",布立吞语，渐成西南布立吞语（康沃尔语）
 P02075,language,lang.latin,liturgical,540,,838,,,,false,probable,enwiki,"Latin, on inscribed stones and in the Church",拉丁语，见于铭石与教会
 P02075,religion,rel.catholicism,official,540,,838,,,,true,probable,enwiki,"Sub-Roman British Christianity, with Celtic saints; the bishop of Cornwall acknowledged Canterbury in the 9th century",罗马后布立吞基督教，凯尔特圣徒；康沃尔主教9世纪归附坎特伯雷
+P02075,capital,place.tintagel,centre,540,circa,838,circa,,,true,probable,enwiki,,
 P02075,government_type,gov.mon,,540,,838,,,,true,probable,enwiki,"Kings, perhaps with an itinerant court (Tintagel, Cadbury, Liskeard)",诸王，或有巡行宫廷（廷塔哲、卡德伯里、利斯卡德）
 P02076,ethnic_group,eth.pict,ruling,554,,843,,,,true,probable,enwiki,Picts (the Verturiones of Fortriu and the southern Picts),皮克特人（福特留的维尔图里人与南皮克特人）
 P02076,language,lang.latin,liturgical,565,,843,,,,false,probable,enwiki,"Latin, the language of the Church",拉丁语，教会的语言
@@ -15284,10 +15324,12 @@ P02117,government_type,gov.mon,,-277,,-212,,,,true,probable,enwiki;rankin_celts_
 P02118,ethnic_group,eth.illyrian,ruling,-393,,-358,,,,true,probable,enwiki;livius_illyrians;hammond_kingdoms_illyria,"Southern Illyrian tribes (Dassaretae, Enchele)",南伊利里亚诸部（达萨雷泰人、恩凯莱人）
 P02118,language,lang.illyrian,official,-393,,-358,,,,true,probable,enwiki;livius_illyrians;hammond_kingdoms_illyria,Illyrian (Greek on coins and inscriptions),伊利里亚语（钱币与铭文用希腊文）
 P02118,religion,rel.illyrian_polytheism,official,-393,,-358,,,,true,probable,enwiki;livius_illyrians;hammond_kingdoms_illyria,Illyrian religion,伊利里亚宗教
+P02118,capital,place.korce_plain,centre,-393,circa,-358,circa,,,true,disputed,enwiki,,
 P02118,government_type,gov.mon,,-393,,-358,,,,true,probable,enwiki;livius_illyrians;hammond_kingdoms_illyria,Illyrian kingship,伊利里亚王权
 P02119,ethnic_group,eth.illyrian,ruling,-356,,-295,,,,true,certain,enwiki;livius_illyrians;hammond_kingdoms_illyria,Taulantii,陶兰提人
 P02119,language,lang.illyrian,official,-356,,-295,,,,true,probable,enwiki;livius_illyrians;hammond_kingdoms_illyria,Illyrian (Greek on coins and inscriptions),伊利里亚语（钱币与铭文用希腊文）
 P02119,religion,rel.illyrian_polytheism,official,-356,,-295,,,,true,probable,enwiki;livius_illyrians;hammond_kingdoms_illyria,Illyrian religion,伊利里亚宗教
+P02119,capital,place.durres,centre,-356,circa,-295,circa,,,true,probable,enwiki,,
 P02119,government_type,gov.mon,,-356,,-295,,,,true,probable,enwiki;livius_illyrians;hammond_kingdoms_illyria,Illyrian kingship,伊利里亚王权
 P02120,ethnic_group,eth.thracian,ruling,-330,,-295,,,,true,certain,enwiki;livius_seuthes_iii,Odrysian Thracians,奥德里西亚色雷斯人
 P02120,language,lang.thracian,official,-330,,-295,,,,true,probable,enwiki;livius_seuthes_iii,Thracian; Greek used in inscriptions and on coins,色雷斯语；铭文与钱币用希腊文
@@ -16117,6 +16159,7 @@ P02227,government_type,gov.confed.tribal,,394,circa,450,circa,,,true,probable,en
 P02228,ethnic_group,eth.nubian,ruling,1268,circa,1367,circa,,,true,probable,enwiki;enwiki_nubia_tests_g12b3;enwiki_makuria_rulers_g12b3;academia_al_abwab,"Nubians, with Arab tribes settling from the 14th century",努比亚人，14世纪起有阿拉伯部落定居
 P02228,language,lang.old_nubian,predominant,1268,circa,1367,circa,,,true,disputed,enwiki;enwiki_nubia_tests_g12b3;enwiki_makuria_rulers_g12b3;academia_al_abwab,Nubian,努比亚语
 P02228,religion,rel.oriental_orthodoxy,official,1268,circa,1367,circa,,,true,disputed,enwiki;enwiki_nubia_tests_g12b3;enwiki_makuria_rulers_g12b3;academia_al_abwab,Christian by al-Qalqashandi's account and the pottery; King Adur was probably a Muslim,据盖勒格尚迪的记述与陶器判断，信奉基督教；国王阿杜尔或为穆斯林
+P02228,capital,place.atbara_confluence,centre,1268,circa,1367,circa,,,true,probable,enwiki,,
 P02228,government_type,gov.mon.absolute,,1268,circa,1367,circa,,,true,probable,enwiki;enwiki_nubia_tests_g12b3;enwiki_makuria_rulers_g12b3;academia_al_abwab,A king (Adur) who made war and treaties with Makuria and the Mamluks,曾与马库里亚及马穆鲁克交战与议和的国王（阿杜尔）
 P02229,ethnic_group,eth.greek,ruling,-631,circa,-440,circa,,,true,certain,enwiki;enwiki_cyrene_g12b4;livius_cyrene,"Greeks from Thera, the Peloponnese, Crete and the islands, beside Libyans",来自锡拉、伯罗奔尼撒、克里特与诸岛的希腊人，与利比亚人杂居
 P02229,language,lang.ancient_greek,official,-631,circa,-440,circa,,,true,certain,enwiki;enwiki_cyrene_g12b4;livius_cyrene,Doric Greek,多利斯希腊语
@@ -16151,14 +16194,17 @@ P02233,government_type,gov.mon.absolute,,-19,circa,669,circa,,,true,probable,enw
 P02234,ethnic_group,eth.berber,ruling,690,circa,703,circa,,,true,certain,enwiki;enwiki_romano_berber_g12b5;kahina_independent,The Jarawa of the Aurès,奥雷斯的贾拉瓦部
 P02234,language,lang.berber,predominant,690,circa,703,circa,,,true,probable,enwiki;enwiki_romano_berber_g12b5;kahina_independent,"Berber, the language of the tribes",柏柏尔语，诸部落的语言
 P02234,religion,rel.christianity,official,690,circa,703,circa,,,true,disputed,enwiki;enwiki_romano_berber_g12b5;kahina_independent,"Christian (the icon in al-Maliki, read by Talbi and Camps), or Jewish (Ibn Khaldun) or traditional",基督教（马利基所记的圣像，塔勒比与坎普斯的读法），或犹太教（伊本·赫勒敦）或传统信仰
+P02234,capital,place.aures,centre,690,circa,703,circa,,,true,probable,enwiki,,
 P02234,government_type,gov.mon.absolute,,690,circa,703,circa,,,true,probable,enwiki;enwiki_romano_berber_g12b5;kahina_independent,A queen and seer of the Jarawa over the Berber coalition,统领柏柏尔联盟的贾拉瓦部女王兼预言者
 P02235,ethnic_group,eth.berber,ruling,510,circa,548,circa,,,true,certain,enwiki;enwiki_romano_berber_g12b5,The Frexes,弗雷克斯部
 P02235,language,lang.berber,predominant,510,circa,548,circa,,,true,probable,enwiki;enwiki_romano_berber_g12b5,"Berber, the language of the tribes",柏柏尔语，诸部落的语言
 P02235,religion,rel.traditional_berber_religion,official,510,circa,548,circa,,,true,disputed,enwiki;enwiki_romano_berber_g12b5,Berber religion; Christianity among the Frexes is not recorded,柏柏尔宗教；弗雷克斯部的基督教无记载
+P02235,capital,place.dorsale,centre,510,circa,548,circa,,,true,probable,enwiki,,
 P02235,government_type,gov.confed.tribal,,510,circa,548,circa,,,true,probable,enwiki;enwiki_romano_berber_g12b5,A confederation of the Frexes and Naffur under one chief,弗雷克斯与纳弗尔部落在一首领下的联盟
 P02236,ethnic_group,eth.berber,ruling,535,circa,539,circa,,,true,certain,enwiki;enwiki_romano_berber_g12b5,The Moors of the Hodna,霍德纳的摩尔人
 P02236,language,lang.berber,predominant,535,circa,539,circa,,,true,probable,enwiki;enwiki_romano_berber_g12b5,"Berber, the language of the tribes",柏柏尔语，诸部落的语言
 P02236,religion,rel.christianity,official,535,circa,539,circa,,,true,disputed,enwiki;enwiki_romano_berber_g12b5,Christianity of the Romanised Moors of Sitifensis (assumed),锡蒂芬西斯罗马化摩尔人的基督教（推定）
+P02236,capital,place.hodna,centre,535,circa,539,circa,,,true,probable,enwiki,,
 P02236,government_type,gov.mon.absolute,,535,circa,539,circa,,,true,probable,enwiki;enwiki_romano_berber_g12b5,A Moorish king (archon in Procopius),摩尔人国王（普罗科匹厄斯作“统治者”）
 P02237,ethnic_group,eth.arab,ruling,745,circa,757,circa,,,true,certain,enwiki;enwiki_maghreb_dynasties_g12b5,The Fihrids of Quraysh and the Arab jund of Kairouan,古莱什的法赫里家族与凯鲁万的阿拉伯驻军
 P02237,language,lang.classical_arabic,official,745,circa,757,circa,,,true,certain,enwiki;enwiki_maghreb_dynasties_g12b5,"Arabic, the language of the court, coinage and administration",阿拉伯语，宫廷、钱币与行政的语言
@@ -16268,6 +16314,7 @@ P02253,government_type,gov.mon.absolute,,1414,,1854,,,,true,probable,enwiki;enwi
 P02254,ethnic_group,eth.tuareg,ruling,1750,,1903,,,,true,certain,enwiki;enwiki_sahara_g12b9;worldstatesmen_algeria,The Kel Ghela and the noble tribes of the Kel Ahaggar,凯尔盖拉部与凯尔阿哈加尔的贵族诸部
 P02254,language,lang.tuareg,predominant,1750,,1903,,,,true,certain,enwiki;enwiki_sahara_g12b9;worldstatesmen_algeria,Tamahaq (Tuareg),塔马哈克语（图阿雷格语）
 P02254,religion,rel.sunni_islam,predominant,1750,,1903,,,,true,certain,enwiki;enwiki_sahara_g12b9;worldstatesmen_algeria,Maliki Sunni Islam,马利基派逊尼派伊斯兰教
+P02254,capital,place.hoggar,centre,1750,circa,1903,circa,,,true,probable,enwiki,,
 P02254,government_type,gov.confed.tribal,,1750,,1903,,,,true,certain,enwiki;enwiki_sahara_g12b9;worldstatesmen_algeria,An amenokal chosen from the Kel Ghela with a council of tribal elders,自凯尔盖拉部推选的阿梅诺卡尔与部落长老议会
 P02255,ethnic_group,eth.turkish,ruling,1830,,1837,,,,true,probable,enwiki;enwiki_algiers_g12b9;worldstatesmen_algeria,"Ahmed Bey, a Kouloughli, and the Turkish officers of the beylik",库卢格利人艾哈迈德贝伊与贝伊辖区的土耳其军官
 P02255,language,lang.berber,major,1830,,1837,,,,false,probable,enwiki;enwiki_algiers_g12b9;worldstatesmen_algeria,"Berber (Kabyle, Shawiya and the Saharan varieties)",柏柏尔语（卡拜尔语、沙维亚语与撒哈拉诸方言）
@@ -16387,6 +16434,7 @@ P02269,government_type,gov.theocracy,,1690,circa,1858,circa,,,true,probable,enwi
 P02270,ethnic_group,eth.arab,ruling,1674,circa,1903,circa,,,true,certain,enwiki;enwiki_senegal_valley_g13b6;worldstatesmen_mauritania_native;senegal_valley_independent_g13b6,The Awlad Abdallah of the Banu Hassan,巴努哈桑的阿瓦拉德阿卜杜拉
 P02270,language,lang.hassaniya,official,1674,circa,1903,circa,,,true,certain,enwiki;enwiki_senegal_valley_g13b6;worldstatesmen_mauritania_native;senegal_valley_independent_g13b6,Hassaniya Arabic; Zenaga and Fula (enwiki infobox),哈桑尼亚阿拉伯语；兼用泽纳加语与富拉语（英文维基信息框）
 P02270,religion,rel.sunni_islam,official,1674,circa,1903,circa,,,true,certain,enwiki;enwiki_senegal_valley_g13b6;worldstatesmen_mauritania_native;senegal_valley_independent_g13b6,Sunni Islam,逊尼伊斯兰教
+P02270,capital,place.aleg,centre,1674,circa,1903,circa,,,true,probable,enwiki,,
 P02270,government_type,gov.mon,,1674,circa,1903,circa,,,true,probable,enwiki;enwiki_senegal_valley_g13b6;worldstatesmen_mauritania_native;senegal_valley_independent_g13b6,A hereditary emir of the Awlad Abdallah lineages (enwiki infobox: hereditary tribal monarchy),阿瓦拉德阿卜杜拉诸家族的世袭埃米尔（英文维基信息框：世袭部落君主制）
 P02271,ethnic_group,eth.dagomba,ruling,1416,circa,1899,circa,,,true,certain,enwiki;enwiki_volta_g13b8;worldstatesmen_ghana_native,The Dagomba (Dagbamba),达戈姆巴人
 P02271,language,lang.dagbani,official,1416,circa,1899,circa,,,true,certain,enwiki;enwiki_volta_g13b8;worldstatesmen_ghana_native,Dagbani,达格巴尼语
@@ -16714,6 +16762,7 @@ P02325,government_type,gov.military,,1893,exact,1901,exact,,,true,certain,enwiki
 P02326,ethnic_group,eth.masalit,ruling,1884,circa,1919,exact,,,true,certain,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,The Masalit,马萨利特人
 P02326,language,lang.masalit,official,1884,circa,1919,exact,,,true,certain,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,Masalit (Maban); Arabic widely known,马萨利特语（马班语系）；阿拉伯语通行
 P02326,religion,rel.sunni_islam,official,1884,circa,1919,exact,,,true,certain,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,"Islam; the founder a faqih, the sultans long close to Mahdism (Kapteijns)",伊斯兰教；开国者为法基赫，诸苏丹长期亲近马赫迪主义（卡普泰恩斯）
+P02326,capital,place.geneina,centre,1884,circa,1919,circa,,,true,probable,enwiki,,
 P02326,government_type,gov.mon,,1884,circa,1919,exact,,,true,certain,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,"Sultans of Ismail's house in the Sudanic tradition, with district chiefs (firsha)",苏丹地区传统的伊斯梅尔家族苏丹，有地区酋长（菲尔沙）
 P02327,language,lang.arabic,official,1891,circa,1912,exact,,,true,probable,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,Arabic of the court and the trans-Saharan traders,宫廷与跨撒哈拉商人的阿拉伯语
 P02327,religion,rel.sunni_islam,official,1891,circa,1912,exact,,,true,certain,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,Islam; al-Sanusi a member of the Sanusiyya; his subjects mostly Banda and others of traditional religion,伊斯兰；萨努西为赛努西教团成员；臣民多为奉传统宗教的班达等族
@@ -16722,6 +16771,7 @@ P02327,government_type,gov.mon,,1891,circa,1912,exact,,,true,probable,enwiki;enw
 P02328,ethnic_group,eth.mangbetu,ruling,1815,circa,1873,exact,,,true,certain,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,"The Mangbetu aristocracy over Madi, Bangba, Mayogo and other peoples",曼贝图贵族统治马迪、班巴、马约戈等族
 P02328,language,lang.mangbetu,official,1815,circa,1873,exact,,,true,certain,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,"Mangbetu (Central Sudanic), with much Bantu vocabulary",曼贝图语（中苏丹语系），多班图借词
 P02328,religion,rel.african_traditional,official,1815,circa,1873,exact,,,true,certain,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,Traditional religion and sacred kingship,传统宗教与神圣王权
+P02328,capital,place.uele_rungu,centre,1815,circa,1873,circa,,,true,probable,enwiki,,
 P02328,government_type,gov.mon,,1815,circa,1873,exact,,,true,probable,enwiki;enwiki_ubangi_uele_g14b2;worldstatesmen_cameroon_car_sudan_g14b2;central_africa_independent_g14b2,A king of the Mabiti line ruling conquered peoples through his sons and kin,马比蒂系的王经其诸子与亲族统治被征服诸族
 P02329,ethnic_group,eth.nso,ruling,1665,circa,1906,exact,,,true,certain,enwiki;enwiki_grassfields_g14b3;worldstatesmen_cameroon_gabon_g14b3;cameroon_coast_independent_g14b3,"The Nso', with the subordinate Nkar, Nseh, Gwan, Oku and Mbiame",恩索人，及附属的恩卡尔、恩塞、关、奥库与姆比亚梅
 P02329,language,lang.lamnso,official,1665,circa,1906,exact,,,true,certain,enwiki;enwiki_grassfields_g14b3;worldstatesmen_cameroon_gabon_g14b3;cameroon_coast_independent_g14b3,Lamnso',兰恩索语
@@ -16835,6 +16885,7 @@ P02347,government_type,gov.mon,,1800,circa,1886,exact,,,true,probable,enwiki;enw
 P02348,ethnic_group,eth.oromo,ruling,1800,circa,1885,exact,,,true,certain,enwiki;enwiki_gibe_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3;horn_independent_g15b3,The Oromo of Gumma,古马的奥罗莫人
 P02348,language,lang.oromo,official,1800,circa,1885,exact,,,true,certain,enwiki;enwiki_gibe_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3;horn_independent_g15b3,Oromo,奥罗莫语
 P02348,religion,rel.sunni_islam,official,1800,circa,1885,exact,,,true,probable,enwiki;enwiki_gibe_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3;horn_independent_g15b3,"Islam from Jawe's conversion; ""a stronghold of Islam""",自贾韦改宗起的伊斯兰教；“伊斯兰的堡垒”
+P02348,capital,place.gumma_land,centre,1800,circa,1885,circa,,,true,probable,enwiki,,
 P02348,government_type,gov.mon,,1800,circa,1885,exact,,,true,probable,enwiki;enwiki_gibe_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3;horn_independent_g15b3,Kings (moti) of the house claiming descent from Adam,自称亚当后裔的家族的国王（莫蒂）
 P02349,ethnic_group,eth.oromo,ruling,1800,circa,1887,exact,,,true,certain,enwiki;enwiki_gibe_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3;horn_independent_g15b3,The Oromo of Gera,盖拉的奥罗莫人
 P02349,language,lang.oromo,official,1800,circa,1887,exact,,,true,certain,enwiki;enwiki_gibe_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3;horn_independent_g15b3,Oromo,奥罗莫语
@@ -16844,10 +16895,12 @@ P02349,government_type,gov.mon,,1800,circa,1887,exact,,,true,probable,enwiki;enw
 P02350,ethnic_group,eth.omotic_peoples,ruling,1800,circa,1889,exact,,,true,probable,enwiki;enwiki_omotic_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,The Konta and the Gosana'a lineages,孔塔人与戈萨纳诸支系
 P02350,language,lang.ta_ne_omotic,official,1800,circa,1889,exact,,,true,probable,enwiki;enwiki_omotic_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,"Konta, an Ometo (North Omotic) language",孔塔语，奥梅托（北奥摩）语
 P02350,religion,rel.african_traditional,official,1800,circa,1889,exact,,,true,probable,enwiki;enwiki_omotic_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,The sacred kingship of the sun-born Gose,日生的戈塞的神圣王权
+P02350,capital,place.konta_land,centre,1800,circa,1889,circa,,,true,probable,enwiki,,
 P02350,government_type,gov.mon,,1800,circa,1889,exact,,,true,probable,enwiki;enwiki_omotic_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,"Kings (kati, tato) of the Gosana'a dynasty with district officials and the sole right to pronounce death sentences",戈萨纳王朝的国王（卡蒂、塔托），设区官，独掌宣判死刑的权力
 P02351,ethnic_group,eth.omotic_peoples,ruling,1775,circa,1889,exact,,,true,probable,enwiki;enwiki_omotic_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,The Dawro,达乌罗人
 P02351,language,lang.ta_ne_omotic,official,1775,circa,1889,exact,,,true,probable,enwiki;enwiki_omotic_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,"Dawro, an Ometo (North Omotic) language",达乌罗语，奥梅托（北奥摩）语
 P02351,religion,rel.african_traditional,official,1775,circa,1889,exact,,,true,probable,enwiki;enwiki_omotic_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,Dawro traditional religion,达乌罗传统宗教
+P02351,capital,place.tarcha,centre,1775,circa,1889,circa,,,true,probable,enwiki,,
 P02351,government_type,gov.mon,,1775,circa,1889,exact,,,true,probable,enwiki;enwiki_omotic_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,Kings (tato) of two successive dynasties,先后两个王朝的国王（塔托）
 P02352,ethnic_group,eth.oromo,ruling,1840,circa,1882,exact,,,true,certain,enwiki;enwiki_leqa_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,The Leqa Oromo of the Maya lineage,玛雅支系的莱卡奥罗莫人
 P02352,language,lang.oromo,official,1840,circa,1882,exact,,,true,certain,enwiki;enwiki_leqa_g15b3;ws_ethiopia_states_g15b3;rulers_org_ethiopia_g15b3,Oromo,奥罗莫语
@@ -16894,6 +16947,7 @@ P02358,government_type,gov.mon,,1676,circa,1886,exact,,,true,probable,enwiki;enw
 P02359,ethnic_group,eth.banyankole,ruling,1699,circa,1898,exact,,,true,probable,enwiki;enwiki_ankole_g15b6;nkore_independent;worldstatesmen_uganda,The Hinda royal clan among the Hima pastoralists,希马牧人中的欣达王族
 P02359,language,lang.nkore,predominant,1699,circa,1898,exact,,,true,certain,enwiki;enwiki_ankole_g15b6;nkore_independent;worldstatesmen_uganda,Runyankore,恩科莱语
 P02359,religion,rel.african_traditional,official,1699,circa,1898,exact,,,true,probable,enwiki;enwiki_ankole_g15b6;nkore_independent;worldstatesmen_uganda,"The cults of Wamara, Ruhinda and the royal drum Bagyendanwa",瓦马拉、鲁欣达与王鼓巴詹丹瓦的崇拜
+P02359,capital,place.mbarara,centre,1699,circa,1898,circa,,,true,probable,enwiki,,
 P02359,government_type,gov.mon,,1699,circa,1898,exact,,,true,probable,enwiki;enwiki_ankole_g15b6;nkore_independent;worldstatesmen_uganda,Abagabe with the emitwe war-leaders and the enganzi favourite,阿巴加贝与埃米特韦军事首领及恩甘齐宠臣
 P02360,ethnic_group,eth.hehe,ruling,1860,circa,1896,,,,true,certain,enwiki;enwiki_hehe_g15b7;hehe_independent,The Hehe under the Muyinga house of Ng'uluhe,恩古卢赫穆因加家族治下的赫赫人
 P02360,language,lang.hehe,predominant,1860,circa,1896,,,,true,certain,enwiki;enwiki_hehe_g15b7;hehe_independent,Hehe,赫赫语
@@ -16911,18 +16965,21 @@ P02362,ethnic_group,eth.kimbu,majority,1871,,1895,,,,false,probable,enwiki;enwik
 P02362,ethnic_group,eth.nyamwezi,ruling,1871,,1895,,,,true,probable,enwiki;enwiki_tanzania_interior_g15b7;kiwele_independent,Nyungu's line from the Unyanyembe royal house,出自乌尼安延贝王族的纽古一系
 P02362,language,lang.kimbu,predominant,1871,,1895,,,,true,probable,enwiki;enwiki_tanzania_interior_g15b7;kiwele_independent,Kimbu,金布语
 P02362,religion,rel.african_traditional,official,1871,,1895,,,,true,probable,enwiki;enwiki_tanzania_interior_g15b7;kiwele_independent,The chiefly cults of the Kimbu and Nyamwezi ntemi,金布与尼亚姆韦齐恩泰米的首领崇拜
+P02362,capital,place.unyamwezi,centre,1871,circa,1895,circa,,,true,probable,enwiki,,
 P02362,government_type,gov.mon,,1871,,1895,,,,true,probable,enwiki;enwiki_tanzania_interior_g15b7;kiwele_independent,Ntemi with the ruga-ruga and appointed vatwale governors of the provinces,恩泰米与鲁加鲁加，并以委任的瓦特瓦莱长官治诸省
 P02363,ethnic_group,eth.nguni,ruling,1835,,1904,,,,true,certain,enwiki;enwiki_ngoni_g15b7;worldstatesmen_malawi_native;ngoni_independent,The Jere Ngoni aristocracy,杰雷恩戈尼贵族
 P02363,ethnic_group,eth.tumbuka,majority,1835,,1904,,,,false,probable,enwiki;enwiki_ngoni_g15b7;worldstatesmen_malawi_native;ngoni_independent,"The incorporated Tumbuka, Tonga and Chewa",被吸纳的通布卡、汤加与切瓦人
 P02363,language,lang.tumbuka,major,1835,,1904,,,,false,probable,enwiki;enwiki_ngoni_g15b7;worldstatesmen_malawi_native;ngoni_independent,"Tumbuka, which later replaced Ngoni speech",通布卡语，后取代恩戈尼语
 P02363,language,lang.zulu,official,1835,,1904,,,,true,probable,enwiki;enwiki_ngoni_g15b7;worldstatesmen_malawi_native;ngoni_independent,The Ngoni speech (a Zulu dialect) of the court and regiments,宫廷与军团的恩戈尼语（祖鲁语方言）
 P02363,religion,rel.african_traditional,official,1835,,1904,,,,true,probable,enwiki;enwiki_ngoni_g15b7;worldstatesmen_malawi_native;ngoni_independent,The Ngoni royal ancestor cults and the first-fruits rites,恩戈尼王室祖先崇拜与初果仪式
+P02363,capital,place.ekwendeni,centre,1835,circa,1904,circa,,,true,probable,enwiki,,
 P02363,government_type,gov.mon,,1835,,1904,,,,true,probable,enwiki;enwiki_ngoni_g15b7;worldstatesmen_malawi_native;ngoni_independent,Inkosi ya makosi with the regiments and the subordinate heads of the segments,因科西亚马科西与军团及各支的从属首领
 P02364,ethnic_group,eth.chewa,majority,1835,circa,1896,exact,,,false,probable,enwiki;enwiki_ngoni_g15b7;enwiki_maravi_g15b7;worldstatesmen_malawi_native;ngoni_independent,The incorporated Chewa,被吸纳的切瓦人
 P02364,ethnic_group,eth.nguni,ruling,1835,circa,1896,exact,,,true,certain,enwiki;enwiki_ngoni_g15b7;enwiki_maravi_g15b7;worldstatesmen_malawi_native;ngoni_independent,The Maseko Ngoni aristocracy,马塞科恩戈尼贵族
 P02364,language,lang.chewa,major,1835,circa,1896,exact,,,false,probable,enwiki;enwiki_ngoni_g15b7;enwiki_maravi_g15b7;worldstatesmen_malawi_native;ngoni_independent,"Chewa, spoken by most subjects",切瓦语，多数臣民所用
 P02364,language,lang.zulu,official,1835,circa,1896,exact,,,true,probable,enwiki;enwiki_ngoni_g15b7;enwiki_maravi_g15b7;worldstatesmen_malawi_native;ngoni_independent,The Ngoni speech (a Zulu dialect) of the court and regiments,宫廷与军团的恩戈尼语（祖鲁语方言）
 P02364,religion,rel.african_traditional,official,1835,circa,1896,exact,,,true,probable,enwiki;enwiki_ngoni_g15b7;enwiki_maravi_g15b7;worldstatesmen_malawi_native;ngoni_independent,The Ngoni royal ancestor cults,恩戈尼王室祖先崇拜
+P02364,capital,place.ntcheu_highlands,centre,1835,circa,1896,circa,,,true,probable,enwiki,,
 P02364,government_type,gov.mon,,1835,circa,1896,exact,,,true,probable,enwiki;enwiki_ngoni_g15b7;enwiki_maravi_g15b7;worldstatesmen_malawi_native;ngoni_independent,Inkosi ya makosi with the regiments and village heads,因科西亚马科西与军团及村落首领
 P02365,ethnic_group,eth.sakalava,ruling,1660,circa,1897,exact,,,true,certain,enwiki;enwiki_sakalava_g15b8;worldstatesmen_madagascar_native;sakalava_independent,The Maroserana (Zafimbolamena) kings of the southern Sakalava,南萨卡拉瓦的马罗塞拉纳（扎芬博拉梅纳）诸王
 P02365,language,lang.malagasy,predominant,1660,circa,1897,exact,,,true,certain,enwiki;enwiki_sakalava_g15b8;worldstatesmen_madagascar_native;sakalava_independent,"Malagasy, the language of the court and of almost all subjects",马达加斯加语，宫廷与几乎全体臣民的语言
@@ -16933,6 +16990,7 @@ P02365,government_type,gov.mon,,1660,circa,1897,exact,,,true,probable,enwiki;enw
 P02366,ethnic_group,eth.antankarana,ruling,1692,circa,1823,,,,true,certain,enwiki;enwiki_antankarana_g15b8;worldstatesmen_madagascar_native;antankarana_independent,The Zafin'i'fotsy kings of the Antankarana,安坦卡拉纳的扎芬伊福奇诸王
 P02366,language,lang.malagasy,predominant,1692,circa,1823,,,,true,certain,enwiki;enwiki_antankarana_g15b8;worldstatesmen_madagascar_native;antankarana_independent,"Malagasy, the language of the court and of almost all subjects",马达加斯加语，宫廷与几乎全体臣民的语言
 P02366,religion,rel.malagasy_traditional_religion,official,1692,circa,1823,,,,true,probable,enwiki;enwiki_antankarana_g15b8;worldstatesmen_madagascar_native;antankarana_independent,The royal ancestor cult of the Zafin'i'fotsy (Islam came after the 1840s),扎芬伊福奇王室祖先崇拜（伊斯兰教于1840年代后传入）
+P02366,capital,place.ankarana,centre,1692,circa,1823,circa,,,true,probable,enwiki,,
 P02366,government_type,gov.mon,,1692,circa,1823,,,,true,probable,enwiki;enwiki_antankarana_g15b8;worldstatesmen_madagascar_native;antankarana_independent,King of the Zafin'i'fotsy over the allied clans,扎芬伊福奇的王统辖结盟诸氏族
 P02367,ethnic_group,eth.betsimisaraka,ruling,1712,,1803,,,,true,certain,enwiki;enwiki_betsimisaraka_g15b8;worldstatesmen_madagascar_native;betsimisaraka_independent,Ratsimilaho's Zana-Malata line among the Betsimisaraka,贝齐米萨拉卡人中拉齐米拉胡的扎纳马拉塔一系
 P02367,language,lang.malagasy,predominant,1712,,1803,,,,true,certain,enwiki;enwiki_betsimisaraka_g15b8;worldstatesmen_madagascar_native;betsimisaraka_independent,"Malagasy, the language of the court and of almost all subjects",马达加斯加语，宫廷与几乎全体臣民的语言
@@ -16950,6 +17008,7 @@ P02369,ethnic_group,eth.konjo,majority,1962,exact,1982,exact,,,true,certain,enwi
 P02369,language,lang.konjo,predominant,1962,exact,1982,exact,,,true,certain,enwiki;enwiki_uganda_g15b10a;worldstatesmen_uganda_g15b10a;uganda_independent_g15b10a,"Lhukonzo, the language of the Bakonzo",卢孔佐语，巴孔佐人的语言
 P02369,religion,rel.african_traditional,minor,1962,exact,1982,exact,,,false,probable,enwiki;enwiki_uganda_g15b10a;worldstatesmen_uganda_g15b10a;uganda_independent_g15b10a,The Konzo ancestral and mountain cults (the spirit Kitasamba of the Rwenzori),孔佐人的祖先与山神崇拜（鲁文佐里山的神基塔桑巴）
 P02369,religion,rel.christianity,majority,1962,exact,1982,exact,,,true,probable,enwiki;enwiki_uganda_g15b10a;worldstatesmen_uganda_g15b10a;uganda_independent_g15b10a,Christians (Anglican and Catholic missions); Isaya Mukirania was a mission-trained teacher,基督徒（圣公会与天主教会）；伊萨亚·穆基拉尼亚为教会培养的教师
+P02369,capital,place.rwenzori,centre,1962,circa,1982,circa,,,true,probable,enwiki,,
 P02369,government_type,gov.mon,,1962,exact,1982,exact,,,true,probable,enwiki;enwiki_uganda_g15b10a;worldstatesmen_uganda_g15b10a;uganda_independent_g15b10a,"The omusinga with a government of ministers and a prime minister (omulerembera) from 1965, regents during the minority of Mumbere",奥穆辛加，1965年起设大臣政府与首相（奥穆莱伦贝拉），蒙贝雷年幼时由摄政辅政
 P02370,ethnic_group,eth.comorian,predominant,1997,exact,2002,exact,,,true,certain,enwiki;enwiki_anjouan_g15b11;worldstatesmen_comoros_g15b11;comoros_independent_g15b11,Comorians of Anjouan,昂儒昂的科摩罗人
 P02370,language,lang.comorian,predominant,1997,exact,2002,exact,,,true,certain,enwiki;enwiki_anjouan_g15b11;worldstatesmen_comoros_g15b11;comoros_independent_g15b11,Comorian (Shindzuani),科摩罗语（恩祖瓦尼方言）
@@ -16970,6 +17029,7 @@ P02371,government_type,gov.mon,,1892,,1902,,,,false,probable,enwiki;enwiki_barue
 P02372,ethnic_group,eth.shona,ruling,1500,circa,1610,circa,,,true,probable,enwiki;enwiki_teve_manyika_g16b1;enwiki_mutapa_g16b1;beach_shona_independent,A branch of the Mutapa dynasty among the Teve (Ndau),特韦（恩道）人中穆塔帕王朝的一支
 P02372,language,lang.shona,predominant,1500,circa,1610,circa,,,true,probable,enwiki;enwiki_teve_manyika_g16b1;enwiki_mutapa_g16b1;beach_shona_independent,Shona (Ndau),绍纳语（恩道方言）
 P02372,religion,rel.shona_religion,official,1500,circa,1610,circa,,,true,probable,enwiki;enwiki_teve_manyika_g16b1;enwiki_mutapa_g16b1;beach_shona_independent,Shona religion and royal ancestors,绍纳宗教与王室祖先
+P02372,capital,place.manica_highlands,centre,1500,circa,1610,circa,,,true,probable,enwiki,,
 P02372,government_type,gov.mon,,1500,circa,1610,circa,,,true,probable,enwiki;enwiki_teve_manyika_g16b1;enwiki_mutapa_g16b1;beach_shona_independent,Sachiteves of a branch of the Mutapa house,穆塔帕王室一支的萨奇特韦
 P02373,language,lang.sena,predominant,1849,,1888,,,,true,probable,enwiki_prazo_g16b1;newitt_muzungos_zambezi;zambezi_independent;enwiki_mutapa_g16b1,Sena and the mixed speech of the chikunda (Portuguese at the court),塞纳语与奇昆达的混合语（宫廷用葡萄牙语）
 P02373,religion,rel.african_traditional,predominant,1849,,1888,,,,true,disputed,enwiki_prazo_g16b1;newitt_muzungos_zambezi;zambezi_independent;enwiki_mutapa_g16b1,African cults patronised by the family beside nominal Catholicism,家族所奉的非洲崇拜，兼名义上的天主教
@@ -17021,6 +17081,7 @@ P02378,government_type,gov.mon,,1838,circa,1864,,,,true,probable,enwiki;enwiki_k
 P02379,ethnic_group,eth.bemba,ruling,1770,circa,1898,,,,true,certain,enwiki;enwiki_bemba_g16b3;worldstatesmen_zambia_native;roberts_bemba_chronology,The Bena Ng'andu royal clan,贝纳恩甘杜王族氏族
 P02379,language,lang.bemba,predominant,1770,circa,1898,,,,true,certain,enwiki;enwiki_bemba_g16b3;worldstatesmen_zambia_native;roberts_bemba_chronology,Bemba,本巴语
 P02379,religion,rel.african_traditional,official,1770,circa,1898,,,,true,probable,enwiki;enwiki_bemba_g16b3;worldstatesmen_zambia_native;roberts_bemba_chronology,"The royal relics (babenye), the burial grove at Mwalule and the bakabilo priests",王家圣物（巴本耶），姆瓦卢莱的王陵林与巴卡比洛祭司
+P02379,capital,place.kasama_area,centre,1770,circa,1898,circa,,,true,probable,enwiki,,
 P02379,government_type,gov.mon,,1770,circa,1898,,,,true,probable,enwiki;enwiki_bemba_g16b3;worldstatesmen_zambia_native;roberts_bemba_chronology,Chitimukulu with the bakabilo councillors and the chiefdoms of his kin,奇蒂穆库卢与巴卡比洛议事者及其亲族的酋邦
 P02380,ethnic_group,eth.chewa,majority,1865,circa,1898,,,,false,probable,enwiki;enwiki_mpezeni_g16b3;worldstatesmen_zambia_native;britannica_zambia_g16b3;ngoni_mpezeni_independent,The Chewa and Nsenga conquered and incorporated,被征服吸纳的切瓦与恩森加人
 P02380,ethnic_group,eth.nguni,ruling,1865,circa,1898,,,,true,certain,enwiki;enwiki_mpezeni_g16b3;worldstatesmen_zambia_native;britannica_zambia_g16b3;ngoni_mpezeni_independent,The Ngoni aristocracy of Zwangendaba's Jere line,兹万根达巴杰雷世系的恩戈尼贵族
@@ -17046,14 +17107,17 @@ P02382,government_type,gov.mon,,1865,,1878,,,,false,probable,enwiki;enwiki_xhosa
 P02383,ethnic_group,eth.thembu,ruling,1810,circa,1875,,,,true,certain,enwiki;enwiki_thembu_g16b4;worldstatesmen_south_africa_bantu;xhosa_thembu_independent_g16b4,The Hala royal clan,哈拉王族
 P02383,language,lang.xhosa,official,1810,circa,1875,,,,true,certain,enwiki;enwiki_thembu_g16b4;worldstatesmen_south_africa_bantu;xhosa_thembu_independent_g16b4,Xhosa (the Thembu dialect),科萨语（滕布方言）
 P02383,religion,rel.nguni_religion,official,1810,circa,1875,,,,true,probable,enwiki;enwiki_thembu_g16b4;worldstatesmen_south_africa_bantu;xhosa_thembu_independent_g16b4,The ancestors and the diviners,祖灵与占卜者
+P02383,capital,place.thembuland,centre,1810,circa,1875,circa,,,true,probable,enwiki,,
 P02383,government_type,gov.mon,,1810,circa,1875,,,,true,probable,enwiki;enwiki_thembu_g16b4;worldstatesmen_south_africa_bantu;xhosa_thembu_independent_g16b4,Paramount with the great council; regents during minorities,最高首领与大议会；君幼时由摄政者代理
 P02384,ethnic_group,eth.mpondo,ruling,1815,circa,1894,,,,true,certain,enwiki;enwiki_mpondo_g16b4;worldstatesmen_south_africa_bantu,The Nyawuza royal clan,尼亚武扎王族
 P02384,language,lang.xhosa,official,1815,circa,1894,,,,true,certain,enwiki;enwiki_mpondo_g16b4;worldstatesmen_south_africa_bantu,Xhosa (the Mpondo dialect),科萨语（姆蓬多方言）
 P02384,religion,rel.nguni_religion,official,1815,circa,1894,,,,true,probable,enwiki;enwiki_mpondo_g16b4;worldstatesmen_south_africa_bantu,The ancestors and the diviners; the Wesleyan mission tolerated,祖灵与占卜者；容许卫斯理宗传教
+P02384,capital,place.qawukeni,centre,1815,circa,1894,circa,,,true,probable,enwiki,,
 P02384,government_type,gov.mon,,1815,circa,1894,,,,true,probable,enwiki;enwiki_mpondo_g16b4;worldstatesmen_south_africa_bantu,King with the councillors and the subordinate royal chiefs,国王与议事者及从属的王族酋长
 P02385,ethnic_group,eth.tsonga,ruling,1720,circa,1895,,,,true,certain,enwiki;enwiki_tembe_g16b4;hedges_trade_politics_1978;worldstatesmen_south_africa_bantu,The Tembe (abakwaMabudu) royal house,滕贝（阿巴夸马布杜）王室
 P02385,language,lang.tsonga,official,1720,circa,1895,,,,true,probable,enwiki;enwiki_tembe_g16b4;hedges_trade_politics_1978;worldstatesmen_south_africa_bantu,Ronga (Tsonga) of the Tembe,滕贝人的龙加语（聪加语）
 P02385,religion,rel.african_traditional,official,1720,circa,1895,,,,true,probable,enwiki;enwiki_tembe_g16b4;hedges_trade_politics_1978;worldstatesmen_south_africa_bantu,The royal ancestors and rain-making,王家祖灵与祈雨
+P02385,capital,place.maputaland,centre,1720,circa,1895,circa,,,true,probable,enwiki,,
 P02385,government_type,gov.mon,,1720,circa,1895,,,,true,probable,enwiki;enwiki_tembe_g16b4;hedges_trade_politics_1978;worldstatesmen_south_africa_bantu,King with the royal princes over the districts,国王与治理诸区的王子
 P02386,ethnic_group,eth.sotho,ruling,1822,circa,1868,exact,,,true,certain,enwiki;enwiki_basotho_g16b5;basotho_independent_g16b5,"The Bakoena house of Moshoeshoe over the incorporated Sotho, Nguni and Tlokwa refugees",莫舒舒的巴科埃纳王室，统驭被吸纳的索托、恩古尼与特洛夸难民
 P02386,language,lang.sotho,official,1822,circa,1868,exact,,,true,certain,enwiki;enwiki_basotho_g16b5;basotho_independent_g16b5,"Sesotho (Southern Sotho), written by the Paris missionaries from 1837",塞索托语（南索托语），巴黎传教士自1837年起书写
@@ -17066,11 +17130,14 @@ P02387,language,lang.northern_sotho,official,1780,circa,1826,circa,,,true,certai
 P02387,language,lang.northern_sotho,official,1828,circa,1879,exact,,,false,certain,enwiki;enwiki_pedi_g16b5;worldstatesmen_south_africa_bantu;pedi_independent_g16b5,Sepedi (Northern Sotho),佩迪语（北索托语）
 P02387,religion,rel.african_traditional,official,1780,circa,1826,circa,,,true,probable,enwiki;enwiki_pedi_g16b5;worldstatesmen_south_africa_bantu;pedi_independent_g16b5,The royal ancestors and rain-making; the Berlin mission expelled (1864),王家祖灵与祈雨；柏林传教团被逐（1864年）
 P02387,religion,rel.african_traditional,official,1828,circa,1879,exact,,,false,probable,enwiki;enwiki_pedi_g16b5;worldstatesmen_south_africa_bantu;pedi_independent_g16b5,The royal ancestors and rain-making; the Berlin mission expelled (1864),王家祖灵与祈雨；柏林传教团被逐（1864年）
+P02387,capital,place.tsate,centre,1780,circa,1826,circa,,,true,probable,enwiki,,
+P02387,capital,place.tsate,centre,1828,circa,1879,circa,,,false,probable,enwiki,,
 P02387,government_type,gov.mon,,1780,circa,1826,circa,,,true,probable,enwiki;enwiki_pedi_g16b5;worldstatesmen_south_africa_bantu;pedi_independent_g16b5,Kgoshi of the Maroteng with the council; subordinate chiefs bound by marriage to the ruling house,马罗滕的科希与议会；以婚姻系于王室的从属酋长
 P02387,government_type,gov.mon,,1828,circa,1879,exact,,,false,probable,enwiki;enwiki_pedi_g16b5;worldstatesmen_south_africa_bantu;pedi_independent_g16b5,Kgoshi of the Maroteng with the council; subordinate chiefs bound by marriage to the ruling house,马罗滕的科希与议会；以婚姻系于王室的从属酋长
 P02388,ethnic_group,eth.venda,ruling,1864,,1898,exact,,,true,certain,enwiki;enwiki_venda_g16b5;worldstatesmen_south_africa_bantu;venda_independent_g16b5,The Ramabulana Singo over the mahosi of western Soutpansberg,拉马布拉纳辛戈王室，统驭苏特潘斯山西部的马霍西
 P02388,language,lang.venda,official,1864,,1898,exact,,,true,certain,enwiki;enwiki_venda_g16b5;worldstatesmen_south_africa_bantu;venda_independent_g16b5,Tshivenda,奇文达语
 P02388,religion,rel.african_traditional,official,1864,,1898,exact,,,true,probable,enwiki;enwiki_venda_g16b5;worldstatesmen_south_africa_bantu;venda_independent_g16b5,"The royal ancestors, the makhadzi's rites and the sacred places of the Singo",王家祖灵、马卡兹的仪式与辛戈的圣地
+P02388,capital,place.soutpansberg,centre,1864,circa,1898,circa,,,true,probable,enwiki,,
 P02388,government_type,gov.mon,,1864,,1898,exact,,,true,probable,enwiki;enwiki_venda_g16b5;worldstatesmen_south_africa_bantu;venda_independent_g16b5,Thovhele with the makhadzi and khosimunene and the subordinate mahosi,托韦莱与马卡兹、霍西穆内内及从属的马霍西
 P02389,ethnic_group,eth.kalanga,majority,1835,circa,1885,,,,false,probable,enwiki;enwiki_tswana_g16b5;worldstatesmen_botswana_native;tswana_independent_g16b5,"The Kalanga subjects, with the Birwa, Tswapong and Sarwa (""a majority Bakalanga population"", enwiki)",卡兰加臣民，及比尔瓦、茨瓦蓬与萨尔瓦（英文维基：“多数为巴卡兰加人口”）
 P02389,ethnic_group,eth.tswana,ruling,1835,circa,1885,,,,true,certain,enwiki;enwiki_tswana_g16b5;worldstatesmen_botswana_native;tswana_independent_g16b5,The BamaNgwato royal house and kgotla,巴马恩瓦托王室与议事会
@@ -17109,6 +17176,7 @@ P02394,government_type,gov.rep,,1882,exact,1885,exact,,,true,probable,enwiki;enw
 P02395,ethnic_group,eth.boer,ruling,1886,exact,1891,exact,,,true,certain,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,"The Boer burghers, who alone held the vote and served in the commando",布尔公民，唯其有投票权并服役于民兵
 P02395,language,lang.dutch,official,1886,exact,1891,exact,,,true,certain,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,"Dutch, the language of the Volksraad, the laws and the church; the burghers spoke Cape Dutch (Afrikaans)",荷兰语，人民议会、法律与教会的语言；公民说开普荷兰语（阿非利卡语）
 P02395,religion,rel.protestantism,official,1886,exact,1891,exact,,,true,certain,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,The Dutch Reformed churches; citizenship limited to their members,荷兰归正宗诸教会；公民身份限于其信徒
+P02395,capital,place.vaalkop,centre,1886,circa,1891,circa,,,true,probable,enwiki,,
 P02395,government_type,gov.rep,,1886,exact,1891,exact,,,true,probable,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,A committee and its chairman under the constitution of 1886,依1886年宪法的委员会及其主席
 P02396,ethnic_group,eth.griqua,ruling,1813,circa,1871,exact,,,true,certain,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,The Griqua burghers under their kaptyn,首领治下的格里夸公民
 P02396,ethnic_group,eth.tswana,majority,1813,circa,1871,exact,,,false,probable,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,"Tlhaping and other Tswana, Korana and San around the Griqua towns",格里夸诸城周边的特拉平等茨瓦纳人、科拉纳人与桑人
@@ -17221,6 +17289,7 @@ P02416,language,lang.portuguese,major,1640,circa,1694,exact,,,false,disputed,enw
 P02416,religion,rel.catholicism,major,1640,circa,1694,exact,,,true,disputed,enwiki;enwiki_palmares_g17b1;maroons_independent_g17b1,"Churches in the mocambos (Blaer 1645), with African practices",诸莫坎博设教堂（布莱尔1645年），兼有非洲习俗
 P02416,capital,place.macaco,seat,1640,circa,1694,exact,,,true,probable,enwiki;enwiki_palmares_g17b1;maroons_independent_g17b1,Macaco on the Serra da Barriga,巴里加山的马卡科
 P02416,government_type,gov.mon,,1640,circa,1694,exact,,,true,probable,enwiki;enwiki_palmares_g17b1;maroons_independent_g17b1,"A king, perhaps elected by the chiefs of the mocambos, with his kin over the settlements and a council",或由诸莫坎博首领推举的国王，其亲属分掌诸聚落，并设议会
+P02417,capital,place.berbice_river,centre,1763,circa,1764,circa,,,true,probable,enwiki,,
 P02417,government_type,gov.military,,1763,exact,1764,exact,,,true,probable,enwiki;enwiki_berbice_g17b1;berbice_independent_g17b1,A self-proclaimed governor and the captains of the rising,自称的总督与起事诸首领
 P02418,language,lang.portuguese,official,1836,exact,1845,exact,,,true,certain,enwiki;enwiki_riograndense_g17b2;worldstatesmen_brazil_g17b2;enwiki_brazil_g17b2,Portuguese,葡萄牙语
 P02418,religion,rel.catholicism,official,1836,exact,1845,exact,,,true,certain,enwiki;enwiki_riograndense_g17b2;worldstatesmen_brazil_g17b2;enwiki_brazil_g17b2,"Catholicism, with its own apostolic vicar from 22 June 1838 in schism from the bishop of Rio de Janeiro",天主教，1838年6月22日起自设宗座代牧，与里约热内卢主教分立
@@ -17249,6 +17318,7 @@ P02422,government_type,gov.confed.tribal,,1841,exact,1879,exact,,,true,probable,
 P02423,ethnic_group,eth.ranquel,ruling,1836,circa,1879,exact,,,true,certain,enwiki;enwiki_pampas_g17b6;worldstatesmen_argentina_g17b6;rio_de_la_plata_chile_independent_g17b6,The Ranquel (Rankülche) of the Mamül Mapu,马穆尔马普的兰克尔人（兰丘切人）
 P02423,language,lang.mapudungun,official,1836,circa,1879,exact,,,true,probable,enwiki;enwiki_pampas_g17b6;worldstatesmen_argentina_g17b6;rio_de_la_plata_chile_independent_g17b6,"Mapudungun, the language of the toldos, the parliaments and the caciques' secretaries' interpreters (Spanish in the letters and treaties)",马普切语，营地、议会以及酋长的秘书与通译所用的语言（书信与条约用西班牙语）
 P02423,religion,rel.mapuche_religion,official,1836,circa,1879,exact,,,true,probable,enwiki;enwiki_pampas_g17b6;worldstatesmen_argentina_g17b6;rio_de_la_plata_chile_independent_g17b6,Mapuche religion (Calfucurá's blue stone; the ngillatun); Franciscan missions among the Ranquel from the 1870s,马普切宗教（卡尔富库拉的蓝石；恩吉亚屯祭典）；1870年代起方济各会在兰克尔人中传教
+P02423,capital,place.leuvuco,centre,1836,circa,1879,circa,,,true,probable,enwiki,,
 P02423,government_type,gov.confed.tribal,,1836,circa,1879,exact,,,true,probable,enwiki;enwiki_pampas_g17b6;worldstatesmen_argentina_g17b6;rio_de_la_plata_chile_independent_g17b6,"The principal cacique of Leuvucó over the capitanejos, with the parliaments of the caciques",莱武库首席酋长统辖小酋长，并有酋长议会
 P02424,ethnic_group,eth.taino,ruling,1470,circa,1496,exact,,,true,certain,enwiki;enwiki_taino_g18b1;independent_haiti_g18b1,Taíno caciques (Caonabo was born in the Lucayan islands),泰诺酋长（卡奥纳博生于卢卡亚群岛）
 P02424,language,lang.taino,official,1470,circa,1496,exact,,,true,probable,enwiki;enwiki_taino_g18b1;independent_haiti_g18b1,"Taíno, the language of the caciques and their people (no writing)",泰诺语，酋长及其人民的语言（无文字）
@@ -17439,6 +17509,7 @@ P02460,language,lang.spanish,official,1840,exact,1841,exact,,,true,certain,enwik
 P02460,religion,rel.catholicism,official,1840,exact,1841,exact,,,true,probable,enwiki;enwiki_panama_g19b6;worldstatesmen_panama_g19b6;costa_rica_panama_independent_g19b6,"Catholicism, the religion of the state",天主教，国教
 P02460,capital,place.panama_city,seat,1840,exact,1841,exact,,,true,certain,enwiki;enwiki_panama_g19b6;worldstatesmen_panama_g19b6;costa_rica_panama_independent_g19b6,"Panama City, the seat of the convention and of Herrera's government",巴拿马城，制宪大会与埃雷拉政府的驻地
 P02460,government_type,gov.rep.presidential,,1840,exact,1841,exact,,,true,probable,enwiki;enwiki_panama_g19b6;worldstatesmen_panama_g19b6;costa_rica_panama_independent_g19b6,A superior chief and from June 1841 a president under the constitution of 1841,最高首领，1841年6月起依1841年宪法为总统
+P02461,capital,place.bayano_river,centre,1552,circa,1558,circa,,,true,probable,enwiki,,
 P02461,government_type,gov.mon,,1552,,1558,,,,true,probable,enwiki;enwiki_panama_g19b6;costa_rica_panama_independent_g19b6,"A king chosen by the maroons, with captains and a ""bishop"" (Aguado)",逃奴推举的国王，下有首领与一位“主教”（阿瓜多）
 P02462,religion,rel.american_indigenous,predominant,1050,circa,1200,circa,,,true,probable,enwiki;enwiki_screened_g20b1;north_america_independent_g20b1,"The Mississippian cults of Cahokia (the woodhenges, the Mound 72 offerings)",卡霍基亚的密西西比崇拜（木阵、72号丘的献祭）
 P02462,capital,place.cahokia,seat,1050,circa,1200,circa,,,true,certain,enwiki;enwiki_screened_g20b1;north_america_independent_g20b1,"Cahokia, Monks Mound and the Grand Plaza",卡霍基亚，僧侣丘与大广场
@@ -17471,6 +17542,7 @@ P02467,government_type,gov.mon,,1620,circa,1671,,,,true,certain,enwiki;enwiki_ne
 P02468,ethnic_group,eth.narragansett,predominant,1620,circa,1645,,,,true,certain,enwiki;enwiki_new_england_g20b1;worldstatesmen_us_native_g20b1;north_america_independent_g20b1,The Narragansett and their tributaries,纳拉甘西特人及其纳贡者
 P02468,language,lang.narragansett,predominant,1620,circa,1645,,,,true,certain,enwiki;enwiki_new_england_g20b1;worldstatesmen_us_native_g20b1;north_america_independent_g20b1,"Narragansett, recorded in Williams's Key into the Language of America (1643)",纳拉甘西特语，见于威廉斯《美洲语言入门》（1643年）
 P02468,religion,rel.american_indigenous,predominant,1620,circa,1645,,,,true,certain,enwiki;enwiki_new_england_g20b1;worldstatesmen_us_native_g20b1;north_america_independent_g20b1,The Narragansett religion of Cautantowwit,考坦托维特的纳拉甘西特宗教
+P02468,capital,place.narragansett_country,centre,1620,circa,1645,circa,,,true,probable,enwiki,,
 P02468,government_type,gov.mon,,1620,circa,1645,,,,true,certain,enwiki;enwiki_new_england_g20b1;worldstatesmen_us_native_g20b1;north_america_independent_g20b1,"Chief sachems ruling jointly over the lesser sachems (""Their Government is Monarchicall"", Williams)",首席萨切姆共同统辖诸小萨切姆（威廉斯：“其政体为君主制”）
 P02469,ethnic_group,eth.berber,ruling,1430,circa,1563,,,,true,certain,enwiki;enwiki_debdou_c3;el_briga_debdou_c3,"The Beni Ourtajjin, a Zenata house kin to the Marinids",与马林同族的泽纳塔部贝尼·乌尔塔津家族
 P02469,language,lang.berber,major,1430,circa,1563,,,,false,probable,enwiki;enwiki_debdou_c3;el_briga_debdou_c3,"Berber, the language of the tribes of the Gada",柏柏尔语，加达山区诸部的语言
@@ -17532,6 +17604,7 @@ P02476,government_type,gov.mon,,-81,,-46,,,,true,certain,enwiki;enwiki_deferred_
 P02477,language,lang.spanish,major,1568,circa,1600,,,,true,disputed,enwiki;enwiki_deferred_g07_g17_c6;esmeraldas_c6,"Spanish, spoken by Illescas and in his dealings with the Audiencia",伊列斯卡斯所说并用于与检审庭往来的西班牙语
 P02477,religion,rel.american_indigenous,major,1568,circa,1600,,,,false,disputed,enwiki;enwiki_deferred_g07_g17_c6;esmeraldas_c6,The religions of the Nigua and Campaz communities,尼瓜与坎帕斯村社的宗教
 P02477,religion,rel.catholicism,major,1568,circa,1600,,,,true,disputed,enwiki;enwiki_deferred_g07_g17_c6;esmeraldas_c6,Catholic practice of the Illescas household (the friar Espinosa at Illescas's request),伊列斯卡斯家族的天主教（应其请而来的埃斯皮诺萨修士）
+P02477,capital,place.esmeraldas_coast,centre,1568,circa,1600,circa,,,true,probable,enwiki,,
 P02477,government_type,gov.mon,,1568,circa,1600,,,,true,probable,enwiki;enwiki_deferred_g07_g17_c6;esmeraldas_c6,A hereditary maroon chieftainship (the sons succeeded),世袭的逃奴首领制（由诸子继承）
 P02478,ethnic_group,eth.greek,ruling,-600,,-49,,,,true,certain,enwiki;enwiki_c11_s384,Ionian Greeks of Phocaean descent,福西亚裔的伊奥尼亚希腊人
 P02478,language,lang.ancient_greek,official,-600,,-49,,,,true,certain,enwiki;enwiki_c11_s384,Ionic Greek,伊奥尼亚希腊语

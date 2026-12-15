@@ -10,7 +10,7 @@ Windows may ask once whether Python may use the network: allow it on *private* n
 nothing stays open afterwards.
 
 Serves `site/` and maps `/data/` to `../build/data/` and `/media/` to `../build/media/` (the folders build.py and
-fetch_media.py write to), so nothing generated is copied into the repository.
+fetch_media.py write to), so nothing generated is copied into the repository; `/geo/` to `geo/` (map geometry, S524).
 """
 import argparse, functools, http.server, os, socket, webbrowser
 
@@ -22,7 +22,8 @@ BUILD = os.path.join(os.path.dirname(REPO), 'build')
 class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         p = path.split('?', 1)[0].split('#', 1)[0]
-        for prefix, root in (('/data/', os.path.join(BUILD, 'data')), ('/media/', os.path.join(BUILD, 'media'))):
+        for prefix, root in (('/data/', os.path.join(BUILD, 'data')), ('/media/', os.path.join(BUILD, 'media')),
+                             ('/geo/', os.path.join(REPO, 'geo'))):                   # S524: map geometry (Stage 5)
             if p.startswith(prefix):
                 rel = http.server.SimpleHTTPRequestHandler.translate_path(self, '/' + p[len(prefix):])
                 return os.path.join(root, os.path.relpath(rel, self.directory))

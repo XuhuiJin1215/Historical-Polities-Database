@@ -1,6 +1,7 @@
 // Polity page: everything about one polity (S386; redesigned S387)
 import { S, t, L, other, route, core, load, loadPolity, esc, fr, fy, frRuler, term, en, linScale, scoreColor, textOn, gchip, gstrip, gradeTiles, scoreBlock, DIMS,
          svgEl, tip, TOUCH, replaceHash, fmtNum, fmtArea, fmtPop, avatar, plink, nameHtml, contId, PRESENT, endOf } from './app.js';
+import { polityMap } from './politymap.js';
 // a ruler's remark and source note are stored apart since S448 (standards v1.70 A.1)
 const rnote = r => ({ text: L(r, 'note'), cite: L(r, 'source_note') });
 
@@ -589,6 +590,7 @@ route(/^\/polity\/(P\d{5})(?:\/(-?\d+))?(?:\/([a-z]+))?$/, async (m, main, live)
   document.title = `${label(P)} · Historical Polities`;
   const parts = {
     chron: `<p class="hint-scroll">${t('hint.chron')}</p><div class="chron" id="chron" tabindex="0" role="region" aria-label="${t('sec.chron')}"></div><div class="readout" id="readout" aria-live="polite"></div>`,
+    map: S.data.meta?.counts?.mapped_polities ? '<div id="pmap"></div>' : '',        // Stage 5f (S528): the polity through its years on a map
     rating: ratings(P),
     profile: profile(P),
     rulers: rulers(P),
@@ -607,7 +609,7 @@ route(/^\/polity\/(P\d{5})(?:\/(-?\d+))?(?:\/([a-z]+))?$/, async (m, main, live)
   const ro = main.querySelector('#readout'), toc = main.querySelector('.toc');
   const peak = (P.phases || []).reduce((a, b) => (b.score ?? 0) > (a?.score ?? -1) ? b : a, null);
   let year = m[2] !== undefined ? +m[2] : peak ? Math.round((peak.start + endOf(peak.end)) / 2) : P.start;
-  const pbHost = main.querySelector('#pb-host'); let pbW = 0;
+  const pbHost = main.querySelector('#pb-host'); let pbW = 0, pm = null;
   const drawPf = () => { if (pbHost && pbHost.clientWidth && Math.abs(pbHost.clientWidth - pbW) > 20) { pbW = pbHost.clientWidth; drawProfile(P, pbHost); } };
   const draw = () => { const c = main.querySelector('#chron'); if (!c.clientWidth) return; chronicle(P, c, y => { year = y; ro.innerHTML = readoutHtml(P, y); })(year); };
   const show = (k, push) => {
@@ -615,6 +617,7 @@ route(/^\/polity\/(P\d{5})(?:\/(-?\d+))?(?:\/([a-z]+))?$/, async (m, main, live)
     toc.querySelectorAll('a').forEach(a => a.setAttribute('aria-selected', a.dataset.sec === k));
     main.querySelectorAll('section.blk').forEach(sec => sec.hidden = sec.id !== 's-' + k);
     if (k === 'chron') draw();
+    if (k === 'map') { pm = pm || polityMap(main.querySelector('#pmap'), P, { getYear: () => year, setYear: y => { year = y; } }); pm.show(); }
     if (k === 'profile') drawPf();
     if (push) { replaceHash(`#/polity/${id}/${k}`); if (toc.getBoundingClientRect().top < 62) window.scrollTo(0, window.scrollY + main.querySelector('#s-' + k).getBoundingClientRect().top - 112); }
   };

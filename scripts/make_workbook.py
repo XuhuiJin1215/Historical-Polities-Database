@@ -38,7 +38,7 @@ ENUM_LISTS = {  # name of the hidden list -> values (from the validator, so they
     'evidence_tier': ['A', 'B', 'C'], 'name_type': ['official', 'conventional', 'historiographic', 'alternative'],
     'relation_type': sorted(ENUM['relation_type']), 'attribute': list(ATTR_VOCAB),
     'attribute_role': ['official', 'ruling', 'liturgical', 'seat', 'secondary', 'predominant', 'majority', 'major', 'minor',
-                       'small', 'minimal', 'symbolic'],   # v1.6 (S71); symbolic = legacy capital rows
+                       'small', 'minimal', 'symbolic', 'centre'],   # v1.6 (S71); symbolic = legacy capital rows; centre v1.29 (S526)
     'vocab_level': ['family', 'tradition', 'branch', 'school', 'language', 'stage', 'grouping', 'people', 'type'],
     'ruler_role': sorted(ENUM['ruler_role']), 'rating_method': ['legacy', 'manual', 'ai_assisted'],
     'gender': ['m', 'f', 'n'], 'bool': ['true', 'false'], 'grade': GRADES,
@@ -49,6 +49,8 @@ ENUM_LISTS = {  # name of the hidden list -> values (from the validator, so they
     'flag_evidence': ['official', 'attested', 'depicted'],                                            # v1.9 (S79)
     'licence': ['public_domain', 'cc0', 'cc_by', 'cc_by_sa', 'other'],
     'exclusion_outcome': sorted(ENUM['exclusion_outcome']), 'crosswalk_relation': ['same', 'part', 'contains', 'composite'],   # v1.10
+    'crosswalk_draw': ['fill', 'outline', 'colony'],                                                  # v1.28 (S525)
+    'coord_precision': ['approx', 'region'],                                                          # v1.29 (S526)
 }
 VOCAB_SHEETS = {  # list name -> sheet holding the ids in column A
     'regions': 'vocab_regions', 'countries': 'vocab_countries', 'ethnic_groups': 'vocab_ethnic_groups',
@@ -82,8 +84,8 @@ DROPDOWNS = {
               'commons_file': ('media', 0)},                                                       # v1.9 (S79)
     'media': {'licence': ('licence', 1), 'attribution_required': ('bool', 1)},
     'exclusions': {'region_id': ('regions', 1), 'outcome': ('exclusion_outcome', 1), 'related_polity_id': ('polities', 0)},   # v1.10
-    'crosswalk_cliopatria': {'polity_id': ('polities', 1), 'relation': ('crosswalk_relation', 1)},
-    'vocab_places': {'country': ('countries', 1)},
+    'crosswalk_cliopatria': {'polity_id': ('polities', 1), 'relation': ('crosswalk_relation', 1), 'draw': ('crosswalk_draw', 1)},
+    'vocab_places': {'country': ('countries', 1), 'coord_precision': ('coord_precision', 1)},
     'vocab_titles': {'gender': ('gender', 1)},
     'vocab_countries': {'is_current': ('bool', 1)},
     'vocab_religions': {'level': ('vocab_level', 1), 'parent': ('religions', 1)},

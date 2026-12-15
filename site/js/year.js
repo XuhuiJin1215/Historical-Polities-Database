@@ -2,6 +2,7 @@
 import { S, t, DIMS, gchip, loadPolity, CONTINENTS, inRegions, regionPicker, wireRegionPicker, contId, L, route, core, load, esc, fr, fy, term, en, timeScale, gstrip, gradeTiles, scoreBlock, svgEl, tip,
          avatar, nameHtml, plink, PRESENT, endOf, replaceHash } from './app.js';
 import { evKind } from './polity.js';
+import { yearMap } from './yearmap.js';
 
 const Q = { group: 'score', regions: new Set(), q: '', open: new Set(), edge: false };      // one ranking by phase score is the default (S387)
 let densCache = null;
@@ -144,13 +145,14 @@ async function showWhy(btn) {
   host.innerHTML = `<div class="why-h">${gchip(ph?.grades?.[d])}<b>${esc(en('dimension', d))}</b></div><p>${esc(w ? (w[S.lang] || w.en) : t('r.nowhy'))}</p>`;
 }
 
-async function sidePanel(host, year, live) {
+async function sidePanel(host, year, live, onEvents) {
   host.innerHTML = `<section><h2>${t('y.events', fy(year))}</h2><p class="faint small">${t('loading')}</p></section>`;
   const [E, A, U] = await Promise.all([load('events'), load('administrations'), load('unions')]);
   if (!live()) return;
   const evs = Object.entries(E).filter(([, e]) => e.start <= year && year <= (e.end ?? e.start)).sort((a, b) => (b[1].start - a[1].start) || ((a[1].month ?? 13) - (b[1].month ?? 13)) || ((a[1].day ?? 32) - (b[1].day ?? 32)));
   const ad = Object.values(A).filter(a => a.start <= year && year <= endOf(a.end));
   const un = Object.entries(U).filter(([, u]) => u.start <= year && year <= endOf(u.end));
+  onEvents?.(evs, year);                         // S529: the Year map pins the events that have a place
   const MON = S.lang === 'zh' ? m => `${m}月` : m => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1];
   host.innerHTML = `<section><h2>${t('y.events', fy(year))}<span class="n">${evs.length}</span></h2>
     ${evs.length ? evs.slice(0, 60).map(([id, e]) => `<div class="ev"><span class="mk ek-${evKind(e.type)}"></span><div>
@@ -178,6 +180,7 @@ route(/^\/year(?:\/(-?\d+))?$/, async (m, main, live) => {
       <div class="qy-steps">${[-100, -10, -1].map(d => `<button data-d="${d}">${d}</button>`).join('')}${[1, 10, 100].map(d => `<button data-d="${d}">+${d}</button>`).join('')}</div>
     </div>
     <div class="qy-slider" id="slider"></div>
+    <section class="ym" id="ymap" aria-label="${t('m.map')}"></section>
     <div class="ctl">
       <label class="fld"><span class="k">${t('y.group')}</span><select id="grp">${opt('score', t('y.g.score'))}${opt('region', t('y.g.region'))}${opt('name', t('y.g.name'))}${opt('start', t('y.g.start'))}</select></label>
       ${regionPicker('y-reg', Q.regions)}
@@ -188,7 +191,7 @@ route(/^\/year(?:\/(-?\d+))?$/, async (m, main, live) => {
     <p class="faint small qy-note">${t('y.note')}</p>
     <div class="qy-grid"><div id="list"></div><aside class="side" id="side"></aside></div></div>`;
   const inp = main.querySelector('#yr'), list = main.querySelector('#list'), side = main.querySelector('#side');
-  let rows = [];
+  let rows = [], curVis = null, map = null;
   // the number is shown without its era; the switch beside it says BCE or CE (前/公元) and turns one into the other (S520 #13)
   const showYear = () => {
     inp.value = Math.abs(year);
@@ -207,6 +210,8 @@ route(/^\/year(?:\/(-?\d+))?$/, async (m, main, live) => {
       list.innerHTML = rs.length ? `<section class="qy-region flat">${(f ? [...rs].sort(f) : rs).map(r => box(r, year, YD.roles)).join('')}</section>` : none;
     }
     list.classList.toggle('by-region', Q.group === 'region');
+    curVis = rs.length === rows.length ? null : new Set(rs.map(r => r.p.id));
+    map?.filter(curVis);
   };
   list.addEventListener('click', ev => { const b = ev.target.closest('.pb-ph button.gt'); if (b) showWhy(b); });
   list.addEventListener('toggle', ev => {
@@ -220,8 +225,12 @@ route(/^\/year(?:\/(-?\d+))?$/, async (m, main, live) => {
     year = clampYear(y); try { localStorage.setItem('hp-year', year); } catch (e) {}
     replaceHash('#/year/' + year);
     rows = rowsFor(year, YD, index);
-    showYear(); renderList(); setMark?.(year); sidePanel(side, year, live);
+    showYear(); renderList(); setMark?.(year); sidePanel(side, year, live, (evs, y) => map?.events(evs, y));
+    for (const r of rows) r.lead = leaders(r, year);
+    map.update(year, rows, curVis);
   };
+  // the Year map (Stage 5e, S527): tapping a polity on a phone also opens its box in the list
+  map = yearMap(main.querySelector('#ymap'), { onTap: id => { Q.open.add(id); } });
   setMark = slider(main.querySelector('#slider'), YD.polities, year, y => setYear(y));
   // a plain number keeps the era shown on the switch; "-200", "200 BCE" or 前200 mean BCE, "+200", "200 CE" or 公元200 mean CE
   inp.addEventListener('change', () => {

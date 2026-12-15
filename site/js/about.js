@@ -26,7 +26,7 @@ route(/^\/about$/, async () => {
       <dt>${t('ab.n.fl')}</dt><dd>${fmtNum(c.flags, 0)}</dd><dt>${t('ab.ver')}</dt><dd>${t('colo.versions', meta.standards_version, meta.schema_version, meta.rubric_version)}</dd>
       <dt>${t('colo.built')}</dt><dd>${esc(meta.built.slice(0, 10))}</dd></dl>
     <p style="margin-top:1rem">${t('ab.repo')}</p>
-    <h2>${t('ab.credits')}</h2><p>${t('ab.credits.p')}</p>
+    <h2>${t('ab.credits')}</h2><p>${t('ab.maps.p')}</p><p>${t('ab.credits.p')}</p>
     <details class="fold"><summary>${t('ab.credits.show', credits.length)}</summary><ul class="src">${credits.map(([f, m]) => `<li><a href="${esc(m.page)}" rel="noopener">${esc(f)}</a> — ${esc(m.author || '')}, <a href="${esc(m.licence_url || '#')}" rel="noopener">${esc(m.licence_name || m.licence)}</a></li>`).join('')}</ul></details>
   </div>`;
 }, 'about');

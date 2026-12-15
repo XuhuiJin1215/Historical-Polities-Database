@@ -21,6 +21,7 @@ import csv, collections, datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from validate import SPEC, grade, era_years, DUR_T, DIMS, ATTR_VOCAB     # single source of truth
 from validate import DISPLAY_TEXT, PLAIN_TEXT, code_hits, display_key, row_key     # S445 (standards v1.69 §8); PLAIN_TEXT S450
+from validate import parse_draw_years, parse_hatch_years                  # v1.28 (S525); v1.30 (S529)
 from export import SORT
 import changelog                                                       # S449: the change log in parts
 import zh_names                                                        # S452: Chinese name form rules (V52)
@@ -1112,6 +1113,27 @@ class Data:
         self._note('add_administration', aid, f'{name_en} ({type}) {start}–{end or "present"} by {";".join(ids)}', source)
         return aid
 
+    def set_administration(self, aid, *, source, reason='', **fields):
+        """Change fields of an administration (S529). Same fields as add_administration, plus the names, years and type."""
+        self._need(source, 'set_administration'); self._check_sources(source)
+        a = next((r for r in self.t['administrations'] if r['admin_id'] == aid), None)
+        if a is None:
+            raise EditError(f'no administration {aid}')
+        allowed = {'name_en', 'name_zh', 'type', 'start', 'end', 'start_precision', 'end_precision', 'native_polity_id',
+                   'present_day_codes', 'wikidata', 'certainty', 'note_en', 'note_zh'}
+        bad = set(fields) - allowed
+        if bad:
+            raise EditError(f'set_administration: fields not allowed: {sorted(bad)}')
+        if fields.get('native_polity_id'):
+            self.polity(fields['native_polity_id'])
+        changes = []
+        for k, v in fields.items():
+            if a[k] != str(v):
+                changes.append(f'{k} {a[k]!r} -> {str(v)!r}'); a[k] = str(v)
+        if changes:
+            self._touch('administrations')
+            self._note('set_administration', aid, '; '.join(changes) + (f'. {reason}' if reason else ''), source)
+
     # ------------------------------------------------------------ events (schema v1.8, standards v1.31 §4a; S76)
     EVENT_FIELDS = ('name_en', 'name_zh', 'type', 'start', 'end', 'start_precision', 'end_precision', 'start_month', 'start_day',
                     'place_id', 'wikidata', 'certainty', 'source', 'note_en', 'note_zh')
@@ -1345,20 +1367,41 @@ class Data:
         self._touch('exclusions', 'retired_ids')
         self._note('delete_row', xid, f'exclusions {json.dumps(r, ensure_ascii=False)}. {reason}', source)
 
-    def set_crosswalk(self, pid, cliopatria_name, *, relation, release='v0.21', wikidata='', note_en='', note_zh='', source=''):
+    def set_crosswalk(self, pid, cliopatria_name, *, relation, draw=None, draw_years=None, hatch_years=None, release='v0.2.1',
+                      wikidata='', note_en='', note_zh='', source=''):
         """Add or update the Cliopatria match of a polity (S81 D7). `source` is optional (the crosswalk is not a fact about
-        the polity) and goes to the log only."""
+        the polity) and goes to the log only. v1.28 (S525): `draw` (fill, outline, colony) says how the row's shapes are
+        drawn and is required for a new row; `draw_years` limits the years whose shapes are used (FROM:TO;...). Omitted on an
+        existing row, both keep their values. v1.30 (S529): `hatch_years` (FROM:TO[=ISO,ISO];...) splits a filled row's shapes
+        in those years by present-day borders: land outside the home countries is drawn hatched (scripts/build_pieces.py)."""
         self.polity(pid)
         if relation not in ('same', 'part', 'contains', 'composite'):
             raise EditError(f'set_crosswalk: relation {relation!r} not allowed')
-        new = {'polity_id': pid, 'cliopatria_name': cliopatria_name, 'relation': relation, 'wikidata': wikidata,
-               'release': release, 'note_en': note_en, 'note_zh': note_zh}
         r = next((x for x in self.t['crosswalk_cliopatria'] if x['polity_id'] == pid and x['cliopatria_name'] == cliopatria_name), None)
+        if draw is None:
+            if r is None:
+                raise EditError(f'set_crosswalk: a new row needs draw (fill, outline or colony): {pid} {cliopatria_name!r}')
+            draw = r['draw']
+        if draw_years is None:
+            draw_years = r['draw_years'] if r else ''
+        if hatch_years is None:
+            hatch_years = r.get('hatch_years', '') if r else ''
+        if draw not in ('fill', 'outline', 'colony'):
+            raise EditError(f'set_crosswalk: draw {draw!r} not allowed')
+        if hatch_years and (parse_hatch_years(hatch_years) is None or draw != 'fill'):
+            raise EditError(f'set_crosswalk: hatch_years {hatch_years!r} must be FROM:TO[=ISO,...] ranges on a filled row')
+        if relation == 'composite' and draw == 'fill':
+            raise EditError(f'set_crosswalk: a composite is never filled (S525): {pid} {cliopatria_name!r}')
+        if draw_years and parse_draw_years(draw_years) is None:
+            raise EditError(f'set_crosswalk: draw_years {draw_years!r} must be FROM:TO ranges separated by ";"')
+        new = {'polity_id': pid, 'cliopatria_name': cliopatria_name, 'relation': relation, 'draw': draw,
+               'draw_years': draw_years, 'hatch_years': hatch_years, 'wikidata': wikidata, 'release': release,
+               'note_en': note_en, 'note_zh': note_zh}
         if r is None:
             self.t['crosswalk_cliopatria'].append(new)
-            self._note('set_crosswalk', pid, f'+ {cliopatria_name!r} ({relation}, {release})', source)
+            self._note('set_crosswalk', pid, f'+ {cliopatria_name!r} ({relation}, draw {draw}{", years " + draw_years if draw_years else ""}{", hatch " + hatch_years if hatch_years else ""}, {release})', source)
         else:
-            changes = [f'{k} {r[k]!r} -> {v!r}' for k, v in new.items() if r[k] != v]
+            changes = [f'{k} {r.get(k, "")!r} -> {v!r}' for k, v in new.items() if r.get(k, '') != v]
             if not changes:
                 return
             r.update(new)

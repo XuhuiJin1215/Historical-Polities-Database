@@ -128,7 +128,7 @@ V53_SCOPE = {'data/phases.csv': ['note_zh'], 'data/events.csv': ['note_zh'], 'da
              'data/spans.csv': ['note_zh'], 'data/polity_attributes.csv': ['note_zh'], 'data/relations.csv': ['note_zh'],   # h3 (S505, S504 D2 a)
              'data/measures.csv': ['note_zh'], 'data/exclusions.csv': ['reason_zh'], 'data/flags.csv': ['note_zh'],
              'data/administrations.csv': ['note_zh']}                                                                       # h4 as read
-NOTE_LATIN_ALLOW = ['.tv', 'e.max', 'v0.21', 'ctext', 'rulers.org']   # S457: a domain name and a product name; S505: the Cliopatria version string and two source names
+NOTE_LATIN_ALLOW = ['.tv', 'e.max', 'v0.2.1', 'ctext', 'rulers.org']   # S457: a domain name and a product name; S505: the Cliopatria version string (v0.2.1 from S524) and two source names
 _H = r'[㐀-鿿]'
 _N_ASCII_BR = re.compile(rf'(?<={_H})\(|\((?={_H})|(?<={_H})\)|\)(?={_H})')
 _N_ASCII_P = re.compile(rf'(?<={_H})[,;:?!](?=\s?{_H})')

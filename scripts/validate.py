@@ -1,4 +1,4 @@
-"""Validator for the Historical Polities v2 data (schema v1.26 (S521: one region per polity, polities.note_place, countries.continent); v1.23, §4 checks V1–V53 (V49, V50 in S448; V51 in S449; V48 extended and V48, V50 errors in S450; V52 in S452; V53 in S457); V44 narrowed in S126; V46 added in S138b; V47 and
+"""Validator for the Historical Polities v2 data (schema v1.31 (S531: hatch_years home @YEAR); v1.30 (S529: crosswalk hatch_years); v1.29 (S526: places.coord_precision, capital role centre); v1.28 (S525: crosswalk draw, draw_years); v1.27 (S524: Cliopatria release tag v0.2.1); v1.26 (S521: one region per polity, polities.note_place, countries.continent); v1.23, §4 checks V1–V53 (V49, V50 in S448; V51 in S449; V48 extended and V48, V50 errors in S450; V52 in S452; V53 in S457); V44 narrowed in S126; V46 added in S138b; V47 and
 docs/accepted-warnings.csv added in S367; V48 and V29 through the accepted-warnings list in S445).
 
 Standard library only, so it runs anywhere (locally and in GitHub Actions).
@@ -6,7 +6,7 @@ Usage:  python scripts/validate.py [--repo .] [--max 20] [--strict] [--show-acce
 Exit code 1 if there are errors (or open warnings with --strict). V48 and V50 are errors from the M1g close (S450 D3 a). Warnings listed in docs/accepted-warnings.csv (check, id, match,
 reason, session) are counted as accepted and not shown, unless --show-accepted (schema v1.15 §4.1, S366 D2 a).
 """
-import math, argparse, csv, collections, datetime, os, re, sys
+import math, argparse, csv, collections, datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import changelog                                     # S449: the change log in parts
 import zh_names                                      # S452: Chinese name form rules (V52)
@@ -51,8 +51,8 @@ SPEC = {  # file -> [(column, required)]
     'data/exclusions.csv': [('exclusion_id', REQ), ('name_en', REQ), ('name_zh', REQ), ('start', REQ), ('end', OPT),
         ('start_precision', OPT), ('end_precision', OPT), ('region_id', REQ), ('outcome', REQ), ('related_polity_id', OPT),
         ('reason_en', REQ), ('reason_zh', REQ), ('source', REQ), ('session', REQ)],         # v1.10 (S82; standards I6, S81 D3)
-    'data/crosswalk_cliopatria.csv': [('polity_id', REQ), ('cliopatria_name', REQ), ('relation', REQ), ('wikidata', OPT),
-        ('release', REQ), ('note_en', OPT), ('note_zh', OPT)],                              # v1.10 (S82; S81 D7)
+    'data/crosswalk_cliopatria.csv': [('polity_id', REQ), ('cliopatria_name', REQ), ('relation', REQ), ('draw', REQ),
+        ('draw_years', OPT), ('hatch_years', OPT), ('wikidata', OPT), ('release', REQ), ('note_en', OPT), ('note_zh', OPT)],   # v1.10 (S82; S81 D7); draw v1.28 (S525); hatch_years v1.30 (S529)
     'data/phases.csv': [('phase_id', REQ), ('polity_id', REQ), ('name_en', REQ), ('name_zh', OPT), ('start', REQ), ('end', OPT),
         ('note_en', OPT), ('note_zh', OPT), ('legacy_score', OPT)],
     'data/ratings.csv': [('scope_id', REQ)] + [(d, REQ) for d in ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')]
@@ -149,7 +149,8 @@ VOCAB = {  # file -> (id prefix, extra columns)
     'languages': ('lang.', [('level', OPT), ('iso639_3', OPT), ('glottocode', OPT), ('wikidata', OPT)]),
     'religions': ('rel.', [('level', OPT), ('wikidata', OPT)]),
     'ideologies': ('ideo.', [('wikidata', OPT)]),                                   # v1.6 (S71)
-    'places': ('place.', [('modern_en', OPT), ('modern_zh', OPT), ('country', OPT), ('lat', OPT), ('lon', OPT), ('wikidata', OPT)]),
+    'places': ('place.', [('modern_en', OPT), ('modern_zh', OPT), ('country', OPT), ('lat', OPT), ('lon', OPT), ('wikidata', OPT),
+                          ('coord_precision', OPT)]),                            # coord_precision v1.29 (S526)
     'government_types': ('gov.', [('roles', REQ), ('definition_en', OPT), ('definition_zh', OPT)]),
     'titles': ('title.', [('gender', REQ), ('rank_note', OPT)]),
     'event_types': ('evt.', [('level', REQ)]),                                       # v1.8 (S77; standards §4a D6)
@@ -180,6 +181,8 @@ ENUM = {
     'exclusion_outcome': {'i1', 'i2_t1', 'i2_t2', 'i2_t3', 'i3', 'i4', 'i5_v1', 'i5_v2', 'i5_v3', 'filter', 'non_polity',
                           'defer'},                                                             # v1.10 (S81 D2/D3)
     'crosswalk_relation': {'same', 'part', 'contains', 'composite'},                            # v1.10 (S81 D7)
+    'crosswalk_draw': {'fill', 'outline', 'colony'},                                            # v1.28 (S524 D4)
+    'coord_precision': {'approx', 'region'},                                                    # v1.29 (S526)
     'note_place': {'page', 'sources'},                                                          # v1.26 (S520 D4)
     'continent': {'africa', 'america', 'asia', 'europe', 'oceania'},                            # v1.26 (S520 D10; UN M49)
     'bool': {'true', 'false'},
@@ -194,7 +197,7 @@ STATUS = {'ethnic_group': {'ruling'}, 'language': {'official', 'liturgical'}, 'r
 LEGACY_ROLES = {'capital': {'symbolic'}}   # legacy rows, replaced in the Stage 3 batches (S70 D10); zero by the Stage 3 close
 ATTR_ROLES = {'ethnic_group': STATUS['ethnic_group'] | set(BANDS), 'language': STATUS['language'] | set(BANDS),
               'religion': STATUS['religion'] | set(BANDS), 'ideology': STATUS['ideology'],
-              'capital': {'seat', 'official', 'secondary'} | LEGACY_ROLES['capital'], 'government_type': {''}}
+              'capital': {'seat', 'official', 'secondary', 'centre'} | LEGACY_ROLES['capital'], 'government_type': {''}}
 VOCAB_LEVELS = {'religions': ('family', 'tradition', 'branch', 'school'),      # top -> bottom (S70 D7–D9)
                 'languages': ('family', 'branch', 'language', 'stage'),
                 'ethnic_groups': ('grouping', 'people'),
@@ -209,7 +212,43 @@ RE_ID = {'polity': re.compile(r'P\d{5}$'), 'phase': re.compile(r'P\d{5}-\d{2}$')
 RE_ID['admin'] = re.compile(r'A\d{4}$')
 RE_ID['event'] = re.compile(r'E\d{5}$')                                         # v1.8 (S77)
 RE_ID['exclusion'] = re.compile(r'X\d{4}$')                                     # v1.10 (S82)
-RE_RELEASE = re.compile(r'v\d+\.\d+$')                                          # Cliopatria release, e.g. v0.21
+def parse_draw_years(v):
+    """'1961:' / ':1278' / '587:1943;1945:1945' -> [(lo, hi), ...] (open ends as +-10**6); None if malformed (v1.28, S525)."""
+    out = []
+    for part in v.split(';'):
+        m = re.fullmatch(r'(-?[1-9][0-9]*)?:(-?[1-9][0-9]*)?', part)
+        if not m:
+            return None
+        lo = int(m.group(1)) if m.group(1) else -10 ** 6
+        hi = int(m.group(2)) if m.group(2) else 10 ** 6
+        if lo > hi or (out and lo <= out[-1][1]):
+            return None
+        out.append((lo, hi))
+    return out
+
+
+def parse_hatch_years(v):
+    """v1.30 (S529): '1415:' / '1707:1800;1801:1922=GBR,IRL;1923:' -> [(lo, hi, codes or None), ...]: in these years the
+    row's shapes are split by present-day borders; land outside the polity's home countries (those of its capitals in the
+    year, or the ISO codes after '=') is drawn hatched. v1.31 (S531 D3): a home code may also be '@YEAR', the row's own
+    Cliopatria shape alive in that year ('1914:1918=@1913', '1936:=@1937,AUT'). None if malformed."""
+    out = []
+    for part in v.split(';'):
+        rng, _, codes = part.partition('=')
+        w = parse_draw_years(rng)
+        if w is None or len(w) != 1:
+            return None
+        cs = codes.split(',') if codes else None
+        if cs is not None and not all(re.fullmatch(r'[A-Z]{3}|@-?[1-9]\d*', c) for c in cs):
+            return None
+        lo, hi = w[0]
+        if out and lo <= out[-1][1]:
+            return None
+        out.append((lo, hi, cs))
+    return out
+
+
+RE_RELEASE = re.compile(r'v\d+(\.\d+)+$')                                     # Cliopatria release tag, e.g. v0.2.1 (S524)
 SLUG = re.compile(r'[a-z0-9_.]+$')
 # v1.7 (S72 D13): administered territories that count to their first administrator (standards §7b); the rest count to nobody
 ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}
@@ -447,6 +486,7 @@ def main():
         en('data/exclusions.csv', i, 'outcome', r['outcome'], 'exclusion_outcome', 'exclusion_outcome')
     for i, r in enumerate(D('crosswalk_cliopatria'), start=2):
         en('data/crosswalk_cliopatria.csv', i, 'relation', r['relation'], 'crosswalk_relation', 'crosswalk_relation')
+        en('data/crosswalk_cliopatria.csv', i, 'draw', r['draw'], 'crosswalk_draw', 'crosswalk_draw')
     for vf, levels in VOCAB_LEVELS.items():                 # v1.6: vocabulary levels, parent above child
         lv = {t['id']: t['level'] for t in Vv(vf)}
         for i, t in enumerate(Vv(vf), start=2):
@@ -1221,13 +1261,51 @@ def main():
         if ruler_count[pid]:
             R.warn('V41', f'{pid} {r["name_en"]}: tier C with {ruler_count[pid]} ruler rows (T-C5: none unless names survive; then consider tier B)')
 
-    # ---------- V42: Cliopatria crosswalk (schema v1.10; S81 D7) ----------
+    # ---------- V42: Cliopatria crosswalk (schema v1.10; S81 D7; v1.27 S524: names and release against geo/) ----------
+    geo_names, geo_release, geo_rel, geo_years = None, None, set(), collections.defaultdict(list)
+    if os.path.exists(os.path.join(a.repo, 'geo', 'manifest.json')):
+        with open(os.path.join(a.repo, 'geo', 'manifest.json'), encoding='utf-8') as gf:
+            geo_release = json.load(gf)['cliopatria_release']
+        with open(os.path.join(a.repo, 'geo', 'shapes.csv'), encoding='utf-8', newline='') as gf:
+            for g in csv.DictReader(gf):
+                geo_years[g['name']].append((int(g['from']), int(g['to'])))
+                if g['type'] == 'RELATION':
+                    geo_rel.add(g['name'])
+        geo_names = set(geo_years)
     for i, r in enumerate(D('crosswalk_cliopatria'), start=2):
         f = 'data/crosswalk_cliopatria.csv'
+        if geo_names is not None and r['cliopatria_name'] not in geo_names:
+            R.err('V42', f'{f}:{i} {r["polity_id"]}: {r["cliopatria_name"]!r} is not a name in geo/shapes.csv (Cliopatria {geo_release})')
+        # v1.28 (S525): how the row is drawn, and in which years
+        if r['cliopatria_name'] in geo_rel and r['draw'] != 'outline':
+            R.err('V42', f'{f}:{i} {r["polity_id"]}: {r["cliopatria_name"]!r} is a Cliopatria RELATION entity (two states together): draw must be outline (S524 D3)')
+        if r['relation'] == 'composite' and r['draw'] == 'fill':
+            R.err('V42', f'{f}:{i} {r["polity_id"]}: a composite (the polity with its dependencies) is never filled: outline or colony (S525)')
+        if r['draw_years']:
+            win = parse_draw_years(r['draw_years'])
+            if win is None:
+                R.err('V42', f'{f}:{i} {r["polity_id"]}: draw_years {r["draw_years"]!r} must be ranges FROM:TO separated by ";" (an end may be empty), ascending, without year 0')
+            elif geo_names is not None and r['cliopatria_name'] in geo_years and not any(
+                    max(a, lo) <= min(b, hi) for a, b in geo_years[r['cliopatria_name']] for lo, hi in win):
+                R.err('V42', f'{f}:{i} {r["polity_id"]}: draw_years {r["draw_years"]!r} leaves no shape of {r["cliopatria_name"]!r}')
+        if r.get('hatch_years'):                                 # v1.30 (S529): the colonies and occupations layer
+            hw = parse_hatch_years(r['hatch_years'])
+            if hw is None:
+                R.err('V42', f'{f}:{i} {r["polity_id"]}: hatch_years {r["hatch_years"]!r} must be ranges FROM:TO, each with optional =ISO,ISO home codes, separated by ";", ascending')
+            elif r['draw'] != 'fill':
+                R.err('V42', f'{f}:{i} {r["polity_id"]}: hatch_years only on a filled row (the split of its own shapes), not {r["draw"]!r}')
+            elif any(c not in vocab_ids['countries'] for _, _, cs in hw for c in (cs or []) if not c.startswith('@')):
+                R.err('V42', f'{f}:{i} {r["polity_id"]}: hatch_years names a code not in vocab/countries.csv')
+            elif geo_names is not None and any(                 # v1.31 (S531): '@YEAR' must name a year with a shape
+                    not any(a <= int(c[1:]) <= b for a, b in geo_years.get(r['cliopatria_name'], ()))
+                    for _, _, cs in hw for c in (cs or []) if c.startswith('@')):
+                R.err('V42', f'{f}:{i} {r["polity_id"]}: hatch_years @YEAR names a year with no shape of {r["cliopatria_name"]!r}')
+        if geo_release and r['release'] != geo_release:
+            R.err('V42', f'{f}:{i} {r["polity_id"]}: release {r["release"]!r} differs from geo/manifest.json ({geo_release})')
         if r['wikidata'] and not RE_ID['wikidata'].match(r['wikidata']):
             R.err('V42', f'{f}:{i} {r["polity_id"]}: bad wikidata {r["wikidata"]!r}')
         if not RE_RELEASE.match(r['release'] or ''):
-            R.err('V42', f'{f}:{i} {r["polity_id"]}: release {r["release"]!r} must look like v0.21')
+            R.err('V42', f'{f}:{i} {r["polity_id"]}: release {r["release"]!r} must look like v0.2.1')
         if r['relation'] == 'composite' and not r['cliopatria_name'].startswith('('):
             R.warn('V42', f'{f}:{i} {r["polity_id"]}: relation composite but {r["cliopatria_name"]!r} is not a Cliopatria composite (name in parentheses)')
         if r['cliopatria_name'].startswith('(') and r['relation'] != 'composite':
@@ -1265,6 +1343,10 @@ def main():
                     R.err('V43', f'{f}:{i} {t["id"]}: {c} {t[c]!r} is not a number')
         if bool(t['lat']) != bool(t['lon']):
             R.err('V43', f'{f}:{i} {t["id"]}: lat and lon must both be set or both empty')
+        if t['coord_precision']:                                  # v1.29 (S526): how exactly the pin marks the place
+            en(f, i, 'coord_precision', t['coord_precision'], 'coord_precision', 'coord_precision')
+            if not t['lat']:
+                R.err('V43', f'{f}:{i} {t["id"]}: coord_precision {t["coord_precision"]!r} without coordinates')
         if t['wikidata'] and not t['lat'] and t['id'] != 'place.itinerant':
             R.warn('V43', f'{f}:{i} {t["id"]}: has a wikidata item but no coordinates (fetch_wikidata.py found none: enter them by hand)')
 

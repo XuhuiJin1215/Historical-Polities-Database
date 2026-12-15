@@ -24,6 +24,8 @@ jobs:
       - run: python scripts/build.py --out site/data
       # flag images (S386 D7 a): committed under media/ in the repository, copied next to the site
       - run: if [ -d media ]; then cp -r media site/media; fi
+      # map geometry (Stage 5, S527 §5): era shapes, base map, pieces and the "Who ruled here?" grid
+      - run: cp -r geo site/geo
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
