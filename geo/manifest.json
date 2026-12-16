@@ -1,15 +1,15 @@
 {
- "cliopatria_release": "v0.2.1",
+ "cliopatria_release": "v0.2.2",
  "present_from": 2024,
- "credit_en": "Territories: Cliopatria v0.2.1 (Seshat Global History Databank), CC BY 4.0; base map: Natural Earth (public domain)",
- "credit_zh": "疆域：Cliopatria v0.2.1（Seshat全球历史数据库），CC BY 4.0；底图：Natural Earth（公有领域）",
- "simplify": "mapshaper -simplify 4% weighted keep-shapes (no -clean, S527); quantization 1e5; area check <= 1.3x",
+ "credit_en": "Territories: Cliopatria v0.2.2 (Seshat Global History Databank), CC BY 4.0; base map: Natural Earth (public domain)",
+ "credit_zh": "疆域：Cliopatria v0.2.2（Seshat全球历史数据库），CC BY 4.0；底图：Natural Earth（公有领域）",
+ "simplify": "mapshaper -simplify 4% weighted keep-shapes (no -clean, S527); quantization 1e5; area check <= 1.3x; islands of >= 150 km2 dropped by the simplification put back (S537)",
  "coast_fit": "S530: POLITY shapes clipped to the base map land and grown by up to 0.25 deg into bare coastal land (strip 0.35 deg) that no contemporary shape covers (scripts/coastfit.py); area check <= 1.6x",
  "corrections": [
   {
    "name": "Republic of China",
    "from": 1950,
-   "to": 2023,
+   "to": 1952,
    "action": "move",
    "box": [
     108.0,
@@ -18,8 +18,8 @@
     20.5
    ],
    "parts_dropped": 1,
-   "area_km2_after": 43492,
-   "reason": "Hainan: taken by the PRC in April-May 1950, yet kept in the Republic of China to 2023 (the 2024 shape is Taiwan only) and missing from the PRC 1950-52 shape (the PRC holds it from 1953)",
+   "area_km2_after": 43497,
+   "reason": "Hainan: taken by the PRC in April-May 1950, yet kept in the Republic of China 1950-52 and missing from the PRC 1950-52 shape (v0.2.2 fixed 1953-; S537 re-keyed)",
    "moved_to": [
     "People's Republic of China",
     1950,
@@ -36,7 +36,7 @@
     1895,
     1897
    ],
-   "area_km2_after": 1781093,
+   "area_km2_after": 1780111,
    "reason": "the 1895-97 snapshot is Iran; the Indies' parts sit in Qajar Iran's 1895-97 snapshot"
   },
   {
@@ -51,7 +51,7 @@
     40.0
    ],
    "parts_dropped": 1,
-   "area_km2_after": 1768299,
+   "area_km2_after": 1767166,
    "reason": "the piece of Iran that came with the parts"
   },
   {
@@ -64,7 +64,7 @@
     1880,
     1894
    ],
-   "area_km2_after": 1624363,
+   "area_km2_after": 1624360,
    "reason": "the 1895-97 snapshot is the Dutch East Indies (61 parts from Sumatra to New Guinea), not Iran; Iran's 1880-94 and 1898-1914 shapes are identical, so the 1880-94 one is used"
   },
   {
@@ -79,7 +79,7 @@
     40.0
    ],
    "parts_dropped": 1,
-   "area_km2_after": 38152,
+   "area_km2_after": 38409,
    "reason": "Iran drawn as the Netherlands' colony in 1895-97"
   },
   {
@@ -92,13 +92,13 @@
     1895,
     1897
    ],
-   "area_km2_after": 1812887,
+   "area_km2_after": 1811958,
    "reason": "the Dutch East Indies of 1895-97 (from the swapped snapshot)"
   },
   {
    "name": "Gran Colombia",
    "from": 1824,
-   "to": 1829,
+   "to": 1824,
    "action": "drop",
    "box": [
     -70.0,
@@ -107,16 +107,16 @@
     -9.5
    ],
    "parts_dropped": 1,
-   "area_km2_after": 2847369,
-   "reason": "Upper Peru (Bolivia, independent from August 1825) drawn inside Gran Colombia; the 1819-23 and 1830- shapes lack it"
+   "area_km2_after": 2847640,
+   "reason": "Upper Peru (royalist to 1825; Bolivia independent from August 1825) drawn inside Gran Colombia; v0.2.2 fixed 1825- (S537 re-keyed)"
   },
   {
    "name": "Republic of Sudan",
-   "from": 1992,
+   "from": 1996,
    "to": 2013,
    "action": "split",
    "year": 2012,
-   "reason": "South Sudan became independent on 9 July 2011"
+   "reason": "South Sudan became independent on 9 July 2011 (S537 re-keyed)"
   },
   {
    "name": "Republic of Sudan",
@@ -143,7 +143,7 @@
     -0.5
    ],
    "parts_dropped": 3,
-   "area_km2_after": 1596878,
+   "area_km2_after": 1596138,
    "reason": "West New Guinea was Dutch until October 1962 (UN administration to May 1963); Cliopatria has no shape for it, so it is left bare"
   },
   {
@@ -158,7 +158,7 @@
     -0.5
    ],
    "parts_dropped": 3,
-   "area_km2_after": 1554932,
+   "area_km2_after": 1596129,
    "reason": "West New Guinea Dutch until 1962"
   },
   {
@@ -181,90 +181,21 @@
     -0.5
    ],
    "parts_dropped": 3,
-   "area_km2_after": 1596878,
+   "area_km2_after": 1596138,
    "reason": "West New Guinea Dutch until 1962"
-  },
-  {
-   "name": "United Arab Republic",
-   "from": 1960,
-   "to": 1966,
-   "action": "split",
-   "year": 1962,
-   "reason": "Syria left the United Arab Republic in September 1961"
-  },
-  {
-   "name": "United Arab Republic",
-   "from": 1962,
-   "to": 1966,
-   "action": "drop",
-   "box": [
-    35.5,
-    32.0,
-    42.5,
-    37.5
-   ],
-   "parts_dropped": 1,
-   "area_km2_after": 1011915,
-   "reason": "Syria kept inside the UAR (Egypt kept the name to 1971) after its 1961 secession"
-  },
-  {
-   "name": "Republic of Pisa",
-   "from": 1260,
-   "to": 1394,
-   "action": "split",
-   "year": 1285,
-   "reason": "Corsica passed to Genoa after Meloria (1284)"
-  },
-  {
-   "name": "Republic of Pisa",
-   "from": 1285,
-   "to": 1394,
-   "action": "split",
-   "year": 1326,
-   "reason": "Pisa's Sardinian lands fell to Aragon in 1323-26"
-  },
-  {
-   "name": "Republic of Pisa",
-   "from": 1285,
-   "to": 1325,
-   "action": "drop",
-   "box": [
-    8.4,
-    41.3,
-    9.7,
-    43.1
-   ],
-   "parts_dropped": 1,
-   "area_km2_after": 17604,
-   "reason": "Corsica: Genoese after Meloria (Genoa's shape has it)"
-  },
-  {
-   "name": "Republic of Pisa",
-   "from": 1326,
-   "to": 1394,
-   "action": "drop",
-   "box": [
-    8.0,
-    38.8,
-    9.9,
-    43.1
-   ],
-   "parts_dropped": 2,
-   "area_km2_after": 2640,
-   "reason": "Corsica (Genoese) and Sardinia (Aragonese from 1323-26; Aragon's and Arborea's shapes have it); Elba stays Pisan"
   },
   {
    "name": "Chola Empire",
    "from": 1056,
-   "to": 1093,
+   "to": 1071,
    "action": "split",
    "year": 1070,
-   "reason": "Vijayabahu I took Polonnaruwa from the Cholas in 1070"
+   "reason": "Vijayabahu I took Polonnaruwa from the Cholas in 1070 (S537 re-keyed: v0.2.2 fixed 1072-)"
   },
   {
    "name": "Chola Empire",
    "from": 1070,
-   "to": 1093,
+   "to": 1071,
    "action": "drop",
    "box": [
     79.4,
@@ -273,13 +204,13 @@
     10.0
    ],
    "parts_dropped": 1,
-   "area_km2_after": 436162,
+   "area_km2_after": 435899,
    "reason": "northern Sri Lanka kept by the Cholas after 1070"
   },
   {
    "name": "Kingdom of Sardinia",
    "from": 1800,
-   "to": 1813,
+   "to": 1802,
    "action": "drop",
    "box": [
     6.5,
@@ -288,36 +219,13 @@
     46.5
    ],
    "parts_dropped": 1,
-   "area_km2_after": 27149,
-   "reason": "Piedmont: French from June 1800, annexed 1802; the House of Savoy kept only the island (France's shape has Piedmont)"
-  },
-  {
-   "name": "Republic of Genoa",
-   "from": 1748,
-   "to": 1793,
-   "action": "split",
-   "year": 1769,
-   "reason": "Corsica: sold to France in 1768, conquered 1769"
-  },
-  {
-   "name": "Republic of Genoa",
-   "from": 1769,
-   "to": 1793,
-   "action": "drop",
-   "box": [
-    8.4,
-    41.3,
-    9.7,
-    43.1
-   ],
-   "parts_dropped": 1,
-   "area_km2_after": 3088,
-   "reason": "Corsica kept by Genoa after 1768 (France's shape has it)"
+   "area_km2_after": 27075,
+   "reason": "Piedmont: French from June 1800, annexed 1802; the House of Savoy kept only the island (v0.2.2 fixed 1803-; S537 re-keyed)"
   },
   {
    "name": "Commonwealth of Australia",
    "from": 1946,
-   "to": 2023,
+   "to": 1975,
    "action": "move",
    "box": [
     154.0,
@@ -326,41 +234,18 @@
     -4.5
    ],
    "parts_dropped": 1,
-   "area_km2_after": 7780636,
-   "reason": "Bougainville and Buka (Territory of New Guinea, then Papua New Guinea) drawn inside Australia; PNG 1976- has them, PNG 1946-75 lacks them",
+   "area_km2_after": 7779825,
+   "reason": "Bougainville and Buka (Territory of New Guinea) drawn inside Australia; v0.2.2 fixed 1976- and has a \"Territory of Papua and New Guinea\" 1946-75 without them (S537 re-keyed)",
    "moved_to": [
-    "Papua New Guinea",
+    "Territory of Papua and New Guinea",
     1946,
     1975
    ]
   },
   {
-   "name": "Netherlands",
-   "from": 1871,
-   "to": 1916,
-   "action": "split",
-   "year": 1890,
-   "reason": "the personal union with Luxembourg ended in November 1890"
-  },
-  {
-   "name": "Netherlands",
-   "from": 1890,
-   "to": 1916,
-   "action": "drop",
-   "box": [
-    5.7,
-    49.4,
-    6.6,
-    50.2
-   ],
-   "parts_dropped": 1,
-   "area_km2_after": 38317,
-   "reason": "Luxembourg drawn inside the Netherlands after 1890"
-  },
-  {
-   "name": "Huns",
+   "name": "Hunnic Empire",
    "from": 397,
-   "to": 406,
+   "to": 401,
    "action": "drop",
    "box": [
     37.0,
@@ -369,123 +254,2662 @@
     41.5
    ],
    "parts_dropped": 1,
-   "area_km2_after": 1129684,
-   "reason": "Armenia held for ten years after the raid of 395-96, which left no rule there (medium confidence)"
+   "area_km2_after": 1129681,
+   "reason": "Armenia held after the raid of 395-96, which left no rule there (medium confidence; v0.2.2 names the shape \"Hunnic Empire\", 397-401 only; S537 re-keyed)"
   },
   {
-   "name": "Ukraine",
-   "from": 1992,
-   "to": 2023,
+   "name": "Rouran Khaganate",
+   "from": 441,
+   "to": 475,
    "action": "split",
-   "year": 2014,
-   "reason": "Crimea occupied and annexed by Russia in 2014"
+   "year": 451,
+   "reason": "to match the Northern Wei snapshots (451)"
   },
   {
-   "name": "Ukraine",
-   "from": 2014,
-   "to": 2023,
+   "name": "Rouran Khaganate",
+   "from": 480,
+   "to": 533,
+   "action": "split",
+   "year": 510,
+   "reason": "to match the Northern Wei snapshots (510)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 402,
+   "to": 406,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    402,
+    409
+   ],
+   "area_km2_after": 3768821,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 407,
+   "to": 409,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    402,
+    409
+   ],
+   "area_km2_after": 3769860,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 410,
+   "to": 413,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    410,
+    413
+   ],
+   "area_km2_after": 3697382,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 414,
+   "to": 416,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    414,
+    416
+   ],
+   "area_km2_after": 3696848,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 417,
+   "to": 425,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    417,
+    425
+   ],
+   "area_km2_after": 3696897,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 426,
+   "to": 438,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    426,
+    438
+   ],
+   "area_km2_after": 3767797,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 439,
+   "to": 440,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    439,
+    440
+   ],
+   "area_km2_after": 3768719,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 441,
+   "to": 450,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    441,
+    450
+   ],
+   "area_km2_after": 3768427,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 451,
+   "to": 475,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    451,
+    475
+   ],
+   "area_km2_after": 3768427,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 476,
+   "to": 479,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    476,
+    479
+   ],
+   "area_km2_after": 3768535,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 480,
+   "to": 509,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    480,
+    509
+   ],
+   "area_km2_after": 3750168,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Rouran Khaganate",
+   "from": 510,
+   "to": 533,
+   "action": "transfer",
+   "polygon": [
+    [
+     110.5,
+     37.0
+    ],
+    [
+     118.5,
+     37.0
+    ],
+    [
+     118.5,
+     41.3
+    ],
+    [
+     110.5,
+     41.3
+    ]
+   ],
+   "transferred_to": [
+    "Northern Wei",
+    510,
+    533
+   ],
+   "area_km2_after": 3750168,
+   "reason": "Pingcheng (Datong), the Northern Wei capital 398-493, and the land south of the Yinshan drawn as Rouran; Northern Wei held them to its end (S537, capital-in-territory scan)"
+  },
+  {
+   "name": "Principality of Volhynia",
+   "from": 1056,
+   "to": 1065,
    "action": "drop",
    "box": [
-    32.4,
-    44.3,
-    36.7,
-    46.3
+    22.0,
+    43.0,
+    39.5,
+    50.3
    ],
-   "parts_dropped": 1,
-   "area_km2_after": 568304,
-   "reason": "Crimea: in both Russia's 2014- shape and Ukraine's to 2023; drawn as occupied land (hatched for Russia, crosswalk hatch_years), as Cliopatria's own Ukraine 2024 shape leaves it out"
+   "parts_dropped": 2,
+   "area_km2_after": 82308,
+   "reason": "the Pontic steppe and Crimea drawn inside Volhynia in v0.2.2 (v0.2.1 and v0.2.2's 1192- shape: Volhynia alone)"
+  },
+  {
+   "name": "Principality of Volhynia",
+   "from": 1066,
+   "to": 1093,
+   "action": "drop",
+   "box": [
+    22.0,
+    43.0,
+    39.5,
+    50.3
+   ],
+   "parts_dropped": 3,
+   "area_km2_after": 82289,
+   "reason": "the Pontic steppe and Crimea drawn inside Volhynia in v0.2.2 (v0.2.1 and v0.2.2's 1192- shape: Volhynia alone)"
+  },
+  {
+   "name": "Principality of Volhynia",
+   "from": 1094,
+   "to": 1187,
+   "action": "drop",
+   "box": [
+    22.0,
+    43.0,
+    39.5,
+    50.3
+   ],
+   "parts_dropped": 3,
+   "area_km2_after": 82288,
+   "reason": "the Pontic steppe and Crimea drawn inside Volhynia in v0.2.2 (v0.2.1 and v0.2.2's 1192- shape: Volhynia alone)"
+  },
+  {
+   "name": "Principality of Volhynia",
+   "from": 1188,
+   "to": 1191,
+   "action": "drop",
+   "box": [
+    22.0,
+    43.0,
+    39.5,
+    50.3
+   ],
+   "parts_dropped": 3,
+   "area_km2_after": 82288,
+   "reason": "the Pontic steppe and Crimea drawn inside Volhynia in v0.2.2 (v0.2.1 and v0.2.2's 1192- shape: Volhynia alone)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1402,
+   "to": 1406,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1402,
+    1406
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 519235,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1402,
+   "to": 1406,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1402,
+    1406
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 91808,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1402,
+   "to": 1406,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1402,
+    1406
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 337681,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1407,
+   "to": 1414,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1407,
+    1414
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 519382,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1407,
+   "to": 1414,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1407,
+    1414
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 91808,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1407,
+   "to": 1414,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1407,
+    1414
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338312,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1415,
+   "to": 1421,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1415,
+    1421
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 519380,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1415,
+   "to": 1421,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1415,
+    1421
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 96143,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1415,
+   "to": 1421,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1415,
+    1421
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338311,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1422,
+   "to": 1428,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1422,
+    1428
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 518899,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1422,
+   "to": 1428,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1422,
+    1428
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 96143,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1422,
+   "to": 1428,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1422,
+    1428
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338311,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1429,
+   "to": 1449,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1429,
+    1449
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 519628,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1429,
+   "to": 1449,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1429,
+    1449
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 87764,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1429,
+   "to": 1449,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1429,
+    1449
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338356,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1450,
+   "to": 1452,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1450,
+    1452
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 519629,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1450,
+   "to": 1452,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1450,
+    1452
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 87853,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1450,
+   "to": 1452,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1450,
+    1452
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338233,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1453,
+   "to": 1458,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1453,
+    1458
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 519520,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1453,
+   "to": 1458,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1453,
+    1458
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 87853,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1453,
+   "to": 1458,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1453,
+    1458
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338231,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1459,
+   "to": 1467,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1459,
+    1467
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 519622,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1459,
+   "to": 1467,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1459,
+    1467
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 87712,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1459,
+   "to": 1467,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1459,
+    1467
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338352,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1468,
+   "to": 1474,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1468,
+    1474
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 519473,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1468,
+   "to": 1474,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1468,
+    1474
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 87712,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1468,
+   "to": 1474,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1468,
+    1474
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338352,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1475,
+   "to": 1481,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1475,
+    1481
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 515815,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1475,
+   "to": 1481,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1475,
+    1481
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 87712,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1475,
+   "to": 1481,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1475,
+    1481
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338035,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1482,
+   "to": 1501,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1482,
+    1501
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 515886,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1482,
+   "to": 1501,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1482,
+    1501
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 87711,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1482,
+   "to": 1501,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1482,
+    1501
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338351,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1502,
+   "to": 1520,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1502,
+    1520
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 460791,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1502,
+   "to": 1520,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1502,
+    1520
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 87653,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1521,
+   "to": 1525,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1521,
+    1525
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 515886,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1521,
+   "to": 1525,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Denmark",
+    1521,
+    1525
+   ],
+   "templates": [
+    [
+     "Kingdom of Denmark",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 87711,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "(Kalmar Union)",
+   "from": 1521,
+   "to": 1525,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Sweden",
+    1521,
+    1525
+   ],
+   "templates": [
+    [
+     "Kingdom of Sweden",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 338351,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "Denmark-Norway",
+   "from": 1526,
+   "to": 1539,
+   "action": "extract",
+   "new_shape": [
+    "Old Kingdom of Norway",
+    1526,
+    1539
+   ],
+   "templates": [
+    [
+     "Old Kingdom of Norway",
+     1395,
+     1401
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 459829,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1450,
+   "to": 1452,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1450,
+    1452
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 284064,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1450,
+   "to": 1452,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1450,
+    1452
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 746271,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1453,
+   "to": 1458,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1453,
+    1458
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 283998,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1453,
+   "to": 1458,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1453,
+    1458
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 746272,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1459,
+   "to": 1462,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1459,
+    1462
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 284028,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1459,
+   "to": 1462,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1459,
+    1462
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 746272,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1463,
+   "to": 1467,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1463,
+    1467
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 303584,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1463,
+   "to": 1467,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1463,
+    1467
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 746216,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1468,
+   "to": 1474,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1468,
+    1474
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 304937,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1468,
+   "to": 1474,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1468,
+    1474
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 746114,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1475,
+   "to": 1481,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1475,
+    1481
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 304834,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1475,
+   "to": 1481,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1475,
+    1481
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 746211,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1482,
+   "to": 1491,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1482,
+    1491
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 304834,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1482,
+   "to": 1491,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1482,
+    1491
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 746098,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1492,
+   "to": 1496,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1492,
+    1496
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 304937,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1492,
+   "to": 1496,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1492,
+    1496
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 746097,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1497,
+   "to": 1501,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1497,
+    1501
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 305082,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1497,
+   "to": 1501,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1497,
+    1501
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 713631,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1502,
+   "to": 1506,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1502,
+    1506
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 305100,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1502,
+   "to": 1506,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1502,
+    1506
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 713628,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1507,
+   "to": 1511,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1507,
+    1511
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 305099,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1507,
+   "to": 1511,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1507,
+    1511
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 473126,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1512,
+   "to": 1515,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1512,
+    1515
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 305099,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1512,
+   "to": 1515,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1512,
+    1515
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 473030,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1516,
+   "to": 1518,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1516,
+    1518
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 305100,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1516,
+   "to": 1518,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1516,
+    1518
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 457360,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1519,
+   "to": 1525,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1519,
+    1525
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 305089,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1519,
+   "to": 1525,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1519,
+    1525
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 444001,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1526,
+   "to": 1539,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1526,
+    1539
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 305067,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1526,
+   "to": 1539,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1526,
+    1539
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 444001,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1540,
+   "to": 1546,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1540,
+    1546
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 304946,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1540,
+   "to": 1546,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1540,
+    1546
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 444001,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1547,
+   "to": 1555,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1547,
+    1555
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 304776,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1547,
+   "to": 1555,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1547,
+    1555
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 444001,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1556,
+   "to": 1563,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1556,
+    1563
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 304812,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1556,
+   "to": 1563,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1556,
+    1563
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 444001,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1564,
+   "to": 1571,
+   "action": "extract",
+   "new_shape": [
+    "Kingdom of Poland",
+    1564,
+    1571
+   ],
+   "templates": [
+    [
+     "Kingdom of Poland",
+     1440,
+     1449
+    ]
+   ],
+   "boxes": [
+    [
+     14.0,
+     53.0,
+     20.5,
+     55.0
+    ]
+   ],
+   "new_area_km2": 304817,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "House of Jagiellon",
+   "from": 1564,
+   "to": 1571,
+   "action": "extract",
+   "new_shape": [
+    "Grand Duchy of Lithuania",
+    1564,
+    1571
+   ],
+   "templates": [
+    [
+     "Grand Duchy of Lithuania",
+     1431,
+     1449
+    ]
+   ],
+   "boxes": [],
+   "new_area_km2": 444017,
+   "reason": "the kingdom drawn only inside its union's shape; its part inside its own last separate snapshot (S537 D9-D10)"
+  },
+  {
+   "name": "Vakataka Kingdom",
+   "from": 306,
+   "to": 346,
+   "action": "split",
+   "year": 330,
+   "reason": "the partition of c. 330"
+  },
+  {
+   "name": "Vakataka Kingdom",
+   "from": 476,
+   "to": 489,
+   "action": "split",
+   "year": 481,
+   "reason": "the senior branch ends c. 480"
+  },
+  {
+   "name": "Vakataka Kingdom",
+   "from": 330,
+   "to": 346,
+   "action": "cut",
+   "line": [
+    [
+     77.5,
+     30.0
+    ],
+    [
+     77.5,
+     10.0
+    ]
+   ],
+   "new_shape": "Vakataka Kingdom (Vatsagulma)",
+   "area_km2_after": 313205,
+   "new_area_km2": 261388,
+   "reason": "the Vatsagulma branch (west of 77.5 E) cut from the realm the senior branch draws; a straight line, low confidence (S537 D11)"
+  },
+  {
+   "name": "Vakataka Kingdom",
+   "from": 347,
+   "to": 352,
+   "action": "cut",
+   "line": [
+    [
+     77.5,
+     30.0
+    ],
+    [
+     77.5,
+     10.0
+    ]
+   ],
+   "new_shape": "Vakataka Kingdom (Vatsagulma)",
+   "area_km2_after": 312616,
+   "new_area_km2": 261372,
+   "reason": "the Vatsagulma branch (west of 77.5 E) cut from the realm the senior branch draws; a straight line, low confidence (S537 D11)"
+  },
+  {
+   "name": "Vakataka Kingdom",
+   "from": 353,
+   "to": 409,
+   "action": "cut",
+   "line": [
+    [
+     77.5,
+     30.0
+    ],
+    [
+     77.5,
+     10.0
+    ]
+   ],
+   "new_shape": "Vakataka Kingdom (Vatsagulma)",
+   "area_km2_after": 228112,
+   "new_area_km2": 149081,
+   "reason": "the Vatsagulma branch (west of 77.5 E) cut from the realm the senior branch draws; a straight line, low confidence (S537 D11)"
+  },
+  {
+   "name": "Vakataka Kingdom",
+   "from": 410,
+   "to": 450,
+   "action": "cut",
+   "line": [
+    [
+     77.5,
+     30.0
+    ],
+    [
+     77.5,
+     10.0
+    ]
+   ],
+   "new_shape": "Vakataka Kingdom (Vatsagulma)",
+   "area_km2_after": 228169,
+   "new_area_km2": 149082,
+   "reason": "the Vatsagulma branch (west of 77.5 E) cut from the realm the senior branch draws; a straight line, low confidence (S537 D11)"
+  },
+  {
+   "name": "Vakataka Kingdom",
+   "from": 451,
+   "to": 475,
+   "action": "cut",
+   "line": [
+    [
+     77.5,
+     30.0
+    ],
+    [
+     77.5,
+     10.0
+    ]
+   ],
+   "new_shape": "Vakataka Kingdom (Vatsagulma)",
+   "area_km2_after": 386083,
+   "new_area_km2": 284381,
+   "reason": "the Vatsagulma branch (west of 77.5 E) cut from the realm the senior branch draws; a straight line, low confidence (S537 D11)"
+  },
+  {
+   "name": "Vakataka Kingdom",
+   "from": 476,
+   "to": 480,
+   "action": "cut",
+   "line": [
+    [
+     77.5,
+     30.0
+    ],
+    [
+     77.5,
+     10.0
+    ]
+   ],
+   "new_shape": "Vakataka Kingdom (Vatsagulma)",
+   "area_km2_after": 386074,
+   "new_area_km2": 284277,
+   "reason": "the Vatsagulma branch (west of 77.5 E) cut from the realm the senior branch draws; a straight line, low confidence (S537 D11)"
+  },
+  {
+   "name": "Kingdom of the Iberians",
+   "from": 888,
+   "to": 910,
+   "action": "cut",
+   "line": [
+    [
+     43.7265,
+     41.1079
+    ],
+    [
+     43.5785,
+     41.1328
+    ],
+    [
+     43.1926,
+     41.1977
+    ],
+    [
+     42.8633,
+     41.5869
+    ],
+    [
+     42.6244,
+     41.5869
+    ],
+    [
+     42.4426,
+     41.4571
+    ],
+    [
+     41.5783,
+     41.522
+    ],
+    [
+     41.4287,
+     41.5332
+    ]
+   ],
+   "new_shape": "Georgia",
+   "area_km2_after": 24646,
+   "new_area_km2": 86585,
+   "reason": "v0.2.2 merged the Kingdom of Abkhazia (\"Georgia\" in v0.2.1, 888-1009) into the Kingdom of the Iberians; cut along v0.2.1's border: Tao-Klarjeti stays Iberian, the rest is Abkhazia again (S536 D2 a)"
+  },
+  {
+   "name": "Kingdom of the Iberians",
+   "from": 911,
+   "to": 946,
+   "action": "cut",
+   "line": [
+    [
+     43.7265,
+     41.1079
+    ],
+    [
+     43.5785,
+     41.1328
+    ],
+    [
+     43.1926,
+     41.1977
+    ],
+    [
+     42.8633,
+     41.5869
+    ],
+    [
+     42.6244,
+     41.5869
+    ],
+    [
+     42.4426,
+     41.4571
+    ],
+    [
+     41.5783,
+     41.522
+    ],
+    [
+     41.4287,
+     41.5332
+    ]
+   ],
+   "new_shape": "Georgia",
+   "area_km2_after": 24646,
+   "new_area_km2": 86058,
+   "reason": "v0.2.2 merged the Kingdom of Abkhazia (\"Georgia\" in v0.2.1, 888-1009) into the Kingdom of the Iberians; cut along v0.2.1's border: Tao-Klarjeti stays Iberian, the rest is Abkhazia again (S536 D2 a)"
+  },
+  {
+   "name": "Kingdom of the Iberians",
+   "from": 947,
+   "to": 959,
+   "action": "cut",
+   "line": [
+    [
+     43.7265,
+     41.1079
+    ],
+    [
+     43.5785,
+     41.1328
+    ],
+    [
+     43.1926,
+     41.1977
+    ],
+    [
+     42.8633,
+     41.5869
+    ],
+    [
+     42.6244,
+     41.5869
+    ],
+    [
+     42.4426,
+     41.4571
+    ],
+    [
+     41.5783,
+     41.522
+    ],
+    [
+     41.4287,
+     41.5332
+    ]
+   ],
+   "new_shape": "Georgia",
+   "area_km2_after": 24646,
+   "new_area_km2": 71096,
+   "reason": "v0.2.2 merged the Kingdom of Abkhazia (\"Georgia\" in v0.2.1, 888-1009) into the Kingdom of the Iberians; cut along v0.2.1's border: Tao-Klarjeti stays Iberian, the rest is Abkhazia again (S536 D2 a)"
+  },
+  {
+   "name": "Kingdom of the Iberians",
+   "from": 960,
+   "to": 979,
+   "action": "cut",
+   "line": [
+    [
+     43.7265,
+     41.1079
+    ],
+    [
+     43.5785,
+     41.1328
+    ],
+    [
+     43.1926,
+     41.1977
+    ],
+    [
+     42.8633,
+     41.5869
+    ],
+    [
+     42.6244,
+     41.5869
+    ],
+    [
+     42.4426,
+     41.4571
+    ],
+    [
+     41.5783,
+     41.522
+    ],
+    [
+     41.4287,
+     41.5332
+    ]
+   ],
+   "new_shape": "Georgia",
+   "area_km2_after": 24647,
+   "new_area_km2": 59090,
+   "reason": "v0.2.2 merged the Kingdom of Abkhazia (\"Georgia\" in v0.2.1, 888-1009) into the Kingdom of the Iberians; cut along v0.2.1's border: Tao-Klarjeti stays Iberian, the rest is Abkhazia again (S536 D2 a)"
+  },
+  {
+   "name": "Kingdom of the Iberians",
+   "from": 980,
+   "to": 999,
+   "action": "cut",
+   "line": [
+    [
+     43.7265,
+     41.1079
+    ],
+    [
+     43.5785,
+     41.1328
+    ],
+    [
+     43.1926,
+     41.1977
+    ],
+    [
+     42.8633,
+     41.5869
+    ],
+    [
+     42.6244,
+     41.5869
+    ],
+    [
+     42.4426,
+     41.4571
+    ],
+    [
+     41.5783,
+     41.522
+    ],
+    [
+     41.4287,
+     41.5332
+    ]
+   ],
+   "new_shape": "Georgia",
+   "area_km2_after": 24647,
+   "new_area_km2": 61878,
+   "reason": "v0.2.2 merged the Kingdom of Abkhazia (\"Georgia\" in v0.2.1, 888-1009) into the Kingdom of the Iberians; cut along v0.2.1's border: Tao-Klarjeti stays Iberian, the rest is Abkhazia again (S536 D2 a)"
+  },
+  {
+   "name": "Kingdom of the Iberians",
+   "from": 1000,
+   "to": 1009,
+   "action": "rename",
+   "renamed_to": "Georgia",
+   "reason": "the 1000-09 snapshot is the Abkhazian kingdom only (v0.2.1 \"Georgia\" 980-1009; Tao-Klarjeti not drawn), as in v0.2.1 (S536 D2 a)"
   }
  ],
  "basemap": "Natural Earth 1:50m land, lakes (scalerank <= 4), rivers (scalerank <= 5)",
- "shapes": 13806,
+ "shapes": 13340,
  "eras": [
   {
    "id": "e01",
    "from": -3400,
    "to": -1001,
    "file": "eras/e01.json",
-   "shapes": 111,
-   "bytes": 79009
+   "shapes": 108,
+   "bytes": 77739
   },
   {
    "id": "e02",
    "from": -1000,
    "to": -501,
    "file": "eras/e02.json",
-   "shapes": 177,
-   "bytes": 116530
+   "shapes": 168,
+   "bytes": 117473
   },
   {
    "id": "e03",
    "from": -500,
    "to": -1,
    "file": "eras/e03.json",
-   "shapes": 853,
-   "bytes": 821517
+   "shapes": 816,
+   "bytes": 821225
   },
   {
    "id": "e04",
    "from": 1,
    "to": 499,
    "file": "eras/e04.json",
-   "shapes": 855,
-   "bytes": 823430
+   "shapes": 811,
+   "bytes": 831028
   },
   {
    "id": "e05",
    "from": 500,
    "to": 699,
    "file": "eras/e05.json",
-   "shapes": 758,
-   "bytes": 656672
+   "shapes": 727,
+   "bytes": 656877
   },
   {
    "id": "e06",
    "from": 700,
    "to": 899,
    "file": "eras/e06.json",
-   "shapes": 1003,
-   "bytes": 819092
+   "shapes": 1004,
+   "bytes": 824790
   },
   {
    "id": "e07",
    "from": 900,
    "to": 1149,
    "file": "eras/e07.json",
-   "shapes": 1477,
-   "bytes": 871170
+   "shapes": 1447,
+   "bytes": 846145
   },
   {
    "id": "e08",
    "from": 1150,
    "to": 1349,
    "file": "eras/e08.json",
-   "shapes": 1624,
-   "bytes": 1013323
+   "shapes": 1520,
+   "bytes": 958250
   },
   {
    "id": "e09",
    "from": 1350,
    "to": 1499,
    "file": "eras/e09.json",
-   "shapes": 1421,
-   "bytes": 1014218
+   "shapes": 1413,
+   "bytes": 1025717
   },
   {
    "id": "e10",
    "from": 1500,
    "to": 1649,
    "file": "eras/e10.json",
-   "shapes": 1450,
-   "bytes": 1498941
+   "shapes": 1446,
+   "bytes": 1660804
   },
   {
    "id": "e11",
    "from": 1650,
    "to": 1779,
    "file": "eras/e11.json",
-   "shapes": 1332,
-   "bytes": 1481917
+   "shapes": 1320,
+   "bytes": 1684067
   },
   {
    "id": "e12",
@@ -493,82 +2917,82 @@
    "to": 1859,
    "file": "eras/e12.json",
    "shapes": 1582,
-   "bytes": 1650261
+   "bytes": 1930071
   },
   {
    "id": "e13",
    "from": 1860,
    "to": 1913,
    "file": "eras/e13.json",
-   "shapes": 814,
-   "bytes": 855951
+   "shapes": 758,
+   "bytes": 1066515
   },
   {
    "id": "e14",
    "from": 1914,
    "to": 1945,
    "file": "eras/e14.json",
-   "shapes": 694,
-   "bytes": 917179
+   "shapes": 733,
+   "bytes": 1250592
   },
   {
    "id": "e15",
    "from": 1946,
    "to": 2026,
    "file": "eras/e15.json",
-   "shapes": 869,
-   "bytes": 597573
+   "shapes": 715,
+   "bytes": 751847
   }
  ],
- "base_bytes": 297389,
+ "base_bytes": 377521,
  "pieces": {
   "built_by": "scripts/build_layers.py (S529; coast fit S530)",
   "source": "Natural Earth 1:50m admin 0 countries (public domain)",
   "home_buffer_deg": 0.25,
-  "geometries": 3188,
-  "rows": 3188,
+  "geometries": 2960,
+  "rows": 2960,
   "eras": [
    {
     "id": "e09",
     "file": "pieces/e09.json",
     "shapes": 27,
-    "bytes": 3925
+    "bytes": 6056
    },
    {
     "id": "e10",
     "file": "pieces/e10.json",
-    "shapes": 353,
-    "bytes": 118410
+    "shapes": 341,
+    "bytes": 130942
    },
    {
     "id": "e11",
     "file": "pieces/e11.json",
-    "shapes": 324,
-    "bytes": 122027
+    "shapes": 313,
+    "bytes": 101560
    },
    {
     "id": "e12",
     "file": "pieces/e12.json",
-    "shapes": 218,
-    "bytes": 79905
+    "shapes": 205,
+    "bytes": 75725
    },
    {
     "id": "e13",
     "file": "pieces/e13.json",
-    "shapes": 418,
-    "bytes": 143535
+    "shapes": 362,
+    "bytes": 158113
    },
    {
     "id": "e14",
     "file": "pieces/e14.json",
-    "shapes": 1377,
-    "bytes": 591134
+    "shapes": 1178,
+    "bytes": 640424
    },
    {
     "id": "e15",
     "file": "pieces/e15.json",
-    "shapes": 600,
-    "bytes": 266802
+    "shapes": 615,
+    "bytes": 307962
    }
   ]
  },
@@ -576,9 +3000,10 @@
   "cell_deg": 0.5,
   "tile_deg": 10,
   "tiles": 300,
-  "bytes": 10013771,
+  "bytes": 10328094,
   "dir": "here/",
   "names": [
+   "0_15",
    "10_10",
    "10_11",
    "10_12",
@@ -828,7 +3253,6 @@
    "33_8",
    "34_14",
    "34_15",
-   "34_3",
    "34_4",
    "34_6",
    "34_7",

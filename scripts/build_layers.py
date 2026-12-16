@@ -4,7 +4,7 @@ Run from the repo root after build_maps.py, and again whenever a crosswalk row's
 shapes are added to or taken from the crosswalk (the grid of "Who ruled here?" lists shape numbers only, so other data edits
 need only build.py):
 
-    python scripts/build_layers.py --clio PATH/cliopatria_polities_only_v021.geojson --ne DIR_WITH_NATURAL_EARTH_GEOJSON
+    python scripts/build_layers.py --clio PATH/cliopatria.geojson --ne DIR_WITH_NATURAL_EARTH_GEOJSON
                                    [--mapshaper PATH] [--keep 4%]
 
 Needs: shapely (pip) and mapshaper (npm); Natural Earth `ne_50m_admin_0_countries.geojson` (public domain). Writes:
@@ -27,7 +27,8 @@ import argparse, collections, csv, json, math, os, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import maps
-from build_maps import ERAS, era_id, run, label_point, check_areas, topo_features, PRESENT_FROM, FIT_MAX
+from build_maps import (ERAS, era_id, run, label_point, check_areas, topo_features, PRESENT_FROM, FIT_MAX, restore_islands,
+                        check_islands)
 from validate import parse_hatch_years
 
 HOME_BUFFER = 0.25          # degrees (about 25 km): the home countries grown, so border slivers stay solid
@@ -330,6 +331,7 @@ def main():
     import coastfit
     from shapely.geometry import shape as _shape
     land = coastfit.Land(os.path.join(gdir, 'base.json'))
+    restore_islands(feats, sfeats, land)            # S537: as build_maps.py (islands the simplification dropped)
     eg = {}
     for e in json.load(open(os.path.join(gdir, 'manifest.json'), encoding='utf-8'))['eras']:
         for k, g in coastfit.decode_topo(os.path.join(gdir, e['file']), 'shapes'):
@@ -362,6 +364,7 @@ def main():
     info = {r['g']: f'{r["polity_id"]} {r["kind"]} {r["country"]} from shape {r["src"]}' for r in rows}
     chk = [{'k': g, 'name': info[g], 'from': 0, 'to': 0, 'area_km2': area[g]} for g in geoms]
     check_areas(chk, sfeats, 'pieces fitted', limit=FIT_MAX)
+    check_islands(feats, sfeats, chk, land)         # S537
     yrs = collections.defaultdict(list)
     for r in rows:
         yrs[r['g']].append((r['from'], r['to']))

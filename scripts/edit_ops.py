@@ -1367,7 +1367,7 @@ class Data:
         self._touch('exclusions', 'retired_ids')
         self._note('delete_row', xid, f'exclusions {json.dumps(r, ensure_ascii=False)}. {reason}', source)
 
-    def set_crosswalk(self, pid, cliopatria_name, *, relation, draw=None, draw_years=None, hatch_years=None, release='v0.2.1',
+    def set_crosswalk(self, pid, cliopatria_name, *, relation, draw=None, draw_years=None, hatch_years=None, release='v0.2.2',
                       wikidata='', note_en='', note_zh='', source=''):
         """Add or update the Cliopatria match of a polity (S81 D7). `source` is optional (the crosswalk is not a fact about
         the polity) and goes to the log only. v1.28 (S525): `draw` (fill, outline, colony) says how the row's shapes are
