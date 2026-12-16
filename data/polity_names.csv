@@ -46,8 +46,10 @@ P00045,alternative,Qi,齐,-386,-221,enwiki,Also the name of other polities in th
 P00045,historiographic,Jiang Qi,姜齐,-1046,-386,enwiki,,
 P00045,historiographic,Tian Qi,田齐,-386,-221,enwiki,,
 P00056,alternative,Kingdom of Samaria,撒马利亚王国,,,enwiki,After its capital; also the Northern Kingdom,依其都城；亦称北国
+P00056,alternative,Northern Kingdom,北国,,,enwiki,"The kingdom of the north, against Judah in the south",相对于南方犹大王国的北方王国
 P00056,alternative,Bit-Humri,比特-胡姆里,-885,-720,enwiki,"The ""House of Omri"", the Assyrian name of the kingdom",“暗利家”，亚述对该国之称
 P00057,alternative,House of David,大卫王室,,,enwiki,"Bytdwd, the name of the kingdom in the Tel Dan stele (c. 840)",但丘石碑（约前840年）对该国之称bytdwd
+P00057,alternative,Southern Kingdom,南国,,,enwiki,"The kingdom of the south, against Israel in the north",相对于北方以色列王国的南方王国
 P00058,official,Lacedaemon,拉刻代蒙,-930,-192,enwiki,The state's own name; Sparta was its capital,该国自称；斯巴达为其都城
 P00060,historiographic,Qin dynasty,秦朝,-221,-206,enwiki,,
 P00060,historiographic,Qin (state),秦国,-900,-221,enwiki,,
@@ -55,7 +57,7 @@ P00061,alternative,Ararat,亚拉腊,,,enwiki,The Hebrew form of the name,希伯�
 P00061,alternative,Kingdom of Van,凡王国,,,enwiki,Modern name after its capital Tushpa (Van),依其都图什帕（凡城）之今名
 P00061,official,Biainili,比艾尼利,,,enwiki,The kingdom's own name in its inscriptions,王国铭文中之自称
 P00064,historiographic,Carthaginian Empire,迦太基帝国,-550,-201,enwiki;enwiki_carthage_g12b4;historyfiles_carthage,Carthage with its overseas dominions,连同其海外领地之迦太基
-P00064,official,Qart-ḥadašt,卡特-哈达什特,-814,-146,enwiki;enwiki_carthage_g12b4;historyfiles_carthage,"The Punic name, ""new city""",布匿语名，意为“新城”
+P00064,native,Qart-ḥadašt,卡特-哈达什特,-814,-146,enwiki;enwiki_carthage_g12b4;historyfiles_carthage,"The Punic name, ""new city""",布匿语名，意为“新城”
 P00066,historiographic,Kingdom of Meroë,麦罗埃王国,-270,350,enwiki;enwiki_kush_monarchs_g12b3;leipzig_kush_chronology;met_rulers_ancient_sudan,"The Meroitic period (burials at Meroë); Greek writers' ""Aethiopia""",麦罗埃时期（葬于麦罗埃）；希腊作者所谓“埃塞俄比亚”
 P00066,historiographic,Twenty-fifth Dynasty of Egypt,埃及第二十五王朝,-730,-656,enwiki;enwiki_kush_monarchs_g12b3;leipzig_kush_chronology;met_rulers_ancient_sudan,The Kushite kings as pharaohs of Egypt,库施诸王为埃及法老
 P00066,historiographic,Napatan kingdom,纳帕塔王国,-780,-270,enwiki;enwiki_kush_monarchs_g12b3;leipzig_kush_chronology;met_rulers_ancient_sudan,The Middle and Late Napatan periods (burials at Napata),中、晚期纳帕塔时期（葬于纳帕塔）
@@ -73,7 +75,7 @@ P00082,historiographic,Chaldean dynasty,迦勒底王朝,,,enwiki,Dynasty X of Ba
 P00083,official,Saba,示巴,,,enwiki,The native name (Sabaic Sbʾ),本名（示巴语Sbʾ）
 P00084,alternative,Licchavi republic,离车共和国,,,enwiki,The leading republic of the league,联盟之首要共和国
 P00084,alternative,Vajjika League,跋耆联盟,,,enwiki,The confederacy led by the Licchavi republic of Vesālī,以毗舍离离车共和国为首之联盟
-P00085,official,Parsa,帕尔萨,-550,-330,enwiki,The Old Persian name of the land and people (Pārsa),古波斯语之地名与族名（帕尔萨）
+P00085,native,Parsa,帕尔萨,-550,-330,enwiki,The Old Persian name of the land and people (Pārsa),古波斯语之地名与族名（帕尔萨）
 P00086,alternative,Kamboja,甘菩遮,,,enwiki,The country of the Kambojas in the Mahājanapada list,列国名录中剑浮沙人之国
 P00087,alternative,Kingdom of Magadha,摩揭陀国,,,enwiki,The kingdom ruled by the house,该王族所治之国
 P00092,alternative,Kingdom of Magadha,摩揭陀国,,,enwiki,The kingdom ruled by the house,该王族所治之国
@@ -84,6 +86,7 @@ P00095,official,Dai,代,-228,-222,enwiki;archontology,"The state's name under Ki
 P00096,alternative,Liang,梁,-361,-225,enwiki,After the capital moved to Daliang,迁都大梁以后
 P00098,alternative,Suvannabhumi,金地,,,enwiki,"Mon tradition's name for the kingdom (""land of gold"")",孟人传统所称之国名（“金地”）
 P00099,alternative,Pandya kingdom,潘地亚王国,,,enwiki,Sangam-age Pandyas of Korkai and Madurai,桑伽姆时代科凯与马杜赖之潘地亚
+P00102,alternative,Kingdom of Magadha,摩揭陀国,,,enwiki,The kingdom ruled by the house,该王室统治的王国
 P00102,alternative,Nanda dynasty,难陀王朝,,,enwiki,,
 P00104,alternative,Media Atropatene,阿特罗帕特尼米底,,,enwiki,"Strabo's name (""Atropatian Media""); Middle Persian Ādurbādagān",斯特拉波之称（“阿特罗帕特尼之米底”）；中古波斯语作阿杜尔巴达甘
 P00105,alternative,Mauryan Empire,孔雀帝国,,,enwiki,,
@@ -286,7 +289,7 @@ P00281,historiographic,Kawkaw,卡乌卡乌,850,1300,enwiki;enwiki_sahel_g13b1;hi
 P00282,historiographic,Bavandids,巴文德家族,,,enwiki,After the ancestor Bav,依其始祖巴夫
 P00283,alternative,al-Muqurra,穆古拉,652,1500,enwiki;enwiki_makuria_rulers_g12b3;historyfiles_nubia,The Arabic name,阿拉伯语名
 P00283,historiographic,Kingdom of Dongola,栋古拉王国,500,1365,enwiki;enwiki_makuria_rulers_g12b3;historyfiles_nubia,After the capital,因都城而名
-P00283,official,Dotawo,多塔沃,1186,1500,enwiki;enwiki_makuria_rulers_g12b3;historyfiles_nubia,The kingdom's own name in Old Nubian documents from the 1180s to the 1490s (the same polity),1180年代至1490年代古努比亚语文书中之王国自称（同一政权）
+P00283,native,Dotawo,多塔沃,1186,1500,enwiki;enwiki_makuria_rulers_g12b3;historyfiles_nubia,The kingdom's own name in Old Nubian documents from the 1180s to the 1490s (the same polity),1180年代至1490年代古努比亚语文书中之王国自称（同一政权）
 P00286,historiographic,Umayyads,倭马亚家族,,,enwiki,After the ruling clan of Quraysh,依古莱什部之执政氏族
 P00287,alternative,Duchy of Naples,那不勒斯公国,,,enwiki,,
 P00288,alternative,Kabul Shahs,喀布尔沙,,,enwiki,The Kabul Shah of the Arab sources; Jibin in the Tang histories,阿拉伯史料之喀布尔沙；唐史之罽宾
@@ -536,7 +539,7 @@ P00497,historiographic,Grand Principality of Serbia,塞尔维亚大公国,1091,1
 P00497,historiographic,Kingdom of Serbia,塞尔维亚王国,1217,1346,enwiki,Also the name of another polity in this database: Kingdom of Serbia,本库亦有他政权以此为名：塞尔维亚王国
 P00497,historiographic,Serbian Empire,塞尔维亚帝国,1346,1371,enwiki,,
 P00498,alternative,Karnata dynasty,卡尔纳塔王朝,,,enwiki,"The kings of Tirhut from Nanyadeva, of Karnata (south Indian) origin",那尼耶提婆起之蒂鲁特诸王，出自卡尔纳塔（南印度）
-P00500,official,Principatus Antiochenus,安条克公国（拉丁名）,,,enwiki,The Latin name,拉丁文名
+P00500,native,Principatus Antiochenus,安条克公国,,,enwiki,The Latin name,拉丁文名
 P00501,alternative,Latin Kingdom of Jerusalem,耶路撒冷拉丁王国,,,enwiki,A common English name (Britannica),常见英文名（大英百科全书）
 P00501,historiographic,Kingdom of Acre,阿卡王国,1191,1291,enwiki,After the capital from 1191,依1191年后之都城
 P00502,alternative,Most Serene Republic of Genoa,最尊贵的热那亚共和国,,,enwiki,,
@@ -548,7 +551,8 @@ P00507,alternative,Jurchen Jin,女真金,,,enwiki,Name used in Western scholarsh
 P00507,official,Great Jin,大金,1115,1234,enwiki,"The dynasty's own name (""Golden"")",朝代自称（意为“金”）
 P00508,alternative,Atabegs of Great Lorestan,大卢尔斯坦阿塔贝格,,,enwiki,Atābakān-e Lor-e Bozorg,大卢尔阿塔贝格
 P00508,alternative,Fadluyids,法德卢亚家族,,,enwiki,After the family surname Fażlūya (Iranica),依家姓法德卢亚（伊朗百科全书）
-P00509,official,Respublica Florentina,佛罗伦萨共和国,1125,1532,enwiki;itwiki;ws_italy2_b13a;catholic_encyclopedia_florence_grosseto,The commune's Latin name; the Florentine Republic,公社之拉丁文名称；佛罗伦萨共和国
+P00509,native,Respublica Florentina,佛罗伦萨共和国,1125,1532,enwiki;itwiki;ws_italy2_b13a;catholic_encyclopedia_florence_grosseto,The commune's Latin name,公社的拉丁语名称
+P00509,official,Republic of Florence,佛罗伦萨共和国,1125,1532,enwiki;itwiki;ws_italy2_b13a;catholic_encyclopedia_florence_grosseto,Respublica Florentina; the Florentine Republic,拉丁语作Respublica Florentina
 P00510,alternative,Kingdom of Thomond,托蒙德王国,,,enwiki,"Tuadmumu, ""North Munster""",图阿德穆穆（Tuadmumu），意为“北芒斯特”
 P00511,alternative,MacCarthy Mór kingdom,大麦卡锡王国,,,enwiki,"Deasmhumhain, ""South Munster"", ruled by the MacCarthy Mór",德斯沃安（Deasmhumhain），意为“南芒斯特”，由大麦卡锡统治
 P00512,alternative,Chikkora dynasty,吉科拉王朝,,,enwiki,The family name in Kumāradevī's Sarnath inscription (also Chinda),鸠摩罗提毗萨尔纳特铭文所载家族名（亦称金达）
@@ -560,7 +564,7 @@ P00515,official,Great Liao,大辽,,,enwiki,The dynastic name used by the Yelü e
 P00516,alternative,Grand Principality of Vladimir,弗拉基米尔大公国,1157,1331,enwiki,The name used by Britannica and the Russian historiography,大英百科与俄国史学所用之名称
 P00516,official,Principality of Suzdal,苏兹达尔公国,1125,1157,enwiki,,
 P00516,official,Grand Principality of Vladimir,弗拉基米尔大公国,1157,1331,enwiki,,
-P00517,official,Respublica Senensis,锡耶纳共和国,,,enwiki;itwiki;ws_italy2_b13a;catholic_encyclopedia_florence_grosseto;gardner_siena_1902,The commune's Latin name; years left empty because the name runs across the gap,公社之拉丁文名称；因跨越中断，年份留空
+P00517,native,Respublica Senensis,锡耶纳共和国,,,enwiki;itwiki;ws_italy2_b13a;catholic_encyclopedia_florence_grosseto;gardner_siena_1902,The commune's Latin name; years left empty because the name runs across the gap,公社之拉丁文名称；因跨越中断，年份留空
 P00519,alternative,Nan Song,南宋,,,enwiki,Pinyin form of the historiographic name,史学名称之拼音
 P00519,official,Great Song,大宋,1127,1279,enwiki,"The dynasty's own name; ""Southern"" is historiographic",朝代自称；“南”为史家所加
 P00520,alternative,Murom-Ryazan,穆罗姆-梁赞,1127,1161,enwiki,"The land of Yaroslav Sviatoslavich's sons before Murom went its own way (enwiki ""Principality of Murom"")",穆罗姆自成一路前雅罗斯拉夫·斯维亚托斯拉维奇诸子之土地（英文维基“穆罗姆公国”）
@@ -573,9 +577,11 @@ P00524,alternative,Atabegs of Azerbaijan,阿塞拜疆阿塔贝格,,,enwiki,Atāb
 P00524,alternative,Ildegozids,伊尔德古兹家族,,,enwiki,Iranica's form of the name,伊朗百科全书之写法
 P00525,official,Lord Novgorod the Great,大诺夫哥罗德君主,,,enwiki,Gospodin Veliky Novgorod,Gospodin Veliky Novgorod
 P00528,historiographic,Iberian Union,伊比利亚联盟,1580,1640,enwiki,Personal union with Spain (Philippine dynasty),与西班牙之共主邦联（腓力王朝）
-P00528,official,Reino de Portugal e dos Algarves,葡萄牙及阿尔加维王国,1249,1815,enwiki;enwiki_iberia_b19a;worldstatesmen_portugal,"The style ""Kingdom of Portugal and the Algarve"" from the conquest of the Algarve",自征服阿尔加维起之称号“葡萄牙及阿尔加维王国”
+P00528,native,Reino de Portugal e dos Algarves,葡萄牙及阿尔加维王国,1249,1815,enwiki;enwiki_iberia_b19a;worldstatesmen_portugal,The Portuguese style,葡萄牙语称号
+P00528,native,Reino de Portugal e dos Algarves,葡萄牙及阿尔加维王国,1822,1910,enwiki;enwiki_iberia_b19a;worldstatesmen_portugal,The Portuguese style,葡萄牙语称号
+P00528,official,Kingdom of Portugal and the Algarves,葡萄牙及阿尔加维王国,1249,1815,enwiki;enwiki_iberia_b19a;worldstatesmen_portugal,"The style ""Kingdom of Portugal and the Algarve"" from the conquest of the Algarve",自征服阿尔加维起之称号“葡萄牙及阿尔加维王国”
 P00528,official,"United Kingdom of Portugal, Brazil and the Algarves",葡萄牙、巴西和阿尔加维联合王国,1815,1822,enwiki;enwiki_iberia_b19a;worldstatesmen_portugal,Brazil raised to a kingdom (16 December 1815) until its independence,巴西升为王国（1815年12月16日）至其独立
-P00528,official,Reino de Portugal e dos Algarves,葡萄牙及阿尔加维王国,1822,1910,enwiki;enwiki_iberia_b19a;worldstatesmen_portugal,The style resumed after Brazil's independence,巴西独立后恢复之称号
+P00528,official,Kingdom of Portugal and the Algarves,葡萄牙及阿尔加维王国,1822,1910,enwiki;enwiki_iberia_b19a;worldstatesmen_portugal,The style resumed after Brazil's independence,巴西独立后恢复之称号
 P00530,alternative,Cutch State,库奇土邦,,,zhwiki_titles_s384,Earlier Chinese form,旧中文译名
 P00530,alternative,Kingdom of Kutch,库奇王国,,,enwiki,The Jadeja kingdom of Kutch before British rule,英国统治前之贾德贾库奇王国
 P00531,alternative,Atabegs of Fars,法尔斯阿塔贝格,,,enwiki,Atābakān-e Fārs (Iranica),法尔斯阿塔贝格（伊朗百科全书）
@@ -591,13 +597,15 @@ P00535,alternative,Southern Kalachuris,南迦罗朱利,,,enwiki,Name distinguish
 P00536,alternative,Northern Powys,北波伊斯,,,enwiki,,
 P00537,alternative,Southern Powys,南波伊斯,,,enwiki,,
 P00539,alternative,Aragonese Crown,阿拉贡王冠,,,enwiki,,
-P00539,official,Corona de Aragón,阿拉贡王冠,1162,1716,enwiki;enwiki_iberia_b19a;worldstatesmen_spain,The Spanish name; Catalan Corona d'Aragó,西班牙语名称；加泰罗尼亚语作Corona d'Aragó
+P00539,native,Corona de Aragón,阿拉贡王冠,1162,1716,enwiki;enwiki_iberia_b19a;worldstatesmen_spain,The Spanish name; Catalan Corona d'Aragó,西班牙语名称；加泰罗尼亚语作Corona d'Aragó
+P00539,official,Crown of Aragon,阿拉贡联合王国,1162,1716,enwiki;enwiki_iberia_b19a;worldstatesmen_spain,"Spanish Corona de Aragón, Catalan Corona d'Aragó",西班牙语作Corona de Aragón，加泰罗尼亚语作Corona d'Aragó
 P00541,alternative,Ayyubid Sultanate,阿尤布苏丹国,,,enwiki,A common English name,常见英文名
 P00542,alternative,Ubini,乌比尼,1255,1440,enwiki;enwiki_lower_niger_g13b4;worldstatesmen_nigeria_native_b4;historyfiles_obas_of_benin;britannica_niger_forest_states,Ewedo's name for the state,埃韦多所定之国名
 P00542,alternative,Edo,埃多,1440,1897,enwiki;enwiki_lower_niger_g13b4;worldstatesmen_nigeria_native_b4;historyfiles_obas_of_benin;britannica_niger_forest_states,"The name of the capital from c. 1470, extended to the state and its people",约1470年起之都城名，后及于国家与人民
 P00542,historiographic,Ile-Ibinu,伊莱-伊比努,1200,1255,enwiki;enwiki_lower_niger_g13b4;worldstatesmen_nigeria_native_b4;historyfiles_obas_of_benin;britannica_niger_forest_states,"The name of Oranmiyan's tradition, the ""land of vexation""",奥兰米扬传说之名，“烦恼之地”
 P00542,historiographic,Benin Empire,贝宁帝国,1440,1606,enwiki;enwiki_lower_niger_g13b4;worldstatesmen_nigeria_native_b4;historyfiles_obas_of_benin;britannica_niger_forest_states,The kingdom of the warrior kings in the literature,著述中武王时代之王国
 P00543,alternative,Atabegs of Little Lorestan,小卢尔斯坦阿塔贝格,,,enwiki,Lor-e Kuchek,小卢尔
+P00544,alternative,Kamakura Shogunate,镰仓幕府,,,enwiki,The government of the shoguns (bakufu),幕府政权
 P00544,alternative,Kamakura bakufu,镰仓幕府,,,enwiki,The warrior government at Kamakura; the realm was Nihon under the emperor,镰仓之武家政权；国家仍为天皇之日本
 P00545,alternative,Tsardom of Tarnovo,特尔诺沃沙皇国,1371,1395,enwiki;enwiki_balkans_b16;britannica_b16;historyfiles_balkans_b16,The Tarnovo state of Ivan Shishman after the division of 1371,1371年分裂后伊万·希什曼之特尔诺沃国家
 P00546,alternative,Yadavas of Devagiri,德瓦吉里雅达瓦,,,enwiki,The dynasty's claimed descent and its capital,王朝自称之世系与其都城
@@ -607,7 +615,8 @@ P00550,alternative,Cilician Armenia,奇里乞亚亚美尼亚,,,enwiki,A common E
 P00550,alternative,Lesser Armenia,小亚美尼亚,,,enwiki,"Britannica's name (Little Armenia, Armenia Minor)",大英百科全书之称（小亚美尼亚）
 P00550,historiographic,Armenian Principality of Cilicia,奇里乞亚亚美尼亚公国,1080,1137,enwiki,,
 P00550,historiographic,Armenian Principality of Cilicia,奇里乞亚亚美尼亚公国,1144,1198,enwiki,,
-P00551,official,Respublica Anconitana,安科纳共和国,1443,1532,enwiki;itwiki;britannica_ancona,The name recognised by Eugene IV (1443); earlier the Communitas Anconitana,尤金四世承认之名（1443年）；此前称“安科纳共同体”
+P00551,native,Respublica Anconitana,安科纳共和国,1443,1532,enwiki;itwiki;britannica_ancona,The Latin name,拉丁语名称
+P00551,official,Republic of Ancona,安科纳共和国,1443,1532,enwiki;itwiki;britannica_ancona,The name recognised by Eugene IV (1443); earlier the Communitas Anconitana,尤金四世承认之名（1443年）；此前称“安科纳共同体”
 P00553,official,Principality of Galicia-Volhynia,加利西亚-沃伦公国,1199,1253,enwiki,,
 P00553,official,Kingdom of Ruthenia,鲁塞尼亚王国,1253,1349,enwiki,,
 P00554,alternative,Kaniaga,卡尼亚加,1200,1235,enwiki;enwiki_sahel_g13b1;historyfiles_sahel_kings,The Malinke name of the region where the kingdom arose,该王国兴起地区之马林克语名
@@ -690,8 +699,10 @@ P00603,official,Great Mongol State,大蒙古国,1260,1271,enwiki,,
 P00603,official,Great Yuan,大元,1271,1368,enwiki,,
 P00604,alternative,Awfat,阿乌法特,1275,1403,enwiki;enwiki_ifat_adal_g15b1;ethiopian_sultanates_independent_g15b1;cliopatria,Wafat or Awfat in the Arabic texts (enwiki),阿拉伯文献作瓦法特或阿乌法特（英文维基）
 P00604,alternative,Kingdom of Zeila,泽拉王国,1275,1403,enwiki;enwiki_ifat_adal_g15b1;ethiopian_sultanates_independent_g15b1;cliopatria,After its port (enwiki),以其港口名之（英文维基）
-P00605,official,Regne de Mallorca,马略卡王国（加泰罗尼亚语名）,1276,1286,enwiki;enwiki_iberia_b19a;worldstatesmen_spain,The Catalan name; Latin Regnum Maioricarum,加泰罗尼亚语名称；拉丁语作Regnum Maioricarum
-P00605,official,Regne de Mallorca,马略卡王国（加泰罗尼亚语名）,1295,1344,enwiki;enwiki_iberia_b19a;worldstatesmen_spain,The Catalan name; Latin Regnum Maioricarum,加泰罗尼亚语名称；拉丁语作Regnum Maioricarum
+P00605,native,Regne de Mallorca,马略卡王国,1276,1286,enwiki;enwiki_iberia_b19a;worldstatesmen_spain,The Catalan name; Latin Regnum Maioricarum,加泰罗尼亚语名称；拉丁语作Regnum Maioricarum
+P00605,native,Regne de Mallorca,马略卡王国,1295,1344,enwiki;enwiki_iberia_b19a;worldstatesmen_spain,The Catalan name; Latin Regnum Maioricarum,加泰罗尼亚语名称；拉丁语作Regnum Maioricarum
+P00605,official,Kingdom of Majorca,马略卡王国,1276,1286,enwiki;enwiki_iberia_b19a;worldstatesmen_spain,"Catalan Regne de Mallorca, Latin Regnum Maioricarum",加泰罗尼亚语作Regne de Mallorca，拉丁语作Regnum Maioricarum
+P00605,official,Kingdom of Majorca,马略卡王国,1295,1344,enwiki;enwiki_iberia_b19a;worldstatesmen_spain,"Catalan Regne de Mallorca, Latin Regnum Maioricarum",加泰罗尼亚语作Regne de Mallorca，拉丁语作Regnum Maioricarum
 P00606,official,Valleys of Andorra,安道尔诸谷,1278,1812,enwiki;enwiki_andorra_b22;worldstatesmen_andorra_b22,Valls d'Andorra (WorldStatesmen: Valle Handorrensis),安道尔诸谷（WorldStatesmen：Valle Handorrensis）
 P00606,official,Valleys of Andorra,安道尔诸谷,1814,1993,enwiki;enwiki_andorra_b22;worldstatesmen_andorra_b22,Valls d'Andorra,安道尔诸谷
 P00606,official,Principality of Andorra,安道尔公国,1993,,enwiki;enwiki_andorra_b22;worldstatesmen_andorra_b22,Principat d'Andorra (constitution of 1993),安道尔公国（1993年宪法）
@@ -734,6 +745,7 @@ P00636,alternative,Ma'bar Sultanate,马巴尔苏丹国,,,enwiki,"The name in the
 P00637,alternative,Eretnaoğulları,埃雷特纳奥卢拉勒,,,enwiki,The dynastic name (enwiki; Turkish Eretna Beyliği),王朝名（英文维基；土耳其语作埃雷特纳侯国）
 P00638,alternative,Ilkanids,伊勒卡家族,,,enwiki,After Hasan Buzurg's ancestor Ilka Noyan (enwiki),依哈桑·布祖尔格之祖伊勒卡那颜之名（英文维基）
 P00639,alternative,Ashikaga shogunate,足利幕府,,,enwiki,"Name used in enwiki, after the ruling house",英文维基所用名称，以将军家族为名
+P00639,alternative,Muromachi Shogunate,室町幕府,,,enwiki,The government of the shoguns (bakufu),幕府政权
 P00639,historiographic,Northern Court,北朝,1336,1392,enwiki,The emperors recognised by the Ashikaga until 1392,至1392年为足利氏所奉之天皇
 P00640,alternative,Karnata Empire,卡纳塔帝国,,,enwiki,"Karnata Rajya, the name in contemporary inscriptions and literature",卡纳塔王国，同时代铭文与文学之称
 P00640,alternative,Kingdom of Narsinga,纳辛加王国,1485,1646,enwiki,"The Portuguese name, from Saluva Narasimha",葡萄牙人之称，源于萨卢瓦·那罗僧诃
@@ -771,7 +783,8 @@ P00659,official,Electorate of Saxony,萨克森选侯国,1356,1806,enwiki,,
 P00659,official,Kingdom of Saxony,萨克森王国,1806,1813,enwiki,,
 P00659,official,Kingdom of Saxony,萨克森王国,1815,1867,enwiki,,
 P00660,alternative,Republic of Dubrovnik,杜布罗夫尼克共和国,,,enwiki,,
-P00660,official,Respublica Ragusina,拉古萨共和国（拉丁名）,1385,1808,enwiki;enwiki_albania_b17;larousse_dubrovnik_b17,"The Latin name, first recorded in 1385; Communitas Ragusina before",拉丁名，1385年始见；此前称拉古萨公社
+P00660,native,Respublica Ragusina,拉古萨共和国,1385,1808,enwiki;enwiki_albania_b17;larousse_dubrovnik_b17,"The Latin name, first recorded in 1385; Communitas Ragusina before",拉丁名，1385年始见；此前称拉古萨公社
+P00660,official,Republic of Ragusa,拉古萨共和国,1385,1808,enwiki;enwiki_albania_b17;larousse_dubrovnik_b17,"Latin Respublica Ragusina, first recorded in 1385; Communitas Ragusina before",拉丁语作Respublica Ragusina，1385年始见；此前称拉古萨公社
 P00661,alternative,Wolof Empire,沃洛夫帝国,1360,1549,enwiki;enwiki_senegambia_g13b5;worldstatesmen_senegal_native;britannica_wolof_states,"Britannica's ""Wolof empire""; also Great Jolof",《大英百科全书》之“沃洛夫帝国”；亦称大沃洛夫
 P00661,historiographic,Kingdom of Jolof,若洛夫王国,1549,1890,enwiki;enwiki_senegambia_g13b5;worldstatesmen_senegal_native;britannica_wolof_states,The rump state after Danki in the literature,著述中丹基之战后之残余国家
 P00662,alternative,Inwa,因瓦,,,enwiki,Burmese name of the capital,都城之缅语名
@@ -985,6 +998,7 @@ P00812,conventional,United Provinces,联省,,,enwiki,,
 P00812,conventional,Dutch Republic,荷兰共和国,1581,1795,enwiki,Usual English name; the official name from 1588 was the Republic of the Seven United Netherlands,英语通称；1588年起正式国名为七省联合共和国
 P00812,official,Republic of the Seven United Netherlands,七省联合共和国,1588,1795,enwiki,,
 P00815,alternative,Danhome,丹霍美,1600,1894,enwiki;enwiki_bight_g13b9a;worldstatesmen_benin_native;bight_independent_g13b9a,"The Fon name, ""in the belly of Dan"" (enwiki); the kingdom of Abomey before c. 1700 (WorldStatesmen)",丰语名，“在丹之腹中”（英文维基）；约1700年前称阿波美王国（WorldStatesmen）
+P00816,alternative,Edo Shogunate,江户幕府,,,enwiki,The government of the shoguns (bakufu),幕府政权
 P00816,alternative,Tokugawa shogunate,德川幕府,,,enwiki,"Name used in enwiki, after the ruling house",英文维基所用名称，以将军家族为名
 P00817,alternative,Keira Sultanate,凯拉苏丹国,1650,1874,enwiki;enwiki_sudan_g12b10;worldstatesmen_sudan;darfur_chronology_independent,After the ruling house,因统治家族而名
 P00817,alternative,Keira Sultanate,凯拉苏丹国,1898,1916,enwiki;enwiki_sudan_g12b10;worldstatesmen_sudan;darfur_chronology_independent,After the ruling house,因统治家族而名
@@ -1026,6 +1040,7 @@ P00843,alternative,Sultanate of Palembang Darussalam,巨港达鲁萨兰苏丹国
 P00843,historiographic,Kingdom of Palembang,巨港王国,1547,1659,enwiki,"The kingdom before the sultanate (idwiki ""Kerajaan Palembang"")",苏丹国以前之王国（印尼文维基“巨港王国”）
 P00844,alternative,Changamire state,昌加米雷国,1683,1857,enwiki;enwiki_rozvi_g16b1;worldstatesmen_zimbabwe_native;beach_shona_independent,After the dynastic title (Beach),以王朝称号名之（比奇）
 P00844,alternative,Vurozvi,武罗兹维,1683,1857,enwiki;enwiki_rozvi_g16b1;worldstatesmen_zimbabwe_native;beach_shona_independent,enwiki,英文维基
+P00845,alternative,Alawi dynasty,阿拉维王朝,,,enwiki,The ruling house,统治王室
 P00845,alternative,Filali Sharifs,菲拉利谢里夫,1631,1912,enwiki;enwiki_morocco_dynasties_g12b8;bosworth_nid_morocco,After Tafilalt (Bosworth),因塔菲拉勒特而名（博斯沃思）
 P00845,conventional,Alaouite Sultanate,阿拉维苏丹国,,,enwiki,,
 P00845,historiographic,Sultanate of Tafilalt,塔菲拉勒特苏丹国,1631,1666,enwiki,,
@@ -1252,12 +1267,15 @@ P01008,official,French Empire,法兰西帝国,,,enwiki,Also the name of another 
 P01009,alternative,Toucouleur Empire,图库勒尔帝国,1852,1893,enwiki;enwiki_upper_niger_g13b7;worldstatesmen_mali_native;upper_niger_independent_g13b7,French Empire toucouleur; al-khilafat al-tijania (enwiki infobox),法文Empire toucouleur；al-khilafat al-tijania（英文维基信息框）
 P01010,conventional,Transvaal,德兰士瓦,1844,1877,enwiki;enwiki_zar_g16b6;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,"The country beyond the Vaal, the usual name in English",瓦尔河以外之地，英语通称
 P01010,conventional,Transvaal,德兰士瓦,1884,1902,enwiki;enwiki_zar_g16b6;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,The usual name in English,英语通称
-P01010,official,Zuid-Afrikaansche Republiek,南非共和国（荷兰语）,1853,1877,enwiki;enwiki_zar_g16b6;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,"From 1853; ""benoorden de Vaalrivier"" 1853-1856 (WorldStatesmen)",1853年起；1853—1856年称“瓦尔河以北”（WorldStatesmen）
-P01010,official,Zuid-Afrikaansche Republiek,南非共和国（荷兰语）,1884,1902,enwiki;enwiki_zar_g16b6;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,Restored by the London Convention,《伦敦协定》恢复
+P01010,native,Zuid-Afrikaansche Republiek,南非共和国,1853,1877,enwiki;enwiki_zar_g16b6;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,The Dutch official name,荷兰语正式名称
+P01010,native,Zuid-Afrikaansche Republiek,南非共和国,1884,1902,enwiki;enwiki_zar_g16b6;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,The Dutch official name,荷兰语正式名称
+P01010,official,South African Republic,南非共和国,1853,1877,enwiki;enwiki_zar_g16b6;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,"From 1853; ""benoorden de Vaalrivier"" 1853-1856 (WorldStatesmen)",1853年起；1853—1856年称“瓦尔河以北”（WorldStatesmen）
+P01010,official,South African Republic,南非共和国,1884,1902,enwiki;enwiki_zar_g16b6;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,Restored by the London Convention,《伦敦协定》恢复
 P01011,official,Principality of Montenegro,黑山公国,1852,1910,enwiki,,
 P01011,official,Kingdom of Montenegro,黑山王国,1910,1916,enwiki;enwiki_montenegro_b24;worldstatesmen_montenegro_b24,Kraljevina Crna Gora from 28 August 1910,1910年8月28日起称黑山王国
 P01012,official,State of Maryland in Liberia,利比里亚马里兰州,1854,1857,enwiki;enwiki_liberia_g13b11a;worldstatesmen_liberia_g13b11a,"The name in the constitution of 1853 (""Commonwealth"" and ""Independent State"" also used)",1853年宪法之国名（亦用“联邦”与“独立州”）
-P01013,official,Oranje-Vrijstaat,奥兰治自由邦（荷兰语）,1854,1902,enwiki;enwiki_ofs_g16b6;worldstatesmen_south_africa_g16b6,"From the constitution of 10 April 1854; ""Vry Staat van Oranjerivier"" at first (WorldStatesmen)",自1854年4月10日宪法起；初称“奥兰治河自由邦”（WorldStatesmen）
+P01013,native,Oranje-Vrijstaat,奥兰治自由邦,1854,1902,enwiki;enwiki_ofs_g16b6;worldstatesmen_south_africa_g16b6,The Dutch official name,荷兰语正式名称
+P01013,official,Orange Free State,奥兰治自由邦,1854,1902,enwiki;enwiki_ofs_g16b6;worldstatesmen_south_africa_g16b6,"From the constitution of 10 April 1854; ""Vry Staat van Oranjerivier"" at first (WorldStatesmen)",自1854年4月10日宪法起；初称“奥兰治河自由邦”（WorldStatesmen）
 P01014,alternative,Zanzibar Sultanate,桑给巴尔苏丹国,1856,1890,enwiki;enwiki_zanzibar_g15b5;worldstatesmen_tanzania,enwiki,英文维基
 P01015,alternative,Oman,阿曼,,,unterm,Short name,简称
 P01015,official,Sultanate of Muscat and Oman,马斯喀特和阿曼苏丹国,1856,1970,enwiki,,
@@ -1394,7 +1412,7 @@ P01102,official,Siam,暹罗,1945,1949,enwiki,,
 P01102,official,Thailand,泰国,1949,,enwiki,,
 P01106,historiographic,Francoist Spain,佛朗哥西班牙,,,enwiki,,
 P01106,official,Spanish State,西班牙国,1936,1975,enwiki;enwiki_spain_b22;worldstatesmen_spain,Estado Español; declared a kingdom in 1947,西班牙国；1947年宣布为王国
-P01107,conventional,Éire,爱尔兰（爱尔兰语名）,1937,1949,enwiki,"The Irish name of the state, widely used in English before the Republic of Ireland Act",该国之爱尔兰语国名，《爱尔兰共和国法》前于英语中广泛使用
+P01107,conventional,Éire,爱尔兰,1937,1949,enwiki,"The Irish name of the state, widely used in English before the Republic of Ireland Act",该国之爱尔兰语国名，《爱尔兰共和国法》前于英语中广泛使用
 P01107,conventional,Republic of Ireland,爱尔兰共和国,1949,,enwiki,Description of the state (Republic of Ireland Act 1948),国家之法定描述（1948年《爱尔兰共和国法》）
 P01107,official,Ireland,爱尔兰,,,enwiki,Éire (Article 4 of the constitution),爱尔兰语 Éire（宪法第4条）
 P01108,official,Lebanese Republic,黎巴嫩共和国,,,enwiki,The official name (enwiki),正式名称（英文维基）
@@ -1502,13 +1520,15 @@ P01159,official,Republic of Cuba,古巴共和国,,,enwiki,Spanish: República de
 P01160,official,Federation of Nigeria,尼日利亚联邦,1960,1963,enwiki;enwiki_nigeria_g13b11b;worldstatesmen_nigeria_g13b11b,The name of the realm,王国之名
 P01161,alternative,Congo-Brazzaville,刚果（布拉柴维尔）,1960,1969,enwiki;enwiki_congo_g14b6;worldstatesmen_congo_g14b6,The conventional name,通称
 P01161,official,Republic of the Congo,刚果共和国,1960,1969,enwiki;enwiki_congo_g14b6;worldstatesmen_congo_g14b6,République du Congo,法语国名：République du Congo
-P01162,official,Repubblica Somala,索马里共和国（意大利语）,1960,1969,enwiki;enwiki_somalia_g15b9;worldstatesmen_somalia_g15b9;somalia_independent_g15b9,The Italian official name (WorldStatesmen),意大利语正式名称（WorldStatesmen）
+P01162,native,Repubblica Somala,索马里共和国,1960,1969,enwiki;enwiki_somalia_g15b9;worldstatesmen_somalia_g15b9;somalia_independent_g15b9,The Italian official name (WorldStatesmen),意大利语正式名称（WorldStatesmen）
+P01162,official,Somali Republic,索马里共和国,1960,1969,enwiki;enwiki_somalia_g15b9;worldstatesmen_somalia_g15b9;somalia_independent_g15b9,,
 P01163,alternative,Congo-Léopoldville,刚果（利奥波德维尔）,1960,1966,enwiki;enwiki_drc_g14b6;worldstatesmen_drc_g14b6,The conventional name of the republic before the renaming of its capital,首都更名前共和国之通称
 P01163,alternative,Congo-Kinshasa,刚果（金沙萨）,1966,1971,enwiki;enwiki_drc_g14b6;worldstatesmen_drc_g14b6,The conventional name after 1966,1966年后之通称
 P01163,official,Republic of the Congo,刚果共和国,1960,1964,enwiki,Conventionally Congo-Léopoldville,通称刚果（利奥波德维尔）
 P01163,official,Democratic Republic of the Congo,刚果民主共和国,1964,1971,enwiki,Luluabourg constitution (1 August 1964),卢卢阿堡宪法（1964年8月1日）
 P01163,official,Republic of Zaire,扎伊尔共和国,1971,1997,enwiki,Renamed by Mobutu (27 October 1971),蒙博托改国号（1971年10月27日）
-P01164,official,Repoblika Malagasy,马尔加什共和国（马达加斯加语）,1960,1975,enwiki;enwiki_madagascar_g15b8;worldstatesmen_madagascar;mjp_madagascar,"The Malagasy official name (République malgache, from 1965 République malagasy; WorldStatesmen)",马达加斯加语正式名称（法语République malgache，1965年起作République malagasy；WorldStatesmen）
+P01164,native,Repoblika Malagasy,马尔加什共和国,1960,1975,enwiki;enwiki_madagascar_g15b8;worldstatesmen_madagascar;mjp_madagascar,"The Malagasy official name (République malgache, from 1965 République malagasy; WorldStatesmen)",马达加斯加语正式名称（法语République malgache，1965年起作République malagasy；WorldStatesmen）
+P01164,official,Malagasy Republic,马尔加什共和国,1960,1975,enwiki;enwiki_madagascar_g15b8;worldstatesmen_madagascar;mjp_madagascar,,
 P01165,alternative,Dahomey,达荷美,,,enwiki,,
 P01165,official,Republic of Dahomey,达荷美共和国,1960,1975,enwiki;enwiki_benin_g13b11b;worldstatesmen_benin_g13b11b,République du Dahomey,法语国名：République du Dahomey
 P01166,official,Central African Republic,中非共和国,1960,1976,enwiki;enwiki_car_g14b7;worldstatesmen_car_g14b7,République centrafricaine,法语国名：République centrafricaine
@@ -1532,7 +1552,8 @@ P01177,official,Republic of Senegal,塞内加尔共和国,1960,,enwiki;enwiki_se
 P01178,official,Togolese Republic,多哥共和国,1960,,enwiki;enwiki_togo_g13b11b;worldstatesmen_togo_g13b11b,République togolaise,法语国名：République togolaise
 P01180,official,Sierra Leone,塞拉利昂,1961,1971,enwiki;enwiki_sierra_leone_g13b11a;worldstatesmen_sierra_leone_g13b11a,The name of the realm,王国之名
 P01181,official,Republic of South Africa,南非共和国,1961,,enwiki;enwiki_south_africa_g16b8;worldstatesmen_south_africa_g16b8;south_africa_independent_g16b8,Republiek van Suid-Afrika in Afrikaans; also in the nine other official languages from 1994,阿非利卡语作Republiek van Suid-Afrika；1994年起另有九种官方语言之名
-P01185,official,Ingoma y'Uburundi,布隆迪王国（基隆迪语）,1962,1966,enwiki;enwiki_burundi_g15b10b;worldstatesmen_burundi_g15b10b;burundi_independent_g15b10b,The Kirundi name (Royaume du Burundi),基隆迪语名称（Royaume du Burundi）
+P01185,native,Ingoma y'Uburundi,布隆迪王国,1962,1966,enwiki;enwiki_burundi_g15b10b;worldstatesmen_burundi_g15b10b;burundi_independent_g15b10b,The Kirundi name (Royaume du Burundi),基隆迪语名称（Royaume du Burundi）
+P01185,official,Kingdom of Burundi,布隆迪王国,1962,1966,enwiki;enwiki_burundi_g15b10b;worldstatesmen_burundi_g15b10b;burundi_independent_g15b10b,Also the name of another polity in this database: Kingdom of Burundi,本库亦有他政权以此为名：布隆迪王国
 P01186,official,Trinidad and Tobago,特立尼达和多巴哥,1962,1976,enwiki;enwiki_trinidad_g18b3;worldstatesmen_trinidad_g18b3;independent_g18b3,The name in the constitution of 1962,1962年宪法所定名称
 P01188,conventional,North Yemen,北也门,,,enwiki,The common name (enwiki),通称（英文维基）
 P01188,official,Yemen Arab Republic,阿拉伯也门共和国,,,enwiki,The official name (enwiki),正式名称（英文维基）
@@ -1541,18 +1562,21 @@ P01189,official,Independent State of Western Samoa,西萨摩亚独立国,1962,19
 P01189,official,Independent State of Samoa,萨摩亚独立国,1997,,enwiki,,
 P01190,official,Jamaica,牙买加,1962,,enwiki;enwiki_realms_g18b2;worldstatesmen_realms_g18b2;independent_g18b2,The name in the constitution of 1962,1962年宪法所定名称
 P01191,conventional,Algeria,阿尔及利亚,1962,,enwiki;enwiki_algeria_g12b11;worldstatesmen_algeria_g12b11,The common name,通称
-P01192,official,Repubulika y'u Rwanda,卢旺达共和国（卢旺达语）,1962,,enwiki;enwiki_rwanda_g15b10b;worldstatesmen_rwanda_g15b10b;rwanda_independent_g15b10b,The Kinyarwanda official name,卢旺达语正式名称
-P01192,official,Rwandese Republic,卢旺达共和国（1962—2003年称号）,1962,2003,enwiki;enwiki_rwanda_g15b10b;worldstatesmen_rwanda_g15b10b;rwanda_independent_g15b10b,The official name to the constitution of 2003 (République rwandaise),2003年宪法前之正式名称（République rwandaise）
+P01192,native,Repubulika y'u Rwanda,卢旺达共和国,1962,,enwiki;enwiki_rwanda_g15b10b;worldstatesmen_rwanda_g15b10b;rwanda_independent_g15b10b,The Kinyarwanda official name,卢旺达语正式名称
+P01192,official,Republic of Rwanda,卢旺达共和国,1962,,enwiki;enwiki_rwanda_g15b10b;worldstatesmen_rwanda_g15b10b;rwanda_independent_g15b10b,From the constitution of 2003 (République du Rwanda),2003年宪法起（République du Rwanda）
+P01192,official,Rwandese Republic,卢旺达共和国,1962,2003,enwiki;enwiki_rwanda_g15b10b;worldstatesmen_rwanda_g15b10b;rwanda_independent_g15b10b,The official name to the constitution of 2003 (République rwandaise),2003年宪法前之正式名称（République rwandaise）
 P01195,alternative,Republic of Nigeria,尼日利亚共和国,1966,1966,enwiki;enwiki_nigeria_g13b11b;worldstatesmen_nigeria_g13b11b,Aguiyi-Ironsi's unitary name (24 May–1 September 1966),阿吉伊-伊龙西之单一制国名（1966年5月24日至9月1日）
 P01195,official,Federal Republic of Nigeria,尼日利亚联邦共和国,1963,,enwiki;enwiki_nigeria_g13b11b;worldstatesmen_nigeria_g13b11b,,
 P01196,official,Federation of Malaya (Persekutuan Tanah Melayu),马来亚联合邦,1957,1963,enwiki,"Official name until 16 September 1963 (Malaysia Act 1963, s. 4)",至1963年9月16日之正式名称（1963年马来西亚法令第4节）
 P01197,official,Sovereign State of Uganda,乌干达主权国,1963,1966,enwiki;enwiki_uganda_g15b10a;worldstatesmen_uganda_g15b10a;uganda_independent_g15b10a,The style from 9 October 1963 to 15 April 1966 (WorldStatesmen),1963年10月9日至1966年4月15日之称号（WorldStatesmen）
 P01198,official,Malawi,马拉维,1964,1966,enwiki;enwiki_malawi_g15b11;worldstatesmen_malawi_g15b11;malawi_independent_g15b11,The state's name at independence,独立时之国名
 P01199,official,Malta,马耳他,1964,1974,enwiki;enwiki_malta_b23;worldstatesmen_malta_b23,"The name in the independence constitution of 1964; ""State of Malta"" in historiography",1964年独立宪法所用国名；史学称“马耳他国”
-P01200,official,Jamhuri ya Kenya,肯尼亚共和国（斯瓦希里语）,1964,,enwiki;enwiki_kenya_g15b10a;worldstatesmen_kenya_g15b10a;kenya_independent_g15b10a,The Swahili official name,斯瓦希里语正式名称
+P01200,native,Jamhuri ya Kenya,肯尼亚共和国,1964,,enwiki;enwiki_kenya_g15b10a;worldstatesmen_kenya_g15b10a;kenya_independent_g15b10a,The Swahili official name,斯瓦希里语正式名称
+P01200,official,Republic of Kenya,肯尼亚共和国,1964,,enwiki;enwiki_kenya_g15b10a;worldstatesmen_kenya_g15b10a;kenya_independent_g15b10a,,
 P01201,official,Republic of Zambia,赞比亚共和国,1964,,enwiki;enwiki_zambia_g16b9;worldstatesmen_zambia_g16b9;zambia_independent_g16b9,,
-P01202,official,Jamhuri ya Muungano wa Tanzania,坦桑尼亚联合共和国（斯瓦希里语）,1964,,enwiki;enwiki_tanzania_g15b10a;worldstatesmen_tanzania_g15b10a;tanzania_independent_g15b10a,The Swahili official name,斯瓦希里语正式名称
+P01202,native,Jamhuri ya Muungano wa Tanzania,坦桑尼亚联合共和国,1964,,enwiki;enwiki_tanzania_g15b10a;worldstatesmen_tanzania_g15b10a;tanzania_independent_g15b10a,The Swahili official name,斯瓦希里语正式名称
 P01202,official,United Republic of Tanganyika and Zanzibar,坦噶尼喀和桑给巴尔联合共和国,1964,1964,enwiki;enwiki_tanzania_g15b10a;worldstatesmen_tanzania_g15b10a;tanzania_independent_g15b10a,The name from the union (26 April) to 29 October 1964,自合并（4月26日）至1964年10月29日之名称
+P01202,official,United Republic of Tanzania,坦桑尼亚联合共和国,1964,,enwiki;enwiki_tanzania_g15b10a;worldstatesmen_tanzania_g15b10a;tanzania_independent_g15b10a,From 29 October 1964,1964年10月29日起
 P01204,alternative,Southern Rhodesia (UDI),南罗得西亚（单方面独立）,,,enwiki,,
 P01204,official,Rhodesia,罗得西亚,1965,1970,enwiki;enwiki_rhodesia_g16b9;worldstatesmen_zimbabwe_g16b9,The name taken by the colony in October 1964 and kept at the declaration,殖民地于1964年10月所取之名，宣布独立时沿用
 P01205,official,The Gambia,冈比亚,1965,1970,enwiki;enwiki_gambia_g13b10a;worldstatesmen_gambia_g13b10a,The name of the realm,王国之名
@@ -1565,7 +1589,8 @@ P01210,historiographic,Fourth Republic,第四共和国,1966,,enwiki,Numbering us
 P01210,official,Dominican Republic,多米尼加共和国,,,enwiki,Spanish: República Dominicana,西班牙语：República Dominicana
 P01211,official,Kingdom of Lesotho,莱索托王国,1966,,enwiki;enwiki_lesotho_g16b8;worldstatesmen_lesotho_g16b8;lesotho_independent_g16b8,'Muso oa Lesotho in Sesotho,索托语作'Muso oa Lesotho
 P01212,official,Republic of Botswana,博茨瓦纳共和国,1966,,enwiki;enwiki_botswana_g16b8;worldstatesmen_botswana_g16b8;botswana_independent_g16b8,Lefatshe la Botswana in Setswana,茨瓦纳语作Lefatshe la Botswana
-P01213,official,Repuburika y'Uburundi,布隆迪共和国（基隆迪语）,1966,,enwiki;enwiki_burundi_g15b10b;worldstatesmen_burundi_g15b10b;burundi_independent_g15b10b,The Kirundi official name (République du Burundi),基隆迪语正式名称（République du Burundi）
+P01213,native,Repuburika y'Uburundi,布隆迪共和国,1966,,enwiki;enwiki_burundi_g15b10b;worldstatesmen_burundi_g15b10b;burundi_independent_g15b10b,The Kirundi official name (République du Burundi),基隆迪语正式名称（République du Burundi）
+P01213,official,Republic of Burundi,布隆迪共和国,1966,,enwiki;enwiki_burundi_g15b10b;worldstatesmen_burundi_g15b10b;burundi_independent_g15b10b,,
 P01214,official,Republic of Malawi,马拉维共和国,1966,,enwiki;enwiki_malawi_g15b11;worldstatesmen_malawi_g15b11;malawi_independent_g15b11,Dziko la Malaŵi in Chichewa,奇切瓦语Dziko la Malaŵi
 P01215,conventional,South Yemen,南也门,,,enwiki,The common name (enwiki),通称（英文维基）
 P01215,official,People's Republic of South Yemen,南也门人民共和国,1967,1970,enwiki,The official name until 30 November 1970 (WorldStatesmen),1970年11月30日前之正式名称（WorldStatesmen）
@@ -1580,7 +1605,8 @@ P01221,alternative,Nauru,瑙鲁,,,enwiki,Short form,简称
 P01222,official,Libyan Arab Republic,阿拉伯利比亚共和国,1969,1977,enwiki,,
 P01222,official,Socialist People's Libyan Arab Jamahiriya,社会主义阿拉伯利比亚人民民众国,1977,1986,enwiki,,
 P01222,official,Great Socialist People's Libyan Arab Jamahiriya,大阿拉伯利比亚人民社会主义民众国,1986,2011,enwiki,,
-P01224,official,Jamhuuriyadda Dimoqraadiga Soomaaliya,索马里民主共和国（索马里语）,1969,1991,enwiki;enwiki_somalia_g15b9;worldstatesmen_somalia_g15b9;somalia_independent_g15b9,The Somali official name (WorldStatesmen),索马里语正式名称（WorldStatesmen）
+P01224,native,Jamhuuriyadda Dimoqraadiga Soomaaliya,索马里民主共和国,1969,1991,enwiki;enwiki_somalia_g15b9;worldstatesmen_somalia_g15b9;somalia_independent_g15b9,The Somali official name (WorldStatesmen),索马里语正式名称（WorldStatesmen）
+P01224,official,Somali Democratic Republic,索马里民主共和国,1969,1991,enwiki;enwiki_somalia_g15b9;worldstatesmen_somalia_g15b9;somalia_independent_g15b9,,
 P01225,official,People's Republic of the Congo,刚果人民共和国,1969,1991,enwiki;enwiki_congo_g14b6;worldstatesmen_congo_g14b6,République populaire du Congo,法语国名：République populaire du Congo
 P01227,official,Republic of Rhodesia,罗得西亚共和国,1970,1979,enwiki;enwiki_rhodesia_g16b9;worldstatesmen_zimbabwe_g16b9,To 1 June 1979; then Zimbabwe Rhodesia,至1979年6月1日；其后为津巴布韦-罗得西亚
 P01227,official,Zimbabwe Rhodesia,津巴布韦-罗得西亚,1979,1979,enwiki,,
@@ -1611,14 +1637,16 @@ P01246,historiographic,Regime of the Colonels,上校政权,1973,1974,enwiki;enwi
 P01246,historiographic,Third Hellenic Republic,希腊第三共和国,1974,,enwiki,,
 P01246,official,Hellenic Republic,希腊共和国,1973,,enwiki;enwiki_greece_b23;worldstatesmen_greece_b23,Ellinikí Dimokratía,希腊共和国
 P01249,official,Comorian State,科摩罗国,1975,1978,enwiki,,
-P01249,official,Comorian Republic,科摩罗共和国（1977—1978年称号）,1977,1978,enwiki;enwiki_comoros_g15b11;worldstatesmen_comoros_g15b11;comoros_independent_g15b11,"République comorienne, from 13 May 1977 (WorldStatesmen)",République comorienne，1977年5月13日起（WorldStatesmen）
+P01249,official,Comorian Republic,科摩罗共和国,1977,1978,enwiki;enwiki_comoros_g15b11;worldstatesmen_comoros_g15b11;comoros_independent_g15b11,"République comorienne, from 13 May 1977 (WorldStatesmen)",République comorienne，1977年5月13日起（WorldStatesmen）
 P01249,official,Federal Islamic Republic of the Comoros,科摩罗伊斯兰联邦共和国,1978,2001,enwiki,,
 P01249,official,Union of the Comoros,科摩罗联盟,2001,,enwiki,,
 P01250,alternative,Khmer Rouge regime,红色高棉政权,,,enwiki,Name in common use,通称
 P01250,official,Kampuchea,柬埔寨,1975,1976,enwiki,Official name before the constitution of January 1976,1976年1月宪法前之正式名称
 P01251,official,People's Republic of Benin,贝宁人民共和国,1975,1990,enwiki;enwiki_benin_g13b11b;worldstatesmen_benin_g13b11b,République populaire du Bénin,法语国名：République populaire du Bénin
-P01252,official,República Popular de Moçambique,莫桑比克人民共和国（葡萄牙语）,1975,1990,enwiki;enwiki_mozambique_g15b11;worldstatesmen_mozambique_g15b11;mozambique_independent_g15b11,The Portuguese official name,葡萄牙语正式名称
-P01253,official,Repoblika Demokratika Malagasy,马达加斯加民主共和国（马达加斯加语）,1975,1992,enwiki;enwiki_madagascar_g15b8;worldstatesmen_madagascar;mjp_madagascar,The Malagasy official name (WorldStatesmen),马达加斯加语正式名称（WorldStatesmen）
+P01252,native,República Popular de Moçambique,莫桑比克人民共和国,1975,1990,enwiki;enwiki_mozambique_g15b11;worldstatesmen_mozambique_g15b11;mozambique_independent_g15b11,The Portuguese official name,葡萄牙语正式名称
+P01252,official,People's Republic of Mozambique,莫桑比克人民共和国,1975,1990,enwiki;enwiki_mozambique_g15b11;worldstatesmen_mozambique_g15b11;mozambique_independent_g15b11,,
+P01253,native,Repoblika Demokratika Malagasy,马达加斯加民主共和国,1975,1992,enwiki;enwiki_madagascar_g15b8;worldstatesmen_madagascar;mjp_madagascar,The Malagasy official name (WorldStatesmen),马达加斯加语正式名称（WorldStatesmen）
+P01253,official,Democratic Republic of Madagascar,马达加斯加民主共和国,1975,1992,enwiki;enwiki_madagascar_g15b8;worldstatesmen_madagascar;mjp_madagascar,,
 P01254,official,People's Republic of Angola,安哥拉人民共和国,1975,1992,enwiki;enwiki_angola_g16b9;worldstatesmen_angola_g16b9;angola_independent_g16b9,República Popular de Angola,葡萄牙语作República Popular de Angola
 P01255,official,Democratic Republic of São Tomé and Príncipe,圣多美和普林西比民主共和国,1975,,enwiki;enwiki_stp_g14b7;worldstatesmen_stp_g14b7,República Democrática de São Tomé e Príncipe,葡萄牙语国名：República Democrática de São Tomé e Príncipe
 P01256,alternative,Papua New Guinea,巴布亚新几内亚,,,enwiki,Short form,简称
@@ -1633,7 +1661,8 @@ P01262,official,Republic of Seychelles,塞舌尔共和国,1976,,enwiki;enwiki_se
 P01263,official,Republic of Trinidad and Tobago,特立尼达和多巴哥共和国,1976,,enwiki,,
 P01264,alternative,Sahrawi Republic,撒拉威共和国,1991,,enwiki;enwiki_sadr_g12b11;worldstatesmen_western_sahara,The short name,简称
 P01265,alternative,Vietnam,越南,,,enwiki,Short form,简称
-P01267,official,République de Djibouti,吉布提共和国（法语）,1977,,enwiki;enwiki_djibouti_g15b9;worldstatesmen_djibouti_g15b9;djibouti_independent_g15b9,The French official name (Arabic Jumhūriyyat Jībūtī),法语正式名称（阿拉伯语Jumhūriyyat Jībūtī）
+P01267,native,République de Djibouti,吉布提共和国,1977,,enwiki;enwiki_djibouti_g15b9;worldstatesmen_djibouti_g15b9;djibouti_independent_g15b9,The French official name (Arabic Jumhūriyyat Jībūtī),法语正式名称（阿拉伯语Jumhūriyyat Jībūtī）
+P01267,official,Republic of Djibouti,吉布提共和国,1977,,enwiki;enwiki_djibouti_g15b9;worldstatesmen_djibouti_g15b9;djibouti_independent_g15b9,,
 P01270,official,Commonwealth of Dominica,多米尼克国,1978,,enwiki,,
 P01274,alternative,Micronesia,密克罗尼西亚,,,enwiki,Short form,简称
 P01275,official,Islamic Republic of Iran,伊朗伊斯兰共和国,,,enwiki,The official name from the referendum of 1979 (enwiki),1979年公投起之正式名称（英文维基）
@@ -1662,7 +1691,8 @@ P01297,official,Czechoslovak Socialist Republic,捷克斯洛伐克社会主义�
 P01297,official,Czech and Slovak Federative Republic,捷克和斯洛伐克联邦共和国,1990,1992,enwiki,,
 P01297,official,Czechoslovak Federative Republic,捷克斯洛伐克联邦共和国,1990,1990,enwiki,29 March – 23 April 1990,1990年3月29日—4月23日
 P01298,official,Republic of Benin,贝宁共和国,1990,,enwiki;enwiki_benin_g13b11b;worldstatesmen_benin_g13b11b,République du Bénin,法语国名：République du Bénin
-P01301,official,República de Moçambique,莫桑比克共和国（葡萄牙语）,1990,,enwiki;enwiki_mozambique_g15b11;worldstatesmen_mozambique_g15b11;mozambique_independent_g15b11,The Portuguese official name,葡萄牙语正式名称
+P01301,native,República de Moçambique,莫桑比克共和国,1990,,enwiki;enwiki_mozambique_g15b11;worldstatesmen_mozambique_g15b11;mozambique_independent_g15b11,The Portuguese official name,葡萄牙语正式名称
+P01301,official,Republic of Mozambique,莫桑比克共和国,1990,,enwiki;enwiki_mozambique_g15b11;worldstatesmen_mozambique_g15b11;mozambique_independent_g15b11,,
 P01302,official,Republic of Namibia,纳米比亚共和国,1990,,enwiki;enwiki_namibia_g16b8;worldstatesmen_namibia_g16b8;namibia_independent_g16b8,,
 P01303,official,Republic of Yemen,也门共和国,,,enwiki,The official name from 1990 (enwiki),1990年起之正式名称（英文维基）
 P01304,official,Nagorno-Karabakh Republic,纳戈尔诺-卡拉巴赫共和国,,,enwiki,"The official name from 1991, kept beside ""Republic of Artsakh"" by the constitution of 2017 (enwiki)",1991年起之正式名称，2017年宪法与“阿尔察赫共和国”并用（英文维基）
@@ -1683,7 +1713,8 @@ P01317,official,Republic of Moldova,摩尔多瓦共和国,1991,,enwiki,Republica
 P01318,alternative,Former Yugoslav Republic of Macedonia,前南斯拉夫马其顿共和国,1993,2019,enwiki;enwiki_macedonia_b25;worldstatesmen_macedonia_b25,The provisional name in the UN and other organisations (1993–2019),1993—2019年联合国等组织所用之临时名称
 P01318,official,Republic of Macedonia,马其顿共和国,1991,2019,enwiki,,
 P01319,alternative,Slovenia,斯洛文尼亚,1991,,enwiki;enwiki_slovenia_b25;worldstatesmen_slovenia_b25,The short name,简称
-P01320,official,Jamhuuriyadda Soomaaliland,索马里兰共和国（索马里语）,1991,,enwiki;enwiki_somaliland_g15b9;worldstatesmen_somalia_g15b9;somaliland_independent_g15b9,The Somali official name,索马里语正式名称
+P01320,native,Jamhuuriyadda Soomaaliland,索马里兰共和国,1991,,enwiki;enwiki_somaliland_g15b9;worldstatesmen_somalia_g15b9;somaliland_independent_g15b9,The Somali official name,索马里语正式名称
+P01320,official,Republic of Somaliland,索马里兰共和国,1991,,enwiki;enwiki_somaliland_g15b9;worldstatesmen_somalia_g15b9;somaliland_independent_g15b9,,
 P01321,official,Republic of South Ossetia,南奥塞梯共和国,,,enwiki,The official name (enwiki),正式名称（英文维基）
 P01321,official,Republic of South Ossetia – the State of Alania,南奥塞梯共和国—阿兰国,2017,2026,enwiki,The name made equivalent by the referendum of 9 April 2017 (enwiki),2017年4月9日公投使之与原名等同（英文维基）
 P01322,alternative,Tajikistan,塔吉克斯坦,,,enwiki,Short name,简称
@@ -1698,7 +1729,8 @@ P01329,official,Mongolian People's Republic,蒙古人民共和国,1990,1992,enwi
 P01329,official,Mongolia,蒙古国,1992,,enwiki,,
 P01330,official,Republic of Abkhazia,阿布哈兹共和国,,,enwiki,"The official name; ""Apsny"" is equivalent under the constitution (enwiki)",正式名称；依宪法与“阿普斯尼”等同（英文维基）
 P01331,official,Republic of Angola,安哥拉共和国,1992,,enwiki;enwiki_angola_g16b9;worldstatesmen_angola_g16b9;angola_independent_g16b9,República de Angola,葡萄牙语作República de Angola
-P01332,official,Repoblikan'i Madagasikara,马达加斯加共和国（马达加斯加语）,1992,,enwiki;enwiki_madagascar_g15b8;worldstatesmen_madagascar;mjp_madagascar;madagascar_news_2026,The Malagasy official name (WorldStatesmen),马达加斯加语正式名称（WorldStatesmen）
+P01332,native,Repoblikan'i Madagasikara,马达加斯加共和国,1992,,enwiki;enwiki_madagascar_g15b8;worldstatesmen_madagascar;mjp_madagascar;madagascar_news_2026,The Malagasy official name (WorldStatesmen),马达加斯加语正式名称（WorldStatesmen）
+P01332,official,Republic of Madagascar,马达加斯加共和国,1992,,enwiki;enwiki_madagascar_g15b8;worldstatesmen_madagascar;mjp_madagascar;madagascar_news_2026,,
 P01333,official,Republic of Mauritius,毛里求斯共和国,1992,,enwiki;enwiki_mauritius_g15b11;worldstatesmen_mauritius_g15b11;mauritius_independent_g15b11,République de Maurice; Repiblik Moris in Creole,République de Maurice；克里奥尔语Repiblik Moris
 P01334,alternative,Congo-Brazzaville,刚果（布）,1991,,enwiki;enwiki_congo_g14b6;worldstatesmen_congo_g14b6,The conventional short form,通用简称
 P01334,official,Republic of the Congo,刚果共和国,1991,,enwiki;enwiki_congo_g14b6;worldstatesmen_congo_g14b6,République du Congo,法语国名：République du Congo
@@ -1719,8 +1751,8 @@ P01342,official,Republic of Venezuela,委内瑞拉共和国,1953,1999,enwiki,Als
 P01342,official,Bolivarian Republic of Venezuela,委内瑞拉玻利瓦尔共和国,1999,,enwiki,,
 P01343,historiographic,Transitional National Government of Somalia,索马里过渡全国政府,2000,2004,enwiki,,
 P01343,historiographic,Transitional Federal Government of Somalia,索马里过渡联邦政府,2004,2012,enwiki,,
+P01343,native,Jamhuuriyadda Federaalka Soomaaliya,索马里联邦共和国,2012,,enwiki;enwiki_somalia_g15b9;worldstatesmen_somalia_g15b9;somalia_independent_g15b9,"The Somali official name (WorldStatesmen, from 2 August 2012)",索马里语正式名称（WorldStatesmen，2012年8月2日起）
 P01343,official,Federal Republic of Somalia,索马里联邦共和国,2012,,enwiki,,
-P01343,official,Jamhuuriyadda Federaalka Soomaaliya,索马里联邦共和国（索马里语）,2012,,enwiki;enwiki_somalia_g15b9;worldstatesmen_somalia_g15b9;somalia_independent_g15b9,"The Somali official name (WorldStatesmen, from 2 August 2012)",索马里语正式名称（WorldStatesmen，2012年8月2日起）
 P01345,alternative,East Timor,东帝汶,,,enwiki,English name in common use,通行英文名
 P01348,official,Afghan Interim Administration,阿富汗临时政府,2001,2002,enwiki,,
 P01348,official,Transitional Islamic State of Afghanistan,阿富汗过渡伊斯兰国,2002,2004,enwiki,,
@@ -1791,7 +1823,8 @@ P01417,alternative,Regency of Tripoli,的黎波里摄政国,1711,1793,enwiki;enw
 P01417,alternative,Regency of Tripoli,的黎波里摄政国,1795,1835,enwiki;enwiki_tripoli_g12b9;worldstatesmen_libya;bosworth_nid_tunis_tripoli,The European usage,欧洲之称
 P01418,official,Republic of Afghanistan,阿富汗共和国,,,enwiki,The state's name under the constitution of November 1987; enwiki treats 1978–1992 as one article (the DRA),1987年11月宪法所定国名；英文维基以1978—1992年为一条目（阿富汗民主共和国）
 P01421,historiographic,Second Taifa of Majorca,第二马略卡泰法,,,enwiki;eswiki,"eswiki ""Segunda Taifa de Mallorca""; enwiki ""Taifa of Majorca"": the second taifa (1147–1203)",西班牙文维基“第二次马略卡泰法”；英文维基“马略卡泰法”：第二次泰法（1147—1203年）
-P01422,official,Respublica Lucensis,卢卡共和国,1530,1799,enwiki;itwiki;ws_italy_b13a,"The republic's Latin name, with Libertas on its banners",共和国之拉丁文名称，旗上书“自由”
+P01422,native,Respublica Lucensis,卢卡共和国,1530,1799,enwiki;itwiki;ws_italy_b13a,"The republic's Latin name, with Libertas on its banners",共和国之拉丁文名称，旗上书“自由”
+P01422,official,Republic of Lucca,卢卡共和国,1530,1799,enwiki;itwiki;ws_italy_b13a,"Latin Respublica Lucensis, with Libertas on its banners",拉丁语作Respublica Lucensis，旗上书“自由”
 P01424,official,Kingdom of Sicily,西西里王国,1503,1734,enwiki;enwiki_italy_b19b;worldstatesmen_italy2_b19b,"The official name (Regnum Siciliae citra Pharum); ""Regno di Napoli"" in common use",官方名称（灯塔此侧之西西里王国）；通称那不勒斯王国
 P01426,alternative,Jórvík,约维克,,,enwiki,,
 P01426,historiographic,Scandinavian York,斯堪的纳维亚约克,,,enwiki,,
@@ -1985,8 +2018,9 @@ P01642,alternative,Kelantan Darul Naim,吉兰丹福祉之邦,,,enwiki,Honorific 
 P01644,alternative,Songkhla at Khao Daeng,考登宋卡,,,enwiki,Name in Thai historiography (enwiki),泰国史学之称（英文维基）
 P01645,historiographic,Johor (Abu Bakar's Johor),阿布·巴卡治下的柔佛,1862,1885,enwiki,"Name used for the state under Abu Bakar, ""the Father of Modern Johor"" (enwiki)",阿布·巴卡（“现代柔佛之父”）时期国家之称（英文维基）
 P01646,alternative,Malolos Republic,马洛洛斯共和国,,,enwiki,"Historiographic name, after the first capital (enwiki)",史学之称，取其首都名（英文维基）
+P01646,native,República Filipina,菲律宾共和国,1899,1899,enwiki,The Spanish official name under the Malolos Constitution,马洛洛斯宪法下的西班牙语正式名称
 P01646,official,Revolutionary Government of the Philippines,菲律宾革命政府,1898,1899,enwiki,Official name from the decree of 23 June 1898 (Gobierno Revolucionario de Filipinas),1898年6月23日之令所定正式名称
-P01646,official,Philippine Republic (República Filipina),菲律宾共和国（西班牙语名）,1899,1899,enwiki,Official name under the Malolos Constitution,马洛洛斯宪法下之正式名称
+P01646,official,Philippine Republic,菲律宾共和国,1899,1899,enwiki,Official name under the Malolos Constitution,马洛洛斯宪法下之正式名称
 P01647,official,People's Republic of Kampuchea,柬埔寨人民共和国,1979,1989,enwiki,Official name until 30 April 1989,至1989年4月30日之正式名称
 P01647,official,State of Cambodia,柬埔寨国,1989,1992,enwiki,Official name from 30 April 1989 (constitutional amendment),1989年4月30日起之正式名称（修宪）
 P01651,official,Mālō o Sāmoa,萨摩亚政府,1873,1889,enwiki,Samoan name of the government,政府之萨摩亚语名称
@@ -1995,7 +2029,7 @@ P01654,alternative,Kingdom of Raiatea,赖阿特阿王国,,,enwiki,Short form,简
 P01657,alternative,Kusaie,库赛埃,,,enwiki,Name of the island in European and Japanese sources until 1977,1977年以前欧洲与日本文献中之岛名
 P01658,alternative,Kingdom of Abemama,阿贝马马王国,,,enwiki,Name in European sources,欧洲文献中之名称
 P01659,alternative,Kingdom of Bau,包王国,,,enwiki,Name in European sources; Cakobau's style from 1867,欧洲文献中之名称；1867年起萨空鲍之称号
-P01660,alternative,Māori King movement,毛利王运动,,,enwiki,Name of the movement in English,该运动之英文名称
+P01660,alternative,Māori King movement,毛利国王运动,,,enwiki,Name of the movement in English,该运动之英文名称
 P01660,alternative,Rohe Pōtae,罗赫波泰,1864,1881,enwiki,"The King Country, the territory behind the aukati",国王领地，奥卡蒂以内之地
 P01661,alternative,Somosomo,索莫索莫,,,enwiki,"Name in early European sources, after the chiefly village",早期欧洲文献中之名称，得自酋长村
 P01662,alternative,Indus Valley Civilisation,印度河流域文明,,,enwiki,The archaeological civilisation; also the Harappan civilisation,考古学文明名；亦称哈拉帕文明
@@ -2087,7 +2121,7 @@ P01875,alternative,Palaepaphos,旧帕福斯,,,enwiki,"After its capital, ""Old P
 P01876,alternative,Lapathus,拉帕苏斯,,,enwiki,The Greek and Latin form; Phoenician Lpš,希腊与拉丁形式；腓尼基作Lpš
 P01877,alternative,Trm̃mis,特米斯,,,enwiki,The Lycian name of the land,吕基亚语之地名
 P01878,alternative,Citium,西提乌姆,,,enwiki,The Latin name,拉丁名
-P01878,official,Kty,基提,,,enwiki,"The Phoenician name (Kty, Kitiya); Greek Kition, Latin Citium",腓尼基名（Kty，基提亚）；希腊作基提翁，拉丁作西提乌姆
+P01878,native,Kty,基提,,,enwiki,"The Phoenician name (Kty, Kitiya); Greek Kition, Latin Citium",腓尼基名（Kty，基提亚）；希腊作基提翁，拉丁作西提乌姆
 P01879,alternative,Marium,马里乌姆,,,enwiki,The Latin form,拉丁形式
 P01880,alternative,Amathous,阿马苏斯,,,enwiki,The Greek form,希腊形式
 P01882,alternative,Paphlagonia,帕夫拉戈尼亚,,,enwiki,The country's name,其地之名
@@ -2181,7 +2215,7 @@ P02025,alternative,Parliament of Independence,独立议会,,,enwiki,The Great Fr
 P02026,alternative,Chechen Republic,车臣共和国,1991,1994,enwiki,"Its name until the constitution of March 1992 and in common use; ""Ichkeria"" was added in January 1994",1992年3月宪法前之名称，亦为通称；1994年1月始加“伊奇克里亚”
 P02027,alternative,Gagauz Yeri,加告兹耶里,,,enwiki,"""Gagauz land"", the autonomy's name after 1994; Gagauz Respublikası",“加告兹之地”，1994年后自治区之名；加告兹语国名
 P02028,historiographic,Danish kingdom of the Godfredings,戈德弗雷德家族治下的丹麦,777,873,enwiki,"After King Godfred, the best-known king of the house in the Frankish annals",以法兰克编年史中最著名之戈德弗雷德王为名
-P02031,official,Regnum Noricum,诺里库姆王国,,,enwiki,The Roman name of the kingdom,罗马人对该王国之称呼
+P02031,alternative,Regnum Noricum,诺里库姆王国,,,enwiki,The Roman name of the kingdom,罗马人对该王国之称呼
 P02032,historiographic,Kingdom of Maroboduus,马罗博杜斯王国,,,enwiki,After its founder,以其建立者为名
 P02033,historiographic,Rugiland,鲁吉兰,,,enwiki,The Lombard and modern name of the Rugian land north of the Danube,伦巴第人与今人对多瑙河以北鲁吉人之地之称呼
 P02037,alternative,Kingdom of the Wilzi,维尔齐王国,,,enwiki,"Wilzi, the Frankish name of the Veleti",维尔齐，法兰克人对韦莱蒂人之称呼
@@ -2273,8 +2307,10 @@ P02208,alternative,Despotate of Angelokastron and Lepanto,安格洛卡斯特隆�
 P02210,alternative,Lordship of Albania,阿尔巴尼亚领地,1443,1468,enwiki;enwiki_albania_b17;historyfiles_albania_b17;britannica_b17,"After Skanderbeg's style, dominus Albaniae",依斯坎德培之称号“阿尔巴尼亚领主”
 P02213,alternative,Erdélyi Fejedelemség,埃尔代伊公国,1570,1602,enwiki;enwiki_romania_b18;worldstatesmen_romania;britannica_romania_b18;history_of_transylvania_b18,The Hungarian name,匈牙利语名称
 P02213,alternative,Erdélyi Fejedelemség,埃尔代伊公国,1605,1687,enwiki;enwiki_romania_b18;worldstatesmen_romania;britannica_romania_b18;history_of_transylvania_b18,The Hungarian name,匈牙利语名称
-P02213,official,Principatus Transsilvaniae,特兰西瓦尼亚公国（拉丁名）,1570,1602,enwiki;enwiki_romania_b18;worldstatesmen_romania;britannica_romania_b18;history_of_transylvania_b18,The Latin name,拉丁名
-P02213,official,Principatus Transsilvaniae,特兰西瓦尼亚公国（拉丁名）,1605,1687,enwiki;enwiki_romania_b18;worldstatesmen_romania;britannica_romania_b18;history_of_transylvania_b18,The Latin name,拉丁名
+P02213,native,Principatus Transsilvaniae,特兰西瓦尼亚公国,1570,1602,enwiki;enwiki_romania_b18;worldstatesmen_romania;britannica_romania_b18;history_of_transylvania_b18,The Latin name,拉丁语名称
+P02213,native,Principatus Transsilvaniae,特兰西瓦尼亚公国,1605,1687,enwiki;enwiki_romania_b18;worldstatesmen_romania;britannica_romania_b18;history_of_transylvania_b18,The Latin name,拉丁语名称
+P02213,official,Principality of Transylvania,特兰西瓦尼亚公国,1570,1602,enwiki;enwiki_romania_b18;worldstatesmen_romania;britannica_romania_b18;history_of_transylvania_b18,,
+P02213,official,Principality of Transylvania,特兰西瓦尼亚公国,1605,1687,enwiki;enwiki_romania_b18;worldstatesmen_romania;britannica_romania_b18;history_of_transylvania_b18,,
 P02214,official,Kingdom of Sardinia and Corsica,撒丁与科西嘉王国,1323,1479,enwiki;enwiki_italy_b19b;worldstatesmen_italy2_b19b,"Regnum Sardiniae et Corsicae, the papal grant of 1297; Corsica, held by Genoa, dropped from the title by Ferdinand II",撒丁与科西嘉王国，1297年教廷之授予；热那亚所据之科西嘉为斐迪南二世自王号中删去
 P02217,alternative,State of Milan,米兰国,1535,1733,enwiki;enwiki_italy_b20a;worldstatesmen_italy_b20a;worldstatesmen_italy2_b20a;britannica_b20a,"Stato di Milano, the usual name of the Spanish and Austrian duchy",米兰邦，西属与奥属公国之常称
 P02217,alternative,State of Milan,米兰国,1736,1796,enwiki;enwiki_italy_b20a;worldstatesmen_italy_b20a;worldstatesmen_italy2_b20a;britannica_b20a,Stato di Milano,米兰邦
@@ -2454,8 +2490,10 @@ P02367,alternative,Kingdom of Foulpointe,富尔普安特王国,1712,1803,enwiki;
 P02368,alternative,Sultanate of the Dardar,达尔达尔苏丹国,1810,1875,enwiki;enwiki_djibouti_g15b9;worldstatesmen_djibouti_g15b9;tadjoura_independent_g15b9,After the title of its sultan,以其苏丹称号名之
 P02368,alternative,Tadjourah sultanate,塔朱拉苏丹国（异写）,1810,1875,enwiki;enwiki_djibouti_g15b9;worldstatesmen_djibouti_g15b9;tadjoura_independent_g15b9,WorldStatesmen,WorldStatesmen
 P02369,alternative,Rwenzururu,鲁文祖鲁鲁,1962,1982,enwiki;enwiki_uganda_g15b10a;worldstatesmen_uganda_g15b10a;uganda_independent_g15b10a,"The movement's and the region's name (""the land of snow"")",运动与地区之名（“雪之地”）
-P02369,official,Obusinga bwa Rwenzururu,鲁文祖鲁鲁王国（孔佐语）,1962,1982,enwiki;enwiki_uganda_g15b10a;worldstatesmen_uganda_g15b10a;uganda_independent_g15b10a,The kingdom's name in Lhukonzo,王国之卢孔佐语名称
-P02370,official,État d'Anjouan,昂儒昂国（法语）,1997,2002,enwiki;enwiki_anjouan_g15b11;worldstatesmen_comoros_g15b11;comoros_independent_g15b11,"The French official name (also Ndzuwani, Nzwani)",法语正式名称（亦称恩祖瓦尼）
+P02369,native,Obusinga bwa Rwenzururu,鲁文祖鲁鲁王国,1962,1982,enwiki;enwiki_uganda_g15b10a;worldstatesmen_uganda_g15b10a;uganda_independent_g15b10a,The kingdom's name in Lhukonzo,王国之卢孔佐语名称
+P02369,official,Kingdom of Rwenzururu,鲁文祖鲁鲁王国,1962,1982,enwiki;enwiki_uganda_g15b10a;worldstatesmen_uganda_g15b10a;uganda_independent_g15b10a,,
+P02370,native,État d'Anjouan,昂儒昂国,1997,2002,enwiki;enwiki_anjouan_g15b11;worldstatesmen_comoros_g15b11;comoros_independent_g15b11,"The French official name (also Ndzuwani, Nzwani)",法语正式名称（亦称恩祖瓦尼）
+P02370,official,State of Anjouan,昂儒昂国,1997,2002,enwiki;enwiki_anjouan_g15b11;worldstatesmen_comoros_g15b11;comoros_independent_g15b11,,
 P02371,alternative,Barwe,巴尔韦,1608,1881,enwiki;enwiki_barue_g16b1;vandokkum_barue_2020;enwiki_mutapa_g16b1,enwiki,英文维基
 P02371,alternative,Barwe,巴尔韦,1892,1902,enwiki;enwiki_barue_g16b1;vandokkum_barue_2020;enwiki_mutapa_g16b1,enwiki,英文维基
 P02372,alternative,Quiteve,基特韦,1500,1610,enwiki;enwiki_teve_manyika_g16b1;enwiki_mutapa_g16b1;beach_shona_independent,"The Portuguese name, after the royal title",葡语名称，源自王号
@@ -2496,16 +2534,21 @@ P02387,historiographic,Marota Empire,马罗塔帝国,1828,1879,enwiki;enwiki_ped
 P02388,alternative,Ha-Ramabulana,哈拉马布拉纳,1864,1898,enwiki;enwiki_venda_g16b5;worldstatesmen_south_africa_bantu;venda_independent_g16b5,The country of the Ramabulana (enwiki),拉马布拉纳之地（英文维基）
 P02389,alternative,Bamangwato,巴曼瓦托,1835,1885,enwiki;enwiki_tswana_g16b5;worldstatesmen_botswana_native;tswana_independent_g16b5,"The kingdom by the people's name, the usual English form",以民族名称王国，通行之英语形式
 P02390,alternative,Ngamiland,恩加米兰,1840,1894,enwiki;enwiki_tswana_g16b5;worldstatesmen_botswana_native;tswana_independent_g16b5,The country of Lake Ngami (WorldStatesmen),恩加米湖之地（WorldStatesmen）
-P02391,official,Republiek Lydenburg in Zuid-Afrika,南非莱登堡共和国（荷兰语）,1856,1860,enwiki;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,The style of 17 December 1856 (WorldStatesmen),1856年12月17日之称号（WorldStatesmen）
-P02392,official,Republiek Utrecht,乌得勒支共和国（荷兰语）,1854,1858,enwiki;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6,WorldStatesmen,WorldStatesmen
+P02391,native,Republiek Lydenburg in Zuid-Afrika,南非莱登堡共和国,1856,1860,enwiki;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,The Dutch official name,荷兰语正式名称
+P02391,official,Republic of Lydenburg in South Africa,南非莱登堡共和国,1856,1860,enwiki;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6;boer_independent_g16b6,The style of 17 December 1856 (WorldStatesmen),1856年12月17日之称号（WorldStatesmen）
+P02392,native,Republiek Utrecht,乌得勒支共和国,1854,1858,enwiki;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6,The Dutch official name (WorldStatesmen),荷兰语正式名称（WorldStatesmen）
+P02392,official,Republic of Utrecht,乌得勒支共和国,1854,1858,enwiki;enwiki_boer_g16b6;worldstatesmen_south_africa_g16b6,,
 P02393,alternative,United States of Stellaland,斯泰拉兰合众国,1883,1885,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,"The style of the paper union with Goshen (October 1883), not effected",与歌珊纸面合并之称号（1883年10月），未实行
-P02394,official,Het Land Goosen,歌珊国（荷兰语）,1882,1885,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,"WorldStatesmen; also ""State of Goshen""",WorldStatesmen；亦称“歌珊国”
-P02395,official,Gemenebest van de Klein Vrijstaat,小自由邦共同体（荷兰语）,1886,1891,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,"WorldStatesmen; also ""Little Free State""",WorldStatesmen；亦称“小自由邦”
+P02394,native,Het Land Goosen,歌珊国,1882,1885,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,The Dutch official name (WorldStatesmen),荷兰语正式名称（WorldStatesmen）
+P02394,official,Land of Goshen,歌珊国,1882,1885,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,"Also ""State of Goshen""",亦称“歌珊国”
+P02395,native,Gemenebest van de Klein Vrijstaat,小自由邦共同体,1886,1891,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,The Dutch official name (WorldStatesmen),荷兰语正式名称（WorldStatesmen）
+P02395,official,Commonwealth of the Little Free State,小自由邦共同体,1886,1891,enwiki;enwiki_small_republics_g16b6;worldstatesmen_south_africa_g16b6,"Also ""Little Free State""",亦称“小自由邦”
 P02396,alternative,Waterboer's Land,沃特博尔领地,1820,1871,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,WorldStatesmen,WorldStatesmen
 P02396,historiographic,Griqualand West,西格里夸兰,1813,1871,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,The later name of the region (enwiki),该地区之后称（英文维基）
 P02397,alternative,Adam Kok's Land,亚当·科克领地,1826,1861,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,Philippolis (WorldStatesmen),菲利波利斯（WorldStatesmen）
 P02397,historiographic,Griqualand East,东格里夸兰,1863,1874,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,The usual name (enwiki),通称（英文维基）
-P02397,official,Nieuw Griqualand,新格里夸兰（荷兰语）,1863,1874,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,"On the notes of 1867 (""Gouvernement van Nieuw Griqualand"")",见于1867年纸币（“新格里夸兰政府”）
+P02397,native,Nieuw Griqualand,新格里夸兰,1863,1874,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,"The Dutch name, on the notes of 1867 (""Gouvernement van Nieuw Griqualand"")",荷兰语名称，见于1867年纸币（“新格里夸兰政府”）
+P02397,official,New Griqualand,新格里夸兰,1863,1874,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,,
 P02398,alternative,Cornelis Kok's Land,科内利斯·科克领地,1824,1857,enwiki;enwiki_griqua_g16b6;worldstatesmen_south_africa_g16b6;griqua_independent_g16b6,"WorldStatesmen (""Kok's Land"")",WorldStatesmen（“科克领地”）
 P02399,alternative,Afrikaner Orlams,阿非利卡内尔奥尔拉姆人,1823,1870,enwiki;enwiki_oorlam_g16b7;worldstatesmen_namibia_native_g16b7;dewiki_namibia_g16b7;dierks_chronology_g16b7,"The |Aixa|aen (enwiki ""Oorlam people"")",|艾沙|艾恩（英文维基“Oorlam people”）
 P02399,historiographic,Jonker Afrikaner's state,约恩克·阿非利卡内尔政权,1823,1870,enwiki;enwiki_oorlam_g16b7;worldstatesmen_namibia_native_g16b7;dewiki_namibia_g16b7;dierks_chronology_g16b7,"""a de facto state"" (enwiki)",“事实上之国家”（英文维基）

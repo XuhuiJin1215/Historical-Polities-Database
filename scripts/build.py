@@ -35,7 +35,8 @@ import changelog                              # S449: the change log in parts
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fetch_media import media_filename, commons_url      # v1.9: same local names as the fetch script
-SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.30', '1.79', '4.7'
+SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.32', '1.80', '4.7'
+FACTS_CHECKED_TO = '2026-06'   # S533: present-day facts checked to this month (YYYY-MM); set by each present-day update (U)
 ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}   # standards §7b
 METHOD_ZH = {'census': '普查', 'published': '文献', 'gis': '地图测算', 'derived': '推算', 'estimate': '估计'}
 DIMS = ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')
@@ -554,6 +555,7 @@ def main():
         n_maps = sum(1 for p in mj['polities'].values() if any(s[2] in 'fn' for s in p['s']))
     meta = {'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'present_year': present,
             'schema_version': SCHEMA_VERSION, 'standards_version': STANDARDS_VERSION, 'rubric_version': RUBRIC_VERSION,
+            'facts_checked_to': FACTS_CHECKED_TO,
             'counts': {'polities': len(pol), 'phases': len(D['phases']), 'rulers': len(D['rulers']),
                                                                          'unions': len(union_rows), 'administrations': len(admins),
                                                                          'events': len(events_out), 'flags': len(D['flags']),

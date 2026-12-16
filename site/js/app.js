@@ -16,7 +16,7 @@ export function load(name) {
   if (!inflight[name]) inflight[name] = fetch(DATA + name + '.json').then(r => {
     if (!r.ok) throw new Error(`${name}.json: HTTP ${r.status}`);
     return r.json();
-  }).then(j => (S.data[name] = j));
+  }).then(j => (S.data[name] = j)).catch(e => { delete inflight[name]; throw e; });   // S533: retried next time
   return inflight[name];
 }
 export async function loadPolity(id) {
@@ -243,7 +243,15 @@ export function initial(p) {
   const n = (p.en || p.label_en || '?').replace(GENERIC, '');
   return ([...n].find(ch => /\p{L}/u.test(ch)) || '?').toUpperCase();
 }
+// no flag: a placeholder slot (S535, S534 D7 P2: a faint hatched box in lists; the polity page has no slot)
 export const seal = (p, cls = '') => `<span class="fl none ${cls}" aria-hidden="true"></span>`;
+// S535 (S534 D6 c): the evidence level as a mark after a polity's name: † tradition-attested, ‡ archaeologically inferred;
+// documented polities (91 %) carry none. The full line sits at the top of the Sources tab.
+export function tierMark(tier, where = 'h1') {
+  if (tier !== 'B' && tier !== 'C') return '';
+  const tt = esc(t('ev.' + tier));
+  return `<sup class="evm${where === 'inl' ? ' inl' : ''}" title="${tt}"><span aria-hidden="true">${tier === 'B' ? '†' : '‡'}</span>${where === 'inl' ? '' : `<span class="sr-only"> (${esc(en('evidence_tier', tier))})</span>`}</sup>`;
+}
 // a flag is shown whole (never cropped), in a box of fixed height; a missing or broken image leaves the blank slot
 export function avatar(p, src, cls = '') {
   if (!src) return seal(p, cls);
@@ -332,7 +340,7 @@ function setupSearch() {
   let items = [], sel = -1;
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const render = () => {
-    list.innerHTML = items.map((p, i) => `<li role="option" data-id="${p.id}" aria-selected="${i === sel}">${seal(p, 'sm')}<span class="n">${nameHtml(p)}</span><span class="yrs">${fr(p.start, p.end)}</span></li>`).join('');
+    list.innerHTML = items.map((p, i) => `<li role="option" data-id="${p.id}" aria-selected="${i === sel}">${avatar(p, p.flag, 'sm')}<span class="n">${nameHtml(p)}</span><span class="yrs">${fr(p.start, p.end)}</span></li>`).join('');
     list.hidden = !items.length;
   };
   inp.addEventListener('input', async () => {

@@ -114,6 +114,7 @@ def split_pieces(R, G, C, shapes_by_k):
             by_geom[id(C[c])] = c
     names = list(by_geom.values()); tree = STRtree([C[n] for n in names])
     home_cache, geo_cache, out = {}, {}, []
+    core_km2, no_core, low_core = {}, [], []     # S533
     for r in R.T['crosswalk_cliopatria']:
         if not r.get('hatch_years') or r['draw'] != 'fill':
             continue
@@ -182,14 +183,38 @@ def split_pieces(R, G, C, shapes_by_k):
                                         stray.append(lp_)
                                 if stray:
                                     parts.append(('', unary_union(stray)))
-                                geo_cache[key] = (g.intersection(HB), parts)
+                                core = g.intersection(HB)
+                                geo_cache[key] = (core, parts)
+                                core_km2[key] = ee_area(core) if not core.is_empty else 0
                         gc = geo_cache[key]
                         if gc is None:
                             continue
                         core, parts = gc
+                        share = core_km2[key] / max(shapes_by_k[k]['area_km2'], 1)
+                        if core_km2[key] < MIN_PIECE:   # S533: a split must leave a solid core (P00528 1809-20 left none)
+                            no_core.append((pid, n, k, ','.join(sorted(h)), f, t))
+                        elif not codes:     # homes from the capitals: kept to list the years away from the usual home
+                            low_core.append((pid, n, k, ','.join(sorted(h)), f, t, round(core_km2[key]), round(share, 3)))
                         out.append((pid, k, h, 'core', '', f, t, core))
                         for c, pg in parts:
                             out.append((pid, k, h, 'hatch', c, f, t, pg))
+    # S533: a home taken from the capitals that differs from the row's usual home (a court in exile, a capital abroad) is
+    # listed for review; such years usually want a fixed home ('=' codes), as P00528 1808-21 (Rio de Janeiro) did
+    usual = collections.defaultdict(collections.Counter)
+    for pid, n, k, h, f, t, km2, share in low_core:
+        usual[(pid, n)][h] += t - f + 1
+    for pid, n, k, h, f, t in no_core:
+        usual[(pid, n)][h] += t - f + 1
+    odd = [x for x in low_core if x[3] != usual[(x[0], x[1])].most_common(1)[0][0]]
+    if odd:
+        print(f'review (S533): {len(odd)} split runs whose capital-country home is not the row\'s usual one:')
+        for x in odd:
+            print('  %s %s shape %s home %s %s-%s core %s km² (%.1f %% of the shape)' % (*x[:7], 100 * x[7]))
+    split_pieces.low_core = odd
+    if no_core:
+        sys.exit('build_layers: a split leaves no solid core (the home countries miss the shape; give the row a home '
+                 'with "=" in hatch_years):\n' + '\n'.join(f'  {pid} {n} shape {k} home {h} {f}-{t}'
+                                                          for pid, n, k, h, f, t in no_core))
     return out
 
 

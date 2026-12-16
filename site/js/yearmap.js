@@ -6,7 +6,7 @@
 // Stage 5g (S529): the hatched layer (maps.json `h`: colonies, dependencies and occupied land, in the ruling state's colour,
 // pieces cut by present-day borders in geo/pieces/eNN.json), vassal links between capitals, event pins, and "Who ruled
 // here?" (geo/here/X_Y.json: the shapes holding each half-degree cell, turned into polities and years with maps.json).
-import { S, t, load, term, en, esc, fy, fr, scoreColor, PRESENT, contId, tip, sheet, TOUCH, go, nameHtml, gstrip, scoreBlock, CONTINENTS, fmtArea, pname } from './app.js';
+import { S, t, load, term, en, esc, fy, fr, scoreColor, PRESENT, contId, tip, sheet, TOUCH, go, nameHtml, gstrip, scoreBlock, CONTINENTS, fmtArea, pname, timeScale, linScale, endOf } from './app.js';
 import { geoEqualEarth, geoPath, geoCircle, geoArea, geoCentroid, geoContains, geoDistance, geoGraticule10, feature } from './vendor/geo-lib.js';
 
 const GEO = 'geo/';
@@ -28,7 +28,7 @@ const fixWinding = f => {                       // d3 reads rings by spherical w
 };
 async function loadBase() {
   if (base) return base;
-  const j = await (await fetch(GEO + 'base.json')).json();
+  const j = await getJ(GEO + 'base.json');
   const fc = o => { const x = feature(j, j.objects[o]); (x.features || [x]).forEach(fixWinding); return x; };
   return (base = { land: fc('land'), lakes: fc('lakes'), rivers: feature(j, j.objects.rivers) });
 }
@@ -41,7 +41,7 @@ function loadEra(id) {
     for (const g of j.objects.shapes.geometries) byK.set(g.id, { j, g, f: null });
     if (pj) for (const g of pj.objects.shapes.geometries) byK.set(g.id, { j: pj, g, f: null });
     return byK;
-  });
+  }).catch(e => { delete eraCache[id]; throw e; });   // S533: a failed fetch is tried again next time, not kept
   return eraCache[id];
 }
 const eraOf = (eras, y) => (eras.find(e => e[1] <= y && y <= e[2]) || eras.at(-1))[0];
@@ -235,8 +235,17 @@ export function yearMap(host, { onTap } = {}) {
     }
     return out;
   }
+  // S533: a failure shows a line in the frame instead of leaving 'Loading…' (1809-1820 failed silently until S533)
   async function build() {
     const my = ++seq;
+    try { await build1(my); }
+    catch (e) {
+      console.error('Year map', year, e);
+      if (my === seq) { loadEl.textContent = t('m.err'); loadEl.classList.add('ym-err'); loadEl.hidden = false; }
+    }
+  }
+  async function build1(my) {
+    loadEl.textContent = t('loading'); loadEl.classList.remove('ym-err');
     loadEl.hidden = false;
     [MJ, B] = await Promise.all([MJ || load('maps'), loadBase()]);
     usePieces(MJ.pe);
@@ -252,9 +261,9 @@ export function yearMap(host, { onTap } = {}) {
         it.fs = it.ks.map(k => shp.get(k)).filter(Boolean);
         it.area = it.fs.reduce((a, e) => a + e.area, 0);
         const big = it.fs.reduce((a, e) => !a || e.area > a.area ? e : a, null);
+        if (!it.fs.length) { it.mode = 'x'; continue; }   // S533: nothing to draw (before labelPart, which needs a shape)
         it.big = big; it.lp = big && MJ.lp[big.g.id];
         labelPart(it);
-        if (!it.fs.length) it.mode = 'x';
       } else if (it.mode === 'c') { it.circ = circle(it.km2, it.lon, it.lat); it.area = it.circ.area; }
       else it.area = 0;
     }
@@ -285,6 +294,7 @@ export function yearMap(host, { onTap } = {}) {
   // the shape's label point is the pole of the largest part; for a realm drawn with land far from its capital (Dutch
   // Republic 1750 with the Indies, Portugal 1914 with Angola, Denmark with Greenland) the name goes on the part with the capital
   function labelPart(it) {
+    if (!it.big) return;
     it.lf = it.big.f;
     if (!it.cap || !it.lp || geoDistance(it.lp, [it.cap.lon, it.cap.lat]) < 0.35) return;
     const c = [it.cap.lon, it.cap.lat], parts = [];
@@ -623,11 +633,57 @@ export function yearMap(host, { onTap } = {}) {
     out = joined.filter(r => r[3] !== 'h' || !joined.some(o => o[0] === r[0] && o[3] === 'f' && o[1] <= r[1] && r[2] <= o[2]));
     out.sort((a, b) => a[1] - b[1] || b[2] - a[2] || a[0].localeCompare(b[0]));
     const lat = ll[1], lon = ll[0], fmtLL = `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? 'E' : 'W'}`;
-    who.innerHTML = `<div class="ym-who-h"><b>${t('m.here.at', fmtLL)}</b> <button type="button" class="btn ghost ym-who-x">${t('m.here.close')}</button></div>
-      ${out.length ? `<ol class="ym-who-l">${out.map(r => `<li${r[1] <= year && year <= r[2] ? ' class="now"' : ''}><span class="yr">${fr(r[1], r[2])}</span> <a href="#/polity/${r[0]}/${r[1]}/map">${esc(pname(r[0]))}</a> <span class="faint small">${t('m.here.' + r[3])}</span></li>`).join('')}</ol>` : `<p class="faint small">${t('m.here.none')}</p>`}
-      <p class="faint small">${t('m.here.note', H0.cell_deg)}</p>`;
-    who.querySelector('.ym-who-x').onclick = () => { herePt = null; who.hidden = true; hereMode = false; hereBtn.setAttribute('aria-pressed', 'false'); cv.style.cursor = ''; draw(); };
+    whoOut = out; whoLL = fmtLL; whoRender();
   }
+  // S534 (item 1): the answer as a timeline (one row per polity on a time axis, the queried year marked) or a table
+  let whoOut = null, whoLL = '', whoView = (() => { try { return localStorage.getItem('hp-who') || 'tl'; } catch (e) { return 'tl'; } })();
+  const trim = lo => {
+    const B = [-3500, -1000, 0, 500, 1000, 1500, 1800, 1900, PRESENT()], Wt = [1.0, 1.15, 0.85, 0.95, 1.15, 1.15, 0.75, 0.85];
+    let i = 0; while (i < B.length - 2 && B[i + 1] <= lo) i++;
+    const b = B.slice(i), w = Wt.slice(i); b[0] = Math.max(b[0], Math.floor((lo - 30) / 100) * 100);
+    return [b, w];
+  };
+  function whoTimeline(out) {
+    const W = Math.max(300, who.clientWidth - 26), narrow = W < 560, NAME = narrow ? 112 : 190, RH = 20, T = 22;
+    const rowsBy = new Map();
+    for (const r of out) { if (!rowsBy.has(r[0])) rowsBy.set(r[0], []); rowsBy.get(r[0]).push(r); }
+    const rws = [...rowsBy.entries()].sort((a, b) => Math.min(...a[1].map(r => r[1])) - Math.min(...b[1].map(r => r[1])));
+    const lo = Math.min(...out.map(r => r[1]), year), hi = PRESENT();
+    const x = lo < 800 ? timeScale(NAME + 6, W - 6, ...trim(lo)) : linScale(Math.floor((lo - 20) / 50) * 50, hi, NAME + 6, W - 6);
+    const H = T + rws.length * RH + 6, cont = pid => contId(S.byId?.[pid]?.region);
+    const ticks = x.ticks.filter(v => v >= lo - 50 && v <= hi);
+    const lab = []; let lastX = -1e9; for (const v of ticks) { const px = x(v); if (px - lastX >= 46) { lab.push(v); lastX = px; } }
+    const bars = rws.map(([pid, rs], i) => {
+      const y = T + i * RH, now = rs.some(r => r[1] <= year && year <= endOf(r[2]));
+      const segs = rs.map(r => { const a = x(r[1]), b = Math.max(a + 3, x(endOf(r[2]))); return `<rect class="wt-${r[3]}" x="${a.toFixed(1)}" y="${y + 3}" width="${(b - a).toFixed(1)}" height="${RH - 7}" rx="2"><title>${esc(pname(pid))} · ${fr(r[1], r[2])} · ${esc(t('m.here.' + r[3]))}</title></rect>`; }).join('');
+      return `<a href="#/polity/${pid}/${rs[0][1]}/map" class="wt-row c-${cont(pid)}${now ? ' now' : ''}"><rect class="wt-hit" x="0" y="${y}" width="${W}" height="${RH}"></rect>
+        <text x="${NAME - 6}" y="${y + RH / 2 + 4}" text-anchor="end">${esc(clip(pname(pid), narrow ? 15 : 27))}</text>${segs}</a>`;
+    }).join('');
+    const yx = x(year);
+    return `<svg class="wt" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(t('m.here.at', whoLL))}">
+      <defs><pattern id="wt-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" class="wt-hbg"></rect><line x1="0" y1="0" x2="0" y2="5" class="wt-hl"></line></pattern></defs>
+      ${lab.map(v => `<line class="wt-grid" x1="${x(v)}" x2="${x(v)}" y1="${T - 4}" y2="${H}"></line><text class="wt-tick" x="${x(v)}" y="${T - 8}" text-anchor="middle">${fy(v)}</text>`).join('')}
+      ${bars}
+      <line class="wt-year" x1="${yx}" x2="${yx}" y1="${T - 4}" y2="${H}"></line>
+    </svg>`;
+  }
+  const clip = (s, n) => [...s].length > n ? [...s].slice(0, n - 1).join('') + '…' : s;
+  function whoTable(out) {
+    return `<div class="tbl-wrap"><table class="tbl wt-tbl"><thead><tr><th>${t('col.years')}</th><th>${t('col.name')}</th><th>${t('m.here.how')}</th></tr></thead><tbody>
+      ${out.map(r => { const len = endOf(r[2]) - r[1] - (r[1] < 0 && endOf(r[2]) > 0 ? 1 : 0);
+        return `<tr${r[1] <= year && year <= endOf(r[2]) ? ' class="now"' : ''}><td class="yrs"><b>${fr(r[1], r[2])}</b>${len > 0 ? `<span class="len">${t('ru.len', len)}</span>` : ''}</td><td><a href="#/polity/${r[0]}/${r[1]}/map">${esc(pname(r[0]))}</a></td><td class="dim">${esc(t('m.here.' + r[3]))}</td></tr>`; }).join('')}</tbody></table></div>`;
+  }
+  function whoRender() {
+    const out = whoOut, H0 = MJ.here; if (!out) return;
+    const key = '<span class="wt-key">' + ['f', 'n', 'h', 'c'].filter(m => out.some(r => r[3] === m)).map(m => `<span><svg width="18" height="10"><rect class="wt-${m}" x="1" y="1" width="16" height="8" rx="2"></rect></svg>${esc(t('m.here.' + m))}</span>`).join('') + '</span>';
+    who.innerHTML = `<div class="ym-who-h"><b>${t('m.here.at', whoLL)}</b><span class="ym-who-c">${out.length ? `<span class="seg" role="group"><button type="button" data-wv="tl" aria-pressed="${whoView === 'tl'}">${t('m.here.tl')}</button><button type="button" data-wv="tb" aria-pressed="${whoView === 'tb'}">${t('m.here.tb')}</button></span>` : ''}
+        <button type="button" class="btn ghost ym-who-x">${t('m.here.close')}</button></span></div>
+      ${out.length ? (whoView === 'tl' ? `<div class="wt-wrap">${whoTimeline(out)}</div>${key}` : whoTable(out)) : `<p class="faint small">${t('m.here.none')}</p>`}
+      <p class="faint small">${t('m.here.note', H0.cell_deg)}</p>`;
+    who.querySelector('.ym-who-x').onclick = () => { herePt = null; whoOut = null; who.hidden = true; hereMode = false; hereBtn.setAttribute('aria-pressed', 'false'); cv.style.cursor = ''; draw(); };
+    who.querySelectorAll('[data-wv]').forEach(b => b.onclick = () => { whoView = b.dataset.wv; try { localStorage.setItem('hp-who', whoView); } catch (e) {} whoRender(); });
+  }
+  host.__who = whoHere;                              // test hook (Playwright): host.__who([lon, lat])
   const ro = new ResizeObserver(() => { if (M.show && size()) { pickDirty = true; draw(); } });
   ro.observe(frame);
 

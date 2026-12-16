@@ -1,6 +1,6 @@
 // Polity page: everything about one polity (S386; redesigned S387)
 import { S, t, L, other, route, core, load, loadPolity, esc, fr, fy, frRuler, term, en, linScale, scoreColor, textOn, gchip, gstrip, gradeTiles, scoreBlock, DIMS,
-         svgEl, tip, TOUCH, replaceHash, fmtNum, fmtArea, fmtPop, avatar, plink, nameHtml, contId, PRESENT, endOf } from './app.js';
+         svgEl, tip, TOUCH, replaceHash, fmtNum, fmtArea, fmtPop, avatar, plink, nameHtml, contId, PRESENT, endOf, tierMark } from './app.js';
 import { polityMap } from './politymap.js';
 // a ruler's remark and source note are stored apart since S448 (standards v1.70 A.1)
 const rnote = r => ({ text: L(r, 'note'), cite: L(r, 'source_note') });
@@ -47,7 +47,7 @@ function header(P) {
   return `<header class="hero c-${contId(P.region)}">
     <div class="hero-id${prim?.image ? '' : ' noflag'}">${prim?.image ? avatar(asIdx(P), prim.image, 'xl') : ''}
       <div class="hero-txt">
-        <h1>${nameHtml(asIdx(P))}</h1>
+        <h1>${nameHtml(asIdx(P))}${tierMark(P.evidence_tier)}</h1>
         ${S.lang === 'zh' ? `<div class="p-alt">${esc(P.label_en)}</div>` : ''}
         <div class="p-years"><b>${fr(P.start, P.end, P.spans?.[0]?.start_precision, P.spans?.at(-1)?.end_precision)}</b>
           <span>${t('p.years', fmtNum(P.duration, 0))}${gaps ? ' · ' + t('p.gaps', gaps) : ''}</span></div>
@@ -55,7 +55,6 @@ function header(P) {
           <div><dt>${t('p.region')}</dt><dd><span class="rtag c-${contId(P.region)}">${esc(term('regions', P.region))}</span></dd></div>
           ${P.countries?.length ? `<div><dt>${t('p.today')}</dt><dd>${P.countries.map(c => `<a href="#/country/${c}">${esc(term('countries', c))}</a>`).join(S.lang === 'zh' ? '、' : ', ')}</dd></div>` : ''}
           ${L(P, 'founder') ? `<div><dt>${t('p.founder')}</dt><dd>${esc(L(P, 'founder'))}</dd></div>` : ''}
-          <div><dt>${t('p.tier')}</dt><dd>${esc(en('evidence_tier', P.evidence_tier))}</dd></div>
         </dl>
         ${lin || uni ? `<div class="chips">${lin}${uni}</div>` : ''}
       </div></div>
@@ -329,6 +328,15 @@ function profile(P) {
 }
 
 // ---------- rulers: offices side by side on a true time scale, with the phases (S521 D2, built S522); or one list ----------
+const COLLEGIAL = new Set(['title.consul', 'title.captain_regent', 'title.consular_tribune', 'title.decemvir']);
+// the first day and month named in a ruler's note (or source note), to order holders within one year; none: data order
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const DAYRE = /(?:\b(\d{1,2})(?:\s*[–-]\s*\d{1,2})?\s+)?\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b/;
+function dayKey(r) {
+  if (r._dk !== undefined) return r._dk;
+  const m = DAYRE.exec(r.note_en || '') || DAYRE.exec(r.source_note_en || '');
+  return (r._dk = m ? MONTHS.indexOf(m[2].slice(0, 3).toLowerCase()) * 40 + (+m[1] || 0) : 0);
+}
 const MIN = 22, TWO = 40;  // px: the smallest block (one line: name and years); from TWO px the years go on a second line
 function rulerScale(P) {                            // px a year: a typical reign about 64 px; the polity under about 9,000 px
   const rs = (P.rulers || []).filter(r => has(r.start));
@@ -341,10 +349,16 @@ function rulersTime(P, rs, roles, zoom) {
   const { s0, s1, k: k0 } = rulerScale(P), k = k0 * zoom;
   const y = v => Math.round((v - s0) * k) + 8, H = y(s1) + 16;
   const inc = r => incumbent(P, r);
-  // one office: co-holders that start together share a block; overlapping reigns get side lanes; short reigns are grouped
+  // one office: co-holders share a block; overlapping reigns get side lanes; short reigns are grouped
   const col = role => {
-    const xs = rs.filter(r => r.role === role).sort((a, b) => a.start - b.start || (a.end ?? 1e9) - (b.end ?? 1e9));
-    const byStart = []; for (const r of xs) { const g = byStart.at(-1); if (g && g.a === r.start) g.rs.push(r); else byStart.push({ a: r.start, rs: [r] }); }
+    const xs = rs.filter(r => r.role === role).sort((a, b) => a.start - b.start || (a.end ?? 1e9) - (b.end ?? 1e9) || dayKey(a) - dayKey(b));
+    // S533: only co-holders (same start and same end) share a block. S535 (S534 D5 a): with year-only dates two holders who
+    // follow each other within one year have the same years too, so a block is shared only in a collegial office (consuls,
+    // captains regent, consular tribunes, decemvirs) or for the same reign of more than a year; same-year successions
+    // ("Otho & Vitellius 69") get their own blocks, in the order of the date in their note, else in data order
+    const same = (a, b) => a.start === b.start && (a.end ?? null) === (b.end ?? null)
+      && ((a.end ?? PRESENT()) > a.start || (COLLEGIAL.has(a.title) && COLLEGIAL.has(b.title)));
+    const byStart = []; for (const r of xs) { const g = byStart.at(-1); if (g && same(g.rs[0], r)) g.rs.push(r); else byStart.push({ a: r.start, rs: [r] }); }
     for (const g of byStart) g.b = Math.max(...g.rs.map(r => r.end ?? (inc(r) ? PRESENT() : r.start + 1)));
     const lanes = []; for (const g of byStart) { let i = lanes.findIndex(l => l.at(-1).b <= g.a); if (i < 0) { i = lanes.length; lanes.push([]); } lanes[i].push(g); g.lane = i; }
     const blocks = [];
@@ -548,7 +562,7 @@ function events(P) {
 // ---------- names, flags, sources ----------
 function names(P) {
   if (!P.names?.length) return '';
-  const order = ['official', 'conventional', 'historiographic', 'alternative'];
+  const order = ['official', 'native', 'conventional', 'historiographic', 'alternative'];   // native: own-language official names (S535)
   return `<div class="tbl-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${t('col.name')}</th><th>${t('col.type')}</th><th>${t('col.years')}</th><th>${t('col.note')}</th></tr></thead><tbody>
     ${[...P.names].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || (a.start ?? -1e9) - (b.start ?? -1e9)).map(n => `<tr>
       <td><span class="ruler-name">${esc(L(n))}</span>${other(n) ? ` <span class="alt">${esc(other(n))}</span>` : ''}</td><td><span class="role nt-${n.type}">${esc(en('name_type', n.type).replace(/ name$/, ''))}</span></td>
@@ -567,9 +581,10 @@ function sources(P) {
   const ext = [P.enwiki && `<a class="chip" href="https://en.wikipedia.org/wiki/${encodeURIComponent(P.enwiki.replace(/ /g, '_'))}" rel="noopener">Wikipedia</a>`,
                P.wikidata && `<a class="chip" href="https://www.wikidata.org/wiki/${P.wikidata}" rel="noopener">Wikidata</a>`].filter(Boolean);
   const note = P.note_place === 'sources' ? (P[`note_${S.lang}`] || P.note_en) : '';
-  if (!ss.length && !ext.length && !note) return '';
+  // S534 (item 5): the evidence level, moved here from under the name
+  const ev = `<div class="ev-line"><span class="k">${t('p.tier')}</span>${['A', 'B', 'C'].map(x => `<span class="ev-step${x === P.evidence_tier ? ' on' : ''}">${x === 'A' ? '' : tierMark(x, 'inl')}${esc(en('evidence_tier', x))}</span>`).join('')}<p class="small dim">${esc(t('ev.' + P.evidence_tier))}</p></div>`;
   // the reference links and the note on coverage sit here, not under the heading (S520 #4, D4 b)
-  return `${ext.length || note ? `<div class="src-top">${ext.length ? `<div class="chips">${ext.join('')}</div>` : ''}${note ? `<p class="note-box">${esc(note)}</p>` : ''}</div>` : ''}
+  return `${ev}${ext.length || note ? `<div class="src-top">${ext.length ? `<div class="chips">${ext.join('')}</div>` : ''}${note ? `<p class="note-box">${esc(note)}</p>` : ''}</div>` : ''}
     <details class="fold"><summary>${t('p.spannotes')}</summary>${P.spans.map(s => `<p class="note-box"><b class="num">${fr(s.start, s.end, s.start_precision, s.end_precision)}</b> ${esc(L(s, 'note'))}</p>`).join('')}</details>
     <details class="fold"><summary>${t('p.srclist', ss.length)}</summary><ol class="src">${ss.map(([k, s]) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.citation || s.url)}</a>` : esc(s.citation)}${s.accessed ? ` <span class="faint">(${esc(s.accessed)})</span>` : ''}</li>`).join('')}</ol></details>
     ${P.cliopatria?.length ? `<p class="small dim">${t('p.clio')}: ${P.cliopatria.map(c => `${esc(c.name)} <span class="faint">(${esc(en('crosswalk_relation', c.relation))})</span>`).join('; ')}</p>` : ''}`;

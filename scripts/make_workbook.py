@@ -35,7 +35,7 @@ SHEET_ORDER = ['polities', 'spans', 'phases', 'measures', 'ratings', 'polity_att
 GRADES = ['S', 'A', 'B', 'C', 'D']
 ENUM_LISTS = {  # name of the hidden list -> values (from the validator, so they always agree)
     'precision': sorted(ENUM['precision']), 'certainty': ['certain', 'probable', 'disputed'],
-    'evidence_tier': ['A', 'B', 'C'], 'name_type': ['official', 'conventional', 'historiographic', 'alternative'],
+    'evidence_tier': ['A', 'B', 'C'], 'name_type': ['official', 'native', 'conventional', 'historiographic', 'alternative'],
     'relation_type': sorted(ENUM['relation_type']), 'attribute': list(ATTR_VOCAB),
     'attribute_role': ['official', 'ruling', 'liturgical', 'seat', 'secondary', 'predominant', 'majority', 'major', 'minor',
                        'small', 'minimal', 'symbolic', 'centre'],   # v1.6 (S71); symbolic = legacy capital rows; centre v1.29 (S526)

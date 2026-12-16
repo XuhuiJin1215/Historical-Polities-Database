@@ -116,9 +116,19 @@ export function polityMap(host, P, { getYear, setYear }) {
   const zoomAt = (f, mx, my) => { const k2 = Math.max(kmin, Math.min(60 * kmin, k * f)); tx = mx - (mx - tx) * k2 / k; ty = my - (my - ty) * k2 / k; k = k2; clampT(); setTouch(); pickDirty = true; frameDraw(); };
 
   // ---------- the year's items ----------
+  // S533: as on the Year map, a failure shows a line instead of leaving 'Loading…'
   async function build() {
-    const my = ++seq, y = year;
-    $('.ym-load').hidden = false;
+    const my = ++seq;
+    try { await build1(my); }
+    catch (e) {
+      console.error('Polity map', P.id, year, e);
+      if (my === seq) { const l = $('.ym-load'); l.textContent = t('m.err'); l.classList.add('ym-err'); l.hidden = false; }
+    }
+  }
+  async function build1(my) {
+    const y = year, l = $('.ym-load');
+    l.textContent = t('loading'); l.classList.remove('ym-err');
+    l.hidden = false;
     [MJ, B] = await Promise.all([MJ || load('maps'), B || loadBase()]);
     if (my !== seq) return;
     usePieces(MJ.pe);

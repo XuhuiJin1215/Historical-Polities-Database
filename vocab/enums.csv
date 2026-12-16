@@ -92,9 +92,10 @@ measure_method,derived,Derived from published figures,据已发表数据推算,4
 measure_method,estimate,Estimate (basis in the note),估计（依据见注释）,5
 measure_method,legacy,Legacy value (unsourced),旧版数值（无出处）,6
 name_type,official,Official name,正式名称,27
-name_type,conventional,Conventional name,通称,28
-name_type,historiographic,Historiographic name,史学名称,29
-name_type,alternative,Alternative name,别称,30
+name_type,native,Native name,本国语名称,28
+name_type,conventional,Conventional name,通称,29
+name_type,historiographic,Historiographic name,史学名称,30
+name_type,alternative,Alternative name,别称,31
 note_place,page,On the polity page,显示于政权页,1
 note_place,sources,With the sources,显示于来源,2
 precision,exact,Exact,确切,31

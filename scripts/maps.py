@@ -210,6 +210,9 @@ class Resolver:
                 now = self._alive(fills, y)
                 if now:
                     st = ('f', self._sub(pid, now, y, y))
+                    if not st[1]:       # S533: a filled year with nothing to draw (a split with no core) breaks the Year map
+                        raise SystemExit(f'maps: {pid} {y}: the shapes {sorted(now)} leave nothing solid to draw '
+                                         '(geo/pieces.csv has no core piece; see validate.py V42)')
                 else:
                     best = None
                     for a, b, k, _ in fills:
@@ -219,6 +222,8 @@ class Resolver:
                     if best:
                         yy = best[1]
                         st = ('n', (self._sub(pid, self._alive(fills, yy), yy, y), yy))
+                        if not st[1][0]:   # S533: as above, for a nearby year's territory
+                            raise SystemExit(f'maps: {pid} {y} (drawn as {yy}): nothing solid to draw (no core piece)')
                     else:
                         cap, other = self._capital(pid, y)
                         if cap is None:

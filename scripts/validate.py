@@ -164,7 +164,7 @@ ENUM = {
     'precision': {'exact', 'circa', 'decade', 'century'},
     'certainty': {'certain', 'probable', 'disputed'},
     'evidence_tier': {'A', 'B', 'C'},
-    'name_type': {'official', 'conventional', 'historiographic', 'alternative'},
+    'name_type': {'official', 'native', 'conventional', 'historiographic', 'alternative'},   # native: schema v1.32 (S535)
     'relation_type': {'succeeded_by', 'restoration_of', 'split_from', 'merged_into', 'vassal_of', 'member_of', 'claims_succession_of'},
     'attribute': {'ethnic_group', 'language', 'religion', 'ideology', 'capital', 'government_type'},
     'ruler_role': {'monarch', 'head_of_state', 'head_of_government', 'party_leader', 'governor_general', 'regent',
@@ -1272,6 +1272,17 @@ def main():
                 if g['type'] == 'RELATION':
                     geo_rel.add(g['name'])
         geo_names = set(geo_years)
+    # S533: every split run in geo/pieces.csv keeps a solid core (P00528 1809-1820 had hatched pieces only, and the Year
+    # map failed for those years); build_layers.py stops on this too
+    ppath = os.path.join(a.repo, 'geo', 'pieces.csv')
+    if os.path.exists(ppath):
+        runs = collections.defaultdict(set)
+        with open(ppath, encoding='utf-8', newline='') as gf:
+            for g in csv.DictReader(gf):
+                runs[(g['polity_id'], g['src'], g['from'], g['to'])].add(g['kind'])
+        for (pid, k, y0, y1), kinds in sorted(runs.items()):
+            if 'core' not in kinds:
+                R.err('V42', f'geo/pieces.csv {pid}: shape {k} in {y0}-{y1} is split with no solid core (the home misses the shape: give hatch_years a home with "=", then rerun build_layers.py)')
     for i, r in enumerate(D('crosswalk_cliopatria'), start=2):
         f = 'data/crosswalk_cliopatria.csv'
         if geo_names is not None and r['cliopatria_name'] not in geo_names:

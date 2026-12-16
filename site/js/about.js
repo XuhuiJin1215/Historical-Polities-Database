@@ -24,6 +24,7 @@ route(/^\/about$/, async () => {
       <dt>${t('ab.n.ru')}</dt><dd>${fmtNum(c.rulers, 0)}</dd><dt>${t('ab.n.ev')}</dt><dd>${fmtNum(c.events, 0)}</dd>
       <dt>${t('ab.n.un')}</dt><dd>${fmtNum(c.unions, 0)}</dd><dt>${t('ab.n.ad')}</dt><dd>${fmtNum(c.administrations, 0)}</dd>
       <dt>${t('ab.n.fl')}</dt><dd>${fmtNum(c.flags, 0)}</dd><dt>${t('ab.ver')}</dt><dd>${t('colo.versions', meta.standards_version, meta.schema_version, meta.rubric_version)}</dd>
+      ${meta.facts_checked_to ? `<dt>${t('ab.facts')}</dt><dd>${t('ab.factsv', +meta.facts_checked_to.slice(0, 4), +meta.facts_checked_to.slice(5, 7))}</dd>` : ''}
       <dt>${t('colo.built')}</dt><dd>${esc(meta.built.slice(0, 10))}</dd></dl>
     <p style="margin-top:1rem">${t('ab.repo')}</p>
     <h2>${t('ab.credits')}</h2><p>${t('ab.maps.p')}</p><p>${t('ab.credits.p')}</p>

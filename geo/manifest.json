@@ -525,50 +525,50 @@
   "built_by": "scripts/build_layers.py (S529; coast fit S530)",
   "source": "Natural Earth 1:50m admin 0 countries (public domain)",
   "home_buffer_deg": 0.25,
-  "geometries": 3194,
-  "rows": 3194,
+  "geometries": 3188,
+  "rows": 3188,
   "eras": [
    {
     "id": "e09",
     "file": "pieces/e09.json",
     "shapes": 27,
-    "bytes": 4910
+    "bytes": 3925
    },
    {
     "id": "e10",
     "file": "pieces/e10.json",
     "shapes": 353,
-    "bytes": 120994
+    "bytes": 118410
    },
    {
     "id": "e11",
     "file": "pieces/e11.json",
     "shapes": 324,
-    "bytes": 122884
+    "bytes": 122027
    },
    {
     "id": "e12",
     "file": "pieces/e12.json",
-    "shapes": 224,
-    "bytes": 88423
+    "shapes": 218,
+    "bytes": 79905
    },
    {
     "id": "e13",
     "file": "pieces/e13.json",
     "shapes": 418,
-    "bytes": 144245
+    "bytes": 143535
    },
    {
     "id": "e14",
     "file": "pieces/e14.json",
     "shapes": 1377,
-    "bytes": 592590
+    "bytes": 591134
    },
    {
     "id": "e15",
     "file": "pieces/e15.json",
     "shapes": 600,
-    "bytes": 267510
+    "bytes": 266802
    }
   ]
  },
@@ -576,7 +576,7 @@
   "cell_deg": 0.5,
   "tile_deg": 10,
   "tiles": 300,
-  "bytes": 10014470,
+  "bytes": 10013771,
   "dir": "here/",
   "names": [
    "10_10",
