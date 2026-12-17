@@ -943,7 +943,7 @@ V28,P00859-01,population 33 within,"estimate figure marked disputed (standards �
 V28,P00859-02,area 2738.6 within,"gis figure, certainty probable: D11 is met by the method; the stored figure (2738.6 thousand km², threshold 3,000,000) decides the grade (S366 D5 a); a published figure re-opens it (S373 D1 a)",S373
 V28,P00866-04,area 100 within,"estimate figure marked disputed (standards §7b D11); the stored figure (100 thousand km², threshold 100,000) decides the grade (S366 D5 a); a published figure re-opens it (S373 D1 a)",S373
 V28,P00866-05,area 110 within,"estimate figure marked disputed (standards §7b D11); the stored figure (110 thousand km², threshold 100,000) decides the grade (S366 D5 a); a published figure re-opens it (S373 D1 a)",S373
-V28,P00870-10,population 28.5 within,"census figure, certainty probable: D11 is met by the method; the stored figure (28.5 million, threshold 30,000,000) decides the grade (S366 D5 a); a published figure re-opens it (S373 D1 a)",S373
+V28,P00870-10,population 33 within,"published figure for the Kingdom alone (ISTAT: 32,346,366 on 30 June 1900) is over the threshold (30,000,000); the colonies only add to it, so the grade A stands; the total is derived (S551 D3 a)",S551
 V28,P00872-04,area 103 within,"gis figure, certainty probable: D11 is met by the method; the stored figure (103 thousand km², threshold 100,000) decides the grade (S366 D5 a); a published figure re-opens it (S373 D1 a)",S373
 V28,P00872-05,area 103 within,"gis figure, certainty probable: D11 is met by the method; the stored figure (103 thousand km², threshold 100,000) decides the grade (S366 D5 a); a published figure re-opens it (S373 D1 a)",S373
 V28,P00877-04,population 3.3 within,"estimate figure marked disputed (standards §7b D11); the stored figure (3.3 million, threshold 3,000,000) decides the grade (S366 D5 a); a published figure re-opens it (S373 D1 a)",S373
@@ -2197,3 +2197,6 @@ V48,P02435#1,象形文字阶梯）,"the Hieroglyphic Stairway of Dos Pilas (a mo
 V48,hindi_film_ussr,screened,"films screened in Soviet cinemas, not a screening of this database",S450
 V48,news_2026_b25,B92,"B92 is a Serbian broadcaster, not a batch code",S450
 V48,semi_presidential_independent_c3,§36,"section 36 of the Finnish Form of Government of 1919, quoted by the source",S450
+V12,eth.baggara,is not used,Baggara: kept for prevalence rows of Sudan and Chad in the Tier A fill,S539
+V12,eth.dalmatian_italian,is not used,Dalmatian Italians: kept for prevalence rows in the fill; reviewed in the classification review,S539
+V12,eth.tuvan,is not used,Tuvans: kept for a prevalence row of the Tuvan republic; reviewed in the classification review,S539

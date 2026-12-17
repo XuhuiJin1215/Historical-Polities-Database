@@ -17,7 +17,12 @@ Output:
     lineages.json        every lineage with its members in order (S386, Stage 4)
     years.json           compact per-polity rows for Query by Year: spans, dated names, phases, rulers, government, capital,
                          overlords, unions (S386); leading religion `l` for the Year map (S527)
+    home.json            S547: summaries for the Explore home (event density, on-this-day events, the land outline and today's
+                         countries, language/religion/people families, government types over time, Not included groups);
+                         written by explore_home.py from the other outputs
     retired.json         retired polity ID -> its replacement, for redirects of old links (S386)
+    attributes.json      v1.33 (S540): per attribute (language, religion, ethnic group, government type), each term's polity rows
+                         [polity, role, start, end, primary], for the Explore blocks (start/end empty = the polity's own)
     exclusions.json      candidates screened out (schema v1.10) merged with the polities removed since Stage 2 (retired IDs
                          without a replacement), for a "Not included" list (S81 D3; display decided in Stage 4)
     maps.json            v1.27 (S524): per polity, the map mode of each run of years (Cliopatria shapes, nearest-year shapes,
@@ -35,7 +40,7 @@ import changelog                              # S449: the change log in parts
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fetch_media import media_filename, commons_url      # v1.9: same local names as the fetch script
-SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.32', '1.80', '4.7'
+SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.34', '1.89', '4.7'
 FACTS_CHECKED_TO = '2026-06'   # S533: present-day facts checked to this month (YYYY-MM); set by each present-day update (U)
 ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}   # standards §7b
 METHOD_ZH = {'census': '普查', 'published': '文献', 'gis': '地图测算', 'derived': '推算', 'estimate': '估计'}
@@ -59,6 +64,24 @@ def num(v):
 
 def yr(v):
     return int(v) if v not in ('', None) else None
+
+BAND_ROLES = ('predominant', 'majority', 'major', 'minor', 'small', 'minimal')
+
+
+def outside(a, b, windows):
+    """The parts of the years a..b outside the merged, sorted windows [[w0, w1], …] (v1.34, the empire view)."""
+    out = []
+    for w0, w1 in windows:
+        if w1 < a or w0 > b:
+            continue
+        if a < w0:
+            out.append((a, w0 - 1))
+        a = w1 + 1
+        if a > b:
+            return out
+    out.append((a, b))
+    return out
+
 
 def slim(d):
     """Drop empty values to keep the JSON small (None, '', [], {})."""
@@ -369,15 +392,44 @@ def main():
         # attributes
         primary = {}
         timeline = collections.defaultdict(list)
+        empire_rows = collections.defaultdict(list)     # v1.34 (S545, S544 D2 c): home country + colonies
         for r in attrs[pid]:
             row = slim({'value': r['value_id'], 'role': r['role'], 'start': yr(r['start']), 'end': yr(r['end']),
                         'start_precision': r['start_precision'], 'end_precision': r['end_precision'],
                         'share_pct': num(r['share_pct']) if r['share_pct'] else None, 'share_year': yr(r['share_year']),
                         'primary': r['is_primary'] == 'true', 'certainty': r['certainty'], 'source': r['source'],
                         'note_en': r['note_en'], 'note_zh': r['note_zh']})
+            if r['scope'] == 'empire':
+                empire_rows[r['attribute']].append({**row, 'scope': 'empire'})
+                continue
             timeline[r['attribute']].append(row)
             if r['is_primary'] == 'true':
                 primary[r['attribute']] = r['value_id']
+        # the "With colonies" view per axis: in the years an empire row covers, the empire rows replace the home prevalence rows
+        # (cut around those years); status rows stay (standards v1.86 §7.1)
+        attributes_empire = {}
+        p_end = yr(sp[-1]['end']) or present
+        for att, ers in empire_rows.items():
+            win = sorted((e['start'] if e.get('start') is not None else start, e['end'] if e.get('end') is not None else p_end)
+                         for e in ers)
+            merged = []
+            for a_, b_ in win:
+                if merged and a_ <= merged[-1][1] + 1:
+                    merged[-1][1] = max(merged[-1][1], b_)
+                else:
+                    merged.append([a_, b_])
+            view = []
+            for row in timeline.get(att, []):
+                if row['role'] not in BAND_ROLES:
+                    view.append(row); continue
+                a_ = row['start'] if row.get('start') is not None else start
+                b_ = row['end'] if row.get('end') is not None else p_end
+                for x0, x1 in outside(a_, b_, merged):
+                    if (x0, x1) == (a_, b_):
+                        view.append(row)
+                    else:
+                        view.append({**row, 'start': x0, 'end': None if (x1 == b_ and row.get('end') is None) else x1})
+            attributes_empire[att] = view + ers
         # phases and scores
         ph_rows, ph_index, phase_grades = [], [], []
         for ph in sorted(phases[pid], key=lambda x: (int(x['start']), x['phase_id'])):
@@ -452,6 +504,7 @@ def main():
                        for uid in dict.fromkeys(m['union_id'] for m in memberships[pid])] or None,
             'primary': primary,
             'attributes': dict(timeline),
+            'attributes_empire': attributes_empire or None,             # v1.34 (S545)
             'measures': m or None,
             'rating': slim({'overall': overall, 'peak_phase_score': peak, 'grades': grades, 'basis': grade_basis,
                             'legacy': slim({k: rat[pid][k] for k in ('method', 'rubric_version')}) if pid in rat else None}),
@@ -513,7 +566,7 @@ def main():
         rows['c'] = [[yr(r['start']), yr(r['end']), r['value_id']] for r in attrs[q] if r['attribute'] == 'capital']
         # S527 (5e): the leading religion for the Year map's "Colour by religion"; rank 0 official … 4 ruling (minor/small left out)
         rows['l'] = [[yr(r['start']), yr(r['end']), r['value_id'], REL_RANK[r['role']]] for r in attrs[q]
-                     if r['attribute'] == 'religion' and r['role'] in REL_RANK]
+                     if r['attribute'] == 'religion' and r['role'] in REL_RANK and r['scope'] != 'empire']
         rows['v'] = [[yr(r['start']), yr(r['end']), r['type'], r['to_id']] for r in rel_out[q]
                      if r['type'] in ('vassal_of', 'member_of')]
         rows['u'] = [[int(m['start']), yr(m['end']), m['union_id']] for m in memberships[q]]
@@ -546,6 +599,14 @@ def main():
                    'reason_zh': r['reason_zh'], 'session': r['session']})
              for r in D['retired_ids'] if r['id'].startswith('P') and not r['replaced_by']]
     dump('exclusions.json', excl)
+    # ---------- attributes.json (schema v1.33, S540; S538 D9 a): term -> polity rows, for the Explore blocks ----------
+    EXPLORE_ATTRS = ('language', 'religion', 'ethnic_group', 'government_type')
+    attr_out = {a_: collections.defaultdict(list) for a_ in EXPLORE_ATTRS}
+    for r in sorted(D['polity_attributes'], key=lambda r: (r['polity_id'], int(r['start'] or -99999), r['value_id'], r['role'])):
+        if r['attribute'] in attr_out and r['polity_id'] in pol and r['scope'] != 'empire':     # home rows only (v1.34)
+            attr_out[r['attribute']][r['value_id']].append([r['polity_id'], r['role'], yr(r['start']), yr(r['end']),
+                                                            1 if r['is_primary'] == 'true' else 0])
+    dump('attributes.json', {a_: dict(v) for a_, v in attr_out.items()})
     dump('media.json', media_out)               # v1.9 (S79): flag images and their credits             # v1.8 (S77): stored events with their polity links
     # ---------- maps.json (v1.27, S524, Stage 5b): map mode per polity and year from geo/ (built by build_maps.py) ----------
     n_maps = 0
@@ -553,6 +614,8 @@ def main():
         mj = R_maps.json()
         dump('maps.json', mj)
         n_maps = sum(1 for p in mj['polities'].values() if any(s[2] in 'fn' for s in p['s']))
+    import explore_home                         # S547: home.json, the Explore home's shelf pictures and Discover strip
+    explore_home.write(out, os.path.dirname(HERE), present)
     meta = {'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'present_year': present,
             'schema_version': SCHEMA_VERSION, 'standards_version': STANDARDS_VERSION, 'rubric_version': RUBRIC_VERSION,
             'facts_checked_to': FACTS_CHECKED_TO,
@@ -560,7 +623,7 @@ def main():
                                                                          'unions': len(union_rows), 'administrations': len(admins),
                                                                          'events': len(events_out), 'flags': len(D['flags']),
                                                                          'flag_images': len(media_out),
-                                                                         'exclusions': len(D['exclusions']),
+                                                                         'exclusions': len(excl),   # S542: the removed polities too, as Explore's Not included page lists them
                                                                          'crosswalk_cliopatria': len(D['crosswalk_cliopatria']),
                                                                          'mapped_polities': n_maps}}
     dump('meta.json', meta)

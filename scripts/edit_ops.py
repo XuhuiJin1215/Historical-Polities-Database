@@ -272,15 +272,15 @@ class Data:
         if old not in ids or new not in ids:
             raise EditError(f'recode_term: {old} or {new} not in {vocab}')
         attrs = [a for a, v in ATTR_VOCAB.items() if v == vocab]
-        keys = {(r['polity_id'], r['attribute'], r['value_id'], r['role'], r['start']) for r in self.t['polity_attributes']}
+        keys = {(r['polity_id'], r['attribute'], r['value_id'], r['role'], r['start'], r['scope']) for r in self.t['polity_attributes']}
         moved = dropped = 0
         for r in list(self.t['polity_attributes']):
             if r['attribute'] in attrs and r['value_id'] == old:
-                k = (r['polity_id'], r['attribute'], new, r['role'], r['start'])
+                k = (r['polity_id'], r['attribute'], new, r['role'], r['start'], r['scope'])
                 if k in keys:
                     if r['is_primary'] == 'true':
                         for q in self.t['polity_attributes']:
-                            if (q['polity_id'], q['attribute'], q['value_id'], q['role'], q['start']) == k:
+                            if (q['polity_id'], q['attribute'], q['value_id'], q['role'], q['start'], q['scope']) == k:
                                 q['is_primary'] = 'true'
                     self.t['polity_attributes'].remove(r); dropped += 1
                 else:
@@ -308,15 +308,16 @@ class Data:
     def attributes(self, pid, attribute=None):
         return [r for r in self.t['polity_attributes'] if r['polity_id'] == pid and (attribute is None or r['attribute'] == attribute)]
 
-    def _attr_row(self, pid, attribute, value_id, role, start=''):
+    def _attr_row(self, pid, attribute, value_id, role, start='', scope=''):
         for r in self.t['polity_attributes']:
-            if (r['polity_id'], r['attribute'], r['value_id'], r['role'], r['start']) == (pid, attribute, value_id, role, str(start)):
+            if (r['polity_id'], r['attribute'], r['value_id'], r['role'], r['start'], r['scope']) == (pid, attribute, value_id, role,
+                                                                                                    str(start), scope):
                 return r
-        raise EditError(f'no attribute row {pid} {attribute} {value_id} {role!r} {start!r}')
+        raise EditError(f'no attribute row {pid} {attribute} {value_id} {role!r} {start!r}' + (f' scope {scope}' if scope else ''))
 
     def add_attribute(self, pid, attribute, value_id, role='', *, source, start='', end='', is_primary='false', **fields):
-        """Add a polity_attributes row (standards v1.28 §7). fields: start_precision, end_precision, share_pct, share_year,
-        certainty, note_en, note_zh."""
+        """Add a polity_attributes row (standards v1.28 §7). fields: scope (v1.34: 'empire' = home country plus colonies,
+        standards v1.86 §7.1), start_precision, end_precision, share_pct, share_year, certainty, note_en, note_zh."""
         self._need(source, 'add_attribute'); self._check_sources(source)
         self.polity(pid)
         row = {c: '' for c in self.cols['polity_attributes']}
@@ -328,13 +329,15 @@ class Data:
             row[k] = str(v)
         self.t['polity_attributes'].append(row)
         self._touch('polity_attributes')
-        self._note('add_attribute', pid, f'{self.label(pid)}: {attribute} {value_id} {role} {start}–{end or "end"}', source)
+        self._note('add_attribute', pid, f'{self.label(pid)}: {attribute} {value_id} {role} {start}–{end or "end"}'
+                   + (f' [{row["scope"]}]' if row['scope'] else ''), source)
         return row
 
-    def set_attribute(self, pid, attr, value, role='', start='', *, source, reason='', **fields):
-        """Change columns of one attribute row (also attribute, value_id, role or start, i.e. its key)."""
+    def set_attribute(self, pid, attr, value, role='', start='', *, source, reason='', row_scope='', **fields):
+        """Change columns of one attribute row (also attribute, value_id, role, start or scope, i.e. its key). row_scope
+        (v1.34) names the row's present scope; a `scope=` field changes it."""
         self._need(source, 'set_attribute'); self._check_sources(source)
-        r = self._attr_row(pid, attr, value, role, start)
+        r = self._attr_row(pid, attr, value, role, start, row_scope)
         attribute, value_id = attr, value
         ch = []
         for k, v in fields.items():
@@ -348,9 +351,9 @@ class Data:
             self._note('set_attribute', pid, f'{self.label(pid)}: {attribute} {value_id} {role}: ' + '; '.join(ch)
                        + (f' ({reason})' if reason else ''), source)
 
-    def delete_attribute(self, pid, attribute, value_id, role='', start='', *, reason, source):
+    def delete_attribute(self, pid, attribute, value_id, role='', start='', *, reason, source, row_scope=''):
         self._need(source, 'delete_attribute'); self._check_sources(source)
-        r = self._attr_row(pid, attribute, value_id, role, start)
+        r = self._attr_row(pid, attribute, value_id, role, start, row_scope)
         self.t['polity_attributes'].remove(r)
         self._touch('polity_attributes')
         self._note('delete_attribute', pid, f'{self.label(pid)}: {attribute} {value_id} {role} {start} ({reason})', source)
@@ -555,7 +558,7 @@ class Data:
         self._touch('rulers')
         # attributes
         k_attrs = [r for r in self.t['polity_attributes'] if r['polity_id'] == keep]
-        sig = lambda r: (r['attribute'], r['value_id'], r['role'])
+        sig = lambda r: (r['attribute'], r['value_id'], r['role'], r['scope'])
         k_whole = {sig(r): r for r in k_attrs if not r['start'] and not r['end']}
         dropped = 0
         for r in [r for r in self.t['polity_attributes'] if r['polity_id'] == absorb]:

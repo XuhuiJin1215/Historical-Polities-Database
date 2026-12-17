@@ -1,19 +1,15 @@
 // Explore: the hub for lineages, personal unions, events, today's countries and the candidates not included (S387)
-import { S, t, L, CONTINENTS, continentOf, contId, regionRank, inRegions, regionPicker, wireRegionPicker, route, core, load, esc, fr, fy, term, en, timeScale, linScale, scoreColor,
+import { S, t, L, CONTINENTS, REGION_ORDER, continentOf, contId, regionRank, inRegions, regionPicker, wireRegionPicker, route, core, load, esc, fr, fy, term, en, timeScale, linScale, scoreColor,
          scoreBlock, svgEl, tip, sheet, TOUCH, polityCard, avatar, nameHtml, plink, fmtNum, PRESENT, endOf } from './app.js';
 import { evKind } from './polity.js';
 
 const has = v => v !== null && v !== undefined;
-const TABS = [['lineages', '#/lineages'], ['unions', '#/unions'], ['events', '#/events'], ['countries', '#/countries'], ['excluded', '#/excluded']];
+const TABS = [['lineages', '#/lineages'], ['unions', '#/unions'], ['events', '#/events'], ['countries', '#/countries'],
+              ['languages', '#/languages'], ['religions', '#/religions'], ['peoples', '#/peoples'], ['government', '#/government'],   // S540 (terms.js)
+              ['excluded', '#/excluded']];
 export const subnav = cur => `<nav class="subnav" aria-label="${t('nav.explore')}"><a class="up" href="#/explore">${t('nav.explore')}</a>${TABS.map(([k, h]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ''}>${t('x.' + k)}</a>`).join('')}</nav>`;
 
-route(/^\/explore$/, async () => {
-  const { meta, index } = await core(); const [Ls] = await Promise.all([load('lineages')]);
-  const c = meta.counts, nc = new Set(index.flatMap(p => p.countries || [])).size;
-  const n = { lineages: Object.keys(Ls).length, unions: c.unions, events: c.events, countries: nc, excluded: c.exclusions };
-  return `<div class="page"><h1 class="h1">${t('nav.explore')}</h1>
-    <div class="hub">${TABS.map(([k, h], i) => `<a class="hub-t t${i}" href="${h}"><b>${t('x.' + k)}</b><span class="num">${fmtNum(n[k], 0)}</span><p>${t('x.' + k + '.p')}</p></a>`).join('')}</div></div>`;
-}, 'explore');
+// the Explore home is in xhome.js (S547: Discover strip and three shelves; S542 D6 d)
 
 // ---------- events ----------
 const EV = { q: '', regions: new Set(), kinds: new Set(['pol', 'war', 'ter', 'dip', 'soc']), from: '', shown: 150 };
@@ -71,20 +67,21 @@ route(/^\/countries$/, async () => {
 }, 'explore');
 
 // polities packed into lanes on a time axis; named when there is room
-function packed(host, pols) {
+export function packed(host, pols) {
   const W = Math.max(680, host.clientWidth), named = pols.length <= 90, BH = named ? 16 : 7, RH = named ? 24 : 9, T = 24;
   const lo = Math.min(...pols.map(p => p.start)), hi = PRESENT();
   const x = lo < 800 ? timeScale(8, W - 8, ...trim(lo)) : linScale(Math.floor((lo - 20) / 50) * 50, hi, 8, W - 8);
   const cw = S.lang === 'zh' ? 12.5 : 6.4, lanes = [], placed = [];
   for (const p of pols) {
     const a = x(p.start), b = Math.max(a + 2, x(endOf(p.end))), nm = p[S.lang], w = named ? nm.length * cw + 10 : 0;
-    const inside = named && b - a > w + 6, right = named && !inside && b + w < W - 4;
+    const inside = named && !p.on && b - a > w + 6, right = named && !inside && b + w < W - 4;
     const from = named && !inside && !right ? a - w : a, to = right ? b + w : b;
     let r = lanes.findIndex(e => e + 4 < from); if (r < 0) { r = lanes.length; lanes.push(0); }
     lanes[r] = to; placed.push({ p, a, b, r, nm, inside, right });
   }
   const H = T + lanes.length * RH + 6;
-  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', style: `width:${W}px` });
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': t('pk.label', pols.length), style: `width:${W}px` });
+  host.tabIndex = 0;                        // a scrolled region must take the keyboard (axe; S540)
   const ax = svgEl('g', { class: 'axis' }); svg.append(ax);
   let lastX = -99;
   for (const tk of x.ticks) { const xx = x(tk); if (tk < lo - 300 || xx - lastX < 46) continue; lastX = xx; ax.append(svgEl('line', { x1: xx, x2: xx, y1: 16, y2: H }));
@@ -92,7 +89,13 @@ function packed(host, pols) {
   for (const { p, a, b, r, nm, inside, right } of placed) {
     const y = T + r * RH, g = svgEl('g', { class: 'row', 'data-id': p.id });
     const phs = p.phases?.length ? p.phases : [[p.start, p.end, p.overall]];
-    for (const [s, e, sc] of phs) { const a2 = x(s), b2 = Math.max(a2 + 1, x(e ?? PRESENT())); g.append(svgEl('rect', { x: a2, y, width: b2 - a2, height: BH, fill: scoreColor(sc) })); }
+    if (p.on) {
+      // a term page (S542): the polity's whole span as a dashed outline, its years with the term coloured by phase score
+      g.append(svgEl('rect', { class: 'off', x: a + .5, y: y + .5, width: Math.max(1, b - a - 1), height: BH - 1 }));
+      for (const [s0, e0] of p.on) for (const [s, e, sc] of phs) {
+        const lo2 = Math.max(s0, s), hi2 = Math.min(endOf(e0), endOf(e)); if (hi2 < lo2) continue;
+        const a2 = x(lo2), b2 = Math.max(a2 + 1, x(hi2)); g.append(svgEl('rect', { x: a2, y, width: b2 - a2, height: BH, fill: scoreColor(sc) })); }
+    } else for (const [s, e, sc] of phs) { const a2 = x(s), b2 = Math.max(a2 + 1, x(e ?? PRESENT())); g.append(svgEl('rect', { x: a2, y, width: b2 - a2, height: BH, fill: scoreColor(sc) })); }
     if (named) { const tx = svgEl('text', { class: inside ? 'in' : 'lab', x: inside ? a + 5 : right ? b + 5 : a - 5, y: y + 12, 'text-anchor': inside || right ? 'start' : 'end' });
       tx.textContent = nm; g.append(tx); }
     svg.append(g);
@@ -133,34 +136,49 @@ route(/^\/country\/([A-Z]{2,4})$/, async (m, main, live) => {
 
 // ---------- not included: the candidates screened out, each with its reason ----------
 const XO = { i1: 'dep', i2_t1: 'dep', i2_t2: 'dep', i2_t3: 'dep', i5_v1: 'dep', i5_v2: 'dep', i5_v3: 'dep', i3: 'brief', i4: 'evid', filter: 'small', non_polity: 'nonp', removed: 'removed', defer: 'evid' };
-const XF = { q: '', regions: new Set(), why: '', shown: 150 };
+const XF = { q: '', regions: new Set(), why: '', open: new Set() };
+// grouped by region as in Query by Year, every region folded until opened; a search opens the regions it finds in (S542, Xuhui #5)
+const xrow = ({ x, why }) => `<details class="xrow"><summary><b class="xn">${esc(L(x) || x.id)}</b><span class="num xy">${has(x.start) ? fr(x.start, x.end, x.start_precision, x.end_precision) : ''}</span>
+  <span class="xw w-${why}">${t('xc.' + why)}</span></summary>
+  <div class="xbody"><p>${esc(L(x, 'reason'))}</p><p class="small dim">${esc(en('exclusion_outcome', x.outcome) || '')}${x.related && S.byId[x.related] ? ` · ${t('xc.see')} ${plink(x.related)}` : ''}</p></div></details>`;
 route(/^\/excluded$/, async (m, main, live) => {
   await core();
   main.innerHTML = `<div class="page">${subnav('excluded')}<p class="loading">${t('loading')}</p></div>`;
   const X = await load('exclusions'); if (!live()) return;
   const rows = X.map(x => ({ x, why: XO[x.outcome] || 'dep', txt: [x.name_en, x.name_zh, x.reason_en, x.reason_zh].filter(Boolean).join(' ').toLowerCase() }))   // S455 D3: member lists moved into the reason stay findable
-    .sort((a, b) => regionRank(a.x.region) - regionRank(b.x.region) || (a.x.start ?? 9e9) - (b.x.start ?? 9e9));
+    .sort((a, b) => (a.x.start ?? 9e9) - (b.x.start ?? 9e9) || (L(a.x) || '').localeCompare(L(b.x) || ''));
   const cats = ['dep', 'brief', 'evid', 'small', 'nonp', 'removed'];
   main.innerHTML = `<div class="page">${subnav('excluded')}<p class="lede">${t('xc.lede')}</p>
     <div class="ctl">${regionPicker('x-reg', XF.regions)}
       <label class="fld"><span class="k">${t('xc.why')}</span><select id="x-why"><option value="">${t('f.all')}</option>${cats.map(c => `<option value="${c}"${XF.why === c ? ' selected' : ''}>${t('xc.' + c)}</option>`).join('')}</select></label>
-      <label class="fld grow"><input type="search" id="x-q" value="${esc(XF.q)}" placeholder="${t('f.find.ph')}" aria-label="${t('f.find.ph')}"></label><span class="count" id="x-n"></span></div>
-    <div class="xlist" id="x-list"></div><div class="more" id="x-more"></div></div>`;
-  const list = main.querySelector('#x-list'), more = main.querySelector('#x-more');
+      <label class="fld grow"><input type="search" id="x-q" value="${esc(XF.q)}" placeholder="${t('f.find.ph')}" aria-label="${t('f.find.ph')}"></label><span class="count" id="x-n"></span>
+      <button class="btn ghost" id="x-all">${t('y.expand')}</button><button class="btn ghost" id="x-none">${t('y.collapse')}</button></div>
+    <div class="xgroups" id="x-list"></div></div>`;
+  const list = main.querySelector('#x-list');
+  let groups = [];
   const render = () => {
     const q = XF.q.toLowerCase();
     const rs = rows.filter(r => (!XF.why || r.why === XF.why) && (!XF.regions.size || XF.regions.has(r.x.region)) && (!q || r.txt.includes(q)));
     main.querySelector('#x-n').textContent = t('f.count', rs.length);
-    list.innerHTML = rs.slice(0, XF.shown).map(({ x, why }) => {
-      const reason = L(x, 'reason');
-      return `<details class="xrow"><summary><b class="xn">${esc(L(x) || x.id)}</b><span class="num xy">${has(x.start) ? fr(x.start, x.end, x.start_precision, x.end_precision) : ''}</span>
-        ${x.region ? `<span class="rtag c-${contId(x.region)}">${esc(term('regions', x.region))}</span>` : '<span></span>'}<span class="xw w-${why}">${t('xc.' + why)}</span></summary>
-        <div class="xbody"><p>${esc(reason)}</p><p class="small dim">${esc(en('exclusion_outcome', x.outcome) || '')}${x.related && S.byId[x.related] ? ` · ${t('xc.see')} ${plink(x.related)}` : ''}</p></div></details>`; }).join('') || `<p class="dim">${t('y.none')}</p>`;
-    more.innerHTML = rs.length > XF.shown ? `<button class="btn ghost">${t('tbl.more', rs.length - XF.shown)}</button>` : '';
-    more.firstChild && (more.firstChild.onclick = () => { XF.shown += 300; render(); });
+    const known = new Set(REGION_ORDER);
+    groups = [...REGION_ORDER.map(k => ({ k, c: contId(k), rs: rs.filter(r => r.x.region === k) })),
+              { k: '', c: 'none', rs: rs.filter(r => !known.has(r.x.region) && r.why !== 'removed') },
+              { k: '@removed', c: 'none', rs: rs.filter(r => !known.has(r.x.region) && r.why === 'removed') }].filter(g => g.rs.length);   // polities removed on review carry no region
+    list.innerHTML = groups.map((g, i) => { const open = !!q || XF.open.has(g.k);
+      return `<details class="qy-region xgroup c-${g.c}" data-i="${i}"${open ? ' open' : ''}><summary><h2><span>${esc(g.k === '@removed' ? t('xc.removed') : g.k ? term('regions', g.k) : t('xc.noreg'))}</span><span class="n">${g.rs.length}</span></h2></summary>
+        <div class="xlist">${open ? g.rs.map(xrow).join('') : ''}</div></details>`; }).join('') || `<p class="dim">${t('y.none')}</p>`;
   };
-  wireRegionPicker(main, 'x-reg', XF.regions, () => { XF.shown = 150; render(); });
-  main.querySelector('#x-why').onchange = ev => { XF.why = ev.target.value; XF.shown = 150; render(); };
-  main.querySelector('#x-q').oninput = ev => { XF.q = ev.target.value; XF.shown = 150; render(); };
+  // a region's rows are written when it is first opened
+  list.addEventListener('toggle', ev => {
+    const d = ev.target; if (!d.matches?.('details.xgroup')) return;
+    const g = groups[+d.dataset.i]; if (!g) return;
+    if (d.open) { if (!XF.q) XF.open.add(g.k); const box = d.querySelector('.xlist'); if (!box.firstChild) box.innerHTML = g.rs.map(xrow).join(''); }
+    else if (!XF.q) XF.open.delete(g.k);
+  }, true);
+  wireRegionPicker(main, 'x-reg', XF.regions, render);
+  main.querySelector('#x-why').onchange = ev => { XF.why = ev.target.value; render(); };
+  main.querySelector('#x-q').oninput = ev => { XF.q = ev.target.value; render(); };
+  main.querySelector('#x-all').onclick = () => list.querySelectorAll('details.xgroup').forEach(d => d.open = true);
+  main.querySelector('#x-none').onclick = () => { XF.open.clear(); list.querySelectorAll('details.xgroup').forEach(d => d.open = false); };
   render();
 }, 'explore');

@@ -376,7 +376,7 @@ document.querySelector('#sheet .sheet-x').addEventListener('click', () => sheet(
 
 // pages register their routes on import
 applyLang(); setupSearch();
-Promise.all(['overview', 'polity', 'year', 'lineage', 'explore', 'about'].map(m => import(`./${m}.js`))).then(() => {
+Promise.all(['overview', 'polity', 'year', 'lineage', 'explore', 'xhome', 'terms', 'about'].map(m => import(`./${m}.js`))).then(() => {
   addEventListener('hashchange', dispatch);
   core().then(colophon).catch(() => {});
   dispatch();

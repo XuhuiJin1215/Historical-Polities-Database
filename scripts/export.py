@@ -35,7 +35,8 @@ SORT = {  # CSV path -> key(row)
     'data/unions.csv': lambda r: r['union_id'],
     'data/union_members.csv': lambda r: (r['union_id'], _int(r['start']), r['polity_id']),
     'data/relations.csv': lambda r: (r['from_id'], r['to_id'], r['type'], r['start']),
-    'data/polity_attributes.csv': lambda r: (r['polity_id'], ATTR_ORDER.get(r['attribute'], 9), r['value_id'], r['role'], r['start']),
+    'data/polity_attributes.csv': lambda r: (r['polity_id'], ATTR_ORDER.get(r['attribute'], 9), r['value_id'], r['role'], r['start'],
+                                             r.get('scope', '')),                       # scope v1.34 (S545)
     'data/measures.csv': lambda r: r['scope_id'],
     'data/phases.csv': lambda r: r['phase_id'],
     'data/ratings.csv': lambda r: r['scope_id'],

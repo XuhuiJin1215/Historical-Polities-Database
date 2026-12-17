@@ -51,6 +51,7 @@ ENUM_LISTS = {  # name of the hidden list -> values (from the validator, so they
     'exclusion_outcome': sorted(ENUM['exclusion_outcome']), 'crosswalk_relation': ['same', 'part', 'contains', 'composite'],   # v1.10
     'crosswalk_draw': ['fill', 'outline', 'colony'],                                                  # v1.28 (S525)
     'coord_precision': ['approx', 'region'],                                                          # v1.29 (S526)
+    'attribute_scope': sorted(ENUM['attribute_scope']),                                               # v1.34 (S545)
 }
 VOCAB_SHEETS = {  # list name -> sheet holding the ids in column A
     'regions': 'vocab_regions', 'countries': 'vocab_countries', 'ethnic_groups': 'vocab_ethnic_groups',
@@ -67,7 +68,7 @@ DROPDOWNS = {
     'ratings': {**{d: ('grade', 1) for d in ('dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc')},
                 'method': ('rating_method', 1)},
     'polity_attributes': {'polity_id': ('polities', 1), 'attribute': ('attribute', 1), 'value_id': ('BY_ATTRIBUTE', 1),
-                          'role': ('attribute_role', 1), 'is_primary': ('bool', 1)},
+                          'role': ('attribute_role', 1), 'scope': ('attribute_scope', 1), 'is_primary': ('bool', 1)},
     'rulers': {'polity_id': ('polities', 1), 'role': ('ruler_role', 1), 'title_id': ('titles', 1), 'is_acting': ('bool', 1)},
     'polity_names': {'polity_id': ('polities', 1), 'name_type': ('name_type', 1)},
     'relations': {'from_id': ('polities', 1), 'to_id': ('polities', 1), 'type': ('relation_type', 1)},

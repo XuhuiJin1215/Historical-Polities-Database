@@ -28,9 +28,9 @@ SPEC = {  # file -> [(column, required)]
         ('note_en', OPT), ('note_zh', OPT)],
     'data/relations.csv': [('from_id', REQ), ('to_id', REQ), ('type', REQ), ('start', OPT), ('end', OPT), ('certainty', OPT),
         ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],
-    'data/polity_attributes.csv': [('polity_id', REQ), ('attribute', REQ), ('value_id', REQ), ('role', OPT), ('start', OPT),
-        ('start_precision', OPT), ('end', OPT), ('end_precision', OPT), ('share_pct', OPT), ('share_year', OPT),
-        ('is_primary', REQ), ('certainty', OPT), ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],   # v1.6 (S71)
+    'data/polity_attributes.csv': [('polity_id', REQ), ('attribute', REQ), ('value_id', REQ), ('role', OPT), ('scope', OPT),
+        ('start', OPT), ('start_precision', OPT), ('end', OPT), ('end_precision', OPT), ('share_pct', OPT), ('share_year', OPT),
+        ('is_primary', REQ), ('certainty', OPT), ('source', OPT), ('note_en', OPT), ('note_zh', OPT)],   # v1.6 (S71); scope v1.34 (S545)
     'data/measures.csv': [('scope_id', REQ), ('area_kkm2', OPT), ('area_year', OPT), ('area_method', OPT), ('area_source', OPT),
         ('area_certainty', OPT), ('population_m', OPT), ('population_year', OPT), ('population_method', OPT),
         ('population_source', OPT), ('population_certainty', OPT), ('note_en', OPT), ('note_zh', OPT)],   # v1.7 (S73)
@@ -129,7 +129,7 @@ def code_hits(text):
 ROW_KEY = {   # columns that identify a row of a displayed table (set_text, S445)
     'data/spans.csv': ('polity_id', 'span_no'), 'data/polity_names.csv': ('polity_id', 'name_type', 'name_en', 'name_zh', 'start'),
     'data/relations.csv': ('from_id', 'to_id', 'type', 'start'),
-    'data/polity_attributes.csv': ('polity_id', 'attribute', 'value_id', 'role', 'start'),
+    'data/polity_attributes.csv': ('polity_id', 'attribute', 'value_id', 'role', 'start', 'scope'),   # scope v1.34 (S545)
     'data/union_members.csv': ('union_id', 'polity_id', 'start'), 'data/flags.csv': ('polity_id', 'start'),
     'data/event_polities.csv': ('event_id', 'polity_id', 'role'), 'vocab/enums.csv': ('field', 'value'),
 }
@@ -183,10 +183,14 @@ ENUM = {
     'crosswalk_relation': {'same', 'part', 'contains', 'composite'},                            # v1.10 (S81 D7)
     'crosswalk_draw': {'fill', 'outline', 'colony'},                                            # v1.28 (S524 D4)
     'coord_precision': {'approx', 'region'},                                                    # v1.29 (S526)
+    'attribute_scope': {'empire'},             # v1.34 (S545, S544 D2 c): empty = the home country (the polity's own territory)
     'note_place': {'page', 'sources'},                                                          # v1.26 (S520 D4)
     'continent': {'africa', 'america', 'asia', 'europe', 'oceania'},                            # v1.26 (S520 D10; UN M49)
     'bool': {'true', 'false'},
 }
+# v1.34 (S545, S544 D2 c): the administrations whose people an `empire` prevalence row counts (standards v1.86 §7.1)
+COLONIAL_TYPES = ('colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium')
+SCOPED_ATTRS = ('ethnic_group', 'language', 'religion')
 ATTR_VOCAB = {'ethnic_group': 'ethnic_groups', 'language': 'languages', 'religion': 'religions', 'ideology': 'ideologies',
               'capital': 'places', 'government_type': 'government_types'}
 # v1.6 (S70 D1–D4): a row is either a status row or a prevalence row (band = share of the directly governed population)
@@ -346,7 +350,7 @@ def main():
     unique('data/media.csv', lambda r: r['commons_file'], 'commons_file')
     unique('data/exclusions.csv', lambda r: r['exclusion_id'], 'exclusion_id')                       # v1.10
     unique('data/crosswalk_cliopatria.csv', lambda r: (r['polity_id'], r['cliopatria_name']), 'crosswalk row')
-    unique('data/polity_attributes.csv', lambda r: (r['polity_id'], r['attribute'], r['value_id'], r['role'], r['start']), 'attribute row')
+    unique('data/polity_attributes.csv', lambda r: (r['polity_id'], r['attribute'], r['value_id'], r['role'], r['start'], r.get('scope', '')), 'attribute row')
     unique('data/polity_names.csv', lambda r: (r['polity_id'], r['name_type'], r['name_en'], r['name_zh'], r['start']), 'name row')
     unique('data/relations.csv', lambda r: (r['from_id'], r['to_id'], r['type'], r['start']), 'relation')
     unique('vocab/enums.csv', lambda r: (r['field'], r['value']), 'enum value')
@@ -466,6 +470,12 @@ def main():
             R.err('V4', f'{f}:{i} share_pct/share_year only on prevalence rows (role is {r["role"]!r})')
         elif r['role'] and ('attribute_role', r['role']) not in enums_csv:
             R.err('V4', f'{f}:{i} role {r["role"]!r} has no bilingual label in vocab/enums.csv')
+        if r.get('scope'):                                 # v1.34 (S545): only prevalence rows of the three population axes
+            en(f, i, 'scope', r['scope'], 'attribute_scope', 'attribute_scope')
+            if r['attribute'] not in SCOPED_ATTRS or r['role'] not in BANDS:
+                R.err('V4', f'{f}:{i} scope {r["scope"]!r} only on prevalence rows of ethnic group, language and religion')
+            if r['is_primary'] == 'true':
+                R.err('V8', f'{f}:{i} {r["polity_id"]} {r["attribute"]}: an empire row is never the primary row (standards §7.5)')
     for i, r in enumerate(D('ratings'), start=2):
         en('data/ratings.csv', i, 'method', r['method'], 'rating_method', 'rating_method')
     for i, r in enumerate(D('measures'), start=2):                       # v1.7
@@ -881,9 +891,31 @@ def main():
     groups = collections.defaultdict(list)
     for i, r in enumerate(D('polity_attributes'), start=2):
         groups[(r['polity_id'], r['attribute'])].append((i, r))
+    # v1.34 (S545): years in which a polity administered colonies (COLONIAL_TYPES; a condominium counts to the power listed first)
+    colonial = collections.defaultdict(set)
+    for ad in D('administrations'):
+        if ad['type'] not in COLONIAL_TYPES or not ad['admin_polity_ids']:
+            continue
+        ids = [x for x in ad['admin_polity_ids'].split(';') if x]
+        try:
+            a0, a1 = int(ad['start']), (int(ad['end']) if ad['end'] else today)
+        except ValueError:
+            continue
+        for p_ in (ids[:1] if ad['type'] == 'condominium' else ids):
+            colonial[p_].update(range(a0, a1 + 1))
+    sgroups = collections.defaultdict(list)
     for (pid, att), rows in groups.items():
+        for i, r in rows:
+            sgroups[(pid, att, r.get('scope', ''))].append((i, r))
+            if r.get('scope') == 'empire' and rng(r):
+                s, e = rng(r)
+                out = [y for y in range(s, e + 1) if y not in colonial[pid]]
+                if out:
+                    R.err('V23', f'data/polity_attributes.csv:{i} {pid} {att} {r["value_id"]} empire row in {len(out)} year(s) without a '
+                                 f'colony, protectorate, mandate, lease, trust territory or condominium ({out[0]}…{out[-1]})')
+    for (pid, att, scope), rows in sgroups.items():
         prev = [(i, r, rng(r)) for i, r in rows if r['role'] in BANDS and rng(r)]
-        stat = [(r['value_id'], rng(r)) for i, r in rows if r['role'] in STATUS.get(att, ()) and rng(r)]
+        stat = [(r['value_id'], rng(r)) for i, r in groups[(pid, att)] if r['role'] in STATUS.get(att, ()) and rng(r)]
         for i, r, (s, e) in prev:
             if r['share_pct']:
                 try:
@@ -902,7 +934,7 @@ def main():
                 if s <= y <= e:
                     best[r['value_id']] = max(best.get(r['value_id'], 0), BANDS[r['role']])
             if sum(best.values()) > 100:
-                R.err('V23', f'{pid} {att} {y}: band lower bounds sum to {sum(best.values())}% ({", ".join(sorted(best))})')
+                R.err('V23', f'{pid} {att}{" (empire)" if scope else ""} {y}: band lower bounds sum to {sum(best.values())}% ({", ".join(sorted(best))})')
                 break
 
     # ---------- V24: government-type changes at phase starts (v1.6, S70 D11/D12 Ph2a) ----------

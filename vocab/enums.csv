@@ -15,7 +15,7 @@ attribute,religion,Religion,宗教,3
 attribute,capital,Capital,首都,4
 attribute,government_type,Government type,政体,5
 attribute,ideology,State ideology,国家意识形态,6
-attribute_role,ruling,Ruling (ruler or ruling house),统治者或统治家族,6
+attribute_role,ruling,Ruling (ruling house or ruling group),统治（统治家族或统治集团）,6
 attribute_role,majority,Majority (50–79%),多数（50—79%）,7
 attribute_role,official,Official,官方,8
 attribute_role,seat,Seat of government,政府驻地,9
@@ -28,6 +28,10 @@ attribute_role,minor,Minor (10–19%),少数（10—19%）,15
 attribute_role,small,Small (5–9%),较小少数（5—9%）,16
 attribute_role,minimal,Under 5% (with a status),不足5%（具官方或统治地位）,17
 attribute_role,centre,Centre of the realm (no known capital),政权中心地区（首都不详）,18
+attribute_role_language,official,Official,官方,1
+attribute_role_language,liturgical,Liturgical,礼拜用语,2
+attribute_role_language,minimal,Under 5% (official),不足5%（具官方地位）,3
+attribute_scope,empire,With colonies,含殖民地,1
 certainty,certain,Certain,确定,35
 certainty,probable,Probable,很可能,36
 certainty,disputed,Disputed,有争议,37

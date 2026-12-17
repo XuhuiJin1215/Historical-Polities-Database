@@ -202,7 +202,10 @@ function ticksFor(a, b, px) {
   for (let y = Math.ceil(a / st) * st; y <= b; y += st) out.push(y);
   return out;
 }
-const roleShort = r => en('attribute_role', r).split(' (')[0].split('（')[0];
+// attribute-specific role labels first ("Official language"), then the general ones (standards v1.81 §7.2)
+const roleLab = (r, attr) => { const e = attr && S.data.vocab?.enums?.['attribute_role_' + attr]?.[r]; return e ? (e[S.lang] || e.en) : en('attribute_role', r); };
+const roleShort = (r, attr) => roleLab(r, attr).split(' (')[0].split('（')[0];
+const TERM_ATTRS = ['language', 'religion', 'ethnic_group', 'government_type'];   // a term page in Explore (S540)
 
 // ---------- profile: the polity's life as bands (S521 D1, built S522) ----------
 // Government, capital and ideology: one band each (parallel values on sub-lanes); language, religion, ethnic group: one lane
@@ -235,9 +238,9 @@ function profileBands(P, tw) {                      // tw: the width of a track 
     return `<button type="button" class="pb-seg ${cls}" style="left:${pct(r._a)}%;width:${Math.max(.6, pct(r._b) - pct(r._a))}%;${style}" data-k="${r._k}" title="${esc(title)}" aria-label="${esc(shown ? `${label} · ${title}` : title)}">${shown ? `<span>${esc(label)}</span>` : ''}</button>`; };
   const store = []; let out = '';
   for (const [attr, voc, kind] of ATTRS) {
-    const rows = (P.attributes?.[attr] || []).map(r => ({ ...r, _a: r.start ?? s0, _b: Math.min(endOf(r.end), s1), _k: store.push([voc, r]) - 1 }));
+    const rows = (P.attributes?.[attr] || []).map(r => ({ ...r, _a: r.start ?? s0, _b: Math.min(endOf(r.end), s1), _k: store.push([voc, r, attr]) - 1 }));
     if (!rows.length) continue;
-    const head = `<div class="pb-head">${esc(en('attribute', attr))}</div>`;
+    const head = `<div class="pb-head">${esc(en('attribute', attr))}</div>`;        // lane captions dropped (S542, Xuhui #2)
     if (kind === 'seq') {
       // a value whose name does not fit gets a number, read in the key under the band; neighbours too narrow even for a
       // number share one (S521 review D1)
@@ -275,9 +278,9 @@ function profileBands(P, tw) {                      // tw: the width of a track 
         const prev = rs.filter(r => PREV.includes(r.role) || !r.role), stat = rs.filter(r => STATUS.includes(r.role));
         const chain = parentChain(voc, v);
         return `<div class="pb-vrow ${cls}"><div class="pb-vname" title="${esc([term(voc, v), ...chain].join(' › '))}">${esc(term(voc, v))}</div><div class="pb-track v">
-          ${prev.map(r => { const sh = SHADE[r.role] ?? 50, lab = has(r.share_pct) ? `${Math.round(r.share_pct)}%` : r.role ? roleShort(r.role) : '';
-            return seg(r, sh >= 78 ? 'prev hi' : 'prev', `--sh:${sh}%`, lab, `${term(voc, v)} · ${r.role ? en('attribute_role', r.role) + ' · ' : ''}${fr(r._a, r.end)}`); }).join('')}
-          ${stat.map(r => seg(r, prev.length ? 'stat' : 'stat solo', '', prev.length ? '' : roleShort(r.role), `${term(voc, v)} · ${en('attribute_role', r.role)} · ${fr(r._a, r.end)}`)).join('')}
+          ${prev.map(r => { const sh = SHADE[r.role] ?? 50, lab = has(r.share_pct) ? `${Math.round(r.share_pct)}%` : r.role ? roleShort(r.role, attr) : '';
+            return seg(r, sh >= 78 ? 'prev hi' : 'prev', `--sh:${sh}%`, lab, `${term(voc, v)} · ${r.role ? roleLab(r.role, attr) + ' · ' : ''}${fr(r._a, r.end)}`); }).join('')}
+          ${stat.map(r => seg(r, prev.length ? 'stat' : 'stat solo', '', prev.length ? '' : roleShort(r.role, attr), `${term(voc, v)} · ${roleLab(r.role, attr)} · ${fr(r._a, r.end)}`)).join('')}
         </div></div>`; };
       // a parent not recorded itself: a heading row with an outline over the years any of its members was recorded
       const headRow = u => { const all = u.vals.flatMap(([, rs]) => rs), a0 = Math.min(...all.map(r => r._a)), b0 = Math.max(...all.map(r => r._b));
@@ -301,8 +304,8 @@ function drawProfile(P, host) {
   host.innerHTML = res.html;
   host.querySelectorAll('.pb-seg').forEach(b => b.onclick = () => {
     host.querySelectorAll('.pb-seg[aria-pressed]').forEach(x => x.removeAttribute('aria-pressed')); b.setAttribute('aria-pressed', 'true');
-    const [voc, r] = res.store[+b.dataset.k], chain = parentChain(voc, r.value);
-    panel.innerHTML = `<div class="why-h"><b>${esc(term(voc, r.value))}</b>${chain.length ? `<span class="dim small">${esc(chain.join(' › '))}</span>` : ''}${r.role ? `<span class="rolet b-${r.role}">${esc(en('attribute_role', r.role))}</span>` : ''}<span class="num">${fr(r.start ?? P.start, r.end, r.start_precision, r.end_precision)}</span>${has(r.share_pct) ? `<span>${fmtNum(r.share_pct, 0)}%${r.share_year ? ` (${fy(r.share_year)})` : ''}</span>` : ''}</div>${L(r, 'note') ? `<p>${esc(L(r, 'note'))}</p>` : ''}`;
+    const [voc, r, attr] = res.store[+b.dataset.k], chain = parentChain(voc, r.value);
+    panel.innerHTML = `<div class="why-h"><b>${esc(term(voc, r.value))}</b>${chain.length ? `<span class="dim small">${esc(chain.join(' › '))}</span>` : ''}${r.role ? `<span class="rolet b-${r.role}">${esc(roleLab(r.role, attr))}</span>` : ''}<span class="num">${fr(r.start ?? P.start, r.end, r.start_precision, r.end_precision)}</span>${has(r.share_pct) ? `<span>${fmtNum(r.share_pct, 0)}%${r.share_year ? ` (${fy(r.share_year)})` : ''}</span>` : ''}${r.scope === 'empire' ? `<span class="dim small">${t('pf.empire')}</span>` : ''}${TERM_ATTRS.includes(attr) ? `<a class="tlink" href="#/term/${r.value}">${t('tm.allpol')}</a>` : ''}</div>${L(r, 'note') ? `<p>${esc(L(r, 'note'))}</p>` : ''}`;
   });
 }
 // the cards: phones, and the fallback for print (S387 layout; parents named under the value since S522)
@@ -316,15 +319,29 @@ function profileCards(P) {
     out += `<section class="pf pf-${attr}"><h3>${esc(en('attribute', attr))}<span class="n">${rows.length > 1 ? rows.length : ''}</span></h3><ul>${rows.map(r => {
       const a = r.start ?? s0, whole = a <= s0 && endOf(r.end) >= s1, note = L(r, 'note'), val = term(voc, r.value);
       const chain = kind === 'comp' ? parentChain(voc, r.value) : [];
-      return `<li><div class="pf-main"><b class="pf-val">${esc(val)}</b>${r.role ? `<span class="rolet b-${r.role}">${esc(roleShort(r.role))}</span>` : ''}${has(r.share_pct) ? `<span class="share">${fmtNum(r.share_pct, 0)}%${r.share_year ? ` <i>${fy(r.share_year)}</i>` : ''}</span>` : ''}${chain.length ? `<span class="pf-par">${esc(chain.join(' › '))}</span>` : ''}</div>
+      return `<li><div class="pf-main"><b class="pf-val">${esc(val)}</b>${r.role ? `<span class="rolet b-${r.role}">${esc(roleShort(r.role, attr))}</span>` : ''}${has(r.share_pct) ? `<span class="share">${fmtNum(r.share_pct, 0)}%${r.share_year ? ` <i>${fy(r.share_year)}</i>` : ''}</span>` : ''}${chain.length ? `<span class="pf-par">${esc(chain.join(' › '))}</span>` : ''}</div>
         <div class="pf-when">${whole ? `<span class="whole">${t('pf.whole')}</span>` : `<span class="num">${fr(a, r.end, r.start_precision, r.end_precision)}</span><span class="spark"><i style="left:${pct(a)}%;width:${Math.max(3, pct(endOf(r.end)) - pct(a))}%"></i></span>`}</div>
         ${note && note.toLowerCase() !== val.toLowerCase() ? `<p class="pf-note">${esc(note)}</p>` : ''}</li>`; }).join('')}</ul></section>`;
   }
   return out ? `<div class="pf-grid">${out}</div>` : '';
 }
+// v1.34 (S545, S544 D2 c): a colonial power's population axes as the home country or with its colonies; in the years an empire
+// row covers, the build has put the empire rows in place of the home prevalence rows (attributes_empire)
+const pfView = P => P._scope === 'empire' && P.attributes_empire ? { ...P, attributes: { ...P.attributes, ...P.attributes_empire } } : P;
 function profile(P) {
-  const cards = profileCards(P); if (!cards) return '';
-  return `<div class="pf-bands"><div class="pb-host" id="pb-host"></div><div class="pb-panel" aria-live="polite"><p class="dim">${t('pf.pick')}</p></div></div><div class="pf-cards">${cards}</div>`;
+  const cards = profileCards(pfView(P)); if (!cards) return '';
+  const sw = P.attributes_empire ? `<div class="pf-scope"><div class="seg" role="group" aria-label="${t('pf.scope')}">${['home', 'empire'].map(k =>
+    `<button type="button" data-scope="${k}" aria-pressed="${(P._scope || 'home') === k}">${t('pf.' + k)}</button>`).join('')}</div><span class="dim small">${t('pf.scope_note')}</span></div>` : '';
+  return `${sw}<div class="pf-bands"><div class="pb-host" id="pb-host"></div><div class="pb-panel" aria-live="polite"><p class="dim">${t('pf.pick')}</p></div></div><div class="pf-cards">${cards}</div>`;
+}
+function wireScope(P, main, redraw) {
+  main.querySelectorAll('.pf-scope button').forEach(b => b.onclick = () => {
+    P._scope = b.dataset.scope;
+    main.querySelectorAll('.pf-scope button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const cards = main.querySelector('.pf-cards'); if (cards) cards.innerHTML = profileCards(pfView(P));
+    const panel = main.querySelector('.pb-panel'); if (panel) panel.innerHTML = `<p class="dim">${t('pf.pick')}</p>`;
+    redraw();
+  });
 }
 
 // ---------- rulers: offices side by side on a true time scale, with the phases (S521 D2, built S522); or one list ----------
@@ -625,7 +642,7 @@ route(/^\/polity\/(P\d{5})(?:\/(-?\d+))?(?:\/([a-z]+))?$/, async (m, main, live)
   const peak = (P.phases || []).reduce((a, b) => (b.score ?? 0) > (a?.score ?? -1) ? b : a, null);
   let year = m[2] !== undefined ? +m[2] : peak ? Math.round((peak.start + endOf(peak.end)) / 2) : P.start;
   const pbHost = main.querySelector('#pb-host'); let pbW = 0, pm = null;
-  const drawPf = () => { if (pbHost && pbHost.clientWidth && Math.abs(pbHost.clientWidth - pbW) > 20) { pbW = pbHost.clientWidth; drawProfile(P, pbHost); } };
+  const drawPf = force => { if (pbHost && pbHost.clientWidth && (force || Math.abs(pbHost.clientWidth - pbW) > 20)) { pbW = pbHost.clientWidth; drawProfile(pfView(P), pbHost); } };
   const draw = () => { const c = main.querySelector('#chron'); if (!c.clientWidth) return; chronicle(P, c, y => { year = y; ro.innerHTML = readoutHtml(P, y); })(year); };
   const show = (k, push) => {
     tab = k;
@@ -648,6 +665,7 @@ route(/^\/polity\/(P\d{5})(?:\/(-?\d+))?(?:\/([a-z]+))?$/, async (m, main, live)
     btns.forEach(b => b.onclick = () => pick(b));
   }
   wireRulers(P, main);
+  wireScope(P, main, () => drawPf(true));
   main.querySelectorAll('.rl-lane').forEach(a => { a.onmousemove = ev => tip(`<b>${esc(a.dataset.lab)}</b>${a.dataset.note ? `<br>${esc(a.dataset.note)}` : ''}`, ev); a.onmouseleave = () => tip(null); });
   let w = main.querySelector('#chron').clientWidth;
   const obs = new ResizeObserver(() => { if (!live()) return obs.disconnect(); const c = main.querySelector('#chron'); if (c && c.clientWidth && Math.abs(c.clientWidth - w) > 20) { w = c.clientWidth; draw(); } if (tab === 'profile') drawPf(); });
