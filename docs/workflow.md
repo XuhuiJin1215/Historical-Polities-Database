@@ -23,7 +23,7 @@ pip install openpyxl
 - One sheet per table, same name and columns as the CSV; vocabularies are the `vocab_…` sheets. Column meanings: `docs/schema.md`.
 - **Dropdowns** on every enum and ID column. To use a new term (religion, capital, title…), add it to its `vocab_…` sheet first; it then appears in the dropdowns. In `polity_attributes`, the `value_id` dropdown follows the `attribute` chosen in the same row.
 - **Grey `_` columns** show the label for the ID next to them, as plain text (not formulas, which made Excel freeze). They don't update while you edit; `export.py --refresh` brings them up to date. They and the `_about` / `_lists` sheets are never exported.
-- **New IDs:** next free number (`P01361`, `R023498`, `P00001-04` for a new phase). Never reuse or renumber. A removed or merged polity goes into `retired_ids`.
+- **New IDs:** next free number (`P01361`, `R023498`, `P00001-04` for a new phase). Never reuse or renumber. A removed or merged polity goes into `retired_ids`; a removed one is also recorded in `exclusions.csv` and its retired ID points there (`edit_ops.set_retired`; standards v1.90, S552).
 - **A new polity** needs, at minimum: a `polities` row, a `spans` row, at least one `phases` row covering the span, and a `ratings` row; the validator lists anything missing.
 - Years are whole numbers, BCE negative, no year 0; an empty end means "present"; an empty precision means exact.
 - `source` can list several keys with `;` (the dropdown warns but accepts it).

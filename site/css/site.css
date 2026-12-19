@@ -200,6 +200,7 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: .92rem; }
 .tbl tbody tr:hover { background: color-mix(in srgb, var(--paper-2) 55%, var(--card)); }
 .tbl td.av { width: 36px; padding-right: 0; }
 .tbl .nm a { font-weight: var(--w2); font-size: 1rem; color: var(--ink); text-decoration: none; }
+.tbl td.nm { min-width: 9.5rem; }   /* S552 (Xuhui #2): a Chinese name could break after every character on a phone; about eight characters a line */
 .tbl .nm a:hover { color: var(--blue); text-decoration: underline; }
 .tbl .dimnum { color: var(--ink-2); font-weight: var(--w1); }
 
@@ -541,7 +542,9 @@ details.pbox > summary:hover { background: color-mix(in srgb, var(--paper-2) 55%
 .rl-more { position: absolute; top: 0; font-style: normal; color: var(--kc); font-size: .9rem; } .rl-more.l { left: 0; } .rl-more.r { right: 0; }
 .rl-type { font-size: .76rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .k-before, .k-after { --kc: var(--blue); } .k-up { --kc: var(--madder); } .k-down { --kc: var(--ochre); } .k-absorbed { --kc: var(--violet); }
-.rt-blk.one { flex-direction: row; align-items: baseline; gap: .4rem; padding-top: .1rem; padding-bottom: 0; } .rt-blk.one b { flex: 0 1 auto; } .rt-blk.one .num { white-space: nowrap; }
+.rt-blk.one { flex-direction: row; align-items: baseline; gap: .4rem; padding-top: .1rem; padding-bottom: 0; } .rt-blk.one b { flex: 0 1 auto; } .rt-blk.one .num { white-space: nowrap; flex: 1 1 auto; min-width: 0; }
+.rt-blk .num { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rt-blk .num .tt { font-size: inherit; }   /* S552: the title after the years in a short block */
+.rt-blk[data-ids] { cursor: pointer; } .rt-blk[data-ids]:hover { border-color: var(--rc, var(--blue)); } .rt-pop .rp1 + .rp1 { margin-top: .5rem; } .rt-pop .rp1 p { margin: .3rem 0 0; }
 
 /* S521 review: profile numbers and parents */
 /* the number on a short segment: small and quiet, an outline in the band's colour (S521 review) */
@@ -765,6 +768,32 @@ details.pbox > summary:hover { background: color-mix(in srgb, var(--paper-2) 55%
 
 /* ---------- classification trees and term pages (S540) ---------- */
 .ttree { background: var(--card); border-top: 3px solid var(--ink); padding: .6rem 1rem 1rem; }
+/* S552 (Xuhui #6): the overview above the tree (Shape | Through time), branch lines, family colours, count bars */
+.tover { background: var(--card); border-top: 3px solid var(--ink); padding: .7rem 1rem .8rem; margin: 0 0 1.1rem; }
+.tover-h { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: .55rem; }
+.tover-cap { margin-left: auto; } .tcrumb a { color: var(--ink-2); } .tcrumb:empty { display: none; }
+.tover-pic svg { display: block; width: 100%; height: auto; }
+.ticicle { } .ticicle g.ic { cursor: pointer; } .ticicle g.ic:hover rect, .ticicle g.ic:focus rect { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ticicle g.ic:focus { outline: none; }
+.ticicle text { font: 600 13px var(--sans); fill: var(--ink); pointer-events: none; } .ticicle text.on { fill: #fff; } .ticicle .ct { font-weight: 500; opacity: .85; }
+:root[data-theme="dark"] .ticicle text.on { fill: #14171D; }
+.tstream { } .tstream path { opacity: .9; } .tstream .ax { font: 500 11px var(--sans); fill: var(--ink-3); } .tstream .tk, .tstream .base { stroke: var(--rule); } .tstream .gl { stroke: var(--rule-2); stroke-dasharray: 2 3; }
+.tstream .hit { fill: transparent; cursor: crosshair; } .tstream .cur { stroke: var(--ink); stroke-width: 2; }
+.tleg { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .45rem; color: var(--ink-2); } .tleg:empty { display: none; }
+.tleg i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .35rem; vertical-align: -.1rem; }
+.ttree .tl.tree > li { border-left: 5px solid var(--fc, var(--ink-3)); padding-left: .55rem; margin: .35rem 0; }
+.ttree .tl.tree ul { padding-left: 1.4rem; margin-left: .5rem; border-left: 0; }
+.ttree .tl.tree ul > li { position: relative; }
+.ttree .tl.tree ul > li::before { content: ""; position: absolute; left: -.95rem; top: 0; bottom: 0; border-left: 1.5px solid color-mix(in srgb, var(--fc, var(--ink-3)) 55%, var(--card)); }
+.ttree .tl.tree ul > li:last-child::before { bottom: auto; height: 1.05rem; }
+.ttree .tl.tree ul > li > .tn::before { content: ""; position: absolute; left: -.95rem; top: 1.05rem; width: .8rem; border-top: 1.5px solid color-mix(in srgb, var(--fc, var(--ink-3)) 55%, var(--card)); }
+.ttree .tbar { flex: 0 0 clamp(4rem, 16vw, 11rem); height: .5rem; background: var(--paper-2); border-radius: 2px; margin-left: auto; align-self: center; overflow: hidden; }
+.ttree .tbar i { display: block; height: 100%; background: var(--fc, var(--ink-3)); opacity: .75; }
+.ttree .tn .tbar + .num { margin-left: 0; min-width: 2.6rem; text-align: right; font-size: .95rem; }
+.ttree .tn.hl { background: color-mix(in srgb, var(--accent) 18%, var(--card)); }
+.ttree .tl.tree > li > .tn a { font-size: 1.1rem; } .ttree .tl.tree ul .tn a { font-size: 1rem; }
+.ttree .tl.flat .tbar { display: none; } .ttree .tl.flat .tn .num { margin-left: auto; font-size: .95rem; }
+@media (max-width: 600px) { .ttree .o { display: none; } .ttree .tbar { flex-basis: 2.6rem; } .tover-cap { margin-left: 0; } .ttree .tl.tree ul { padding-left: 1.1rem; } .ttree .tn .lv { display: none; } }
 .ttree ul { list-style: none; margin: 0; padding: 0; }
 .ttree ul ul { padding-left: 1.3rem; border-left: 1px solid var(--rule-2); margin-left: .45rem; }
 .ttree .tn { display: flex; align-items: baseline; gap: .55rem; padding: .28rem 0; border-bottom: 1px solid var(--rule-2); }
@@ -791,7 +820,6 @@ details.pbox > summary:hover { background: color-mix(in srgb, var(--paper-2) 55%
 .pf-scope .small { max-width: 44rem; }
 
 /* ---------- Explore home (S547 prototype; S542 D6 d): Discover strip above three shelves of cards with small live pictures ---------- */
-.xhome .lede { margin-bottom: 1.4rem; }
 .xdisc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0; background: var(--card); border: 1px solid var(--rule-2); border-top: 3px solid var(--accent); border-radius: 4px; margin: 0 0 2.4rem; }
 .xd-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* named for screen readers; the two labels show */
 .xd-pod, .xd-otd { padding: .9rem 1.2rem 1rem; min-width: 0; }
@@ -816,11 +844,10 @@ details.pbox > summary:hover { background: color-mix(in srgb, var(--paper-2) 55%
 .shelf { margin: 0 0 2.2rem; }
 .sh-h { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: .4rem; margin-bottom: 1rem; }
 .sh-h h2 { font-size: 1.35rem; font-weight: var(--w3); }
-.sh-h p { margin: 0; font-family: var(--serif); color: var(--ink-2); font-size: .98rem; }
 .sh-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); }
 .sh-row.n2 { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
-.xcard { --s: var(--c-asia); display: grid; grid-template-rows: auto auto 1fr auto auto; gap: .35rem; padding: 1rem 1.1rem .9rem; background: var(--card); border: 1px solid var(--rule-2); border-top: 4px solid var(--s);
-         border-radius: 4px; color: var(--ink); text-decoration: none; min-height: 15.5rem; transition: border-color .15s, box-shadow .15s; }
+.xcard { --s: var(--c-asia); display: grid; grid-template-rows: auto 1fr auto auto; gap: .35rem; padding: 1rem 1.1rem .9rem; background: var(--card); border: 1px solid var(--rule-2); border-top: 4px solid var(--s);
+         border-radius: 4px; color: var(--ink); text-decoration: none; min-height: 12.5rem; transition: border-color .15s, box-shadow .15s; }
 .sh-land .xcard { --s: var(--verdigris); } .sh-states .xcard { --s: var(--c-europe); }
 .xcard:hover { border-color: var(--s); box-shadow: var(--shadow); }
 .xcard:hover .xc-h b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -828,7 +855,6 @@ details.pbox > summary:hover { background: color-mix(in srgb, var(--paper-2) 55%
 .xc-h b { font-size: 1.28rem; font-weight: var(--w3); font-stretch: 88%; line-height: 1.12; }
 :lang(zh-Hans) .xc-h b { font-stretch: normal; }
 .xc-h .num { font-size: 1.15rem; font-weight: var(--w3); color: var(--s); }
-.xc-p { font-family: var(--serif); font-size: .93rem; color: var(--ink-2); line-height: 1.4; }
 .xc-pic { display: flex; align-items: center; justify-content: center; min-height: 92px; margin-top: .3rem; }
 .xc-pic svg { width: 100%; height: auto; max-height: 132px; display: block; overflow: visible; }
 .xc-leg { display: flex; flex-wrap: wrap; gap: .15rem .8rem; font-size: .76rem; color: var(--ink-2); }
@@ -845,8 +871,8 @@ details.pbox > summary:hover { background: color-mix(in srgb, var(--paper-2) 55%
 .tm.s3 { fill: color-mix(in srgb, var(--s) 38%, var(--card)); } .tm.s4 { fill: color-mix(in srgb, var(--s) 28%, var(--card)); } .tm.s5 { fill: color-mix(in srgb, var(--s) 20%, var(--card)); }
 .tm.o { fill: var(--rule-2); }
 .xc-leg .tm.s0 { background: var(--s); } .xc-leg .tm.s1 { background: color-mix(in srgb, var(--s) 78%, var(--card)); } .xc-leg .tm.s2 { background: color-mix(in srgb, var(--s) 52%, var(--card)); }
-.tl { font: 600 10px var(--sans); fill: var(--ink); } .tl.on { fill: var(--card); }
-:root[data-theme="dark"] .tl.on { fill: #14171D; }
+text.tl { font: 600 10px var(--sans); fill: var(--ink); } text.tl.on { fill: var(--card); }   /* S552: SVG text only — the bare .tl also matched the term trees' lists (10 px counts) */
+:root[data-theme="dark"] text.tl.on { fill: #14171D; }
 .g-mon { fill: color-mix(in srgb, var(--ochre) 62%, var(--card)); background: color-mix(in srgb, var(--ochre) 62%, var(--card)); } .g-rep { fill: var(--blue); background: var(--blue); } .g-auth { fill: var(--madder); background: var(--madder); }
 .g-trib { fill: var(--verdigris); background: var(--verdigris); } .g-theo { fill: var(--violet); background: var(--violet); } .g-prov { fill: var(--ink-3); background: var(--ink-3); }
 .xr.r0 { fill: var(--s); background: var(--s); } .xr.r1 { fill: color-mix(in srgb, var(--s) 70%, var(--card)); background: color-mix(in srgb, var(--s) 70%, var(--card)); }
@@ -862,7 +888,5 @@ details.pbox > summary:hover { background: color-mix(in srgb, var(--paper-2) 55%
   .xd-otd { border-left: 0; border-top: 1px solid var(--rule-2); }
   .xcard { min-height: 0; padding: .8rem .9rem .75rem; gap: .25rem; }
   .xc-pic { min-height: 0; } .xc-pic svg { max-height: 96px; } .xu .fl.md { width: 66px; height: 44px; }
-  .xc-cap { display: none; }                                         /* the phone keeps the words and the picture */
   .sh-row, .sh-row.n2 { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-  .sh-h p { font-size: .92rem; }
 }

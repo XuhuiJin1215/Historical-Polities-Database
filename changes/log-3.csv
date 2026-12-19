@@ -129990,3 +129990,364 @@ S551,44,delete_row,P01035-04,"ratings: {""scope_id"": ""P01035-04"", ""dur"": ""
 S551,45,set_rating,P01035-04,D B A B A A A A B (rubric 4.7),cliopatria;s551_ghdi_census;s551_maddison;vdem_v16
 S551,46,delete_row,P01115-03,"ratings: {""scope_id"": ""P01115-03"", ""dur"": ""D"", ""area"": ""S"", ""pop"": ""S"", ""econ"": ""B"", ""mil"": ""B"", ""cult"": ""A"", ""tech"": ""B"", ""gov"": ""C"", ""soc"": ""B"", ""dur_why_en"": """", ""dur_why_zh"": """", ""area_why_en"": """", ""area_why_zh"": """", ""pop_why_en"": """", ""pop_why_zh"": """", ""econ_why_en"": ""The Monnet Plan and Marshall aid; income per head 84th pct (V-Dem), below the top tenth."", ""econ_why_zh"": ""莫内计划与马歇尔援助；人均收入第84百分位（V-Dem），未及最高十分之一。"", ""mil_why_en"": ""Lost the war in Indochina; NATO founder."", ""mil_why_zh"": ""印度支那战争失利；北约创始国。"", ""cult_why_en"": ""Existentialism, Dior's New Look (1947) and French cinema: Paris with New York the leading centre."", ""cult_why_zh"": ""存在主义、迪奥“新风貌”（1947年）与法国电影：巴黎与纽约同为首要中心。"", ""tech_why_en"": ""The Zoé reactor (1948) and Saclay (1952): early mastery of techniques led by the US, USSR and Britain."", ""tech_why_zh"": ""佐埃反应堆（1948年）与萨克雷（1952年）：率先掌握美苏英所领的技术。"", ""gov_why_en"": ""Order weak: the strikes of 1947-1948 and the Madagascar rising (1947); Administration: the Monnet Plan and the social security offices."", ""gov_why_zh"": ""秩序为弱：1947—1948年罢工与马达加斯加起事（1947年）；行政：莫内计划与社会保障机构。"", ""soc_why_en"": ""Social security (1945) and family allowances; life expectancy 84th pct (V-Dem), below the top tenth."", ""soc_why_zh"": ""社会保障（1945年）与家庭补贴；预期寿命第84百分位（V-Dem），未及最高十分之一。"", ""method"": ""ai_assisted"", ""rubric_version"": ""4.5"", ""prompt_version"": ""rating-v1"", ""rated_on"": ""2026-12-04"", ""note_en"": ""S434 M1f-7 (rubric 4.5): first set, all six dimensions read against the E11 rungs (the United Kingdom 1945-1973, the Netherlands 1945-1975, the People's Republic of China 1949-1958, India 1950-1964, Ethiopia 1941-1974; the USSR 1945-1964 is anchor 24, left to the close) and the E10 rung of Sweden 1917-1975. Changed Econ A->B (D2 a): from 1800 Economy A needs income per head in about the top tenth (S427 D4 a); the V-Dem median percentile over the phase is lower: B. Cult A kept, line re-worded (D3 a): A test met; the line names the comparison (G7). Changed Tech A->B (D4 a): read against the row as written; no fact carries the higher grade. Changed Soc A->B (D12 a): from 1800 Social welfare A needs the indicator in about the top tenth (S427 D4 a); life expectancy (V-Dem) is lower: B (D12 a). Governance tests O- A+ L0 S0 I0 (+ strong, 0 ordinary, - weak; total 0) -> C by G8.3. Gov C kept, line in the five-test form (D5 a, G7). Source: enwiki;vdem_v16."", ""note_zh"": ""S434 M1f-7（评分标准4.5）：第一组，六项维度均对照E11阶梯（及瑞典之E10阶梯）判读。改经济A->B（D2 a）：1800年后经济A须人均收入约居前十分之一（S427 D4 a）；本阶段V-Dem百分位中位数较低：B。文化A维持，理由改写（D3 a）：A的检验通过；理由写明比较对象（G7）。改科技A->B（D4 a）：依该档原文判读；无事实支持较高等级。改民生A->B（D12 a）：1800年后民生A须指标约居前十分之一（S427 D4 a）；V-Dem预期寿命较低：B（D12 a）。治理五项 秩- 行+ 法0 更0 整0（+强、0一般、-弱；合计0），按G8.3为C。治理C维持，理由改为五项检验式（D5 a，G7）。来源：enwiki;vdem_v16。""} (replaced)",s551_cefeo
 S551,47,set_rating,P01115-03,D S S B B A B C B (rubric 4.7),s551_cefeo
+S552,1,set_polity,P01607,Hanthawaddy Kingdom (Restored): name_en Restored Hanthawaddy Kingdom -> Hanthawaddy Kingdom; name_zh 复兴勃固王朝 -> 勃固王朝; qualifier_en ∅ -> Restored; qualifier_zh ∅ -> 复国,enwiki
+S552,2,add_name,P01607,historiographic: Restored Hanthawaddy Kingdom / 复兴的勃固王国 –,enwiki
+S552,3,set_polity,P01608,Toungoo dynasty (Restored): name_en Restored Toungoo dynasty -> Toungoo dynasty; name_zh 复兴东吁王朝 -> 东吁王朝; qualifier_en ∅ -> Restored; qualifier_zh ∅ -> 复国,enwiki
+S552,4,add_name,P01608,historiographic: Restored Toungoo dynasty / 复兴的东吁王朝 1599–1752,enwiki
+S552,5,set_polity,P01402,Abbasid Caliphate (Restored): qualifier_en restored -> Restored,enwiki
+S552,6,set_polity,P01411,Kingdom of Kakheti (Restored): qualifier_en restored -> Restored,enwiki
+S552,7,set_polity,P01413,Kingdom of Western Georgia (Restored): qualifier_en restored -> Restored,enwiki
+S552,8,set_polity,P01478,Yanqi (Restored): qualifier_en restored -> Restored,enwiki
+S552,9,set_text,E01287,data/events.csv note_zh was: 勃固朝臣杀死阿瓦所派总督（1740年11月29日），推斯敏陶·佛陀吉提为王（12月8日）；孟人、三角洲缅人与克伦人归附新王国（英文维基“复兴勃固王朝”）。. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels,
+S552,10,set_text,E01309,"data/events.csv note_en was: Chiang Mai revolted against high taxation; Thepsingh killed the Burmese governor, Ong Kham was made king, and the city drove back the Restored Toungoo armies in 1727–1728 and 1731–1732 (enwiki ""Lanna Kingdom"", ""Ong Kham"").. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels",
+S552,11,set_text,E01309,data/events.csv note_zh was: 清迈因重税起事；贴星杀死缅甸总督，立昂坎为王，1727—1728、1731—1732年击退复兴东吁军（英文维基“兰纳王国”“昂坎”）。. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels,
+S552,12,set_text,P00887-04,"data/phases.csv note_en was: From Alaungpaya's rising at Moksobo (1752): the conquest of Ava and of the Restored Hanthawaddy kingdom (1757), Manipur and the siege of Ayutthaya (1760), and Naungdawgyi's suppression of revolts, until Hsinbyushin's accession (1763).. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels",
+S552,13,set_text,P00887-04,data/phases.csv note_zh was: 自雍笈牙在莫克索波起兵（1752年）起：攻取阿瓦，灭复兴勃固王朝（1757年），征曼尼普尔，围阿瑜陀耶（1760年），囊陀基平定叛乱，至辛标信即位（1763年）止。. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels,
+S552,14,set_text,P01611,data/relations.csv note_en was: Revolt against the Restored Toungoo governor (1727). S552 (Xuhui #1): the restored Burmese kingdoms named as their labels,
+S552,15,set_text,P01611,data/relations.csv note_zh was: 反抗复兴东吁总督（1727年）. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels,
+S552,16,set_text,P00746#1,"data/spans.csv note_en was: Mingyi Nyo, governor of Toungoo since 1485, declared independence from Ava on 16 October 1510 (Britannica: founder 1486, or Tabinshwehti from 1531). Tabinshwehti took Pegu (1539), Martaban (1541) and Prome (1542) and moved the capital to Pegu; Bayinnaung took Ava (1555), the Shan states (1557), Lan Na (1558), Manipur (1560), Siam (1564, 1569) and Lan Xang (1574), ""probably the largest empire in the history of Southeast Asia"". The empire broke up after his death; ends when the viceroys of Toungoo and Prome, with Arakan, took Pegu and Nanda (19 December 1599) and the brothers ""dismembered the last remnants of Bayinnaung's empire"" (Britannica, the Restored Toungoo dynasty is a new polity). Evidence tier A: first contemporary record the Burmese inscriptions of Mingyi Nyo and the Portuguese accounts of Tabinshwehti's wars, within the first half.. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels",
+S552,17,set_text,P00746#1,data/spans.csv note_zh was: 1485年起任东吁总督的明吉瑜于1510年10月16日脱离阿瓦独立（《大英百科全书》：1486年为开国者，或以1531年的莽瑞体为开国者）。莽瑞体攻取勃固（1539年）、莫塔马（1541年）、卑谬（1542年），迁都勃固；莽应龙攻取阿瓦（1555年）、诸掸邦（1557年）、兰纳（1558年）、曼尼普尔（1560年）、暹罗（1564、1569年）、澜沧（1574年），“或许是东南亚史上最大的帝国”。他去世后帝国瓦解；以东吁、卑谬总督联合阿拉干攻取勃固、俘获南达（1599年12月19日），诸弟“瓜分莽应龙帝国的残余”（《大英百科全书》，复兴东吁王朝为新政权）而止。证据等级A：最早同时代记载为明吉瑜的缅文碑铭及葡萄牙人所记莽瑞体的战争，在前半期内。. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels,
+S552,18,set_text,P00887#1,"data/spans.csv note_en was: Founded on 29 February 1752 at Moksobo by the village headman Aung Zeya (Alaungpaya) to resist the Restored Hanthawaddy kingdom; he took Ava (1753) and Pegu (1757). The dynasty destroyed Ayutthaya (1767), repelled four Qing invasions (1765–1769), took Arakan (1785), Manipur and Assam, and lost Arakan, Tenasserim, Assam and Manipur to the British by the Treaty of Yandabo (1826) and Lower Burma in 1852–1853. Ends when the British deposed Thibaw (29 November 1885); Upper Burma was annexed on 1 January 1886 (Britannica). Evidence tier A: first contemporary record the royal orders and inscriptions of Alaungpaya and the East India Company records, within the first half.. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels",
+S552,19,set_text,P00887#1,data/spans.csv note_zh was: 1752年2月29日由村长昂泽亚（雍笈牙）为抵抗复兴勃固王朝在莫克索波建立；1753年攻取阿瓦，1757年攻取勃固。该王朝灭阿瑜陀耶（1767年），击退清军四次入侵（1765—1769年），攻取阿拉干（1785年）、曼尼普尔与阿萨姆，依《杨达波条约》（1826年）将阿拉干、丹那沙林、阿萨姆与曼尼普尔割给英国，1852—1853年失去下缅甸。英国废黜锡袍（1885年11月29日）时告终；1886年1月1日上缅甸被吞并（《大英百科全书》）。证据等级A：最早同时代记载为雍笈牙的王命与碑铭及东印度公司记载，在前半期内。. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels,
+S552,20,set_text,P01608#1,"data/spans.csv note_en was: The kingdom re-founded from Upper Burma by Nyaungyan, son of Bayinnaung, who had held Ava as his own since 1597 and was proclaimed king when Pegu fell (19 December 1599; crowned 25 February 1600). Anaukpetlun reunited Lower Burma, the Shan states and Lan Na (1613–1622); Thalun's revenue inquest (1635) and the reforms that replaced hereditary chiefs with appointed governors outlived the dynasty. Capital Ava (1599–1613, 1635–1752) and Pegu (1613–1635). Ends when the Restored Hanthawaddy army took Ava (23 March 1752) and carried off Mahadhammaraza Dipadi. Evidence tier A: first contemporary record the Burmese inscriptions of Nyaungyan and Anaukpetlun and the Dutch and Portuguese records, within the first half.. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels",
+S552,21,set_text,P01608#1,data/spans.csv note_zh was: 莽应龙之子良渊自上缅甸重建的王国；他自1597年起据阿瓦为己有，勃固陷落时（1599年12月19日）称王，1600年2月25日加冕。阿那毕隆复统下缅甸、诸掸邦与兰纳（1613—1622年）；他隆的赋税清查（1635年）及以委任总督取代世袭首领的改革延续至王朝之后。都城为阿瓦（1599—1613、1635—1752年）与勃固（1613—1635年）。复兴勃固王朝军攻取阿瓦（1752年3月23日）、掳走摩诃达马亚扎迪勃底时告终。证据等级A：最早同时代记载为良渊与阿那毕隆的缅文碑铭及荷兰、葡萄牙记载，在前半期。. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels,
+S552,22,set_text,P01611#1,"data/spans.csv note_en was: The independent city-state of Chiang Mai and the Ping valley (enwiki has no article: Lan Na, Ong Kham and the List of rulers of Lan Na). Chiang Mai revolted against the governor of the Restored Toungoo kings over taxation (1727): Thepsingh killed the governor, and Ong Kham, a former king of Luang Phrabang (1713–1723) living as a monk, was offered the throne; the city and the Ping valley drove back Burmese armies in 1727–1728 and 1731–1732 and held out as an independent city-state. Ong Kham submitted to Alaungpaya in 1757 and kept his throne (investiture: the member and vassal tests are met); after his death his son Ong Chan and then the former monk Khihut held the city, which revolted with Siamese encouragement in 1761 and was retaken by Konbaung in January 1763. A new polity: the restoration rule fails for Lan Na (169 years after 1558, another house). Cliopatria draws ""Lan Na"" 1734–1761. Evidence tier A: first contemporary record the Burmese royal records of the campaigns of 1727–1732 and 1757–1763 (compiled in the Konbaung chronicles), within the first half; not read.. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels",
+S552,23,set_text,P01611#1,data/spans.csv note_zh was: 清迈与平河流域的独立城邦（英文维基无专条：见兰纳、昂坎及兰纳君主列表）。清迈因赋税反抗复兴东吁诸王的总督（1727年）：贴星杀死总督，迎请曾任琅勃拉邦王（1713—1723年）、已出家为僧的昂坎为王；清迈与平河流域于1727—1728、1731—1732年击退缅军，以独立城邦自守。1757年昂坎降于雍笈牙并保住王位（册封：合于成员与藩属检验）；他去世后其子昂占、继而还俗僧人奇胡占据该城，1761年在暹罗鼓动下反叛，1763年1月被贡榜重新攻取。为新政权：对兰纳不合复辟规则（1558年后169年，王室不同）。Cliopatria绘“兰纳”1734—1761年。证据等级A：最早同时代记载为缅甸王室所记1727—1732、1757—1763年的战事（辑入贡榜编年史），在前半期内；未读原文。. S552 (Xuhui #1): the restored Burmese kingdoms named as their labels,
+S552,24,add_exclusion,X1627,"Western Liang 555–587: i2_t3. Set up by Western Wei for Xiao Cha after the fall of Jiangling (555) and held by Northern Zhou and Sui, which kept a garrison at Jiangling; Sui abolished it (587). Formerly an entry of its own.",enwiki
+S552,25,add_exclusion,X1628,"Tahirid governors of Khurasan 821–873: i1. Hereditary governors of Khurasan for the Abbasid caliphs: Abdallah ibn Tahir governed Syria and Egypt for al-Ma'mun (825–828) before Khurasan, the house held the police of Baghdad for the caliphs, and Khurasan's revenue went to Baghdad. Formerly an entry of its own.",iranica_taherids
+S552,26,add_exclusion,X1629,"The ""Yapese Empire"" (the sawei) 950–1400: non_polity. The sawei was a ritual tie of tribute and exchange between the chiefdom of Gagil and the outer islands, not a government; Yap itself was divided among the paramount villages of Gagil, Tamil and Rull. The founder Yangolap is legendary, and the years 950–1400 once given for it have no basis. Formerly an entry of its own.",enwiki
+S552,27,add_exclusion,X1630,"Kingdom of Nri 1043–1911: non_polity. The eze Nri held ritual, not political, authority: towns acknowledged him by ritual oath, not by force, and he had no army and no government over them (Britannica: ""religious but not political power""); read as sacred chiefs and ritual networks are read elsewhere. Formerly an entry of its own.",britannica
+S552,28,add_exclusion,X1631,"Principality of Pereyaslavl 1054–1239: i5_v1. Pereyaslavl had no line of its own: the Kievan grand prince assigned it (from 1113 the seat of the heir to Kiev), and from 1155 it was an appanage of the Suzdal princes. Formerly an entry of its own.",enwiki
+S552,29,add_exclusion,X1632,"Gozitan Nation 1798–1801: i1. Gozo under Saverio Cassar was a district of the Maltese rising against the French: the Maltese Congress made Cassar governor of its provisional government for Gozo, which acted in the name of Ferdinand III of Sicily; no state was proclaimed and it held no foreign relations of its own. Formerly an entry of its own.",enwiki
+S552,30,add_exclusion,X1633,"Helvetic Republic 1798–1803: i2_t3. Its constitution was imposed by France after the invasion of 1798, its governments were changed by French-backed coups (1800–1802), and it collapsed when the French troops left (1802). Formerly an entry of its own.",enwiki
+S552,31,add_exclusion,X1634,Rhodanic Republic (Valais) 1802–1810: i2_t3. Detached from the Helvetic Republic by Napoleon to secure the Simplon road and kept under a French resident; annexed to France at his will (1810). Formerly an entry of its own.,enwiki
+S552,32,add_exclusion,X1635,Kingdom of Holland 1806–1810: i2_t3. Napoleon made his brother Louis king (1806) and annexed the kingdom when Louis resisted his orders (1810). Formerly an entry of its own.,enwiki
+S552,33,add_exclusion,X1636,"Duchy of Warsaw 1807–1815: i2_t3. Created by Napoleon at Tilsit (1807), with a constitution he granted and the King of Saxony, his choice, as duke; a French resident sat at Warsaw. Formerly an entry of its own.",enwiki
+S552,34,add_exclusion,X1637,"Republic of Zoutpansberg 1849–1864: i1. The Zoutpansberg Boers sat in the Volksraad of the United League under commandants-general it appointed (Hendrik Potgieter from 1851, his son from 1853, Stephanus Schoeman from 1855) and joined it under the Sand River Convention (1852); no Volksraad of their own is recorded, so the district was part of the South African Republic. Formerly an entry of its own.",worldstatesmen
+S552,35,add_exclusion,X1638,Second Mexican Empire 1863–1867: i2_t3. Maximilian of Habsburg was installed through an Assembly of Notables convened under French occupation; the empire depended on French troops and money (Convention of Miramar) and collapsed when they left. Formerly an entry of its own.,enwiki
+S552,36,set_retired,P00140,replaced_by ∅ -> X0598. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,37,set_retired,P00252,replaced_by ∅ -> X1627. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,38,set_retired,P00295,replaced_by ∅ -> X0471. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,39,set_retired,P00331,replaced_by ∅ -> X1628. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,40,set_retired,P00418,replaced_by ∅ -> X1629. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,41,set_retired,P00427,replaced_by ∅ -> X1406. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,42,set_retired,P00474,replaced_by ∅ -> X1630. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,43,set_retired,P00481,replaced_by ∅ -> X1631. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,44,set_retired,P00538,replaced_by ∅ -> X1101. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,45,set_retired,P00668,replaced_by ∅ -> X1124. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,46,set_retired,P00814,replaced_by ∅ -> X0374. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,47,set_retired,P00908,replaced_by ∅ -> X1024. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,48,set_retired,P00909,replaced_by ∅ -> X1632. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,49,set_retired,P00910,replaced_by ∅ -> X1633. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,50,set_retired,P00912,replaced_by ∅ -> X1025. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,51,set_retired,P00913,replaced_by ∅ -> X1024. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,52,set_retired,P00916,replaced_by ∅ -> X1634. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,53,set_retired,P00925,replaced_by ∅ -> X1635. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,54,set_retired,P00934,replaced_by ∅ -> X1636. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,55,set_retired,P00935,replaced_by ∅ -> X1144. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,56,set_retired,P00984,replaced_by ∅ -> X1572. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,57,set_retired,P01005,replaced_by ∅ -> X1637. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,58,set_retired,P01023,replaced_by ∅ -> X1638. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,59,set_retired,P01060,replaced_by ∅ -> X0554. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,60,set_retired,P01423,"replaced_by ∅ -> P00685. S552 (Xuhui #5): a phase of the Duchy of Milan (the Ambrosian Republic, 1447–1450)",enwiki
+S552,61,set_retired,P01425,replaced_by ∅ -> X1024. S552 (Xuhui #5): the removed polity is listed in its region in Not included,enwiki
+S552,62,set_exclusion,X0066,"name_en 'Jushi (Anterior)' -> 'Jushi Anterior'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,63,set_exclusion,X0082,"name_zh '契丹无上可汗（李尽忠）' -> '李尽忠称无上可汗'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,64,set_exclusion,X0088,"name_zh '李承宏伪朝' -> '李承宏朝廷'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,65,set_exclusion,X0092,"name_zh '义武（张孝忠、张茂昭）' -> '张孝忠、张茂昭据义武军'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,66,set_exclusion,X0093,"name_zh '横海（李同捷）' -> '李同捷据横海军'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,67,set_exclusion,X0106,"name_zh '孟方立据昭义（邢州）' -> '孟方立据昭义军（邢州）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,68,set_exclusion,X0120,"name_zh '奚国（回离保、萧干）' -> '奚国（回离保，即萧干）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,69,set_exclusion,X0127,"name_zh '方腊（永乐）' -> '方腊起事（永乐）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,70,set_exclusion,X0130,"name_zh '廖森（重德）' -> '廖森起事（重德）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,71,set_exclusion,X0134,"name_zh '移剌窝斡（天正）' -> '移剌窝斡起事（天正）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,72,set_exclusion,X0135,"name_zh '耶律德寿（身圣）' -> '耶律德寿起事（身圣）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,73,set_exclusion,X0136,"name_zh '刘永昌（天赐）' -> '刘永昌起事（天赐）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,74,set_exclusion,X0137,"name_zh '杨安儿（天顺）' -> '杨安儿红袄军（天顺）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,75,set_exclusion,X0142,"name_zh '熬罗孛极烈蒙古年号（1147年）' -> '1147年的蒙古年号（熬罗孛极烈）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,76,set_exclusion,X0144,"name_zh '杜可用（万乘）' -> '杜可用起事（万乘）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,77,set_exclusion,X0145,"name_zh '陈吊眼（昌泰）' -> '陈吊眼起事（昌泰）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,78,set_exclusion,X0146,"name_zh '林桂方、赵良钤（延康）' -> '林桂方、赵良钤起事（延康）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,79,set_exclusion,X0149,"name_zh '陈空崖（正治）' -> '陈空崖起事（正治）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,80,set_exclusion,X0152,"name_zh '周子旺（周王）' -> '周子旺起事（周王）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,81,set_exclusion,X0170,"name_zh '尚的信据广东' -> '尚之信据广东'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,82,set_exclusion,X0181,"name_zh '三区（东突解散后）' -> '三区（东突厥斯坦共和国解散后）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,83,set_exclusion,X0183,"name_zh '张琏飞龙' -> '飞龙（张琏）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,84,set_exclusion,X0186,"name_zh '田九成汉明' -> '汉明（田九成）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,85,set_exclusion,X0187,"name_zh '陈鉴胡太平国' -> '太平国（陈鉴胡）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,86,set_exclusion,X0188,"name_zh '黄萧养东阳' -> '东阳（黄萧养）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,87,set_exclusion,X0190,"name_zh '刘通汉' -> '汉（刘通）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,88,set_exclusion,X0191,"name_zh '李原平王' -> '李原称平王'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",mingshi178_ws
+S552,89,set_exclusion,X0193,"name_zh '蔡伯贯大唐' -> '大唐（蔡伯贯）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,90,set_exclusion,X0194,"name_zh '宋万化罗甸' -> '罗甸（宋万化）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",mingshi316_ws
+S552,91,set_exclusion,X0196,"name_zh '高迎祥闯王' -> '高迎祥称闯王'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,92,set_exclusion,X0198,"name_zh '李永和顺天' -> '顺天（李永和）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,93,set_exclusion,X0199,"name_zh '宋继鹏白莲池' -> '白莲池（宋继鹏）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,94,set_exclusion,X0201,"name_zh '刘公显后汉' -> '后汉（刘公显）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,95,set_exclusion,X0202,"name_zh '秦尚行重兴' -> '重兴（秦尚行）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,96,set_exclusion,X0203,"name_zh '蒋尔恂大明中兴' -> '大明中兴（蒋尔恂）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,97,set_exclusion,X0204,"name_zh '朱鸿基天正（榆园军）' -> '天正（朱鸿基，榆园军）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,98,set_exclusion,X0205,"name_zh '杨起隆广德' -> '广德（杨起隆）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,99,set_exclusion,X0206,"name_zh '朱一贵大明（永和）' -> '大明（朱一贵，永和）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,100,set_exclusion,X0208,"name_zh '陈周全天运' -> '天运（陈周全）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,101,set_exclusion,X0211,"name_zh '蔡牵光明' -> '光明（蔡牵）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,102,set_exclusion,X0212,"name_zh '李文成顺天（天理教）' -> '顺天（李文成，天理教）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,103,set_exclusion,X0213,"name_zh '赵金龙金龙' -> '金龙（赵金龙）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,104,set_exclusion,X0214,"name_zh '张丙天运' -> '天运（张丙）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,105,set_exclusion,X0215,"name_zh '蓝正樽刚健' -> '刚健（蓝正樽）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,106,set_exclusion,X0216,"name_zh '黄德美厦门（天德）' -> '黄德美据厦门（天德）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,107,set_exclusion,X0218,"name_zh '林万青红钱会' -> '红钱会（林万青）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,108,set_exclusion,X0219,"name_zh '杨龙喜江汉' -> '江汉（杨龙喜）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,109,set_exclusion,X0221,"name_zh '赵邦璧后宋' -> '后宋（赵邦璧）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,110,set_exclusion,X0222,"name_zh '穆生华成正' -> '成正（穆生华）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,111,set_exclusion,X0231,"name_zh '潘名杰贵定苗民' -> '贵定苗民（潘名杰）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",zhwiki
+S552,112,set_exclusion,X0290,"name_en 'Perlis (to 1909)' -> 'Perlis'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,113,set_exclusion,X0291,"name_en 'Nakhon Chiang Mai (1775/1802–1899)' -> 'Kingdom of Chiang Mai under Siam'; name_zh '清迈（暹罗属国）' -> '暹罗治下的清迈王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,114,set_exclusion,X0301,"name_zh '东印度尼西亚国及荷兰所建其他联邦邦' -> '东印度尼西亚国与荷兰所建的其他联邦州'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,115,set_exclusion,X0318,"name_zh '洛坤（素可泰、阿瑜陀耶属下）' -> '素可泰与阿瑜陀耶治下的洛坤'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,116,set_exclusion,X0321,"name_zh '凯恩塔、库敏堂、伊巴隆' -> '凯恩塔、库敏堂与伊巴隆'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,117,set_exclusion,X0331,"name_zh '掸邦（总称）' -> '掸族诸邦（总称）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,118,set_exclusion,X0351,"name_zh '巴厘宗主下的布兰邦安' -> '巴厘宗主权下的布兰邦安'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,119,set_exclusion,X0380,"name_zh '伊斯兰国（印度尼西亚伊斯兰国）' -> '达鲁伊斯兰（印度尼西亚伊斯兰国）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,120,set_exclusion,X0381,"name_zh '印尼共和国革命政府与全面斗争' -> '印尼共和国革命政府与全面斗争宪章运动'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,121,set_exclusion,X0393,"name_zh '弗朗斯维尔自治市' -> '弗朗斯维尔独立公社'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,122,set_exclusion,X0410,"name_zh '托克劳（法考福的宗主权）' -> '法考福宗主权下的托克劳'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,123,set_exclusion,X0423,"name_zh '巨车王朝（摩揭陀）' -> '摩揭陀巨车王朝'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,124,set_exclusion,X0427,"name_zh '韦利尔诸酋（桑伽姆时代）' -> '桑伽姆时代的韦利尔诸酋长'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,125,set_exclusion,X0435,"name_zh '孟加拉与比哈尔之地主庄园（达尔彭加、布德万、贝蒂亚、哈特瓦、纳迪亚、杜姆朗等）' -> '孟加拉与比哈尔的地主庄园与王公领地（达尔彭加、布德万、贝蒂亚、哈特瓦、纳迪亚等）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,126,set_exclusion,X0445,"name_zh '其他钱币名号（苾湿尼、阿格罗达卡、乌德希卡、中城尸毗、罗阇尼耶、摩酰湿摩蒂）' -> '钱币所见其他国名（苾湿尼、阿格罗达卡、乌德希卡、中城尸毗、罗阇尼耶、摩酰湿摩蒂）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,127,set_exclusion,X0447,"name_zh '三穴国（钱币的国）' -> '三穴国（钱币所见的邦国）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,128,set_exclusion,X0450,"name_zh '游方者王朝与乌查卡尔帕王朝' -> '帕里弗拉贾卡王朝与乌查卡尔帕王朝'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,129,set_exclusion,X0451,"name_zh '伽耶穆克里（巴拉巴尔支）' -> '伽耶的穆克里王朝（巴拉巴尔支系）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,130,set_exclusion,X0453,"name_zh '三山卡达姆巴' -> '三山的卡达姆巴王朝'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,131,set_exclusion,X0454,"name_zh '斫羯罗阿瑜陀附庸王国（曲女城）' -> '斫羯罗阿瑜陀的附庸王国（曲女城）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,132,set_exclusion,X0459,"name_zh '拉吉姆后期那罗' -> '拉吉姆的后期那罗王朝'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,133,set_exclusion,X0460,"name_zh '拘萨罗的阿摩罗利耶家族与王仙等家族' -> '拘萨罗的阿摩罗利耶家族与罗阇尔希图利耶家族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,134,set_exclusion,X0465,"name_zh '穆希卡王国（埃齐马拉，中世纪）' -> '中世纪的穆希卡王国（埃齐马拉）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,135,set_exclusion,X0467,"name_zh '朱罗宗主下的潘地亚王子' -> '朱罗宗主权下的潘地亚王子'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,136,set_exclusion,X0472,"name_zh '盐岭加卡尔首领（波托哈尔）' -> '盐岭的加卡尔首领（波托哈尔）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,137,set_exclusion,X0484,"name_zh '卡斯布尔科奇公国' -> '卡斯布尔的科奇公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,138,set_exclusion,X0495,"name_zh '卡提阿瓦其他诸塔卢卡（约200个）' -> '卡提阿瓦的其他塔卢卡（约200个）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,139,set_exclusion,X0497,"name_zh '拉坦普尔后期海哈耶王国' -> '拉坦普尔的后期海哈耶王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,140,set_exclusion,X0504,"name_zh '滕卡西潘地亚' -> '滕卡西的潘地亚王朝'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,141,set_exclusion,X0510,"name_zh '阿拉卡尔王国（坎努尔阿里罗阇）' -> '阿拉卡尔王国（坎努尔的阿里罗阇）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,142,set_exclusion,X0515,"name_zh '林布万（十林布王国）' -> '林布万（林布十王国）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,143,set_exclusion,X0516,"name_zh '帕坦僧诃家族' -> '帕坦的僧诃家族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,144,set_exclusion,X0519,"name_zh '旁遮普与西姆拉其他山邦' -> '旁遮普与西姆拉的其他山邦'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,145,set_exclusion,X0537,"name_zh '泰米尔伊拉姆（猛虎组织控制区）' -> '泰米尔伊拉姆（猛虎组织控制的北部与东部）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,146,set_exclusion,X0538,"name_zh '爪哇卡统治贾夫纳（旃陀罗婆奴与萨瓦坎马因丹）' -> '贾夫纳的爪哇卡统治（旃陀罗婆奴与萨瓦坎马因丹）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,147,set_exclusion,X0545,"name_zh '巴克特里亚-马尔吉阿纳考古文化体（文化）' -> '巴克特里亚-马尔吉阿纳考古复合体（文化）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,148,set_exclusion,X0553,"name_zh '土库曼诸部（帖克、约穆特、埃尔萨里、萨洛尔、萨雷克、果克伦）' -> '土库曼诸部落联盟（帖克、约穆特、埃尔萨里、萨洛尔、萨雷克、果克伦）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,149,set_exclusion,X0556,"name_zh '突厥斯坦自治国（浩罕自治）' -> '突厥斯坦（浩罕）自治国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,150,set_exclusion,X0566,"name_zh '胡实健法里贡王朝' -> '胡实健的法里贡王朝'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,151,set_exclusion,X0568,"name_zh '石汗那穆赫塔吉王朝' -> '石汗那的穆赫塔吉王朝'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,152,set_exclusion,X0586,"name_zh '乌尔第三王朝诸省' -> '乌尔第三王朝诸省（拉格什、温马、苏萨等）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,153,set_exclusion,X0591,"name_zh '亚述年代记中的米底城主与扎格罗斯诸酋' -> '亚述年代记中的米底城主与扎格罗斯诸酋长'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,154,set_exclusion,X0601,"name_zh '米卡勒家族、扎尔米赫尔家族等伊朗贵族世家族' -> '米卡勒家族、扎尔米赫尔家族、剌夷的米赫兰家族等伊朗贵族世家'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,155,set_exclusion,X0604,"name_zh '扎卡里德亚美尼亚' -> '扎卡里家族治下的亚美尼亚'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,156,set_exclusion,X0608,"name_zh '1918—1919年库尔德国家' -> '1918—1919年的库尔德国家与谢赫·马哈茂德第一届政府'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,157,set_exclusion,X0656,"name_zh '纳巴泰被并后的利赫扬' -> '纳巴泰吞并后的利赫扬'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,158,set_exclusion,X0669,"name_zh '阿卜德蒙统治萨拉米斯' -> '阿卜德蒙治下的萨拉米斯'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,159,set_exclusion,X0671,"name_zh '波斯前的卡里亚与吕基亚' -> '波斯征服前的卡里亚与吕基亚'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,160,set_exclusion,X0674,"name_zh '阿里阿拉特九世为本都统治卡帕多西亚' -> '本都所立的卡帕多西亚王阿里阿拉特九世'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,161,set_exclusion,X0684,"name_zh '许尔堪二世治下的犹太（罗马所立大祭司兼族长）' -> '许尔堪二世治下的犹地亚（罗马所立大祭司兼族长）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,162,set_exclusion,X0685,"name_zh '作为塞琉古总督的弗拉塔拉卡治下的波西斯' -> '塞琉古总督弗拉塔拉卡治下的波西斯'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,163,set_exclusion,X0689,"name_zh '拉赫姆王室外诸王（奥斯·伊本·卡拉姆、阿布·亚富尔）' -> '拉赫姆王室以外的诸王（奥斯·伊本·卡拉姆、阿布·亚富尔）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,164,set_exclusion,X0701,"name_zh '阿尼沙达德王朝' -> '阿尼的沙达德王朝'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,165,set_exclusion,X0707,"name_zh '塔武什与马茨纳贝尔德的基乌里克家' -> '塔武什与马茨纳贝尔德的基乌里克家族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,166,set_exclusion,X0709,"name_zh '巴勒斯坦贾拉赫家族酋长国' -> '巴勒斯坦的贾拉赫家族酋长国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,167,set_exclusion,X0711,"name_zh '马拉什塔图尔领地' -> '马拉什的塔图尔领地'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,168,set_exclusion,X0715,"name_zh '阿尤布王朝巴勒贝克（法鲁赫沙一系）' -> '阿尤布王朝的巴勒贝克（法鲁赫沙一系）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,169,set_exclusion,X0716,"name_zh '阿尤布王朝巴尼亚斯' -> '阿尤布王朝的巴尼亚斯'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,170,set_exclusion,X0717,"name_zh '阿尤布王朝也门' -> '阿尤布王朝的也门'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,171,set_exclusion,X0720,"name_zh '萨法维、阿富汗与恺加治下的锡斯坦马利克（凯扬马利克）' -> '萨非、阿富汗与卡扎尔治下的锡斯坦马利克（凯扬马利克）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,172,set_exclusion,X0721,"name_zh '基什（凯萨尔家族的岛国）' -> '基什（凯萨尔家族的岛屿酋长国）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",iranica_kish
+S552,173,set_exclusion,X0722,"name_en 'Ibadi imamate of Oman (the imams of Nizwa, 1406–1624)' -> 'Ibadi imamate of Oman (the imams of Nizwa)'; name_zh '阿曼伊巴德派伊玛目国（奈兹瓦诸伊玛目，1406—1624年）' -> '阿曼伊巴德派伊玛目国（奈兹瓦诸伊玛目）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,174,set_exclusion,X0733,"name_zh '斯瓦涅季公国（达代什克利阿尼家）' -> '斯瓦涅季公国（达代什克利阿尼家族）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,175,set_exclusion,X0735,"name_zh '尼沙布尔卡拉巴亚特酋长国' -> '尼沙布尔的卡拉巴亚特酋长国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,176,set_exclusion,X0742,"name_zh '黎巴嫩山马恩与希哈卜酋长国' -> '黎巴嫩山的马恩与希哈卜酋长国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,177,set_exclusion,X0752,"name_zh '基什恩与索科特拉马赫拉苏丹国' -> '基什恩与索科特拉的马赫拉苏丹国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,178,set_exclusion,X0753,"name_zh '道拉格与穆罕默拉卡阿布部酋长国' -> '道拉格与穆罕默拉的卡阿布部酋长国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,179,set_exclusion,X0754,"name_zh '阿布阿里什公国与纳季兰的马克拉米传教者' -> '阿布阿里什公国与纳季兰的马克拉米派达伊'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,180,set_exclusion,X0755,"name_zh '伦格卡西米酋长国' -> '伦格的卡西米酋长国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,181,set_exclusion,X0771,"name_zh '佩切涅格人' -> '佩切涅格人（佩切涅格诸汗国）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,182,set_exclusion,X0773,"name_zh '明道加斯前的立陶宛诸公与波罗的海诸部' -> '明道加斯以前的立陶宛诸公与波罗的诸部落'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,183,set_exclusion,X0796,"name_zh '立陶宛王国（1918年）、波罗的海联合公国与库尔兰与瑟米加利亚公国' -> '立陶宛王国（1918年）、波罗的海联合公国及库尔兰和瑟米加利亚公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,184,set_exclusion,X0816,"name_zh '约1200年前波洛茨克土地诸公国' -> '约1200年前波洛茨克地区的诸公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,185,set_exclusion,X0818,"name_zh '约1200年后波洛茨克土地诸小公国' -> '约1200年后波洛茨克地区的诸小公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,186,set_exclusion,X0821,"name_zh '罗斯季斯拉夫系的兹韦尼哥罗德与捷列博夫利分封领' -> '罗斯季斯拉夫家族的兹韦尼哥罗德与捷列博夫利分封领'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",ruwiki
+S552,187,set_exclusion,X0822,"name_zh '约1200年前沃伦诸分封领' -> '约1200年前的沃伦诸分封领'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,188,set_exclusion,X0824,"name_zh '图罗夫土地诸分封领（平斯克、杜布罗维察、克列茨克、戈罗杰茨）' -> '图罗夫地区的诸分封领（平斯克、杜布罗维察、克列茨克、戈罗杰茨）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",ruwiki
+S552,189,set_exclusion,X0825,"name_zh '约1200年后西南诸小公国' -> '约1200年后的西南诸小公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,190,set_exclusion,X0826,"name_zh '约1200年后切尔尼戈夫与斯摩棱斯克土地诸小公国' -> '约1200年后切尔尼戈夫与斯摩棱斯克地区的诸小公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,191,set_exclusion,X0829,"name_zh '约1200年后东北与梁赞土地诸公国' -> '约1200年后东北与梁赞地区的诸公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,192,set_exclusion,X0838,"name_zh '立窝尼亚联邦' -> '立窝尼亚邦联'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,193,set_exclusion,X0842,"name_en 'Don Cossack Host (before 1671)' -> 'Don Cossack Host'; name_zh '顿河哥萨克军团（1671年前）' -> '顿河哥萨克军团'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,194,set_exclusion,X0845,"name_en 'Don Republic (All-Great Don Host, 1918–1919)' -> 'Don Republic (All-Great Don Host)'; name_zh '顿河共和国（全大顿河军团，1918—1919年）' -> '顿河共和国（全大顿河军团）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,195,set_exclusion,X0850,"name_zh '阿穆尔临时政府与阿穆尔地方边区' -> '阿穆尔沿岸临时政府与阿穆尔沿岸地方边区'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,196,set_exclusion,X0863,"name_zh '民族大迁徙前日德兰诸民族' -> '民族大迁徙前的辛布里人、条顿人与日德兰诸民族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,197,set_exclusion,X0865,"name_zh '旺德尔与维京早期斯堪的纳维亚诸小王国' -> '文德尔时代与维京时代早期的斯堪的纳维亚诸小王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,198,set_exclusion,X0882,"name_zh '格陵兰北欧人（东部与西部定居点及加尔达集会）' -> '北欧人的格陵兰（东部与西部定居点及加尔达集会）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,199,set_exclusion,X0884,"name_zh '《赫尔辛堡和约》后埃里克与瓦尔德马二公爵领地' -> '《赫尔辛堡和约》后埃里克与瓦尔德马两位公爵的领地'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,200,set_exclusion,X0888,"name_zh '罗马附庸夸迪与马科曼尼王国' -> '夸迪人与马科曼尼人的罗马附庸王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,201,set_exclusion,X0897,"name_zh '复兴王国内的波兰封地' -> '复国后王国内的波兰封地'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,202,set_exclusion,X0898,"name_zh '波希米亚王冠领地西里西亚、卢萨蒂亚与摩拉维亚' -> '作为波希米亚王冠领地的西里西亚、卢萨蒂亚与摩拉维亚'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,203,set_exclusion,X0907,"name_zh '拿破仑在德意志的创设' -> '拿破仑在德意志所设诸国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,204,set_exclusion,X0928,"name_zh '萨克森与巴伐利亚公国（狮子亨利）' -> '狮子亨利的萨克森与巴伐利亚公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,205,set_exclusion,X0932,"name_zh '帝国诸侯国波美拉尼亚公国' -> '作为帝国诸侯国的波美拉尼亚公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,206,set_exclusion,X0935,"name_zh '后期西里西亚分割' -> '西里西亚的后期分割'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,207,set_exclusion,X0936,"name_zh '波兰王室封地马佐夫舍公国' -> '作为波兰王室封地的马佐夫舍公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,208,set_exclusion,X0938,"name_zh '无选侯票的帝国诸侯（边区、公国与伯爵领）' -> '无选帝侯票的帝国诸侯（边疆伯国、公国与领地伯国）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,209,set_exclusion,X0946,"name_zh '瑞士邦联的次要盟邦' -> '旧瑞士邦联的次要盟邦'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,210,set_exclusion,X0954,"name_zh '匈牙利人民共和国、匈牙利苏维埃共和国与恢复的共和国' -> '匈牙利人民共和国、匈牙利苏维埃共和国与恢复后的共和国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,211,set_exclusion,X0956,"name_zh '每次仅见一位统治者的高卢与不列颠诸族' -> '仅知零星统治者的高卢与不列颠诸族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,212,set_exclusion,X0959,"name_zh '加洛林阿基坦分国（781—877年）及丕平二世之争立（838—864年）' -> '加洛林王朝的阿基坦分王国（781—877年）及丕平二世的争立（838—864年）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,213,set_exclusion,X0965,"name_zh '勃艮第合并前帝国的低地与洛林诸邦' -> '勃艮第联合前帝国境内的低地与洛林诸侯国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,214,set_exclusion,X0989,"name_zh '爱尔兰共和国（爱尔兰下议院）' -> '爱尔兰共和国（爱尔兰国民议会）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,215,set_exclusion,X0992,"name_zh '马里省（马里诸督与诸王）' -> '马里省（马里的莫尔梅尔与诸王）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,216,set_exclusion,X0997,"name_zh '南群岛王国（萨默莱德支）' -> '南群岛王国（萨默莱德家族）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,217,set_exclusion,X1000,"name_zh '爱尔兰其他王国与领地' -> '爱尔兰的次要王国与领地'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,218,set_exclusion,X1008,"name_zh '每次仅见一位首领的前罗马伊比利亚与意大利诸族' -> '仅知零星首领的前罗马伊比利亚与意大利诸族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,219,set_exclusion,X1019,"name_zh '为亚该亚、雅典或纳克索斯附庸的法兰克诸领地及优卑亚' -> '亚该亚、雅典或纳克索斯的法兰克附庸领地及优卑亚'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,220,set_exclusion,X1030,"name_zh '1913—1921年阿尔巴尼亚的宣告政府' -> '1913—1921年阿尔巴尼亚宣告成立的诸政府'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,221,set_exclusion,X1038,"name_en 'Thessalian koinon (to 352 BCE)' -> 'Thessalian koinon'; name_zh '色萨利共同体（至前352年）' -> '色萨利共同体'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,222,set_exclusion,X1044,"name_en 'Acarnanian League (5th century – 167 BCE)' -> 'Acarnanian League'; name_zh '阿卡纳尼亚同盟（前5世纪—前167年）' -> '阿卡纳尼亚同盟'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,223,set_exclusion,X1047,"name_zh '大城的阿卡迪亚同盟' -> '迈加洛波利斯的阿卡迪亚同盟'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,224,set_exclusion,X1068,"name_zh '加利西亚与阿斯图里亚斯分国（莱昂）' -> '莱昂的加利西亚与阿斯图里亚斯分王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,225,set_exclusion,X1076,"name_en 'Taifa of Molina (to 1100)' -> 'Taifa of Molina'; name_zh '莫利纳泰法（至1100年）' -> '莫利纳泰法'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,226,set_exclusion,X1087,"name_en 'Taifa of Segura (Ibn Hamushk, 1147–c. 1150)' -> 'Taifa of Segura (Ibn Hamushk)'; name_zh '塞古拉泰法（伊本·哈穆什克，1147—约1150年）' -> '塞古拉泰法（伊本·哈穆什克）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,227,set_exclusion,X1088,"name_en 'Taifa of Baeza (al-Bayasi, 1224–1226)' -> 'Taifa of Baeza (al-Bayasi)'; name_zh '巴埃萨泰法（巴亚西，1224—1226年）' -> '巴埃萨泰法（巴亚西）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,228,set_exclusion,X1089,"name_en 'Taifa of Málaga (Ibn Zannun, 1229–1238)' -> 'Taifa of Málaga (Ibn Zannun)'; name_zh '马拉加泰法（伊本·赞农，1229—1238年）' -> '马拉加泰法（伊本·赞农）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,229,set_exclusion,X1097,"name_zh '撒丁王国（恩佐）' -> '恩佐的撒丁王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,230,set_exclusion,X1098,"name_zh '热那亚外来领主统治' -> '热那亚的外来领主统治'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,231,set_exclusion,X1100,"name_zh '英国—科西嘉王国' -> '英国-科西嘉王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,232,set_exclusion,X1103,"name_zh '帝国统治米兰（1162—1167、1327—1329年）' -> '帝国治下的米兰（1162—1167、1327—1329年）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,233,set_exclusion,X1105,"name_zh '法国并吞萨伏依大陆诸邦' -> '法国吞并萨伏依本土'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,234,set_exclusion,X1120,"name_en 'Albanian clans of Epirus acting on their own (the Malakasioi and Mazaraki, c. 1358–1400)' -> 'Albanian clans of Epirus acting on their own (the Malakasioi and Mazaraki)'; name_zh '自行其是的伊庇鲁斯阿尔巴尼亚诸氏族（马拉卡西与马扎拉基，约1358—1400年）' -> '独立行事的伊庇鲁斯阿尔巴尼亚诸氏族（马拉卡西与马扎拉基）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,235,set_exclusion,X1122,"name_zh '约翰·亚森·扎卡里亚的亚该亚复兴' -> '约翰·亚森·扎卡里亚复兴亚该亚'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,236,set_exclusion,X1125,"name_zh '武克·布兰科维奇诸子领地' -> '武克·布兰科维奇诸子的领地'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,237,set_exclusion,X1131,"name_zh '安茹阿尔巴尼亚王国' -> '安茹王朝的阿尔巴尼亚王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,238,set_exclusion,X1133,"name_en 'Thopia lands after 1392 (Krujë, 1392–1415)' -> 'Thopia lands after 1392 (Krujë)'; name_zh '1392年后的托皮亚领地（克鲁亚，1392—1415年）' -> '1392年后的托皮亚领地（克鲁亚）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,239,set_exclusion,X1136,"name_zh '征服后培拉特的穆扎卡家族与吉罗卡斯特' -> '征服后据培拉特与吉罗卡斯特的穆扎卡家族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,240,set_exclusion,X1141,"name_zh '塞凯伊·莫伊塞公国' -> '塞凯伊·莫伊塞的公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,241,set_exclusion,X1142,"name_zh '特兰西瓦尼亚公国（特克伊·伊姆雷）' -> '特克伊·伊姆雷的特兰西瓦尼亚公国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,242,set_exclusion,X1146,"name_zh '路易十二治下的那不勒斯' -> '路易十二的那不勒斯王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,243,set_exclusion,X1148,"name_zh '帕尔马与皮亚琴察的教廷与哈布斯堡统治' -> '教廷与哈布斯堡治下的帕尔马与皮亚琴察'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,244,set_exclusion,X1174,"name_zh '开罗的阿拔斯傀儡哈里发' -> '开罗的阿拔斯影子哈里发国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,245,set_exclusion,X1175,"name_zh '芬吉附庸领地' -> '芬吉的附庸领地'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,246,set_exclusion,X1177,"name_zh '的黎波里塔尼亚（奥斯曼直接统治）' -> '奥斯曼直接统治下的的黎波里塔尼亚'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,247,set_exclusion,X1189,"name_zh '伊纳罗斯与沼泽中的老阿米尔塔尤斯的埃及起事' -> '伊纳罗斯与沼泽地的老阿米尔塔尤斯领导的埃及起事'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,248,set_exclusion,X1190,"name_zh '库施与亚述宗主下的塞易斯王公（特夫纳克特二世、内卡乌巴、尼科一世）' -> '库施与亚述宗主权下的塞易斯王公（特夫纳克特二世、内卡乌巴、尼科一世）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,249,set_exclusion,X1191,"name_en ""Beja kingdoms of the Eastern Desert (Naqis, Baqlin, Bazin, Jarin, Qita'a; 9th–11th centuries)"" -> ""Beja kingdoms of the Eastern Desert (Naqis, Baqlin, Bazin, Jarin, Qita'a)""; name_zh '东部沙漠的贝扎诸王国（纳基斯、巴克林、巴津、贾林、齐塔阿；9—11世纪）' -> '东部沙漠的贝扎诸王国（纳基斯、巴克林、巴津、贾林、齐塔阿）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,250,set_exclusion,X1192,"name_zh '巴努坎兹，阿斯旺与马里斯的坎兹·道莱埃米尔' -> '巴努坎兹（阿斯旺与马里斯的坎兹·道莱埃米尔）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,251,set_exclusion,X1193,"name_zh '达尔富尔达朱王国' -> '达尔富尔的达朱王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,252,set_exclusion,X1194,"name_zh '王政后的昔兰尼与昔兰尼加诸城' -> '王政结束后的昔兰尼与昔兰尼加诸城'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,253,set_exclusion,X1196,"name_zh '昔兰尼加王国（托勒密·阿皮翁）' -> '托勒密·阿皮翁的昔兰尼加王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,254,set_exclusion,X1197,"name_zh '伊比利亚巴卡家族领地' -> '巴卡家族的伊比利亚领地'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,255,set_exclusion,X1205,"name_zh '特莱姆森与中马格里布苏莱曼家族领地' -> '特莱姆森与中马格里布的苏莱曼家族领地'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,256,set_exclusion,X1208,"name_zh '后期哈兹伦家族统治的黎波里' -> '哈兹伦家族后期治下的的黎波里'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,257,set_exclusion,X1210,"name_zh '大马士革与阿勒颇之叛乱苏丹（1260—1261、1279—1280、1407年）' -> '大马士革与阿勒颇的叛乱苏丹（1260—1261、1279—1280、1407年）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,258,set_exclusion,X1211,"name_zh '阿里·塔维勒于加夫萨的复辟' -> '阿里·塔维勒在加夫萨复辟'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,259,set_exclusion,X1213,"name_zh '马格拉瓦家族为科尔多瓦统治非斯的总督时期' -> '马格拉瓦家族代科尔多瓦统治非斯的总督任期'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,260,set_exclusion,X1215,"name_zh '西吉尔马萨马格拉瓦酋长国' -> '西吉尔马萨的马格拉瓦酋长国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,261,set_exclusion,X1216,"name_zh '萨利赫家族后的内库尔' -> '萨利赫家族之后的内库尔'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,262,set_exclusion,X1217,"name_zh '伊夫里基亚加尼亚家族' -> '伊夫里基亚的加尼亚家族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,263,set_exclusion,X1218,"name_zh '马林王朝治下的后期阿扎菲家族休达' -> '马林王朝治下阿扎菲家族后期的休达'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,264,set_exclusion,X1224,"name_zh '阿布·哈松于非斯的复辟' -> '阿布·哈松在非斯复辟'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,265,set_exclusion,X1226,"name_zh '加尔卜阿亚希政权' -> '西迪·阿亚希在加尔卜的政权'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,266,set_exclusion,X1227,"name_zh '哈布特酋长国（盖兰）' -> '盖兰的哈布特酋长国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,267,set_exclusion,X1228,"name_zh '得土安纳克西斯家族' -> '得土安的纳克西斯家族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,268,set_exclusion,X1230,"name_zh '艾哈迈德·伊本·阿卜杜拉治下的迪拉复归' -> '迪拉派在艾哈迈德·伊本·阿卜杜拉治下的复归'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,269,set_exclusion,X1232,"name_zh '希巴于蒂兹尼特与马拉喀什的苏丹政权' -> '希巴在蒂兹尼特与马拉喀什的苏丹政权'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,270,set_exclusion,X1238,"name_en 'Sultanate of Ouargla (to 1872)' -> 'Sultanate of Ouargla'; name_zh '瓦尔格拉苏丹国（至1872年）' -> '瓦尔格拉苏丹国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,271,set_exclusion,X1239,"name_en 'Mzab confederation (to 1882)' -> 'Mzab confederation'; name_zh '姆扎卜联盟（至1882年）' -> '姆扎卜联盟'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,272,set_exclusion,X1240,"name_en 'Kel Ajjer confederation (to 1913)' -> 'Kel Ajjer confederation'; name_zh '凯尔阿杰尔联盟（至1913年）' -> '凯尔阿杰尔联盟'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,273,set_exclusion,X1243,"name_zh '布梅兹拉格于梅迪亚的德伊政权' -> '布梅兹拉格在梅迪亚的德伊政权'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,274,set_exclusion,X1247,"name_zh '科尔多凡穆萨巴阿特苏丹国' -> '科尔多凡的穆萨巴阿特苏丹国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,275,set_exclusion,X1256,"name_zh '佩图巴斯提斯三世之叛' -> '佩图巴斯提斯三世叛乱'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,276,set_exclusion,X1257,"name_en 'Psammetichus IV, a possible rebel king (480s BCE)' -> 'Psammetichus IV, a possible rebel king'; name_zh '普萨美提克四世，或为叛王（公元前480年代）' -> '普萨美提克四世（或为叛王）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,277,set_exclusion,X1269,"name_en 'Silla on the middle Senegal (11th–12th centuries)' -> 'Silla on the middle Senegal'; name_zh '塞内加尔河中游的锡拉（11—12世纪）' -> '塞内加尔河中游的锡拉'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,278,set_exclusion,X1270,"name_en 'Tadmakka (Essouk) in the Adrar des Ifoghas (9th–15th centuries)' -> 'Tadmakka (Essouk) in the Adrar des Ifoghas'; name_zh '阿德拉尔-伊福加斯的塔德迈卡（埃苏克，9—15世纪）' -> '阿德拉尔-伊福加斯的塔德迈卡（埃苏克）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,279,set_exclusion,X1271,"name_en 'Kingdom of Diarra (Kingui) of the Niakhaté and Diawara (11th century–1860)' -> 'Kingdom of Diarra (Kingui) of the Niakhaté and Diawara'; name_zh '尼亚卡泰与迪亚瓦拉氏的迪亚拉（金圭）王国（11世纪—1860年）' -> '尼亚卡泰与迪亚瓦拉氏的迪亚拉（金圭）王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,280,set_exclusion,X1272,"name_en 'Soninke provinces after Ghana: Méma, Diafunu and Guidimakha (11th–16th centuries)' -> 'Soninke provinces after Ghana: Méma, Diafunu and Guidimakha'; name_zh '加纳后的索宁克诸省：梅马、迪亚富努与吉迪马卡（11—16世纪）' -> '加纳之后的索宁克诸省：梅马、迪亚富努与吉迪马卡'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,281,set_exclusion,X1273,"name_en 'Lam Termess and Lam Taaga in Takrur (14th–15th centuries)' -> 'Lam Termess and Lam Taaga in Takrur'; name_zh '塔克鲁尔的拉姆·泰尔梅斯与拉姆·塔加（14—15世纪）' -> '塔克鲁尔的拉姆·泰尔梅斯与拉姆·塔加'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,282,set_exclusion,X1274,"name_en 'Keita kingdoms after the division of Mali: Niani–Kangaba, Kita and Joma (c. 1610–19th century)' -> 'Keita kingdoms after the division of Mali: Niani–Kangaba, Kita and Joma'; name_zh '马里分裂后的凯塔诸王国：尼亚尼—康加巴、基塔与乔马（约1610—19世纪）' -> '马里分裂后的凯塔诸王国：尼亚尼-康加巴、基塔与乔马'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,283,set_exclusion,X1275,"name_en 'Fulani Sultanate of Massina before the jihad (the Dikko ardos, c. 1400–1818)' -> 'Fulani Sultanate of Massina before the jihad (the Dikko ardos)'; name_zh '圣战前的富拉尼马西纳苏丹国（迪科家族阿尔多，约1400—1818年）' -> '圣战前的富拉尼马西纳苏丹国（迪科家族阿尔多）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,284,set_exclusion,X1278,"name_en 'Iwellemmeden confederation (Kel Ataram and Kel Denneg, c. 1650–1903)' -> 'Iwellemmeden confederation (Kel Ataram and Kel Denneg)'; name_zh '伊乌勒梅登联盟（凯尔阿塔拉姆与凯尔登内格，约1650—1903年）' -> '伊乌勒梅登联盟（凯尔阿塔拉姆与凯尔登内格）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,285,set_exclusion,X1279,"name_en 'Kel Adagh confederation (Adrar des Ifoghas, to 1909)' -> 'Kel Adagh confederation (Adrar des Ifoghas)'; name_zh '凯尔阿达格联盟（伊福加斯高原，至1909年）' -> '凯尔阿达格联盟（伊福加斯高原）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,286,set_exclusion,X1280,"name_en 'Confederations of the Aïr: Kel Ewey, Kel Gress and Kel Ayr (to 1917)' -> 'Confederations of the Aïr: Kel Ewey, Kel Gress and Kel Ayr'; name_zh '阿伊尔诸部落联盟：凯尔埃维、凯尔格雷斯与凯尔艾尔（至1917年）' -> '阿伊尔诸部落联盟：凯尔埃维、凯尔格雷斯与凯尔艾尔'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,287,set_exclusion,X1282,"name_en 'Kwararafa (the Jukun confederacy, c. 1500 – c. 1840)' -> 'Kwararafa (the Jukun confederacy)'; name_zh '夸拉拉法（朱昆联盟，约1500—约1840年）' -> '夸拉拉法（朱昆联盟）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,288,set_exclusion,X1284,"name_zh '索科托哈里发国治下的安卡扎姆法拉' -> '索科托哈里发国治下以安卡为都的扎姆法拉'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,289,set_exclusion,X1285,"name_zh '伊戈多米戈多，奥吉索的王国' -> '伊戈多米戈多（奥吉索王国）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,290,set_exclusion,X1299,"name_en ""Principality of Bethio (Royaume d'Oral) and Biffeche (the Petit Brak), on the lower Senegal (17th–19th centuries)"" -> ""Principality of Bethio (Royaume d'Oral) and Biffeche (the Petit Brak), on the lower Senegal""; name_zh '塞内加尔河下游的贝蒂奥公国（奥拉尔王国）与比费什（小布拉克）（17—19世纪）' -> '塞内加尔河下游的贝蒂奥公国（奥拉尔王国）与比费什（小布拉克）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,291,set_exclusion,X1300,"name_en 'Kingdom of Namandirou (Njarmeew) in eastern Senegal (13th century – c. 1460)' -> 'Kingdom of Namandirou (Njarmeew) in eastern Senegal'; name_zh '塞内加尔东部的纳曼迪鲁王国（恩贾尔梅乌，13世纪—约1460年）' -> '塞内加尔东部的纳曼迪鲁王国（恩贾尔梅乌）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,292,set_exclusion,X1307,"name_en 'Kingdom of Kasa (Kasanga) on the lower Casamance (15th century – 1830)' -> 'Kingdom of Kasa (Kasanga) on the lower Casamance'; name_zh '卡萨芒斯河下游的卡萨王国（卡桑加，15世纪—1830年）' -> '卡萨芒斯河下游的卡萨王国（卡桑加）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,293,set_exclusion,X1312,"name_zh '毛里塔尼亚撒哈拉商队城镇' -> '毛里塔尼亚的撒哈拉商队城镇'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,294,set_exclusion,X1319,"name_en 'Kpaa Mende confederacy of Gbanya Lango and Madam Yoko (1850s–1896)' -> 'Kpaa Mende confederacy of Gbanya Lango and Madam Yoko'; name_zh '格班亚·兰戈与约科夫人的卡帕门德联盟（1850年代—1896年）' -> '格班亚·兰戈与约科夫人的卡帕门德联盟'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,295,set_exclusion,X1321,"name_en 'Baté (the Kaba of Kankan; 17th century – 1879)' -> 'Baté (the Kaba of Kankan)'; name_zh '巴泰（康康的卡巴氏；17世纪—1879年）' -> '巴泰（康康的卡巴氏）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,296,set_exclusion,X1322,"name_zh '无连续有年代继承的塞拉利昂—利比里亚沿海与内地诸酋邦与联盟' -> '无连续纪年继承的塞拉利昂—利比里亚沿海与内地诸酋邦与联盟'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,297,set_exclusion,X1327,"name_zh '阿克拉加人王国' -> '阿克拉的加人王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,298,set_exclusion,X1362,"name_zh '关杜属下的亚乌里酋长国' -> '作为关杜属邦的亚乌里酋长国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,299,set_exclusion,X1368,"name_zh '传说中的刚果前身' -> '传说中刚果的前身诸国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,300,set_exclusion,X1375,"name_zh '亚奥比拉拉苏丹国' -> '亚奥的比拉拉苏丹国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,301,set_exclusion,X1379,"name_zh '边境苏丹国达尔西拉、达尔塔马与达尔吉姆尔' -> '达尔西拉、达尔塔马与达尔吉姆尔诸边境苏丹国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,302,set_exclusion,X1382,"name_en 'Zande kingdoms of the Vungara in the Uele (Wando, Ndoruma and others, c. 1800–1895)' -> 'Zande kingdoms of the Vungara in the Uele (Wando, Ndoruma and others)'; name_zh '韦莱河流域冯加拉的赞德诸王国（万多、恩多鲁马等，约1800—1895年）' -> '韦莱河流域冯加拉的赞德诸王国（万多、恩多鲁马等）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,303,set_exclusion,X1383,"name_en 'Mangbetu successor kingdoms after 1873 (Niangara, Mambanga and others, 1873–1895)' -> 'Mangbetu successor kingdoms after 1873 (Niangara, Mambanga and others)'; name_zh '1873年后的曼贝图继承诸王国（尼安加拉、曼班加等，1873—1895年）' -> '1873年后的曼贝图继承诸王国（尼安加拉、曼班加等）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,304,set_exclusion,X1388,"name_en 'Bubi paramountcy of Bioko (""kingdom of Riabba"", c. 1840–1904)' -> 'Bubi paramountcy of Bioko (""kingdom of Riabba"")'; name_zh '比奥科的布比最高酋长（“里亚巴王国”，约1840—1904年）' -> '比奥科的布比最高酋长（“里亚巴王国”）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,305,set_exclusion,X1394,"name_en 'Luba fire kingdoms (Kyombo Mkubwa, Buki, Katondo; c. 1800–1880)' -> 'Luba fire kingdoms (Kyombo Mkubwa, Buki, Katondo)'; name_zh '受领王火的卢巴诸王国（基永博·姆库布瓦、布基、卡通多；约1800—1880年）' -> '受领王火的卢巴诸王国（基永博·姆库布瓦、布基、卡通多）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,306,set_exclusion,X1396,"name_zh '特特拉国（恩贡戈·卢特特）' -> '恩贡戈·卢特特的特特拉国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,307,set_exclusion,X1397,"name_zh '卡巴雷与恩圭舍希人王国' -> '希人的卡巴雷与恩圭舍王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,308,set_exclusion,X1402,"name_zh '乍得敌对政府' -> '乍得的敌对政府'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,309,set_exclusion,X1418,"name_zh '阿法尔丹卡利苏丹国' -> '阿法尔人的丹卡利苏丹国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,310,set_exclusion,X1424,"name_zh '无纪年继承的西南奥摩诸王国' -> '无纪年继承的西南奥摩语诸王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,311,set_exclusion,X1425,"name_zh '戈巴德与拉海塔阿法尔苏丹国' -> '戈巴德与拉海塔的阿法尔苏丹国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,312,set_exclusion,X1427,"name_zh '哈迪亚后期加拉德与卡贝纳加拉德国' -> '哈迪亚的后期加拉德与卡贝纳加拉德国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,313,set_exclusion,X1429,"name_zh '马吉迪齐诸酋邦' -> '马吉的迪齐诸酋邦'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,314,set_exclusion,X1430,"name_zh '通尼苏丹国与朱巴河的巴尔德拉宗教团' -> '通尼苏丹国与朱巴河的巴尔德拉宗教社团'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,315,set_exclusion,X1436,"name_en 'Sultanate of Bambao (to 1886)' -> 'Sultanate of Bambao'; name_zh '班巴奥苏丹国（至1886年）' -> '班巴奥苏丹国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,316,set_exclusion,X1453,"name_zh '坦桑尼亚内陆其他酋邦' -> '坦桑尼亚内陆的其他酋邦'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,317,set_exclusion,X1455,"name_en ""Tumbuka kingdoms (M'nyanjagha and the Chikulamayembe; c. 1400–1870s)"" -> ""Tumbuka kingdoms (M'nyanjagha and the Chikulamayembe)""; name_zh '通布卡诸王国（姆尼扬贾加与奇库拉马耶姆贝；约1400—1870年代）' -> '通布卡诸王国（姆尼扬贾加与奇库拉马耶姆贝）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,318,set_exclusion,X1456,"name_zh '卡龙加苏丹国（姆洛齐）' -> '姆洛齐在卡龙加的苏丹国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,319,set_exclusion,X1465,"name_en 'Northern Sakalava kingdoms after Boina (Bemihisatra and Bemazava, c. 1824–1896)' -> 'Northern Sakalava kingdoms after Boina (Bemihisatra and Bemazava)'; name_zh '博伊纳后的北萨卡拉瓦诸王国（贝米希萨特拉与贝马扎瓦，约1824—1896年）' -> '博伊纳之后的北萨卡拉瓦诸王国（贝米希萨特拉与贝马扎瓦）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,320,set_exclusion,X1468,"name_zh '索马里地方行政' -> '索马里的地方行政当局'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,321,set_exclusion,X1470,"name_zh '扬比奥格布德韦赞德王国及南苏丹其他赞德王国' -> '格布德韦在扬比奥的赞德王国及南苏丹其他赞德王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,322,set_exclusion,X1471,"name_zh '南苏丹的宣布政府' -> '南苏丹宣告成立的诸政府'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,323,set_exclusion,X1473,"name_en ""Democratic Republic of Mwali (Mohéli's secession, 1997–1998)"" -> ""Democratic Republic of Mwali (Mohéli's secession)""; name_zh '姆瓦利民主共和国（莫埃利分离，1997—1998年）' -> '姆瓦利民主共和国（莫埃利分离）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,324,set_exclusion,X1477,"name_zh '祖鲁、恩德贝莱、洛兹与罗兹维诸国委任酋长治下的省份与官职' -> '祖鲁、恩德贝莱、洛齐与罗兹维诸国委任酋长治下的省份与官职'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,325,set_exclusion,X1483,"name_zh '奇迪马的穆塔帕残余' -> '奇迪马的穆塔帕残余政权'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,326,set_exclusion,X1485,"name_en 'Danda (Madanda) of the Sedanda (16th–19th century)' -> 'Danda (Madanda) of the Sedanda'; name_zh '塞丹达的丹达（马丹达）（16—19世纪）' -> '塞丹达的丹达（马丹达）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,327,set_exclusion,X1487,"name_zh '罗兹维后高原上的绍纳诸王朝' -> '罗兹维之后高原上的绍纳诸王朝'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,328,set_exclusion,X1488,"name_zh '蓬戈·阿·恩东戈的葡立恩戈拉治下的恩东戈' -> '葡萄牙在蓬戈·阿·恩东戈所立恩戈拉治下的恩东戈'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,329,set_exclusion,X1490,"name_en 'Kingdom of Libolo (16th century)' -> 'Kingdom of Libolo'; name_zh '利博洛王国（16世纪）' -> '利博洛王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,330,set_exclusion,X1491,"name_en 'Kingdom of Benguela (16th century – c. 1617)' -> 'Kingdom of Benguela'; name_zh '本格拉王国（16世纪—约1617年）' -> '本格拉王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,331,set_exclusion,X1492,"name_en 'Kisama (Quiçama) chiefs (16th–17th century)' -> 'Kisama (Quiçama) chiefs'; name_zh '基萨马（基萨马）诸酋长（16—17世纪）' -> '基萨马诸酋长'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,332,set_exclusion,X1500,"name_en 'Western Pondoland (the Nyandeni right-hand house, 1867–1894)' -> 'Western Pondoland (the Nyandeni right-hand house)'; name_zh '西蓬多兰（尼扬代尼右手宅，1867—1894年）' -> '西蓬多兰（尼扬代尼右手王室支系）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,333,set_exclusion,X1503,"name_zh '曼塔蒂西与塞孔耶拉的特洛夸' -> '曼塔蒂西与塞孔耶拉的特洛夸人'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,334,set_exclusion,X1504,"name_zh '扎塔辛戈国' -> '扎塔的辛戈国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,335,set_exclusion,X1505,"name_zh '奎纳王国（塞谢莱）' -> '塞谢莱的奎纳王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,336,set_exclusion,X1506,"name_zh '恩瓦凯策王国（马卡巴二世与加塞伊齐韦）' -> '马卡巴二世与加塞伊齐韦的恩瓦凯策王国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,337,set_exclusion,X1508,"name_zh '其他索托—茨瓦纳与北部酋邦' -> '其他索托-茨瓦纳与北部酋邦'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,338,set_exclusion,X1511,"name_en 'Republic of Upingtonia (Lijdensrust, 1885–1887)' -> 'Republic of Upingtonia (Lijdensrust)'; name_zh '乌平顿尼亚共和国（利登斯鲁斯特，1885—1887年）' -> '乌平顿尼亚共和国（利登斯鲁斯特）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,339,set_exclusion,X1526,"name_en 'Member republics of the Peru–Bolivian Confederation (the North Peruvian and South Peruvian Republics, 1836–1839)' -> 'Member republics of the Peru–Bolivian Confederation (the North Peruvian and South Peruvian Republics)'; name_zh '秘鲁-玻利维亚邦联的成员共和国（北秘鲁与南秘鲁共和国，1836—1839年）' -> '秘鲁-玻利维亚邦联的成员共和国（北秘鲁与南秘鲁共和国）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,340,set_exclusion,X1527,"name_zh '独立宣言前以斐迪南七世名义的洪他与政府' -> '以斐迪南七世名义成立的执政委员会与政府'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,341,set_exclusion,X1539,"name_en 'Wayuu of the Guajira (to the 1900s)' -> 'Wayuu of the Guajira'; name_zh '瓜希拉的瓦尤人（至20世纪）' -> '瓜希拉的瓦尤人'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,342,set_exclusion,X1547,"name_en 'Manzanas of Valentín Sayhueque (""Gobernación Indígena de las Manzanas"", c. 1860–1885)' -> 'Manzanas of Valentín Sayhueque (""Gobernación Indígena de las Manzanas"")'; name_zh '巴伦丁·赛韦克的曼萨纳斯（“曼萨纳斯原住民政府”，约1860—1885年）' -> '巴伦丁·赛韦克的曼萨纳斯（“曼萨纳斯原住民政府”）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,343,set_exclusion,X1555,"name_zh '无宣布国家的奴隶起义、农民起义与叛乱运动' -> '未宣布建国的奴隶起义、农民起义与叛乱运动'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,344,set_exclusion,X1558,"name_en 'Cacicazgo of Agüeybaná in Boriquén (Puerto Rico, 1508 – 1511)' -> 'Cacicazgo of Agüeybaná in Boriquén (Puerto Rico)'; name_zh '博里肯（波多黎各）的阿圭巴纳酋长国（1508—1511年）' -> '博里肯（波多黎各）的阿圭巴纳酋长国'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,345,set_exclusion,X1560,"name_en 'Maniel of Bahoruco (Le Maniel; c. 1660 – 1795)' -> 'Maniel of Bahoruco (Le Maniel)'; name_zh '巴奥鲁科的逃奴村（勒马尼埃尔；约1660—1795年）' -> '巴奥鲁科的逃奴村（勒马尼埃尔）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,346,set_exclusion,X1566,"name_zh '圣文森特黑加勒比人（加里富纳人）诸首领治下' -> '诸首领治下的圣文森特黑加勒比人（加里富纳人）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,347,set_exclusion,X1568,"name_zh '中部美洲与伊斯特莫—哥伦比亚地区的文化、传统与次要中心本身' -> '中部美洲与伊斯特莫-哥伦比亚地区的文化、传统与次要中心本身'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,348,set_exclusion,X1573,"name_zh '无宣布国家的起义与叛乱运动' -> '未宣布建国的起义与叛乱运动'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,349,set_exclusion,X1575,"name_zh '埃克巴兰与乌斯马尔，尤卡坦北部的终末古典期王国' -> '埃克巴兰与乌斯马尔（尤卡坦北部的终末古典期王国）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,350,set_exclusion,X1583,"name_zh '纳亚尔王国，纳亚尔台地的科拉人' -> '纳亚尔王国（纳亚尔台地的科拉人）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,351,set_exclusion,X1589,"name_en 'Insurgent government of the Congress of Anáhuac (""América Mexicana"", 1813–1815)' -> 'Insurgent government of the Congress of Anáhuac (""América Mexicana"")'; name_zh '阿纳瓦克议会的起义政府（“墨西哥美洲”，1813—1815年）' -> '阿纳瓦克议会的起义政府（“墨西哥美洲”）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,352,set_exclusion,X1590,"name_en 'Free Chiapas (the Provisional Supreme Government Junta of Chiapas, 1823–1824)' -> 'Free Chiapas (the Provisional Supreme Government Junta of Chiapas)'; name_zh '自由恰帕斯（恰帕斯临时最高政府执政委员会，1823—1824年）' -> '自由恰帕斯（恰帕斯临时最高政府执政委员会）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,353,set_exclusion,X1591,"name_en 'Icaiché Maya (""pacíficos del sur"" of Chichanhá and Icaiché, c. 1853 – 1890s)' -> 'Icaiché Maya (""pacíficos del sur"" of Chichanhá and Icaiché)'; name_zh '伊凯切玛雅人（奇昌哈与伊凯切的“南方和平派”，约1853—1890年代）' -> '伊凯切玛雅人（奇昌哈与伊凯切的“南方和平派”）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,354,set_exclusion,X1592,"name_zh '中美洲未成的联合' -> '中美洲未成功的联合'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,355,set_exclusion,X1604,"name_en 'Chaco Canyon and its successor at Aztec (the Chaco and Aztec regional systems, c. 850 – c. 1300)' -> 'Chaco Canyon and its successor at Aztec (the Chaco and Aztec regional systems)'; name_zh '查科峡谷及其后继的阿兹特克遗址（查科与阿兹特克区域体系，约850—约1300年）' -> '查科峡谷及其后继的阿兹特克遗址（查科与阿兹特克区域体系）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,356,set_exclusion,X1607,"name_en 'Timucua chiefdoms (Saturiwa, Utina or Agua Dulce, Potano; 1562 – c. 1600)' -> 'Timucua chiefdoms (Saturiwa, Utina or Agua Dulce, Potano)'; name_zh '提姆夸诸酋邦（萨图里瓦、乌蒂纳即阿瓜杜尔塞、波塔诺；1562—约1600年）' -> '提姆夸诸酋邦（萨图里瓦、乌蒂纳即阿瓜杜尔塞、波塔诺）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,357,set_exclusion,X1608,"name_zh '温达特以外的海狸战争易洛魁语系诸族' -> '海狸战争中温达特以外的易洛魁语诸族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,358,set_exclusion,X1609,"name_zh '豪德诺索尼各成员族' -> '豪德诺索尼的成员民族'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,359,set_exclusion,X1610,"name_en 'Pequot paramountcy (Tatobem and Sassacus, c. 1622 – 1637)' -> 'Pequot paramountcy (Tatobem and Sassacus)'; name_zh '佩克特最高统辖（塔托贝姆与萨萨卡斯，约1622—1637年）' -> '佩克特最高酋长统治（塔托贝姆与萨萨卡斯）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,360,set_exclusion,X1613,"name_en 'Natchez (the Great Sun, c. 1682 – 1731)' -> 'Natchez (the Great Sun)'; name_zh '纳奇兹（大太阳，约1682—1731年）' -> '纳奇兹（大太阳）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki
+S552,361,set_exclusion,X1615,"name_en 'Comanchería (the Comanche divisions, c. 1750 – 1875)' -> 'Comanchería (the Comanche divisions)'; name_zh '科曼奇里亚（科曼奇诸部，约1750—1875年）' -> '科曼奇里亚（科曼奇诸部）'. S552 (Xuhui #5): name read in full (standards §8 rules 2, 2c, 3, 4)",enwiki

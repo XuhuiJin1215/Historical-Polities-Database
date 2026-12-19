@@ -138,16 +138,18 @@ route(/^\/country\/([A-Z]{2,4})$/, async (m, main, live) => {
 const XO = { i1: 'dep', i2_t1: 'dep', i2_t2: 'dep', i2_t3: 'dep', i5_v1: 'dep', i5_v2: 'dep', i5_v3: 'dep', i3: 'brief', i4: 'evid', filter: 'small', non_polity: 'nonp', removed: 'removed', defer: 'evid' };
 const XF = { q: '', regions: new Set(), why: '', open: new Set() };
 // grouped by region as in Query by Year, every region folded until opened; a search opens the regions it finds in (S542, Xuhui #5)
-const xrow = ({ x, why }) => `<details class="xrow"><summary><b class="xn">${esc(L(x) || x.id)}</b><span class="num xy">${has(x.start) ? fr(x.start, x.end, x.start_precision, x.end_precision) : ''}</span>
+const xrow = ({ x, why }) => `<details class="xrow" data-x="${x.id}"><summary><b class="xn">${esc(L(x) || x.id)}</b><span class="num xy">${has(x.start) ? fr(x.start, x.end, x.start_precision, x.end_precision) : ''}</span>
   <span class="xw w-${why}">${t('xc.' + why)}</span></summary>
   <div class="xbody"><p>${esc(L(x, 'reason'))}</p><p class="small dim">${esc(en('exclusion_outcome', x.outcome) || '')}${x.related && S.byId[x.related] ? ` · ${t('xc.see')} ${plink(x.related)}` : ''}</p></div></details>`;
-route(/^\/excluded$/, async (m, main, live) => {
+route(/^\/excluded(?:\/(X\d{4}))?$/, async (m, main, live) => {      // S552: #/excluded/X1234 opens one row (old links of removed polities)
   await core();
   main.innerHTML = `<div class="page">${subnav('excluded')}<p class="loading">${t('loading')}</p></div>`;
   const X = await load('exclusions'); if (!live()) return;
   const rows = X.map(x => ({ x, why: XO[x.outcome] || 'dep', txt: [x.name_en, x.name_zh, x.reason_en, x.reason_zh].filter(Boolean).join(' ').toLowerCase() }))   // S455 D3: member lists moved into the reason stay findable
     .sort((a, b) => (a.x.start ?? 9e9) - (b.x.start ?? 9e9) || (L(a.x) || '').localeCompare(L(b.x) || ''));
-  const cats = ['dep', 'brief', 'evid', 'small', 'nonp', 'removed'];
+  const target = m[1] && rows.find(r => r.x.id === m[1]);
+  if (target) { XF.q = ''; XF.why = ''; XF.regions.clear(); XF.open.add(target.x.region || ''); }
+  const cats = ['dep', 'brief', 'evid', 'small', 'nonp', 'removed'].filter(c => rows.some(r => r.why === c));   // S552: removed polities are listed by the test they fail
   main.innerHTML = `<div class="page">${subnav('excluded')}<p class="lede">${t('xc.lede')}</p>
     <div class="ctl">${regionPicker('x-reg', XF.regions)}
       <label class="fld"><span class="k">${t('xc.why')}</span><select id="x-why"><option value="">${t('f.all')}</option>${cats.map(c => `<option value="${c}"${XF.why === c ? ' selected' : ''}>${t('xc.' + c)}</option>`).join('')}</select></label>
@@ -181,4 +183,5 @@ route(/^\/excluded$/, async (m, main, live) => {
   main.querySelector('#x-all').onclick = () => list.querySelectorAll('details.xgroup').forEach(d => d.open = true);
   main.querySelector('#x-none').onclick = () => { XF.open.clear(); list.querySelectorAll('details.xgroup').forEach(d => d.open = false); };
   render();
+  if (target) { const d = list.querySelector(`details.xrow[data-x="${target.x.id}"]`); if (d) { d.open = true; setTimeout(() => { if (!live()) return; d.scrollIntoView({ block: 'center' }); d.querySelector('summary').focus({ preventScroll: true }); }, 0); } }   // after the router's scroll to the top
 }, 'explore');

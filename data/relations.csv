@@ -1702,7 +1702,7 @@ P01609,P00618,merged_into,1338,,probable,enwiki,Annexed by Kham Fu of Lan Na (13
 P01610,P00618,merged_into,1449,,probable,enwiki,"Conquered by Tilokaraj (1449); a vassal under Phasaeng, annexed 1461",被提洛卡拉征服（1449年）；帕盛时为藩属，1461年被吞并
 P01611,P00887,merged_into,1763,,probable,enwiki,Retaken by Konbaung (January 1763),被贡榜收复（1763年1月）
 P01611,P00887,vassal_of,1757,1763,probable,enwiki,Ong Kham submitted to Alaungpaya (1757) and kept his throne (investiture: the member and vassal tests are met),昂坎向雍笈牙投降（1757年）而保王位（册封：合于成员与藩属检验）
-P01611,P01608,split_from,1727,,probable,enwiki,Revolt against the Restored Toungoo governor (1727),反抗复兴东吁总督（1727年）
+P01611,P01608,split_from,1727,,probable,enwiki,Revolt against the Toungoo governor (1727),反抗东吁总督（1727年）
 P01612,P00810,merged_into,1586,,probable,enwiki;britannica_mataram,Prince Benawa submitted Pajang to Mataram (1586),贝纳瓦王子将巴章献给马打兰（1586年）
 P01613,P00741,split_from,1546,,probable,enwiki,"Independent at Trenggana's death (1546), after submitting to Demak in 1530",1530年臣服淡目之后，于特伦加纳去世（1546年）时独立
 P01613,P00810,merged_into,1625,,certain,enwiki,Surrendered to Sultan Agung (1625); Jayalengkara kept as a vassal until his death,1625年向阿贡苏丹投降；贾亚冷卡拉留为藩臣至去世

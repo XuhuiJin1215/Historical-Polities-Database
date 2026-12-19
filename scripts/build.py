@@ -40,7 +40,8 @@ import changelog                              # S449: the change log in parts
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fetch_media import media_filename, commons_url      # v1.9: same local names as the fetch script
-SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.34', '1.89', '4.7'
+SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.35', '1.90', '4.7'
+SITE_VERSION = '2.4'           # S552 (Xuhui #7): the release this build becomes (tag v2.4), shown first in the footer; raised with every release
 FACTS_CHECKED_TO = '2026-06'   # S533: present-day facts checked to this month (YYYY-MM); set by each present-day update (U)
 ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}   # standards §7b
 METHOD_ZH = {'census': '普查', 'published': '文献', 'gis': '地图测算', 'derived': '推算', 'estimate': '估计'}
@@ -617,7 +618,7 @@ def main():
     import explore_home                         # S547: home.json, the Explore home's shelf pictures and Discover strip
     explore_home.write(out, os.path.dirname(HERE), present)
     meta = {'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'present_year': present,
-            'schema_version': SCHEMA_VERSION, 'standards_version': STANDARDS_VERSION, 'rubric_version': RUBRIC_VERSION,
+            'site_version': SITE_VERSION, 'schema_version': SCHEMA_VERSION, 'standards_version': STANDARDS_VERSION, 'rubric_version': RUBRIC_VERSION,
             'facts_checked_to': FACTS_CHECKED_TO,
             'counts': {'polities': len(pol), 'phases': len(D['phases']), 'rulers': len(D['rulers']),
                                                                          'unions': len(union_rows), 'administrations': len(admins),

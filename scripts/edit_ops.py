@@ -870,7 +870,8 @@ class Data:
 
     def remove_polity(self, pid, *, reason_en, reason_zh, source):
         """Exclude a polity that fails the inclusion criteria (§2). Every row belonging to it is deleted and logged in full
-        (polity, spans, phases, ratings, measures, attributes, names, rulers, relations); the ID is retired with no replacement."""
+        (polity, spans, phases, ratings, measures, attributes, names, rulers, relations); the ID is retired with no replacement.
+        S552 (schema v1.35): then record it in exclusions.csv (add_exclusion) and point the ID there (set_retired)."""
         self._need(source, 'remove_polity'); self._check_sources(source)
         label = self.label(pid)
         P = self.polity(pid)
@@ -900,6 +901,20 @@ class Data:
         for e in self.t['events']:
             if e['event_id'] not in linked:
                 self._say(f'{e["event_id"]} {e["name_en"]} is now linked to no polity (V33): link it elsewhere or delete_event()')
+
+    def set_retired(self, rid, *, replaced_by, reason, source=''):
+        """Point a retired ID at the row that now holds its record (schema v1.35, S552): for a removed polity, the
+        exclusions.csv row that lists it (X…), or the polity it became part of (P…). Old links follow it."""
+        r = next((x for x in self.t['retired_ids'] if x['id'] == rid), None)
+        if r is None:
+            raise EditError(f'set_retired: {rid} is not retired')
+        known = {p['polity_id'] for p in self.t['polities']} | {x['exclusion_id'] for x in self.t['exclusions']}
+        if replaced_by and replaced_by not in known:
+            raise EditError(f'set_retired: {replaced_by} is neither a polity nor an exclusion')
+        if r['replaced_by'] != replaced_by:
+            old, r['replaced_by'] = r['replaced_by'], replaced_by
+            self._touch('retired_ids')
+            self._note('set_retired', rid, f'replaced_by {old or "∅"} -> {replaced_by or "∅"}. {reason}', source)
 
     # ------------------------------------------------------------ rulers
     def move_rulers(self, ids, to_pid, *, reason, source):
@@ -1327,8 +1342,9 @@ class Data:
             raise EditError(f'exclusion: related_polity_id {rp!r} is neither a polity nor a retired ID')
 
     def add_exclusion(self, *, name_en, name_zh, start, region_id, outcome, reason_en, reason_zh, source, end='', **fields):
-        """Record a screened-out candidate (standards v1.33 coverage rule; S81 D2/D3). Never used for polities that were in the
-        data: a removed polity keeps its record in retired_ids.csv (remove_polity)."""
+        """Record a screened-out candidate (standards v1.33 coverage rule; S81 D2/D3). A polity that was in the data and is
+        removed (remove_polity) is recorded here too, by the test it fails, and its retired ID points at the row
+        (set_retired; schema v1.35, S552)."""
         self._need(source, 'add_exclusion'); self._check_sources(source)
         bad = set(fields) - {'start_precision', 'end_precision', 'related_polity_id'}
         if bad:

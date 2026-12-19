@@ -332,7 +332,7 @@ function applyLang() {
 function colophon() {
   const m = S.data.meta; if (!m) return;
   document.getElementById('colophon').innerHTML =
-    `<span>${t('colo.built')} ${m.built.slice(0, 10)}</span><span>${t('colo.versions', m.standards_version, m.schema_version, m.rubric_version)}</span>
+    `<span>${t('colo.built')} ${m.built.slice(0, 10)}</span><span>${t('colo.versions', m.standards_version, m.schema_version, m.rubric_version, m.site_version)}</span>
      <span><a href="https://github.com/XuhuiJin1215/Historical-Polities-Database">GitHub</a></span><span><a href="#/about">${t('nav.about')}</a></span>`;
 }
 function setupSearch() {

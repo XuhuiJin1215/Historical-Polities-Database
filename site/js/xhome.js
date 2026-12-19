@@ -1,4 +1,4 @@
-// Explore home (S547 prototype; S542 D6 d): a slim Discover strip (the polity of the day, events on and around this day)
+// Explore home (S547 prototype; S542 D6 d; S552: the lede, shelf captions and card blurbs removed, Xuhui #4): a slim Discover strip (the polity of the day, events on and around this day)
 // above three shelves — Connections, Land and peoples, States — each card with a small live picture drawn from home.json.
 import { S, t, L, route, core, load, loadPolity, esc, fr, fy, term, timeScale, scoreColor, scoreBlock, avatar, nameHtml,
          contId, fmtNum, PRESENT, endOf } from './app.js';
@@ -150,12 +150,11 @@ route(/^\/explore$/, async (m, main, live) => {
                 government: picGov(H), excluded: picExcluded(H) };
   const card = ([k, h]) => { const P = pic[k] || {};
     return `<a class="xcard" href="${h}"><span class="xc-h"><b>${t('x.' + k)}</b><span class="num">${fmtNum(n[k], 0)}</span></span>
-      <span class="xc-p">${t('x.' + k + '.p')}</span>
       <span class="xc-pic">${P.svg || P.html || ''}</span>${P.leg ? `<span class="xc-leg" aria-hidden="true">${P.leg}</span>` : ''}${P.cap ? `<span class="xc-cap">${esc(P.cap)}</span>` : ''}</a>`; };
   const day = today(); let shift = 0;
-  main.innerHTML = `<div class="page xhome"><h1 class="h1">${t('nav.explore')}</h1><p class="lede">${t('xh.lede')}</p>
+  main.innerHTML = `<div class="page xhome"><h1 class="h1">${t('nav.explore')}</h1>
     ${discover(H, index, day, shift)}
-    ${SHELVES.map(([s, cards]) => `<section class="shelf sh-${s}" aria-labelledby="sh-${s}"><div class="sh-h"><h2 id="sh-${s}">${t('xh.s.' + s)}</h2><p>${t('xh.s.' + s + '.p')}</p></div>
+    ${SHELVES.map(([s, cards]) => `<section class="shelf sh-${s}" aria-labelledby="sh-${s}"><div class="sh-h"><h2 id="sh-${s}">${t('xh.s.' + s)}</h2></div>
       <div class="sh-row n${cards.length}">${cards.map(card).join('')}</div></section>`).join('')}</div>`;
   // "Another": the next polity of the pool; only the strip is redrawn
   const wire = () => {

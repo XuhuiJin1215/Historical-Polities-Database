@@ -433,7 +433,8 @@ def main():
                 for s in r[col].split(';') if r[col] else []:
                     fk(f, i, col, s, sources, 'sources')
     for i, r in enumerate(D('retired_ids'), start=2):
-        fk('data/retired_ids.csv', i, 'replaced_by', r['replaced_by'], set(pol) | lineages | unions | {r['event_id'] for r in D('events')}, 'polities/lineages/unions/events')
+        fk('data/retired_ids.csv', i, 'replaced_by', r['replaced_by'], set(pol) | lineages | unions | {r['event_id'] for r in D('events')}
+           | {x['exclusion_id'] for x in D('exclusions')}, 'polities/lineages/unions/events/exclusions')     # v1.35 (S552): a removed polity -> its exclusion row
 
     # ---------- V4: enum values ----------
     enums_csv = {(r['field'], r['value']) for r in Vv('enums')}
@@ -826,6 +827,10 @@ def main():
             R.err('V19', f'data/retired_ids.csv:{i} {r["id"]} -> {r["replaced_by"]}, which is itself retired')
         if not r['session']:
             R.warn('V19', f'data/retired_ids.csv:{i} {r["id"]} has no session')
+        if re.fullmatch(r'P\d{5}', r['id']) and not r['replaced_by']:           # v1.35 (S552): Not included lists it by region
+            R.warn('V19', f'data/retired_ids.csv:{i} {r["id"]}: a removed polity is recorded in exclusions.csv and its retired ID points there (replaced_by)')
+        if r['replaced_by'].startswith('X') and not r['id'].startswith('P'):
+            R.err('V19', f'data/retired_ids.csv:{i} {r["id"]} -> {r["replaced_by"]}: only a removed polity may point at an exclusion')
 
     # ---------- V20: ruler names without brackets ----------
     for i, r in enumerate(D('rulers'), start=2):

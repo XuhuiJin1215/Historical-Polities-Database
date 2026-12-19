@@ -406,8 +406,11 @@ function rulersTime(P, rs, roles, zoom) {
     const people = bl.gs.flatMap(g => g.rs), w = `calc(${100 / bl.nl}% - 4px)`, left = `calc(${100 * Math.min(bl.lane, bl.nl - 1) / bl.nl}% + 2px)`;
     if (people.length > 1 && bl.gs.length > 1) return `<button type="button" class="rt-blk grp r-${role}" style="top:${bl.top}px;height:${bl.h}px;left:${left};width:${w}" data-ids="${people.map(r => r.id).join(',')}" aria-haspopup="true"><b>${t('rt.n', people.length)}</b> <span class="num">${fr(bl.a, bl.b)}</span></button>`;
     const r = people[0], len = (r.end ?? (inc(r) ? PRESENT() : null)) - r.start;
-    return `<div class="rt-blk r-${role}${inc(r) ? ' now' : ''}${bl.h < TWO ? ' one' : ''}${r.acting ? ' acting' : ''}" style="top:${bl.top}px;height:${bl.h}px;left:${left};width:${w}" title="${esc(people.map(x => `${L(x)} · ${term('titles', x.title)} · ${frRuler(x, inc(x))}`).join('\n'))}">
-      <b>${esc(people.map(x => L(x)).join(sep))}</b><span class="num">${frRuler(r, inc(r))}${len > 0 ? ` · ${t('ru.len', len)}` : ''}</span>${bl.h > 62 ? `<span class="tt">${esc(term('titles', r.title))}</span>` : ''}</div>`;
+    // S552 (Xuhui #3): the title is always shown — on its own line in a tall block, after the years in a short one; a click
+    // or tap opens the details (name, years, title, remark), which a phone cannot get from the hover title
+    const tt = [...new Set(people.map(x => term('titles', x.title)).filter(Boolean))].join(sep);
+    return `<div class="rt-blk r-${role}${inc(r) ? ' now' : ''}${bl.h < TWO ? ' one' : ''}${r.acting ? ' acting' : ''}" style="top:${bl.top}px;height:${bl.h}px;left:${left};width:${w}" title="${esc(people.map(x => `${L(x)} · ${term('titles', x.title)} · ${frRuler(x, inc(x))}`).join('\n'))}" data-ids="${people.map(x => x.id).join(',')}" role="button" tabindex="0" aria-haspopup="true">
+      <b>${esc(people.map(x => L(x)).join(sep))}</b><span class="num">${frRuler(r, inc(r))}${len > 0 ? ` · ${t('ru.len', len)}` : ''}${bl.h <= 62 && tt ? `<span class="tt"> · ${esc(tt)}</span>` : ''}</span>${bl.h > 62 && tt ? `<span class="tt">${esc(tt)}</span>` : ''}</div>`;
   };
   const phs = (P.phases || []).map((ph, i) => `<div class="rt-ph ${i % 2 ? 'alt' : ''}" style="top:${y(ph.start)}px;height:${Math.max(MIN, y(endOf(ph.end)) - y(ph.start))}px;--sc:${scoreColor(ph.score)}" title="${esc(L(ph) || t('p.phase'))} · ${fr(ph.start, ph.end)}">
       <b>${esc(L(ph) || t('p.phase'))}</b><span class="num">${fr(ph.start, ph.end)}</span>${scoreBlock(ph.score, 'sm')}</div>`).join('');
@@ -449,13 +452,19 @@ function wireRulers(P, root) {
       out.innerHTML = rulersTime(P, ds, roles, zoom) + (undated ? `<p class="small dim">${t('rt.undated', undated)}</p>` : '');
       out.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d === 0 ? 1 : d > 0 ? Math.min(8, zoom * 1.6) : Math.max(.15, zoom / 1.6); render(); });
       const wrap = out.querySelector('.rt-wrap'), pop = out.querySelector('.rt-pop');
-      out.querySelectorAll('.rt-blk.grp').forEach(b => b.onclick = ev => {
-        ev.stopPropagation();
+      const open = b => {
         const xs = b.dataset.ids.split(',').map(id => P.rulers.find(r => r.id === id));
-        pop.innerHTML = `<b>${fr(xs[0].start, Math.max(...xs.map(r => r.end ?? r.start)))}</b><ul>${xs.map(r => `<li><b>${esc(L(r))}</b> <span class="num">${frRuler(r, false)}</span> · ${esc(term('titles', r.title))}</li>`).join('')}</ul>`;
+        if (b.classList.contains('grp')) pop.innerHTML = `<b>${fr(xs[0].start, Math.max(...xs.map(r => r.end ?? r.start)))}</b><ul>${xs.map(r => `<li><b>${esc(L(r))}</b> <span class="num">${frRuler(r, false)}</span> · ${esc(term('titles', r.title))}</li>`).join('')}</ul>`;
+        else pop.innerHTML = xs.map(r => { const n = rnote(r), i = incumbent(P, r);   // S552: one reign's details
+          return `<div class="rp1"><b>${esc(L(r))}</b>${other(r) ? ` <span class="alt">${esc(other(r))}</span>` : ''}${r.acting ? ` <span class="acting">${t('p.acting')}</span>` : ''}
+            <div class="small"><span class="num">${frRuler(r, i)}</span> · ${esc(term('titles', r.title) || en('ruler_role', r.role))}</div>${n.text ? `<p class="small dim">${esc(n.text)}</p>` : ''}</div>`; }).join('');
         const br = b.getBoundingClientRect(), hr = wrap.getBoundingClientRect();
         pop.style.top = (br.bottom - hr.top + wrap.scrollTop + 4) + 'px';
         pop.style.left = Math.max(4, Math.min(br.left - hr.left + wrap.scrollLeft + 8, wrap.scrollWidth - 300)) + 'px'; pop.hidden = false;
+      };
+      out.querySelectorAll('.rt-blk[data-ids]').forEach(b => {
+        b.onclick = ev => { ev.stopPropagation(); open(b); };
+        if (!b.classList.contains('grp')) b.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); open(b); } };
       });
       wrap.addEventListener('click', ev => { if (!ev.target.closest('.rt-pop')) pop.hidden = true; });
       wrap.addEventListener('keydown', ev => { if (ev.key === 'Escape') pop.hidden = true; });
@@ -615,7 +624,7 @@ route(/^\/polity\/(P\d{5})(?:\/(-?\d+))?(?:\/([a-z]+))?$/, async (m, main, live)
   const P = await loadPolity(id);
   if (!P) {
     const ret = await load('retired');
-    if (ret[id]) { location.replace('#/polity/' + ret[id]); return; }
+    if (ret[id]) { location.replace((ret[id].startsWith('X') ? '#/excluded/' : '#/polity/') + ret[id]); return; }   // S552: a removed polity -> its Not included row
     return `<div class="page"><h1>${t('err.nf')}</h1><p>${t('p.nf', esc(id))}</p></div>`;
   }
   if (!live()) return;
