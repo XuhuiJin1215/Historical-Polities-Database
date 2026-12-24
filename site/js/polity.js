@@ -1,6 +1,7 @@
-// Polity page: everything about one polity (S386; redesigned S387)
-import { S, t, L, other, route, core, load, loadPolity, esc, fr, fy, frRuler, term, en, linScale, scoreColor, textOn, gchip, gstrip, gradeTiles, scoreBlock, DIMS,
-         svgEl, tip, TOUCH, replaceHash, fmtNum, fmtArea, fmtPop, avatar, plink, nameHtml, contId, PRESENT, endOf, tierMark } from './app.js';
+// Polity page: everything about one polity (S386; redesigned S387; redesign R4, S557: the header, the tabs with a sliding
+// marker, the Timeline tab = the year read out + the band + the table of phases with reasons and notes on a press)
+import { S, t, L, other, route, intoRow, core, load, loadPolity, esc, fr, fy, frRuler, term, en, scoreColor, gchip, scoreBlock, DIMS,
+         tip, replaceHash, pushHash, fmtNum, fmtArea, fmtPop, plink, nameHtml, contId, PRESENT, endOf, tierMark } from './app.js';
 import { polityMap } from './politymap.js';
 // a ruler's remark and source note are stored apart since S448 (standards v1.70 A.1)
 const rnote = r => ({ text: L(r, 'note'), cite: L(r, 'source_note') });
@@ -9,7 +10,6 @@ const ROLE_ORDER = ['monarch', 'head_of_state', 'effective_ruler', 'party_leader
 const EV_FAMILY = { 'evt.political': 'pol', 'evt.constitutional': 'pol', 'evt.military': 'war', 'evt.territorial': 'ter',
                     'evt.diplomatic': 'dip', 'evt.religious_cultural': 'soc', 'evt.economic': 'soc', 'evt.disaster': 'soc' };
 export const evKind = type => EV_FAMILY[S.data.vocab?.event_types?.[type]?.parent] || EV_FAMILY[type] || 'pol';
-const KIND_COL = { pol: 'var(--madder)', war: 'var(--ochre)', ter: 'var(--verdigris)', dip: 'var(--blue)', soc: 'var(--violet)' };
 const inYear = (r, y) => (r.start ?? -1e9) <= y && y <= endOf(r.end);
 const has = v => v !== null && v !== undefined;
 const label = P => S.lang === 'zh' ? P.label_zh : P.label_en;
@@ -24,175 +24,123 @@ function nameAt(P, y) {
   return n.length ? n[n.length - 1] : null;
 }
 
-// ---------- header ----------
+// ---------- header (R4, S557): the name, the years, the facts as labelled items; Overall and the nine grades at the right ----------
+const sepL = () => S.lang === 'zh' ? '、' : ', ';
 function header(P) {
   const prim = (P.flags || []).find(f => f.primary) || (P.flags || [])[0];
-  const gaps = (P.spans || []).length > 1 ? (P.spans.length - 1) : 0;
-  const lin = P.lineage ? `<a class="chip strong" href="#/lineage/${P.lineage.id}"><span class="k">${t('p.lineage')}</span>${esc(L(P.lineage))}</a>` : '';
-  const uni = (P.unions || []).map(u => `<a class="chip strong" href="#/union/${u.id}"><span class="k">${t('p.union')}</span>${esc(L(u))}</a>`).join('');
-  let nb = '';
-  if (P.lineage) {
-    const ms = P.lineage.members, i = ms.indexOf(P.id);
-    const a = i > 0 ? ms[i - 1] : null, b = i < ms.length - 1 ? ms[i + 1] : null;
-    if (a || b) nb = `<div class="neighbours"><span>${a ? `<span class="arr">←</span> ${plink(a)}` : ''}</span>
-      <a class="mid" href="#/lineage/${P.lineage.id}">${esc(L(P.lineage))} <b>${i + 1} / ${ms.length}</b></a><span class="r">${b ? `${plink(b)} <span class="arr">→</span>` : ''}</span></div>`;
+  const gaps = (P.spans || []).length > 1 ? (P.spans.length - 1) : 0, sep = sepL(), R = P.rating || {}, facts = [], minor = [];
+  const note = P.note_place === 'page' ? (P[`note_${S.lang}`] || P.note_en) : '';        // other notes are in Reference (S520 D4)
+  // S557 (Xuhui): the note is off the page until its mark is pressed; a note on the present-day countries hangs on "Today"
+  const mark = note ? `<button type="button" class="pp-nb" aria-expanded="false" aria-controls="pp-note" aria-label="${esc(t('col.note'))}" title="${esc(t('col.note'))}">*</button>` : '';
+  const onToday = note && P.countries?.length && /^Present-day countr/.test(P.note_en || '');
+  const fact = (k, v, to = facts) => to.push(`<div><dt>${k}</dt><dd>${v}</dd></div>`);
+  fact(t('p.region'), `<span class="rg c-${contId(P.region)}"><i></i>${esc(term('regions', P.region))}</span>`);
+  if (L(P, 'founder')) fact(t('p.founder'), esc(L(P, 'founder')));
+  if (P.countries?.length) facts.push(`<div class="today"><dt>${t('p.today')}</dt><dd>${P.countries.map(c => `<a href="#/country/${c}">${esc(term('countries', c))}</a>`).join(sep) + (onToday ? mark : '')}</dd></div>`);
+  if (P.lineage) {                                  // the lineage, the polity's place in it, and its neighbours there: a quieter line (S557)
+    const ms = P.lineage.members, i = ms.indexOf(P.id), a = i > 0 ? ms[i - 1] : null, b = i < ms.length - 1 ? ms[i + 1] : null;
+    fact(t('p.lineage'), `<a href="#/lineage/${P.lineage.id}">${esc(L(P.lineage))}</a><span class="pos num">${i + 1} / ${ms.length}</span>`, minor);
+    if (a) fact(t('p.prev'), plink(a), minor);
+    if (b) fact(t('p.next'), plink(b), minor);
   }
-  const R = P.rating || {}, peakPh = (P.phases || []).reduce((a, b) => (b.score ?? 0) > (a?.score ?? -1) ? b : a, null);
-  const note = P.note_place === 'page' ? (P[`note_${S.lang}`] || P.note_en) : '';        // other notes are in Sources (S520 D4)
-  const scoreBox = R.overall ? `<aside class="hero-score">
-      <div class="hs-top"><div class="hs-big" style="background:${scoreColor(R.overall)};color:${textOn(R.overall)}"><b>${R.overall}</b><span>${t('ov.overall')}</span></div>
-        <div class="hs-side"><div class="hs-peak"><span class="k">${t('p.peak')}</span><b>${R.peak_phase_score ?? '–'}</b></div>
-          ${peakPh && L(peakPh) ? `<div class="hs-ph">${esc(L(peakPh))}<br><span class="num">${fr(peakPh.start, peakPh.end)}</span></div>` : ''}</div></div>
-      ${gradeTiles(R.grades)}</aside>` : '';
-  return `<header class="hero c-${contId(P.region)}">
-    <div class="hero-id${prim?.image ? '' : ' noflag'}">${prim?.image ? avatar(asIdx(P), prim.image, 'xl') : ''}
-      <div class="hero-txt">
-        <h1>${nameHtml(asIdx(P))}${tierMark(P.evidence_tier)}</h1>
-        ${S.lang === 'zh' ? `<div class="p-alt">${esc(P.label_en)}</div>` : ''}
-        <div class="p-years"><b>${fr(P.start, P.end, P.spans?.[0]?.start_precision, P.spans?.at(-1)?.end_precision)}</b>
-          <span>${t('p.years', fmtNum(P.duration, 0))}${gaps ? ' · ' + t('p.gaps', gaps) : ''}</span></div>
-        <dl class="facts">
-          <div><dt>${t('p.region')}</dt><dd><span class="rtag c-${contId(P.region)}">${esc(term('regions', P.region))}</span></dd></div>
-          ${P.countries?.length ? `<div><dt>${t('p.today')}</dt><dd>${P.countries.map(c => `<a href="#/country/${c}">${esc(term('countries', c))}</a>`).join(S.lang === 'zh' ? '、' : ', ')}</dd></div>` : ''}
-          ${L(P, 'founder') ? `<div><dt>${t('p.founder')}</dt><dd>${esc(L(P, 'founder'))}</dd></div>` : ''}
-        </dl>
-        ${lin || uni ? `<div class="chips">${lin}${uni}</div>` : ''}
-      </div></div>
-    ${scoreBox}</header>${nb}
-    ${note ? `<p class="note-box">${esc(note)}</p>` : ''}`;
+  if (P.unions?.length) fact(t('sec.unions'), P.unions.map(u => `<a href="#/union/${u.id}">${esc(L(u))}</a>`).join(sep), minor);
+  const g = d => typeof R.grades === 'string' ? R.grades[DIMS.indexOf(d)] : R.grades?.[d];
+  return `<header class="pp-head">
+    <div class="pp-id">${prim?.image ? `<img class="pp-flag" src="${esc(prim.image)}" alt="" onerror="this.remove()">` : ''}
+      <h1>${nameHtml(asIdx(P))}${tierMark(P.evidence_tier)}</h1>
+      ${S.lang === 'zh' ? `<div class="p-alt">${esc(P.label_en)}</div>` : ''}
+      <p class="pp-when"><b class="num">${fr(P.start, P.end, P.spans?.[0]?.start_precision, P.spans?.at(-1)?.end_precision)}</b><span>${t('p.years', fmtNum(P.duration, 0))}</span>${gaps ? `<span>${t('p.gaps', gaps)}</span>` : ''}${note && !onToday ? mark : ''}</p>
+      <dl class="pp-facts">${facts.join('')}</dl>
+      ${minor.length ? `<dl class="pp-facts sub">${minor.join('')}</dl>` : ''}
+      ${note ? `<p class="pp-note" id="pp-note" hidden>${esc(note)}</p>` : ''}</div>
+    ${R.overall ? `<div class="pp-rating"><div class="ov"><span>${t('ov.overall')}</span>${scoreBlock(R.overall)}</div>
+      <div class="tiles ro">${DIMS.map(d => `<div>${gchip(g(d))}<span>${t('dim.' + d)}</span></div>`).join('')}</div></div>` : ''}</header>`;
 }
 
-// ---------- chronicle band ----------
-function chronicle(P, host, readout) {
-  const W = Math.max(680, host.clientWidth), LAB = 118, R = 24;
-  const s0 = P.start, s1 = endOf(P.end);
-  const x = linScale(s0, Math.max(s1, s0 + 1), LAB, W - R);
-  const svg = svgEl('svg', { viewBox: `0 0 ${W} 10`, width: W, role: 'img', 'aria-label': t('ch.aria') });
-  let y = 24;
-  const lab = (txt, yy) => { const e = svgEl('text', { class: 'rowlab', x: 0, y: yy }); e.textContent = txt; svg.append(e); };
-  const ax = svgEl('g', { class: 'axis' }); svg.append(ax);
-  lab(t('ch.phases'), y + 18);
-  for (const ph of P.phases || []) {
-    const a = x(ph.start), b = Math.max(a + 1, x(endOf(ph.end)));
-    svg.append(svgEl('rect', { x: a, y, width: Math.max(1, b - a - 1), height: 28, fill: scoreColor(ph.score), class: 'hit', 'data-tip': 'ph:' + ph.id }));
-    const nm = L(ph), cw = S.lang === 'zh' ? 12.5 : 6.6;
-    if (b - a > 54 && nm) {
-      const tx = svgEl('text', { class: 'phase-lab', x: a + 6, y: y + 18.5, fill: textOn(ph.score) });
-      tx.textContent = nm.length * cw > b - a - 12 ? nm.slice(0, Math.max(2, Math.floor((b - a - 12) / cw) - 1)) + '…' : nm;
-      svg.append(tx);
-    }
+// ---------- timeline (R4, S557): the year read out, the band of phases, the table of phases ----------
+// What the year shows: the phase with its score; who holds the leading offices (a succession within the year reads A → B);
+// the capital; what happened that year, or what was under way. Its height is fixed, so the band under it never moves (rule 5).
+function atHtml(P, y) {
+  const ph = phaseAt(P, y), rows = [], zh = S.lang === 'zh', sep = sepL();
+  const inGap = (P.spans || []).length > 1 && !P.spans.some(s => s.start <= y && y <= endOf(s.end));
+  const nm = nameAt(P, y);
+  if (nm && L(nm) && L(nm) !== L(P, 'name') && L(nm) !== label(P)) rows.push([t('p.name'), esc(L(nm))]);
+  const rs = rulersAt(P, y); let n = 0;
+  for (const role of ROLE_ORDER) {
+    const xs = rs.filter(r => r.role === role).sort((a, b) => a.start - b.start); if (!xs.length) continue;
+    rows.push([esc(term('titles', xs.at(-1).title) || en('ruler_role', role)),
+      xs.map((r, i) => `${i ? (xs[i - 1].start === r.start ? sep : ' → ') : ''}${esc(L(r))}${r.acting ? `<em>${t('p.acting')}</em>` : ''}`).join('')]);
+    if (++n === (rows.length > n ? 1 : 2)) break;                       // two offices; one when the year's name takes a line
   }
-  y += 36;
-  const roles = ROLE_ORDER.filter(r => (P.rulers || []).some(x => x.role === r && has(x.start)));
-  for (const role of roles.filter(r => r !== 'rival_claimant' && r !== 'governor_general').slice(0, 3)) {
-    lab(en('ruler_role', role), y + 11.5);
-    let k = 0;
-    for (const r of P.rulers.filter(r => r.role === role && has(r.start))) {
-      const a = x(r.start), b = Math.max(a + 1.5, x(r.end ?? (incumbent(P, r) ? PRESENT() : r.start + 1)));
-      svg.append(svgEl('rect', { x: a, y, width: Math.max(1, b - a - 0.5), height: 15, class: `hit rl r-${role} ${k++ % 2 ? 'alt' : ''}`, 'data-tip': 'ru:' + r.id, opacity: r.acting ? .5 : 1 }));
-    }
-    y += 21;
-  }
-  if (P.flags?.length) {
-    lab(t('ch.flags'), y + 14);
-    for (const f of P.flags) {
-      const a = x(f.start), b = Math.max(a + 1, x(endOf(f.end)));
-      svg.append(svgEl('rect', { x: a, y: y + 8, width: Math.max(1, b - a - 1), height: 4, class: 'flagline hit', 'data-tip': 'fl:' + f.start }));
-      if (f.image && b - a > 30) svg.append(Object.assign(svgEl('image', { href: f.image, x: a + 1, y, width: 30, height: 20, preserveAspectRatio: 'xMinYMid meet', class: 'hit', 'data-tip': 'fl:' + f.start }), { onerror() { this.remove(); } }));
-    }
-    y += 28;
-  }
-  const evs = (P.timeline || []).filter(e => e.kind === 'event');
-  if (evs.length) {
-    lab(t('ch.events'), y + 12);
-    const used = {};
-    for (const e of evs) {
-      const xx = x(e.year), slot = Math.round(xx / 7); const lvl = used[slot] = (used[slot] ?? -1) + 1;
-      svg.append(svgEl('circle', { cx: xx, cy: y + 8 + Math.min(lvl, 3) * 8, r: 3.8, fill: KIND_COL[evKind(e.type)], class: 'hit', 'data-tip': 'ev:' + e.id }));
-    }
-    y += 44;
-  }
-  const H = y;
-  for (let i = 1; i < (P.spans || []).length; i++) {
-    const a = x(P.spans[i - 1].end), b = x(P.spans[i].start);
-    svg.insertBefore(svgEl('rect', { x: a, y: 18, width: Math.max(2, b - a), height: H - 18, fill: 'url(#hatch)', class: 'hit', 'data-tip': 'gap:' + i }), ax.nextSibling);
-  }
-  const defs = svgEl('defs'); defs.innerHTML = `<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--madder)" stroke-width="1.6" opacity=".6"/></pattern>`;
-  svg.prepend(defs);
-  for (const tk of x.ticks) {
-    const xx = x(tk); ax.append(svgEl('line', { x1: xx, x2: xx, y1: 16, y2: H }));
-    const tx = svgEl('text', { x: xx, y: 11, 'text-anchor': 'middle' }); tx.textContent = fy(tk); ax.append(tx);
-  }
-  const cur = svgEl('line', { class: 'cursor', y1: 14, y2: H, visibility: 'hidden' }); svg.append(cur);
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.style.width = W + 'px';
-  host.replaceChildren(svg);
-
-  const local = ev => { const b = svg.getBoundingClientRect(); return (ev.clientX - b.left) * W / b.width; };
-  const setYear = yr => { yr = Math.max(s0, Math.min(s1, yr)); cur.setAttribute('x1', x(yr)); cur.setAttribute('x2', x(yr)); cur.setAttribute('visibility', 'visible'); readout(yr); };
-  // a mouse reads years by moving; a finger by tapping (the readout below then shows everything for that year)
-  svg.addEventListener('pointermove', ev => {
-    if (ev.pointerType !== 'mouse') return;
-    const xx = local(ev); if (xx < LAB) return;
-    setYear(x.invert(xx));
-    const h = ev.target.closest('[data-tip]');
-    tip(h ? tipFor(P, h.dataset.tip) : null, ev);
-  });
-  svg.addEventListener('mouseleave', () => tip(null));
-  svg.addEventListener('click', ev => {
-    const xx = local(ev); if (xx >= LAB) setYear(x.invert(xx));
-    const h = ev.target.closest('[data-tip]');
-    if (h && h.dataset.tip.startsWith('ev:') && !TOUCH) host.dispatchEvent(new CustomEvent('hp-event', { detail: h.dataset.tip.slice(3) }));
-  });
-  return setYear;
-}
-function tipFor(P, key) {
-  const [k, id] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
-  if (k === 'ph') { const ph = P.phases.find(p => p.id === id); return `<b>${esc(L(ph) || t('p.phase'))}</b><br>${fr(ph.start, ph.end)} · ${t('p.score')} <span class="score">${ph.score ?? '–'}</span><br>${gstrip(ph.grades)}`; }
-  if (k === 'ru') { const r = P.rulers.find(r => r.id === id); return `<b>${esc(L(r))}</b><br>${esc(term('titles', r.title))} · ${frRuler(r, incumbent(P, r))}${r.acting ? ' · ' + t('p.acting') : ''}`; }
-  if (k === 'ev') { const e = P.timeline.find(e => e.id === id); return `<b>${esc(L(e))}</b><br>${fr(e.year, e.end ?? e.year)} · ${esc(term('event_types', e.type))}`; }
-  if (k === 'fl') { const f = P.flags.find(f => String(f.start) === id); return `<b>${esc(L(f) || t('ch.flag'))}</b><br>${fr(f.start, f.end)}`; }
-  if (k === 'gap') { const a = P.spans[+id - 1], b = P.spans[+id]; return `<b>${t('p.gap')}</b> ${fr(a.end, b.start)}`; }
-  return '';
-}
-function readoutHtml(P, y) {
-  const ph = phaseAt(P, y), rs = rulersAt(P, y), nm = nameAt(P, y);
-  const cap = attrRowsAt(P, 'capital', y).map(r => term('places', r.value)).join(S.lang === 'zh' ? '、' : ', ');
-  const gov = attrRowsAt(P, 'government_type', y).map(r => term('government_types', r.value)).join(S.lang === 'zh' ? '、' : ', ');
-  const inGap = (P.spans || []).length > 1 && !(P.spans.some(s => s.start <= y && y <= endOf(s.end)));
-  const evs = (P.timeline || []).filter(e => e.kind === 'event' && e.year <= y && y <= (e.end ?? e.year));
+  const capRows = attrRowsAt(P, 'capital', y), capMain = capRows.filter(r => r.role === 'seat' || r.role === 'official');     // S557: not the secondary capitals
+  const caps = [...new Set((capMain.length ? capMain : capRows).sort((a, b) => (a.role === 'seat' ? 0 : 1) - (b.role === 'seat' ? 0 : 1)).map(r => term('places', r.value)))];
+  if (caps.length) rows.push([t('p.capital'), esc(caps.join(sep))]);
+  const evs = (P.timeline || []).filter(e => e.kind === 'event'), now = evs.filter(e => e.year === y), going = evs.filter(e => e.year < y && has(e.end) && e.end >= y);
+  const evl = e => `<a href="#/polity/${P.id}/events" data-ev="${e.id}">${esc(L(e))}</a>`;
+  if (now.length) rows.push([t('at.this'), now.slice(0, 3).map(evl).join(zh ? '；' : '; ')]);
+  else if (going.length) rows.push([t('at.under'), going.slice(0, 2).map(e => `${evl(e)}<em class="num">${fr(e.year, e.end)}</em>`).join(zh ? '；' : '; ')]);
   const fl = (P.flags || []).filter(f => inYear(f, y)).at(-1);
-  const rul = ROLE_ORDER.map(role => rs.filter(r => r.role === role)).filter(a => a.length).slice(0, 4)
-    .map(a => `<div><dt>${esc(en('ruler_role', a[0].role))}</dt><dd><b>${a.map(r => esc(L(r))).join(S.lang === 'zh' ? '、' : ', ')}</b></dd></div>`).join('');
-  return `<div class="ro-year"><b>${fy(y)}${S.lang === 'zh' ? '<small>年</small>' : ''}</b>${fl?.image ? `<img src="${esc(fl.image)}" alt="" onerror="this.remove()">` : ''}</div>
-    <dl class="ro-facts">
-    ${inGap ? `<div><dt>${t('p.gap')}</dt><dd>–</dd></div>` : ''}
-    ${nm ? `<div><dt>${t('p.name')}</dt><dd><b>${esc(L(nm))}</b></dd></div>` : ''}
-    <div class="span2"><dt>${t('p.phase')}</dt><dd>${ph ? `${scoreBlock(ph.score, 'sm')} <b>${esc(L(ph) || '–')}</b> ${gstrip(ph.grades)}` : '–'}</dd></div>
-    ${rul}
-    <div><dt>${t('p.gov')}</dt><dd>${esc(gov || '–')}</dd></div><div><dt>${t('p.capital')}</dt><dd>${esc(cap || '–')}</dd></div>
-    ${evs.length ? `<div class="span2"><dt>${t('ch.events')}</dt><dd>${evs.map(e => esc(L(e))).join('; ')}</dd></div>` : ''}</dl>`;
+  return `<div class="yr num">${Math.abs(y)}${y < 0 ? `<small>${zh ? '公元前' : 'BCE'}</small>` : ''}${fl?.image ? `<img src="${esc(fl.image)}" alt="" onerror="this.remove()">` : ''}</div>
+    <div class="lines">${inGap ? `<p class="ph"><b>${t('p.gap')}</b></p>` : ph ? `<p class="ph">${scoreBlock(ph.score)}<b>${esc(L(ph) || t('p.phase'))}</b><span class="num">${fr(ph.start, ph.end)}</span></p>` : ''}
+      ${rows.slice(0, 4).map(([k, v]) => `<p class="l"><i>${k}</i><span>${v}</span></p>`).join('')}</div>`;
 }
-
-// ---------- ratings and size, one table: a row per phase (S387) ----------
 const shortPh = (p, i) => L(p) || `${t('p.phase')} ${i + 1}`;
-function ratings(P) {
-  const phs = P.phases || [];
-  if (!phs.some(p => p.grades)) return `<p class="dim">${t('r.none')}</p>`;
-  const ma = Math.max(...phs.map(p => p.measures?.area_kkm2 || 0)), mp = Math.max(...phs.map(p => p.measures?.population_m || 0));
-  const peak = phs.reduce((a, b) => (b.score ?? 0) > (a.score ?? 0) ? b : a, phs[0]);
-  const meas = (v, m, f, cls) => has(v) ? `<span class="mv">${f(v)}</span><span class="mbar ${cls}"><i style="width:${Math.max(1.5, 100 * v / m)}%"></i></span>` : '<span class="faint">–</span>';
-  return `<div class="rs-wrap"><table class="rs"><thead><tr><th class="l">${t('p.phase')}</th><th>${t('p.score')}</th>
-      ${DIMS.map(d => `<th class="d" title="${esc(en('dimension', d))}">${t('dim.' + d)}</th>`).join('')}<th class="l m">${t('col.area1')}</th><th class="l m">${t('col.pop1')}</th></tr></thead><tbody>
-    ${phs.map((p, i) => `<tr class="${p === peak ? 'peak' : ''}"><th scope="row"><span class="phn">${esc(shortPh(p, i))}</span><span class="yrs">${fr(p.start, p.end)}${p === peak && phs.length > 1 ? ` · ${t('r.peak')}` : ''}</span></th>
-      <td class="sc">${scoreBlock(p.score)}</td>
-      ${DIMS.map(d => p.grades ? `<td><button class="g-${p.grades[d]}" data-ph="${p.id}" data-d="${d}" aria-pressed="false" aria-label="${esc(en('dimension', d))} ${p.grades[d]}">${p.grades[d]}</button></td>` : '<td class="faint">–</td>').join('')}
-      <td class="m">${meas(p.measures?.area_kkm2, ma, fmtArea, 'a')}</td><td class="m">${meas(p.measures?.population_m, mp, fmtPop, 'p')}</td></tr>`).join('')}
-    </tbody></table></div><div class="why" id="why" aria-live="polite"><p class="dim why-hint">${t('r.pick')}</p></div>`;
+function timeline(P) {
+  const phs = P.phases || [], s1 = endOf(P.end);
+  const peak = phs.length > 1 ? phs.reduce((a, b) => (b.score ?? 0) > (a.score ?? 0) ? b : a, phs[0]) : null;
+  // S558 (Xuhui): the bars of Version 2.4 are back under the two sizes — each a share of the polity's largest phase
+  const mx = k => Math.max(0, ...phs.map(ph => ph.measures?.[k] ?? 0));
+  const mA = mx('area_kkm2'), mP = mx('population_m');
+  const size = (cls, lab, v, m, txt) => `<span class="sz ${cls} r" data-k="${esc(lab)}"><span class="v">${txt}</span>${v !== undefined && v !== null && m > 0 ? `<i style="--w:${Math.max(1.5, v / m * 100).toFixed(1)}%"></i>` : ''}</span>`;
+  const why = (ph, d) => { const w = ph.why?.[d]; return w ? (w[S.lang] || w.en || '') : ''; };
+  return `<div class="at" id="at" aria-live="polite"></div>
+    <div class="ribbon" id="ribbon" tabindex="0" role="slider" aria-label="${esc(t('y.step'))}" aria-valuemin="${P.start}" aria-valuemax="${s1}"></div>
+    ${phs.length ? `<div class="phases"><div class="hd"><span>${t('col.years')}</span><span>${t('p.phase')}</span><span class="r">${t('p.score')}</span>${DIMS.map(d => `<span class="c" title="${esc(en('dimension', d))}">${t('dim2.' + d)}</span>`).join('')}<span class="r">${t('col.area1')}</span><span class="r">${t('col.pop1')}</span></div>
+      ${phs.map((ph, i) => `<div class="item" data-ph="${i}">
+        <button class="row" type="button" aria-expanded="false"><span class="y num">${fr(ph.start, ph.end)}</span><span class="nm">${esc(shortPh(ph, i))}${ph === peak ? `<span class="ytag">${t('col.peak')}</span>` : ''}</span><span class="sc r">${scoreBlock(ph.score)}</span>${DIMS.map(d => gchip(ph.grades?.[d], en('dimension', d))).join('')}${size('a', t('col.area1'), ph.measures?.area_kkm2, mA, fmtArea(ph.measures?.area_kkm2))}${size('p', t('col.pop1'), ph.measures?.population_m, mP, fmtPop(ph.measures?.population_m))}</button>
+        <div class="pfold" aria-hidden="true"><div>${ph.grades ? `<dl class="phw">${DIMS.map(d => `<div><dt>${t('dim.' + d)}</dt><dd>${gchip(ph.grades[d])}<span>${esc(why(ph, d))}</span></dd></div>`).join('')}</dl>` : ''}${L(ph, 'note') ? `<p class="ph-note">${esc(L(ph, 'note'))}</p>` : ''}</div></div>
+      </div>`).join('')}</div>` : ''}`;
 }
-function whyHtml(P, phId, d) {
-  const ph = P.phases.find(p => p.id === phId); const w = ph.why?.[d];
-  return `<div class="why-h">${gchip(ph.grades[d])}<b>${esc(en('dimension', d))}</b><span>${esc(L(ph) || t('p.phase'))}, ${fr(ph.start, ph.end)}</span></div>
-    <p>${esc(w ? (w[S.lang] || w.en) : '' || t('r.nowhy'))}</p>`;
+// the band: event marks above, the phases in their score colours (the year's phase outlined), the reigns of the office with the
+// most holders below, an interruption hatched; moving over it reads a year, a press or a drag keeps it, arrow keys step it
+function makeRibbon(el, P, st, show) {
+  const s0 = P.start, E = Math.max(endOf(P.end), s0 + 1), span = E - s0, phs = P.phases || [];
+  const evs = (P.timeline || []).filter(e => e.kind === 'event' && e.year >= s0 && e.year <= E);
+  const dated = (P.rulers || []).filter(r => has(r.start));
+  const prim = ROLE_ORDER.map(r => dated.filter(u => u.role === r)).sort((a, b) => b.length - a.length)[0] || [];
+  let W = 0, x = null;
+  const fyAx = y => S.lang === 'zh' ? fy(y) : (y < 0 ? fy(y) : String(y));
+  function paint() {
+    if (!el.clientWidth) return; W = el.clientWidth;
+    const x0 = 1, x1 = W - 1; x = y => x0 + (y - s0) * (x1 - x0) / span; x.invert = px => Math.round(Math.max(s0, Math.min(endOf(P.end), s0 + (px - x0) * span / (x1 - x0))));
+    const steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000], st_ = steps.find(s => span / s <= (W < 560 ? 5 : 9)) || 1000, ticks = [];
+    for (let y = Math.ceil(s0 / st_) * st_; y <= E; y += st_) if (x(y) > 62 && x(y) < W - (P.end == null ? 96 : 62) && y !== 0) ticks.push(y);
+    const gaps = []; for (let i = 1; i < (P.spans || []).length; i++) gaps.push([P.spans[i - 1].end, P.spans[i].start]);
+    el.innerHTML = `<svg height="86" viewBox="0 0 ${W} 86" aria-hidden="true">
+      <defs><pattern id="rb-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hl"/></pattern></defs>
+      ${evs.map(e => `<line class="ev" x1="${x(e.year).toFixed(1)}" x2="${x(e.year).toFixed(1)}" y1="6" y2="13"/>`).join('')}
+      ${phs.map((ph, i) => `<rect class="seg-r" data-i="${i}" x="${x(ph.start).toFixed(1)}" y="18" width="${Math.max(1, x(endOf(ph.end)) - x(ph.start) - 1.5).toFixed(1)}" height="30" fill="${scoreColor(ph.score)}"/>`).join('')}
+      ${gaps.map(([a, b]) => `<rect class="gap" x="${x(a).toFixed(1)}" y="18" width="${Math.max(2, x(b) - x(a)).toFixed(1)}" height="30"/>`).join('')}
+      ${prim.map((r, i) => { const a = x(Math.max(s0, r.start)), b = x(Math.min(E, r.end ?? (incumbent(P, r) ? E : r.start + 1))); return `<rect class="ru" x="${a.toFixed(1)}" y="52" width="${Math.max(.6, b - a - .8).toFixed(1)}" height="4" opacity="${i % 2 ? .75 : .38}"/>`; }).join('')}
+      <text x="0" y="80">${fyAx(s0)}</text><text x="${W}" y="80" text-anchor="end">${P.end == null ? t('present') : fyAx(P.end)}</text>
+      ${ticks.map(y => `<text x="${x(y).toFixed(1)}" y="80" text-anchor="middle">${fyAx(y)}</text>`).join('')}
+      <g class="h"><line class="hair" y1="0" y2="62"/><circle class="knob" cy="64" r="4.5"/></g></svg>`;
+    place(st.year);
+  }
+  function place(y) {
+    const g = el.querySelector('.h'); if (!g || !x) return;
+    g.setAttribute('transform', `translate(${x(y).toFixed(1)},0)`); el.setAttribute('aria-valuenow', y); el.setAttribute('aria-valuetext', fy(y));
+    const i = phs.indexOf(phaseAt(P, y)); el.querySelectorAll('.seg-r').forEach(r => r.classList.toggle('on', +r.dataset.i === i));
+  }
+  const at = ev => x.invert(ev.clientX - el.getBoundingClientRect().left);
+  const keep = y => { st.year = y; place(y); show(y, true); };
+  let down = false;
+  el.addEventListener('pointerdown', ev => { if (!x) return; down = true; try { el.setPointerCapture(ev.pointerId); } catch (e) {} keep(at(ev)); });
+  el.addEventListener('pointermove', ev => { if (!x || (ev.pointerType !== 'mouse' && !down)) return; const y = at(ev); if (down) keep(y); else { place(y); show(y, false); } });
+  el.addEventListener('pointerup', () => { down = false; }); el.addEventListener('pointercancel', () => { down = false; });
+  el.addEventListener('pointerleave', () => { if (!down && x) { place(st.year); show(st.year, false); } });
+  el.addEventListener('keydown', ev => { const s = ev.shiftKey ? 10 : 1, d = { ArrowLeft: -s, ArrowRight: s }[ev.key]; if (!d) return; ev.preventDefault(); keep(Math.max(s0, Math.min(endOf(P.end), st.year + d))); });
+  return { paint, set: y => { place(y); show(y, false); } };
 }
 
 // a year axis over a range: about one mark per `px / 70` pixels
@@ -299,7 +247,7 @@ function profileBands(P, tw) {                      // tw: the width of a track 
 }
 function drawProfile(P, host) {
   const panel = host.parentNode.querySelector('.pb-panel');
-  const tw = Math.max(240, host.clientWidth - (parseFloat(getComputedStyle(host).fontSize) || 16) * 11);
+  const tw = Math.max(240, host.clientWidth - (parseFloat(getComputedStyle(host).fontSize) || 16) * 13.5);
   const res = profileBands(P, tw); if (!res) return;
   host.innerHTML = res.html;
   host.querySelectorAll('.pb-seg').forEach(b => b.onclick = () => {
@@ -330,16 +278,16 @@ function profileCards(P) {
 const pfView = P => P._scope === 'empire' && P.attributes_empire ? { ...P, attributes: { ...P.attributes, ...P.attributes_empire } } : P;
 function profile(P) {
   const cards = profileCards(pfView(P)); if (!cards) return '';
-  const sw = P.attributes_empire ? `<div class="pf-scope"><div class="seg" role="group" aria-label="${t('pf.scope')}">${['home', 'empire'].map(k =>
-    `<button type="button" data-scope="${k}" aria-pressed="${(P._scope || 'home') === k}">${t('pf.' + k)}</button>`).join('')}</div><span class="dim small">${t('pf.scope_note')}</span></div>` : '';
-  return `${sw}<div class="pf-bands"><div class="pb-host" id="pb-host"></div><div class="pb-panel" aria-live="polite"><p class="dim">${t('pf.pick')}</p></div></div><div class="pf-cards">${cards}</div>`;
+  const sw = P.attributes_empire ? `<div class="pf-scope"><span class="k">${t('pf.scope')}</span><div class="tog" role="group" aria-label="${t('pf.scope')}">${['home', 'empire'].map(k =>
+    `<button type="button" data-scope="${k}" aria-pressed="${(P._scope || 'home') === k}">${t('pf.' + k)}</button>`).join('')}</div></div>` : '';
+  return `${sw}<div class="pf-bands"><div class="pb-host" id="pb-host"></div><div class="pb-panel" aria-live="polite"></div></div><div class="pf-cards">${cards}</div>`;
 }
 function wireScope(P, main, redraw) {
   main.querySelectorAll('.pf-scope button').forEach(b => b.onclick = () => {
     P._scope = b.dataset.scope;
     main.querySelectorAll('.pf-scope button').forEach(x => x.setAttribute('aria-pressed', x === b));
     const cards = main.querySelector('.pf-cards'); if (cards) cards.innerHTML = profileCards(pfView(P));
-    const panel = main.querySelector('.pb-panel'); if (panel) panel.innerHTML = `<p class="dim">${t('pf.pick')}</p>`;
+    const panel = main.querySelector('.pb-panel'); if (panel) panel.innerHTML = '';
     redraw();
   });
 }
@@ -415,8 +363,7 @@ function rulersTime(P, rs, roles, zoom) {
   const phs = (P.phases || []).map((ph, i) => `<div class="rt-ph ${i % 2 ? 'alt' : ''}" style="top:${y(ph.start)}px;height:${Math.max(MIN, y(endOf(ph.end)) - y(ph.start))}px;--sc:${scoreColor(ph.score)}" title="${esc(L(ph) || t('p.phase'))} · ${fr(ph.start, ph.end)}">
       <b>${esc(L(ph) || t('p.phase'))}</b><span class="num">${fr(ph.start, ph.end)}</span>${scoreBlock(ph.score, 'sm')}</div>`).join('');
   const gtc = `var(--rt-y) var(--rt-p) repeat(${cols.length}, minmax(var(--rt-o), 1fr))`;
-  return `<div class="ctl rt-ctl"><div class="seg" role="group" aria-label="${t('rt.fit')}"><button type="button" data-z="-1" aria-label="${t('rt.out')}">−</button><button type="button" data-z="0">${t('rt.fit')}</button><button type="button" data-z="1" aria-label="${t('rt.in')}">+</button></div>
-      <span class="small dim">${t('rt.scale', Math.round(k * 100) / 100)}</span></div>
+  return `<div class="rt-ctl"><div class="tog" role="group" aria-label="${t('rt.fit')}"><button type="button" data-z="-1" aria-label="${t('rt.out')}">−</button><button type="button" data-z="0">${t('rt.fit')}</button><button type="button" data-z="1" aria-label="${t('rt.in')}">+</button></div></div>
     <div class="rt-wrap" tabindex="0" role="region" aria-label="${t('sec.rulers')}"><div class="rt">
       <div class="rt-head" style="grid-template-columns:${gtc}"><span></span><span class="rt-phh">${t('ch.phases')}</span>${cols.map(c => `<span class="r-${c.role}"><i class="dot r-${c.role}"></i>${esc(en('ruler_role', c.role))}</span>`).join('')}</div>
       <div class="rt-body" style="grid-template-columns:${gtc};height:${H}px">
@@ -429,12 +376,12 @@ function rulersTime(P, rs, roles, zoom) {
 function rulers(P) {
   const rs = P.rulers || []; if (!rs.length) return `<p class="dim">${t('ru.none')}</p>`;
   const roles = ROLE_ORDER.filter(r => rs.some(x => x.role === r)), dated = rs.some(r => has(r.start));
-  return `<div class="ctl">${dated ? `<div class="seg" role="group" id="ru-view"><button type="button" data-v="cols" aria-pressed="true">${t('ru.cols')}</button><button type="button" data-v="list" aria-pressed="false">${t('ru.list')}</button></div>` : ''}
-    ${roles.length > 1 ? `<div class="chipset" role="group" aria-label="${t('ru.offices')}">${roles.map(r => `<button type="button" data-role="${r}" aria-pressed="true"><i class="dot r-${r}"></i>${esc(en('ruler_role', r))}<span class="n">${rs.filter(x => x.role === r).length}</span></button>`).join('')}</div>` : ''}
-    <label class="fld grow"><input type="search" id="ru-q" placeholder="${t('ru.find')}" aria-label="${t('ru.find')}"></label>
+  return `<div class="ru-bar">${dated ? `<div class="vsw sm" role="group" id="ru-view"><button type="button" data-v="cols" aria-pressed="true">${t('ru.cols')}</button><button type="button" data-v="list" aria-pressed="false">${t('ru.list')}</button></div>` : ''}
+    ${roles.length > 1 ? `<div class="ru-roles" role="group" aria-label="${t('ru.offices')}">${roles.map(r => `<button type="button" data-role="${r}" aria-pressed="true"><i class="dot r-${r}"></i>${esc(en('ruler_role', r))}<span class="n">${rs.filter(x => x.role === r).length}</span></button>`).join('')}</div>` : ''}
+    <span class="ru-f"><input type="search" class="uline" id="ru-q" placeholder="${t('ru.find')}" aria-label="${t('ru.find')}">
     <span class="ru-opts"><label class="chk"><input type="checkbox" id="ru-notes"> ${t('ru.notes')}</label>
-    <label class="chk"><input type="checkbox" id="ru-src"> ${t('ru.src')}</label></span></div>
-    <p class="hint-scroll" id="ru-hint">${t('hint.cols')}</p><div id="ru-out"></div><div class="more" id="ru-more"></div>`;
+    <label class="chk"><input type="checkbox" id="ru-src"> ${t('ru.src')}</label></span></span></div>
+    <div id="ru-out"></div><div class="more" id="ru-more"></div>`;
 }
 const rkey = r => r.start ?? r.end ?? 1e9;
 function wireRulers(P, root) {
@@ -470,18 +417,17 @@ function wireRulers(P, root) {
       wrap.addEventListener('keydown', ev => { if (ev.key === 'Escape') pop.hidden = true; });
     } else {
       const nc = o.notes || o.src;            // the note column only when notes or sources are ticked (S520 #8)
-      out.innerHTML = `<div class="tbl-wrap" tabindex="0"><table class="tbl rulers"><thead><tr><th>${t('col.years')}</th><th>${t('col.name')}</th><th>${t('col.title')}</th>${nc ? `<th>${t('col.note')}</th>` : ''}</tr></thead><tbody>${rs.slice(0, lim).map(r => {
+      out.innerHTML = `<div class="tb-wrap" tabindex="0"><table class="all ru-t"><thead><tr><th>${t('col.years')}</th><th>${t('col.name')}</th><th>${t('col.title')}</th>${nc ? `<th>${t('col.note')}</th>` : ''}</tr></thead><tbody>${rs.slice(0, lim).map(r => {
         const inc = incumbent(P, r), n = rnote(r), len = has(r.start) && (has(r.end) || inc) ? endOf(r.end) - r.start : null;
         return `<tr class="${inc ? 'now' : ''}"><td class="yrs"><b>${frRuler(r, inc)}</b>${len > 0 ? `<span class="len">${t('ru.len', len)}</span>` : ''}</td>
         <td><span class="ruler-name">${esc(L(r))}</span>${other(r) ? ` <span class="alt">${esc(other(r))}</span>` : ''}${r.acting ? ` <span class="acting">${t('p.acting')}</span>` : ''}${L(r, 'alt_name') ? `<div class="alt">${esc(L(r, 'alt_name'))}</div>` : ''}</td>
-        <td><span class="role r-${r.role}">${esc(term('titles', r.title) || en('ruler_role', r.role))}</span></td>
+        <td class="ti"><i class="dot r-${r.role}"></i>${esc(term('titles', r.title) || en('ruler_role', r.role))}</td>
         ${nc ? `<td class="rn">${o.notes && n.text ? esc(n.text) : ''}${o.src && n.cite ? `<div class="cite">${esc(n.cite)}</div>` : ''}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>`;
       left = rs.length - lim;
     }
-    root.querySelector('#ru-hint').hidden = !time;
     root.querySelector('.ru-opts').hidden = time;          // notes and sources belong to the list
     const m = root.querySelector('#ru-more');
-    m.innerHTML = left > 0 ? `<button type="button" class="btn ghost">${t('tbl.more', left)}</button>` : '';
+    m.innerHTML = left > 0 ? `<button type="button" class="plain">${t('tbl.more', left)}</button>` : '';
     m.firstChild && (m.firstChild.onclick = () => { lim += 1000; render(); });
   };
   root.querySelectorAll('[data-role]').forEach(b => b.onclick = () => {
@@ -489,6 +435,7 @@ function wireRulers(P, root) {
   viewBox?.querySelectorAll('button').forEach(b => b.onclick = () => { view = b.dataset.v; viewBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
     lim = 80; render(); });
   for (const id of ['#ru-q', '#ru-notes', '#ru-src']) root.querySelector(id).addEventListener(id === '#ru-q' ? 'input' : 'change', render);
+  if (S.findRuler) { root.querySelector('#ru-q').value = S.findRuler; S.findRuler = null; }       // S555: a ruler chosen in the search palette
   render();
 }
 
@@ -531,11 +478,11 @@ function relations(P) {
   const notes = noted.length ? `<details class="fold"><summary>${t('rl.notes', noted.length)}</summary><ul class="rl-notes">${noted.sort((x, y) => KORDER.indexOf(x.kind) - KORDER.indexOf(y.kind) || x.x0 - y.x0).map(l =>
     `<li><span class="num">${when(l)}</span> ${plink(l.o)} <span class="rolet">${esc(relLabel(l.r.type, l.dir))}</span><p>${esc(L(l.r, 'note'))}</p></li>`).join('')}</ul></details>` : '';
   return `${strip}
-    <div class="rl"><div class="rl-axis"><span class="rl-name"></span><span class="rl-track">${tk.map(v => `<span style="left:${pct(v)}%">${fy(v)}</span>`).join('')}</span><span class="rl-type"></span></div>
+    <div class="rl" style="--ps:${pct(ps)}%;--pe:${pct(pe)}%"><div class="rl-axis"><span class="rl-name"></span><span class="rl-track">${tk.map(v => `<span${pct(v) < 8 || pct(v) > 92 ? ' class="edge"' : ''} style="left:${pct(v)}%">${fy(v)}</span>`).join('')}</span><span class="rl-type"></span></div>
     <div class="rl-body"><div class="rl-bg"><span class="rl-name"></span><span class="rl-track"><i class="rl-self${pct(ps) < 4 ? ' at-l' : ''}${pct(pe) > 96 ? ' at-r' : ''}" style="left:${pct(ps)}%;width:${pct(pe) - pct(ps)}%"><b class="s">${fy(ps)}</b><b class="e">${P.end == null ? t('present') : fy(pe)}</b></i>${tk.map(v => `<i class="rl-tick" style="left:${pct(v)}%"></i>`).join('')}</span><span class="rl-type"></span></div>
     ${KORDER.filter(k => lanes[k]).map(k => `<div class="rl-group k-${k}"><h3>${t('rel.' + k)}<span class="n">${lanes[k].length}</span></h3>${[...lanes[k]].sort((x, y) => x.x0 - y.x0).map(lane).join('')}</div>`).join('')}
     </div></div>
-    <p class="small dim">${t('rl.legend')}</p>${notes}`;
+    ${notes}`;
 }
 function unionsBlock(P) {
   return `<section class="rel rel-union"><h3>${t('sec.unions')}<span class="n">${P.unions.length}</span></h3><ul>${P.unions.map(u => `<li><span class="ry num">${(u.ranges || []).map(r => fr(r.start, r.end)).join(', ')}</span>
@@ -564,7 +511,7 @@ function events(P) {
   const phs = P.phases?.length ? P.phases : [{ start: P.start, end: P.end }];
   let out = `<div class="ctl"><span class="evleg"><i class="mk ek-pol"></i>${t('ek.pol')}<i class="mk ek-war"></i>${t('ek.war')}<i class="mk ek-ter"></i>${t('ek.ter')}<i class="mk ek-dip"></i>${t('ek.dip')}<i class="mk ek-soc"></i>${t('ek.soc')}<i class="mk ek-der"></i>${t('ek.der')}</span></div>`;
   let cur = null, buf = '', n = 0;
-  const openAll = tl.length <= 60;
+  const openAll = true;                             // S558 (Xuhui): every phase's events are open; a press on a heading folds them
   const flush = () => { if (cur) out += `<details class="ev-phase"${openAll ? ' open' : ''}><summary>${scoreBlock(cur.score, 'sm')}<span>${esc(L(cur) || label(P))}</span><span class="yrs num">${fr(cur.start, cur.end)}</span><span class="n">${n}</span></summary>${buf}</details>`; buf = ''; n = 0; };
   for (const e of tl) {
     const ph = phs.slice().reverse().find(p => p.start <= e.year) || phs[0];
@@ -589,10 +536,12 @@ function events(P) {
 function names(P) {
   if (!P.names?.length) return '';
   const order = ['official', 'native', 'conventional', 'historiographic', 'alternative'];   // native: own-language official names (S535)
-  return `<div class="tbl-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${t('col.name')}</th><th>${t('col.type')}</th><th>${t('col.years')}</th><th>${t('col.note')}</th></tr></thead><tbody>
-    ${[...P.names].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || (a.start ?? -1e9) - (b.start ?? -1e9)).map(n => `<tr>
-      <td><span class="ruler-name">${esc(L(n))}</span>${other(n) ? ` <span class="alt">${esc(other(n))}</span>` : ''}</td><td><span class="role nt-${n.type}">${esc(en('name_type', n.type).replace(/ name$/, ''))}</span></td>
-      <td class="yrs">${has(n.start) ? `<b>${fr(n.start, n.end)}</b>` : ''}</td><td class="rn">${esc(L(n, 'note'))}</td></tr>`).join('')}
+  // the roles are written out because a phone lays each row out as a block (site.css), which takes a table's meaning away from a screen reader
+  const hd = k => `<th role="columnheader">${t(k)}</th>`;
+  return `<div class="tb-wrap" tabindex="0"><table class="all nm-t" role="table"><thead role="rowgroup"><tr role="row">${hd('col.name')}${hd('col.type')}${hd('col.years')}${hd('col.note')}</tr></thead><tbody role="rowgroup">
+    ${[...P.names].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || (a.start ?? -1e9) - (b.start ?? -1e9)).map(n => `<tr role="row">
+      <td role="cell" class="nn"><span class="ruler-name">${esc(L(n))}</span>${other(n) ? ` <span class="alt">${esc(other(n))}</span>` : ''}</td><td role="cell" class="ty">${esc(en('name_type', n.type).replace(/ name$/, ''))}</td>
+      <td role="cell" class="yrs num">${has(n.start) ? fr(n.start, n.end) : ''}</td><td role="cell" class="rn">${esc(L(n, 'note'))}</td></tr>`).join('')}
     </tbody></table></div>`;
 }
 function flags(P) {
@@ -603,24 +552,44 @@ function flags(P) {
     ${L(f, 'note') ? `<p>${esc(L(f, 'note'))}</p>` : ''}</figcaption></figure>`).join('')}</div>`;
 }
 function sources(P) {
-  const ss = Object.entries(P.sources || {});
-  const ext = [P.enwiki && `<a class="chip" href="https://en.wikipedia.org/wiki/${encodeURIComponent(P.enwiki.replace(/ /g, '_'))}" rel="noopener">Wikipedia</a>`,
-               P.wikidata && `<a class="chip" href="https://www.wikidata.org/wiki/${P.wikidata}" rel="noopener">Wikidata</a>`].filter(Boolean);
+  const ss = Object.entries(P.sources || {}), rows = [], row = (k, v) => rows.push(`<div><dt>${k}</dt><dd>${v}</dd></div>`);
+  // S534 (item 5): the evidence level, moved here from under the name; S557: as a labelled row, the polity's own level only
+  row(t('p.tier'), `${tierMark(P.evidence_tier, 'inl')}${esc(t('ev.' + P.evidence_tier))}`);
+  const ext = [P.enwiki && `<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(P.enwiki.replace(/ /g, '_'))}" rel="noopener">Wikipedia</a>`,
+               P.wikidata && `<a href="https://www.wikidata.org/wiki/${P.wikidata}" rel="noopener">Wikidata</a>`].filter(Boolean);
+  if (ext.length) row(t('ref.links'), `<span class="ref-links">${ext.join('')}</span>`);
   const note = P.note_place === 'sources' ? (P[`note_${S.lang}`] || P.note_en) : '';
-  // S534 (item 5): the evidence level, moved here from under the name
-  const ev = `<div class="ev-line"><span class="k">${t('p.tier')}</span>${['A', 'B', 'C'].map(x => `<span class="ev-step${x === P.evidence_tier ? ' on' : ''}">${x === 'A' ? '' : tierMark(x, 'inl')}${esc(en('evidence_tier', x))}</span>`).join('')}<p class="small dim">${esc(t('ev.' + P.evidence_tier))}</p></div>`;
-  // the reference links and the note on coverage sit here, not under the heading (S520 #4, D4 b)
-  return `${ev}${ext.length || note ? `<div class="src-top">${ext.length ? `<div class="chips">${ext.join('')}</div>` : ''}${note ? `<p class="note-box">${esc(note)}</p>` : ''}</div>` : ''}
-    <details class="fold"><summary>${t('p.spannotes')}</summary>${P.spans.map(s => `<p class="note-box"><b class="num">${fr(s.start, s.end, s.start_precision, s.end_precision)}</b> ${esc(L(s, 'note'))}</p>`).join('')}</details>
-    <details class="fold"><summary>${t('p.srclist', ss.length)}</summary><ol class="src">${ss.map(([k, s]) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.citation || s.url)}</a>` : esc(s.citation)}${s.accessed ? ` <span class="faint">(${esc(s.accessed)})</span>` : ''}</li>`).join('')}</ol></details>
-    ${P.cliopatria?.length ? `<p class="small dim">${t('p.clio')}: ${P.cliopatria.map(c => `${esc(c.name)} <span class="faint">(${esc(en('crosswalk_relation', c.relation))})</span>`).join('; ')}</p>` : ''}`;
+  if (note) row(t('col.note'), esc(note));
+  if (P.cliopatria?.length) row(t('p.clio'), P.cliopatria.map(c => `${esc(c.name)}<span class="x">${esc(en('crosswalk_relation', c.relation))}</span>`).join(S.lang === 'zh' ? '；' : '; '));
+  // notes open on demand (rule 4): how each span was dated, under its years; the list of sources under its count
+  const dated = (P.spans || []).filter(sp => L(sp, 'note'));
+  if (dated.length) row(t('ref.dating'), dated.map(sp => `<details class="ref-d"><summary><span class="num">${fr(sp.start, sp.end, sp.start_precision, sp.end_precision)}</span></summary><p>${esc(L(sp, 'note'))}</p></details>`).join(''));
+  if (ss.length) row(t('ref.cited'), `<details class="ref-d"><summary><span class="num">${ss.length}</span></summary><ol class="src">${ss.map(([k, x]) => `<li>${x.url ? `<a href="${esc(x.url)}" rel="noopener">${esc(x.citation || x.url)}</a>` : esc(x.citation)}${x.accessed ? ` <span class="faint">(${esc(x.accessed)})</span>` : ''}</li>`).join('')}</ol></details>`);
+  return `<dl class="ref-kv">${rows.join('')}</dl>`;
+}
+
+// ---------- reference: names, flags, sources (S554 D5 d) ----------
+function reference(P) {
+  return [['names', names(P)], ['flags', flags(P)], ['sources', sources(P)]].filter(x => x[1])
+    .map(([k, h]) => `<section class="ref-s" id="ref-${k}"><h2>${t('sec.' + k)}</h2>${h}</section>`).join('');
 }
 
 // ---------- page ----------
-// The sections are tabs (Xuhui, S390): #/polity/P00681/rulers opens one; #/polity/P00681/1592 opens the chronicle at a year.
+// The sections are tabs (Xuhui, S390; the set of S554 E2 a): #/polity/P00681/rulers opens one; #/polity/P00681/1592 opens the
+// Timeline at a year. Every tab is a history entry (design rule 6); while the same polity stays on the screen, Back and
+// Forward only change the tab and the year, and the year chosen is kept from tab to tab (the Map tab shares it).
+const TABS = ['timeline', 'map', 'profile', 'rulers', 'relations', 'events', 'reference'];
+const OLD_TAB = { chron: 'timeline', rating: 'timeline', names: 'reference', flags: 'reference', sources: 'reference' };   // Version 2 addresses
+let LIVE = null;
 route(/^\/polity\/(P\d{5})(?:\/(-?\d+))?(?:\/([a-z]+))?$/, async (m, main, live) => {
   await core();
-  const id = m[1];
+  const id = m[1], want = OLD_TAB[m[3]] || m[3], theme = document.documentElement.dataset.theme || 'light';
+  if (LIVE && LIVE.id === id && LIVE.lang === S.lang && LIVE.theme === theme && main.contains(LIVE.root)) {
+    if (m[2] !== undefined) LIVE.setYear(+m[2]);
+    LIVE.show(LIVE.present.includes(want) ? want : LIVE.present[0], false, m[3]);
+    return;
+  }
+  LIVE = null;
   const P = await loadPolity(id);
   if (!P) {
     const ret = await load('retired');
@@ -630,53 +599,73 @@ route(/^\/polity\/(P\d{5})(?:\/(-?\d+))?(?:\/([a-z]+))?$/, async (m, main, live)
   if (!live()) return;
   document.title = `${label(P)} · Historical Polities`;
   const parts = {
-    chron: `<p class="hint-scroll">${t('hint.chron')}</p><div class="chron" id="chron" tabindex="0" role="region" aria-label="${t('sec.chron')}"></div><div class="readout" id="readout" aria-live="polite"></div>`,
+    timeline: timeline(P),
     map: S.data.meta?.counts?.mapped_polities ? '<div id="pmap"></div>' : '',        // Stage 5f (S528): the polity through its years on a map
-    rating: ratings(P),
     profile: profile(P),
     rulers: rulers(P),
     relations: relations(P) + (P.unions?.length ? unionsBlock(P) : ''),
     events: events(P),
-    names: names(P),
-    flags: flags(P),
-    sources: sources(P),
+    reference: reference(P),
   };
-  const present = Object.keys(parts).filter(k => parts[k]);
-  const count = { rulers: P.rulers?.length, events: (P.timeline || []).filter(e => e.kind === 'event').length, flags: P.flags?.length, names: P.names?.length, relations: P.relations?.length };
-  let tab = present.includes(m[3]) ? m[3] : present[0];
-  main.innerHTML = `<article class="page">${header(P)}
-    <nav class="toc tabs" role="tablist" aria-label="${t('p.toc')}">${present.map(k => `<a href="#/polity/${id}/${k}" role="tab" data-sec="${k}" aria-selected="${k === tab}">${t('sec.' + k)}${count[k] ? `<span class="n">${fmtNum(count[k], 0)}</span>` : ''}</a>`).join('')}</nav>
-    ${present.map(k => `<section class="blk" id="s-${k}" role="tabpanel"${k === tab ? '' : ' hidden'}><h2 class="sr-only">${t('sec.' + k)}</h2>${parts[k]}</section>`).join('')}</article>`;
-  const ro = main.querySelector('#readout'), toc = main.querySelector('.toc');
+  const present = TABS.filter(k => parts[k]);
+  let tab = present.includes(want) ? want : present[0];
+  main.innerHTML = `<article class="page wide pp" data-id="${id}">${header(P)}
+    <nav class="ptabs" role="tablist" aria-label="${t('p.toc')}">${present.map(k => `<a href="#/polity/${id}/${k}" role="tab" data-sec="${k}" aria-selected="${k === tab}">${t('tab.' + k)}</a>`).join('')}<span class="bar"></span></nav>
+    ${present.map(k => `<section class="pp-panel" id="s-${k}" role="tabpanel" aria-label="${t('tab.' + k)}"${k === tab ? '' : ' hidden'}>${parts[k]}</section>`).join('')}</article>`;
+  const root = main.querySelector('.pp'), toc = root.querySelector('.ptabs'), bar = toc.querySelector('.bar'), q = s => root.querySelector(s);
+  const E = endOf(P.end), clamp = y => Math.max(P.start, Math.min(E, y));
   const peak = (P.phases || []).reduce((a, b) => (b.score ?? 0) > (a?.score ?? -1) ? b : a, null);
-  let year = m[2] !== undefined ? +m[2] : peak ? Math.round((peak.start + endOf(peak.end)) / 2) : P.start;
-  const pbHost = main.querySelector('#pb-host'); let pbW = 0, pm = null;
+  const st = { year: clamp(m[2] !== undefined ? +m[2] : peak ? Math.round((peak.start + endOf(peak.end)) / 2) : P.start) };
+  // the Timeline: the readout follows the pointer over the band; a press keeps the year, and the address follows it
+  const atEl = q('#at');
+  const showYear = (y, kept) => {
+    atEl.innerHTML = atHtml(P, y);
+    const i = (P.phases || []).indexOf(phaseAt(P, y)); root.querySelectorAll('.phases .item').forEach(n => n.classList.toggle('cur', +n.dataset.ph === i));
+    if (kept && tab === 'timeline') replaceHash(`#/polity/${id}/${y}`);
+  };
+  const ribbon = makeRibbon(q('#ribbon'), P, st, showYear);
+  q('.phases')?.addEventListener('click', ev => {
+    const b = ev.target.closest('.row'); if (!b) return;
+    const fold = b.nextElementSibling, open = !fold.classList.contains('open');
+    fold.classList.toggle('open', open); fold.setAttribute('aria-hidden', String(!open)); b.setAttribute('aria-expanded', String(open));
+  });
+  const flash = evId => {                           // an event named in the readout opens in the Events tab
+    const el = document.getElementById('ev-' + evId); if (!el) return;
+    el.closest('.ev-phase')?.setAttribute('open', ''); el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600);
+  };
+  atEl.addEventListener('click', ev => { const a = ev.target.closest('a[data-ev]'); if (!a) return; ev.preventDefault(); show('events', true); flash(a.dataset.ev); });
+  q('.pp-nb')?.addEventListener('click', ev => { const n = q('#pp-note'), open = n.hidden; n.hidden = !open; ev.currentTarget.setAttribute('aria-expanded', String(open)); });
+  const pbHost = q('#pb-host'); let pbW = 0, pm = null;
   const drawPf = force => { if (pbHost && pbHost.clientWidth && (force || Math.abs(pbHost.clientWidth - pbW) > 20)) { pbW = pbHost.clientWidth; drawProfile(pfView(P), pbHost); } };
-  const draw = () => { const c = main.querySelector('#chron'); if (!c.clientWidth) return; chronicle(P, c, y => { year = y; ro.innerHTML = readoutHtml(P, y); })(year); };
-  const show = (k, push) => {
+  const placeBar = () => {                          // the line under the open tab; where the row of tabs is wider than the screen, the open tab is brought into it
+    const a = toc.querySelector('[aria-selected="true"]'); if (!a) return; bar.style.width = a.offsetWidth + 'px'; bar.style.transform = `translateX(${a.offsetLeft}px)`;
+    intoRow(toc, a);
+  };
+  function show(k, push, raw) {
     tab = k;
     toc.querySelectorAll('a').forEach(a => a.setAttribute('aria-selected', a.dataset.sec === k));
-    main.querySelectorAll('section.blk').forEach(sec => sec.hidden = sec.id !== 's-' + k);
-    if (k === 'chron') draw();
-    if (k === 'map') { pm = pm || polityMap(main.querySelector('#pmap'), P, { getYear: () => year, setYear: y => { year = y; } }); pm.show(); }
+    root.querySelectorAll('.pp-panel').forEach(sec => sec.hidden = sec.id !== 's-' + k);
+    placeBar();
+    if (k === 'timeline') { ribbon.paint(); ribbon.set(st.year); }
+    if (k === 'map') { pm = pm || polityMap(q('#pmap'), P, { getYear: () => st.year, setYear: y => { st.year = clamp(y); } }); pm.show(); }
     if (k === 'profile') drawPf();
-    if (push) { replaceHash(`#/polity/${id}/${k}`); if (toc.getBoundingClientRect().top < 62) window.scrollTo(0, window.scrollY + main.querySelector('#s-' + k).getBoundingClientRect().top - 112); }
-  };
-  toc.querySelectorAll('a').forEach(a => a.onclick = ev => { ev.preventDefault(); show(a.dataset.sec, true); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
-  main.querySelector('#chron').addEventListener('hp-event', ev => {       // a click on an event dot in the chronicle opens it in the Events tab
-    const el = document.getElementById('ev-' + ev.detail); if (!el) return;
-    show('events', true); el.closest('.ev-phase')?.setAttribute('open', ''); el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600);
-  });
-  show(tab, false);
-  const why = main.querySelector('#why'), btns = [...main.querySelectorAll('.rs button')];
-  if (why && btns.length) {
-    const pick = b => { btns.forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); why.innerHTML = whyHtml(P, b.dataset.ph, b.dataset.d); };
-    btns.forEach(b => b.onclick = () => pick(b));
+    if (k === 'rulers' && S.findRuler) { const inp = q('#ru-q'); if (inp) { inp.value = S.findRuler; S.findRuler = null; inp.dispatchEvent(new Event('input')); } }
+    if (push) { pushHash(`#/polity/${id}/${k}`); if (toc.getBoundingClientRect().top < 4) window.scrollTo(0, window.scrollY + q('#s-' + k).getBoundingClientRect().top - toc.offsetHeight - 12); }
+    if (k === 'reference' && OLD_TAB[raw] === 'reference') q('#ref-' + raw)?.scrollIntoView();        // an old address of Names, Flags or Sources
   }
-  wireRulers(P, main);
-  wireScope(P, main, () => drawPf(true));
-  main.querySelectorAll('.rl-lane').forEach(a => { a.onmousemove = ev => tip(`<b>${esc(a.dataset.lab)}</b>${a.dataset.note ? `<br>${esc(a.dataset.note)}` : ''}`, ev); a.onmouseleave = () => tip(null); });
-  let w = main.querySelector('#chron').clientWidth;
-  const obs = new ResizeObserver(() => { if (!live()) return obs.disconnect(); const c = main.querySelector('#chron'); if (c && c.clientWidth && Math.abs(c.clientWidth - w) > 20) { w = c.clientWidth; draw(); } if (tab === 'profile') drawPf(); });
-  obs.observe(main.querySelector('#chron')); if (pbHost) obs.observe(pbHost);
+  toc.querySelectorAll('a').forEach(a => a.onclick = ev => { ev.preventDefault(); if (a.dataset.sec !== tab) show(a.dataset.sec, true); else intoRow(toc, a); });
+  wireRulers(P, root);
+  wireScope(P, root, () => drawPf(true));
+  root.querySelectorAll('.rl-lane').forEach(a => { a.onmousemove = ev => tip(`<b>${esc(a.dataset.lab)}</b>${a.dataset.note ? `<br>${esc(a.dataset.note)}` : ''}`, ev); a.onmouseleave = () => tip(null); });
+  show(tab, false, m[3]);
+  LIVE = { id, root, present, lang: S.lang, theme, show, setYear: y => { st.year = clamp(y); if (tab === 'timeline') ribbon.set(st.year); } };
+  document.fonts?.ready.then(() => { if (live()) placeBar(); });
+  let w = root.clientWidth;
+  const obs = new ResizeObserver(() => {
+    if (!live() || !root.isConnected) return obs.disconnect();
+    root.style.setProperty('--pp-top', toc.offsetHeight + 'px');
+    if (Math.abs(root.clientWidth - w) > 4) { w = root.clientWidth; placeBar(); if (tab === 'timeline') ribbon.paint(); }
+    if (tab === 'profile') drawPf();
+  });
+  obs.observe(root); if (pbHost) obs.observe(pbHost);
 }, null);

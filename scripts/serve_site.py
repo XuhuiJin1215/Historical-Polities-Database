@@ -9,6 +9,8 @@ Usage (from the repo root, after `python scripts/build.py`):
 Windows may ask once whether Python may use the network: allow it on *private* networks only. Stop with Ctrl+C;
 nothing stays open afterwards.
 
+Every file is sent with `Cache-Control: no-store` (S556), so a reload always shows the files as they are now.
+
 Serves `site/` and maps `/data/` to `../build/data/` and `/media/` to `../build/media/` (the folders build.py and
 fetch_media.py write to), so nothing generated is copied into the repository; `/geo/` to `geo/` (map geometry, S524).
 """
@@ -28,6 +30,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 rel = http.server.SimpleHTTPRequestHandler.translate_path(self, '/' + p[len(prefix):])
                 return os.path.join(root, os.path.relpath(rel, self.directory))
         return super().translate_path(path)
+    def end_headers(self):
+        # S556: the browser must not keep a preview's files. Without this it reuses a script it fetched days ago (it guesses
+        # from the file's age how long a copy stays good) beside a stylesheet changed today: the old page in the new styles.
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
     def log_message(self, *a):
         pass
 

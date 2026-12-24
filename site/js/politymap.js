@@ -4,7 +4,7 @@
 // hatched, the larger entities Cliopatria draws it in (outline rows) dashed, its largest extent dotted; a year slider, a
 // strip of key years (first, peak, last, phase starts with a >= 10 % change; build.py → polity file `map.ky`) and the area
 // over time (Cliopatria's own area of the drawn shapes, `map.ka`, against our recorded area per phase).
-import { S, t, load, term, en, esc, fy, fr, L, endOf, tip, sheet, TOUCH, go, fmtArea, scoreBlock, gstrip, svgEl, linScale, replaceHash } from './app.js';
+import { S, t, load, term, en, esc, fy, fr, L, endOf, tip, sheet, TOUCH, go, fmtArea, scoreBlock, gstrip, svgEl, linScale, replaceHash, closeOutside } from './app.js';
 import { geoEqualEarth, geoPath, geoGraticule10 } from './vendor/geo-lib.js';
 import { loadBase, shapes, circle, stateColour, rgb, css, usePieces, hatchedAt } from './yearmap.js';
 
@@ -35,28 +35,30 @@ export function polityMap(host, P, { getYear, setYear }) {
   const lo = P.start, hi = endOf(P.end), me = S.byId?.[P.id] || { id: P.id, en: P.label_en, zh: P.label_zh };
   const KA = P.map?.ka || {}, KN = P.map?.kn || {}, KY = P.map?.ky || [];
   const colour = () => rgb(stateColour(P.lineage?.id || P.id));
+  // S558 (S557 D8 b): the tab is laid out like the Timeline — the year read out at a fixed height (year, phase with its score and
+  // grades, labelled lines), the slider with one Layers menu, the map across the page, then key years and the area chart
   host.innerHTML = `<div class="pm">
+    <div class="at pm-at" aria-live="polite"><div class="yr num"><span class="pm-yv"></span><small class="pm-yn"></small></div><div class="lines pm-ro"></div></div>
     <div class="pm-ctl">
-      <div class="pm-yr"><b class="pm-yv num"></b><span class="pm-yn"></span></div>
       <div class="pm-slide">
-        <button type="button" class="btn ghost pm-b" data-step="pc" aria-label="${t('pm.prevc')}" title="${t('pm.prevc')}">«</button>
-        <button type="button" class="btn ghost pm-b" data-step="-1" aria-label="${t('pm.prev1')}" title="${t('pm.prev1')}">‹</button>
-        <input type="range" class="pm-range" min="${lo}" max="${hi}" step="1" aria-label="${t('pm.slider')}">
-        <button type="button" class="btn ghost pm-b" data-step="1" aria-label="${t('pm.next1')}" title="${t('pm.next1')}">›</button>
-        <button type="button" class="btn ghost pm-b" data-step="nc" aria-label="${t('pm.nextc')}" title="${t('pm.nextc')}">»</button>
+        <button type="button" class="pm-b" data-step="pc" aria-label="${t('pm.prevc')}" title="${t('pm.prevc')}">«</button>
+        <button type="button" class="pm-b" data-step="-1" aria-label="${t('pm.prev1')}" title="${t('pm.prev1')}">‹</button>
+        <span class="pm-rg"><input type="range" class="pm-range" min="${lo}" max="${hi}" step="1" aria-label="${t('pm.slider')}">
+          <span class="pm-ends num"><span>${fy(lo)}</span><span>${P.end === null || P.end === undefined ? t('present') : fy(hi)}</span></span></span>
+        <button type="button" class="pm-b" data-step="1" aria-label="${t('pm.next1')}" title="${t('pm.next1')}">›</button>
+        <button type="button" class="pm-b" data-step="nc" aria-label="${t('pm.nextc')}" title="${t('pm.nextc')}">»</button>
       </div>
-      <div class="pm-ends faint small num"><span>${fy(lo)}</span><span>${P.end === null || P.end === undefined ? t('present') : fy(hi)}</span></div>
+      <details class="rp pm-ly"><summary><span>${t('m.layers')}</span></summary><div class="rp-panel">${TOGGLES.map(([k, s]) => `<label><input type="checkbox" data-o="${k}"${PM[k] ? ' checked' : ''}><span>${t(s)}</span></label>`).join('')}</div></details>
     </div>
     <div class="ym-frame pm-frame"><canvas class="ym-cv" role="img"></canvas>
       <span class="ym-zoom"><button type="button" data-z="in" aria-label="${t('m.zin')}" title="${t('m.zin')}">+</button><button type="button" data-z="out" aria-label="${t('m.zout')}" title="${t('m.zout')}">−</button><button type="button" data-z="fit" aria-label="${t('pm.zfit')}" title="${t('pm.zfit')}">⟲</button></span>
       <div class="ym-hint" hidden></div><p class="ym-load faint small" hidden>${t('loading')}</p></div>
-    <div class="pm-opts">${TOGGLES.map(([k, s]) => `<label class="chk"><input type="checkbox" data-o="${k}"${PM[k] ? ' checked' : ''}> ${t(s)}</label>`).join('')}</div>
     <div class="ym-legend pm-legend"></div>
-    <div class="pm-ro" aria-live="polite"></div>
-    ${KY.length ? `<h3 class="pm-h">${t('pm.strip')}</h3><div class="pm-strip">${KY.map(([y, c]) => `<button type="button" class="pm-key" data-y="${y}" aria-pressed="false"><canvas aria-hidden="true"></canvas><span class="pm-kc"><b class="num">${fy(y)}</b><span>${reasons(y, c)}</span><span class="faint">${ourArea(y) !== null ? t('pm.rec', fmtArea(ourArea(y))) : ''}</span></span></button>`).join('')}</div>` : ''}
+    ${KY.length ? `<h3 class="pm-h">${t('pm.strip')}</h3><div class="pm-strip">${KY.map(([y, c]) => `<button type="button" class="pm-key" data-y="${y}" aria-pressed="false"><canvas aria-hidden="true"></canvas><span class="pm-kc"><b class="num">${fy(y)}</b><span>${reasons(y, c)}</span><span class="pm-ka num">${ourArea(y) !== null ? fmtArea(ourArea(y)) : ''}</span></span></button>`).join('')}</div>` : ''}
     <h3 class="pm-h">${t('pm.chart')}</h3><div class="pm-chart" tabindex="0" role="group" aria-label="${t('pm.chart')}"></div>
     <details class="fold ym-how"><summary>${t('m.how')}</summary><div class="ym-how-b"></div></details>
   </div>`;
+  closeOutside(host.querySelector('.pm-ly'));
   const $ = s => host.querySelector(s);
   const frame = $('.pm-frame'), cv = $('canvas.ym-cv'), ctx = cv.getContext('2d'), range = $('.pm-range');
   const pick = document.createElement('canvas'), pctx = pick.getContext('2d', { willReadFrequently: true });
@@ -187,13 +189,13 @@ export function polityMap(host, P, { getYear, setYear }) {
   function trace(c, pth, it) { c.beginPath(); if (it.fs) for (const e of it.fs) pth(e.f); else if (it.circ) pth(it.circ.f); }
   function draw() {
     if (!B || !W) return;
-    const C = { paper: css('--paper'), land: css('--card'), sea: css('--paper-2'), ink: css('--ink'), ink2: css('--ink-2'), ink3: css('--ink-3'), rule: css('--rule'), blue: css('--blue') };
+    const C = { paper: css('--paper'), land: css('--map-land'), sea: css('--map-sea'), coast: css('--map-coast'), ink: css('--ink'), ink2: css('--ink-2'), ink3: css('--ink-3'), rule: css('--rule'), blue: css('--blue') };
     const mine = colour(), lw = px => px / k;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * tx, dpr * ty);
     ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = C.sea; ctx.fill();
     ctx.beginPath(); path(grat); ctx.strokeStyle = C.rule; ctx.globalAlpha = .55; ctx.lineWidth = lw(.5); ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.beginPath(); path(B.land); ctx.fillStyle = C.land; ctx.fill();
+    ctx.beginPath(); path(B.land); ctx.fillStyle = C.land; ctx.fill(); ctx.strokeStyle = C.coast; ctx.lineWidth = lw(.7); ctx.stroke();
     ctx.beginPath(); path(B.lakes); ctx.fillStyle = C.sea; ctx.fill();
     ctx.beginPath(); path(B.rivers); ctx.strokeStyle = C.blue; ctx.globalAlpha = .28; ctx.lineWidth = lw(.6); ctx.stroke(); ctx.globalAlpha = 1;
     for (const it of items) if (it.role === 'oth' && vis(it)) {             // the other polities of the year: grey
@@ -249,7 +251,7 @@ export function polityMap(host, P, { getYear, setYear }) {
     if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) return false;
     if (placed.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3])) return false;
     placed.push(b);
-    ctx.strokeStyle = C.paper; ctx.lineWidth = 3; ctx.globalAlpha = .88; ctx.strokeText(txt, at[0], at[1]); ctx.globalAlpha = 1;
+    ctx.strokeStyle = C.paper; ctx.lineWidth = 2.6; ctx.globalAlpha = .82; ctx.strokeText(txt, at[0], at[1]); ctx.globalAlpha = 1;
     ctx.fillStyle = col; ctx.fillText(txt, at[0], at[1]);
     return true;
   }
@@ -268,7 +270,7 @@ export function polityMap(host, P, { getYear, setYear }) {
       const p = scr(c.pl.lon, c.pl.lat); if (!p) continue;
       capMark(p, c.pl.coord_precision || '', C, true);
       placed.push([p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5]);
-      if (PM.names) text(term('places', c.id), [p[0] + 7, p[1]], 11.5, 600, C.ink, C, placed, 'left');
+      if (PM.names) text(term('places', c.id), [p[0] + 7, p[1]], 11.5, 500, C.ink, C, placed, 'left');
     }
   }
   function lpOf(it) {
@@ -280,7 +282,7 @@ export function polityMap(host, P, { getYear, setYear }) {
   function ownName(scr, C, placed) {
     if (!own || own.mode === 'p') return;
     const lp = lpOf(own), at = lp && scr(lp[0], lp[1]);
-    if (at) text(label(me), [at[0], at[1] + (own.circ ? -14 : 0)], 14, 700, C.ink, C, placed);
+    if (at) text(label(me), [at[0], at[1] + (own.circ ? -14 : 0)], 14, S.lang === 'zh' ? 500 : 600, C.ink, C, placed);
   }
   function names(scr, C, placed) {
     const rest = items.filter(it => (it.role === 'mem' || it.role === 'oth') && it.mode !== 'p' && vis(it))
@@ -290,8 +292,8 @@ export function polityMap(host, P, { getYear, setYear }) {
       if (w < 26 || h < 10) continue;
       const lp = lpOf(it), at = lp && scr(lp[0], lp[1]); if (!at) continue;
       const txt = label(S.byId?.[it.pid]); if (!txt) continue;
-      ctx.font = `600 11px ${fam()}`; if (ctx.measureText(txt).width > w * 1.4 + 20) continue;
-      text(txt, at, it.role === 'mem' ? 11.5 : 11, it.role === 'mem' ? 600 : 500, it.role === 'mem' ? C.ink2 : C.ink3, C, placed);
+      ctx.font = `500 11.5px ${fam()}`; if (ctx.measureText(txt).width > w * 1.4 + 20) continue;
+      text(txt, at, it.role === 'mem' ? 11.5 : 11, 500, it.role === 'mem' ? C.ink2 : C.ink3, C, placed);
     }
   }
 
@@ -386,7 +388,7 @@ export function polityMap(host, P, { getYear, setYear }) {
   function nameAt(y) { const n = (P.names || []).filter(n => (n.type === 'official' || n.type === 'conventional') && n.start !== undefined && n.start !== null && inRange(n, y)); return n.length ? n[n.length - 1] : null; }
   function readout() {
     const y = year, ph = phaseAt(y), nm = nameAt(y), gap = inGap(y);
-    $('.pm-yv').textContent = fy(y) + (S.lang === 'zh' ? '年' : '');
+    $('.pm-yv').textContent = Math.abs(y) + (y < 0 ? (S.lang === 'zh' ? ' 公元前' : ' BCE') : '');
     $('.pm-yn').textContent = nm && L(nm) !== (S.lang === 'zh' ? P.label_zh : P.label_en) ? L(nm) : '';
     const V = S.data.vocab.places;
     const caps = (P.attributes?.capital || []).filter(r => inRange(r, y)).map(r => `${esc(term('places', r.value))}${V[r.value]?.coord_precision ? ` <span class="faint">(${esc(en('coord_precision', V[r.value].coord_precision))})</span>` : ''}`);
@@ -399,13 +401,14 @@ export function polityMap(host, P, { getYear, setYear }) {
     else terr = t('pm.k.p');
     const mem = items.filter(it => it.role === 'mem').map(it => S.byId?.[it.pid]).filter(Boolean);
     const ols = [...new Set(items.filter(it => it.role === 'ol').map(it => KN[it.ks[0]]).filter(Boolean))];
-    $('.pm-ro').innerHTML = `<dl class="ro-facts">
-      <div class="span2"><dt>${t('p.phase')}</dt><dd>${ph ? `${scoreBlock(ph.score, 'sm')} <b>${esc(L(ph) || '–')}</b> ${gstrip(ph.grades)}` : '–'}</dd></div>
-      <div class="span2"><dt>${t('pm.terr')}</dt><dd>${terr}</dd></div>
-      <div><dt>${t('pm.recd')}</dt><dd>${ph?.measures?.area_kkm2 !== undefined && ph?.measures?.area_kkm2 !== null ? fmtArea(ph.measures.area_kkm2) : '–'}</dd></div>
-      <div><dt>${t('p.capital')}</dt><dd>${caps.join(sep()) || '–'}</dd></div>
-      ${ols.length ? `<div class="span2"><dt>${t('pm.ol')}</dt><dd>${esc(ols.join(sep()))}</dd></div>` : ''}
-      ${mem.length ? `<div class="span2"><dt>${t('pm.t.members')}</dt><dd>${mem.map(p => `<a href="#/polity/${p.id}/${y}/map">${esc(p[S.lang])}</a>`).join(sep())}</dd></div>` : ''}</dl>`;
+    const rows = [];
+    if (caps.length) rows.push([t('p.capital'), caps.join(sep())]);
+    if (ph?.measures?.area_kkm2 !== undefined && ph?.measures?.area_kkm2 !== null) rows.push([t('pm.recd'), fmtArea(ph.measures.area_kkm2)]);
+    rows.push([t('pm.terr'), terr]);
+    if (ols.length) rows.push([t('pm.ol'), esc(ols.join(sep()))]);
+    if (mem.length) rows.push([t('pm.t.members'), mem.map(p => `<a href="#/polity/${p.id}/${y}/map">${esc(p[S.lang])}</a>`).join(sep())]);
+    $('.pm-ro').innerHTML = `${gap ? `<p class="ph"><b>${t('p.gap')}</b></p>` : ph ? `<p class="ph">${scoreBlock(ph.score)}<b>${esc(L(ph) || t('p.phase'))}</b>${gstrip(ph.grades)}<span class="num">${fr(ph.start, ph.end)}</span></p>` : ''}
+      ${rows.slice(0, 4).map(([k, v]) => `<p class="l"><i>${k}</i><span>${v}</span></p>`).join('')}`;
     host.querySelectorAll('.pm-key').forEach(b => b.setAttribute('aria-pressed', +b.dataset.y === y));
     $('.ym-how-b').innerHTML = `<p>${t('pm.how1', MJ?.near_years ?? 50)}</p><p>${t('pm.how2')}</p><p>${t('pm.how3')}</p><p class="faint small">${esc(S.lang === 'zh' ? MJ?.credit_zh || '' : MJ?.credit_en || '')}</p>`;
     chartCursor();
@@ -415,7 +418,7 @@ export function polityMap(host, P, { getYear, setYear }) {
   const thumbs = new Map();
   function drawThumbs() {
     if (!B || !ext) return;
-    const C = { land: css('--card'), sea: css('--paper-2'), ink: css('--ink'), ink3: css('--ink-3') }, mine = colour();
+    const C = { land: css('--map-land'), sea: css('--map-sea'), coast: css('--map-coast'), ink: css('--ink'), ink3: css('--ink-3') }, mine = colour();
     host.querySelectorAll('.pm-key').forEach(b => {
       const it = thumbs.get(+b.dataset.y), c = b.querySelector('canvas'), w = c.clientWidth, h = c.clientHeight; if (!w || !h) return;
       c.width = w * dpr; c.height = h * dpr; const x = c.getContext('2d'), pth = geoPath(proj, x);
@@ -423,7 +426,7 @@ export function polityMap(host, P, { getYear, setYear }) {
       const kk = Math.min(w / (bw * 1.2), h / (bh * 1.2)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
       x.setTransform(dpr * kk, 0, 0, dpr * kk, dpr * (w / 2 - cx * kk), dpr * (h / 2 - cy * kk));
       x.fillStyle = C.sea; x.fillRect(-1e4, -1e4, 2e4, 2e4);
-      x.beginPath(); pth(B.land); x.fillStyle = C.land; x.fill();
+      x.beginPath(); pth(B.land); x.fillStyle = C.land; x.fill(); x.strokeStyle = C.coast; x.lineWidth = .6 / kk; x.stroke();
       if (it && (it.fs || it.circ)) { x.beginPath(); if (it.fs) for (const e of it.fs) pth(e.f); else pth(it.circ.f); x.fillStyle = mine; x.globalAlpha = it.mode === 'f' ? .9 : .55; x.fill('evenodd'); x.globalAlpha = 1; x.strokeStyle = C.ink; x.lineWidth = .8 / kk; if (it.mode !== 'f') x.setLineDash([3 / kk, 2 / kk]); x.stroke(); x.setLineDash([]); }
       if (it && it.mode === 'p') { const p = proj([it.lon, it.lat]); if (p) { x.beginPath(); x.arc(p[0], p[1], 3 / kk, 0, 2 * Math.PI); x.fillStyle = C.ink; x.fill(); } }
     });
@@ -455,7 +458,7 @@ export function polityMap(host, P, { getYear, setYear }) {
     cur = svgEl('line', { class: 'cursor', y1: top - 2, y2: bot, visibility: 'hidden' }); svg.append(cur);
     chart.replaceChildren(svg);
     const leg = document.createElement('div'); leg.className = 'ym-lg pm-cleg';
-    leg.innerHTML = `${clio.length ? `<span>${sw(colour())}${t('pm.s.clio')}</span>` : ''}${ours.length ? `<span><i class="ln ours"></i>${t('pm.s.ours')}</span>` : ''}<span class="faint">${t('pm.s.hint')}</span>`;
+    leg.innerHTML = `${clio.length ? `<span>${sw(colour())}${t('pm.s.clio')}</span>` : ''}${ours.length ? `<span><i class="ln ours"></i>${t('pm.s.ours')}</span>` : ''}`;
     chart.append(leg);
     cx = x;
     const yearAt = ev => { const b = svg.getBoundingClientRect(), xx = (ev.clientX - b.left) * w / b.width; return xx < LAB ? null : Math.max(lo, Math.min(hi, Math.floor(x.invert(xx)))); };
@@ -478,7 +481,7 @@ export function polityMap(host, P, { getYear, setYear }) {
     year = y; setYear(y);
     range.value = y; range.setAttribute('aria-valuetext', fy(y));
     clearTimeout(hashT); hashT = setTimeout(() => replaceHash(`#/polity/${P.id}/${y}/map`), 250);
-    $('.pm-yv').textContent = fy(y) + (S.lang === 'zh' ? '年' : '');
+    $('.pm-yv').textContent = Math.abs(y) + (y < 0 ? (S.lang === 'zh' ? ' 公元前' : ' BCE') : '');
     if (W) build();
   }
   function stepBy(d) { let y = year + d; if (y === 0) y += d; setY(y); }

@@ -36,8 +36,23 @@ const covers = (row, y) => { const [a, b] = rowYears(row); return a <= y && y <=
 // (polities with each family, year by year; a click sets the year). Both read the same counts as the tree.
 const PAL = ['var(--madder)', 'var(--c-europe)', 'var(--ochre)', 'var(--verdigris)', 'var(--violet)', 'var(--c-oceania)', 'var(--c-africa)', 'var(--c-america)'];
 const TS = {};     // per axis: query, year, overview view, shape focus
+// S559 follow-up (Xuhui): a block's name is shown whole or not at all — on one line, or broken once at a space, hyphen or slash
+// (Chinese: anywhere), measured in the chart's own type; never cut short with an ellipsis. Every block's name and count can be
+// read in the line beside the view switch when the pointer or the focus is on it.
+let MC;
+const tw = s => { MC ||= Object.assign(document.createElement('canvas').getContext('2d'), { font: `600 13px ${getComputedStyle(document.body).fontFamily}` }); return MC.measureText(s).width * 1.03; };
+function fitLabel(nm, avail) {
+  if (tw(nm) <= avail) return [nm];
+  const zh = /[\u3400-\u9fff]/.test(nm); let best = null;
+  for (let i = 1; i < nm.length; i++) {
+    if (!(zh || nm[i] === ' ' || '-/'.includes(nm[i - 1]))) continue;
+    const a = nm.slice(0, i).trim(), b = nm.slice(i).trim(), w = Math.max(tw(a), tw(b));
+    if (a && b && w <= avail && (!best || w < best.w)) best = { w, l: [a, b] };
+  }
+  return best ? best.l : null;
+}
 function icicle(id0, ctx, W) {                      // nested blocks of the subtree under id0 ('' = the whole axis), four levels deep
-  const { V, n, kidsOf, colour } = ctx, RH = 34, DEPTH = 4, out = [], labs = [];
+  const { V, n, kidsOf, colour } = ctx, RH = 40, DEPTH = 4, out = [], labs = [];
   const lay = (id, x, w, dep) => {
     const ch = kidsOf(id); if (!ch.length || dep >= DEPTH) return;
     const tot = ch.reduce((a, c) => a + n[c], 0) || 1;
@@ -45,11 +60,16 @@ function icicle(id0, ctx, W) {                      // nested blocks of the subt
     for (const c of ch) {
       const cw = w * n[c] / tot;
       if (cw >= 0.6) {
-        const nm = term(ctx.voc, c), big = cw > 46, more = kidsOf(c).length > 0, CW = S.lang === 'zh' ? 13.5 : 6.7;   // px a character at 13 px
+        const nm = term(ctx.voc, c), big = cw > 46, more = kidsOf(c).length > 0;
         out.push(`<g class="ic${more ? ' more' : ''}" data-id="${c}" tabindex="${big ? 0 : -1}" role="${more ? 'button' : 'link'}" aria-label="${esc(nm)} · ${t('tm.pols', n[c])}"><title>${esc(nm)} · ${t('tm.pols', n[c])}</title>
           <rect x="${(cx + .5).toFixed(1)}" y="${dep * RH + .5}" width="${Math.max(.1, cw - 1).toFixed(1)}" height="${RH - 1}" style="fill:${colour(c)};opacity:${[1, .72, .52, .38][dep]}"></rect></g>`);
         // the label is drawn apart from the block, hidden from assistive technology: the block's name is the full one (axe)
-        if (big) labs.push(`<text x="${(cx + 6).toFixed(1)}" y="${dep * RH + 21}" class="${dep < 2 ? 'on' : ''}" aria-hidden="true">${esc(nm.length * CW > cw - 34 ? nm.slice(0, Math.max(1, Math.floor((cw - 14) / CW))) + (nm.length * CW > cw - 14 ? '…' : '') : nm)}${nm.length * CW <= cw - 34 ? `<tspan class="ct"> ${n[c]}</tspan>` : ''}</text>`);
+        const lines = cw > 26 ? fitLabel(nm, cw - 12) : null;
+        if (lines) {
+          const last = lines[lines.length - 1], cnt = tw(last + ' ' + fmtNum(n[c], 0)) <= cw - 12 ? `<tspan class="ct"> ${fmtNum(n[c], 0)}</tspan>` : '';
+          const y0 = dep * RH + (lines.length === 1 ? 25 : 17);
+          labs.push(`<text class="${dep < 2 ? 'on' : ''}" aria-hidden="true">${lines.map((l, k) => `<tspan x="${(cx + 6).toFixed(1)}" y="${y0 + k * 15}">${esc(l)}</tspan>`).join('')}${cnt}</text>`);
+        }
         lay(c, cx, cw, dep + 1);
       }
       cx += cw;
@@ -77,11 +97,11 @@ function stream(ctx, roots, years, W) {             // polities with each family
 }
 route(/^\/(languages|religions|peoples|government)$/, async (m, main, live) => {
   const ax = m[1], A = AXES[ax], st = TS[ax] ??= { q: '', year: '', view: 'shape', focus: '' };
-  main.innerHTML = `<div class="page">${subnav(ax)}<p class="loading">${t('loading')}</p></div>`;
+  main.innerHTML = `<div class="page wide xp">${subnav(ax)}<p class="loading">${t('loading')}</p></div>`;
   const AT = await load('attributes'); if (!live()) return;
   const rows = AT[A.attr] || {}, { V, kids, desc } = treeOf(A.voc);
   document.title = `${t('x.' + ax)} · Historical Polities`;
-  main.innerHTML = `<div class="page">${subnav(ax)}<h1 class="h1">${t('x.' + ax)}</h1><p class="lede">${t('tm.lede.' + ax)}</p>
+  main.innerHTML = `<div class="page wide xp">${subnav(ax)}<h1 class="h1">${t('x.' + ax)}</h1>
     <section class="tover"><div class="tover-h"><div class="seg" role="group" aria-label="${t('tm.view')}"><button type="button" data-v="shape">${t('tm.v.shape')}</button><button type="button" data-v="time">${t('tm.v.time')}</button></div>
       <nav class="tcrumb small" aria-label="${t('tm.parents')}"></nav><span class="small dim tover-cap"></span></div><div class="tover-pic"></div><div class="tleg small"></div></section>
     <div class="ctl"><label class="fld grow"><input type="search" id="t-q" value="${esc(st.q)}" placeholder="${t('tm.find')}" aria-label="${t('tm.find')}"></label>
@@ -111,7 +131,7 @@ route(/^\/(languages|religions|peoples|government)$/, async (m, main, live) => {
     const maxN = Math.max(1, ...roots.map(r => n[r]));
     const node = (id, depth) => {
       const ch = order(kids[id] || []), lv = V[id].level, o = otherName(A.voc, id), w = Math.max(1.5, 100 * n[id] / maxN);
-      const head = `<a href="#/term/${id}">${esc(term(A.voc, id))}</a>${o ? `<span class="o">${esc(o)}</span>` : ''}${lv ? `<span class="lv">${esc(en('vocab_level', lv))}</span>` : ''}<span class="tbar" aria-hidden="true"><i style="width:${w.toFixed(1)}%"></i></span><span class="num">${n[id]}</span>`;
+      const head = `<a href="#/term/${id}">${esc(term(A.voc, id))}</a>${o ? `<span class="o">${esc(o)}</span>` : ''}${lv ? `<span class="lv">${esc(en('vocab_level', lv))}</span>` : ''}<span class="tbar" aria-hidden="true"><i style="width:${w.toFixed(1)}%"></i></span><span class="num">${fmtNum(n[id], 0)}</span>`;
       if (!ch.length) return `<li data-id="${id}"><div class="tn leaf">${head}</div></li>`;
       const open = !!q || (depth === 0 && grouped.length === 1);   // a toggle beside the link: a link inside a <summary> is nested-interactive (axe)
       return `<li data-id="${id}"><div class="tn"><button type="button" class="tg" aria-expanded="${open}" aria-label="${esc(term(A.voc, id))}"></button>${head}</div><ul${open ? '' : ' hidden'}>${ch.map(c => node(c, depth + 1)).join('')}</ul></li>`;
@@ -129,10 +149,10 @@ route(/^\/(languages|religions|peoples|government)$/, async (m, main, live) => {
     if (st.view === 'shape') {
       const chain = []; for (let p = st.focus; p; p = V[p]?.parent) chain.unshift(p);
       crumb.innerHTML = chain.length ? `<a href="#" data-f="">${t('tm.all')}</a>${chain.map(p => ` › <a href="#" data-f="${p}">${esc(term(A.voc, p))}</a>`).join('')}` : '';
-      cap.textContent = t(y === null ? 'tm.cap.shape' : 'tm.cap.shape.y', fy(y));
+      cap.textContent = '';                                                  // S559 (S558 D8 a): the Shape view carries no line
       pic.innerHTML = icicle(st.focus, c, Wd); leg.innerHTML = '';
     } else {
-      crumb.innerHTML = ''; cap.textContent = t('tm.cap.time');
+      crumb.innerHTML = ''; cap.textContent = '';                            // S559 D5 a: nor does the Through time view
       const S2 = stream(c, ctx.fams.filter(f => roots.includes(f) || !q), years, Wd);
       pic.innerHTML = S2.svg; leg.innerHTML = S2.leg;
       const svg = pic.querySelector('svg'), cur = svg.querySelector('.cur');
@@ -152,6 +172,10 @@ route(/^\/(languages|religions|peoples|government)$/, async (m, main, live) => {
   pic.addEventListener('click', ev => { const g = ev.target.closest('g.ic'); if (!g) return;
     if (g.classList.contains('more')) { st.focus = g.dataset.id; render(); openPath(g.dataset.id); } else location.hash = '#/term/' + g.dataset.id; });
   pic.addEventListener('keydown', ev => { if (ev.key === 'Enter') ev.target.closest('g.ic')?.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+  // the block under the pointer or the focus: its whole name and count, in the line beside the view switch (nothing moves)
+  const read = ev => { const g = ev.target.closest?.('g.ic'); cap.textContent = g ? g.getAttribute('aria-label') : ''; };
+  pic.addEventListener('pointerover', read); pic.addEventListener('focusin', read);
+  pic.addEventListener('pointerleave', () => { cap.textContent = ''; }); pic.addEventListener('focusout', () => { cap.textContent = ''; });
   crumb.addEventListener('click', ev => { const a = ev.target.closest('[data-f]'); if (!a) return; ev.preventDefault(); st.focus = a.dataset.f; render(); });
   main.querySelectorAll('.tover [data-v]').forEach(b => b.onclick = () => { st.view = b.dataset.v; render(); });
   main.querySelector('#t-q').oninput = ev => { st.q = ev.target.value; render(); };
@@ -168,13 +192,13 @@ const TF = { sub: true, role: '', year: '', shown: 200 };
 let lastTerm = null;
 route(/^\/term\/((?:lang|rel|eth|gov)\.[a-z0-9_.]+)$/, async (m, main, live) => {
   const id = m[1], found = axisOf(id);
-  if (!found) return `<div class="page"><h1>${t('err.nf')}</h1></div>`;
+  if (!found) return `<div class="page wide xp"><h1>${t('err.nf')}</h1></div>`;
   const [ax, A] = found;
   if (lastTerm !== id) { Object.assign(TF, { sub: true, role: '', year: '', shown: 200 }); lastTerm = id; }
-  main.innerHTML = `<div class="page">${subnav(ax)}<p class="loading">${t('loading')}</p></div>`;
+  main.innerHTML = `<div class="page wide xp">${subnav(ax)}<p class="loading">${t('loading')}</p></div>`;
   const AT = await load('attributes'); if (!live()) return;
   const { V, kids, desc } = treeOf(A.voc), v = V[id];
-  if (!v) { main.innerHTML = `<div class="page">${subnav(ax)}<h1 class="h1">${t('err.nf')}</h1><p><a href="#/${ax}">${t('x.' + ax)}</a></p></div>`; return; }
+  if (!v) { main.innerHTML = `<div class="page wide xp">${subnav(ax)}<h1 class="h1">${t('err.nf')}</h1><p><a href="#/${ax}">${t('x.' + ax)}</a></p></div>`; return; }
   const rows = AT[A.attr] || {}, attr = A.attr;
   document.title = `${term(A.voc, id)} · Historical Polities`;
   const chain = []; for (let p = v.parent, k = 0; p && k < 10; p = V[p]?.parent, k++) chain.unshift(p);
@@ -185,7 +209,7 @@ route(/^\/term\/((?:lang|rel|eth|gov)\.[a-z0-9_.]+)$/, async (m, main, live) => 
     v.wikidata && `Wikidata <a href="https://www.wikidata.org/wiki/${esc(v.wikidata)}" rel="noopener">${esc(v.wikidata)}</a>`].filter(Boolean);
   const own = k => v[`${k}_${S.lang}`] || v[`${k}_en`] || '';          // the term's own text, never its name as a fallback
   const note = own('definition') || own('note'), o = otherName(A.voc, id);
-  main.innerHTML = `<div class="page">${subnav(ax)}
+  main.innerHTML = `<div class="page wide xp">${subnav(ax)}
     <nav class="crumbs" aria-label="${t('tm.parents')}"><a href="#/${ax}">${t('x.' + ax)}</a>${chain.map(p => ` › <a href="#/term/${p}">${esc(term(A.voc, p))}</a>`).join('')}</nav>
     <header class="xhero"><div><h1>${esc(term(A.voc, id))}${o ? ` <span class="o">${esc(o)}</span>` : ''}</h1>
       <p class="lede">${v.level ? `<span class="lv">${esc(en('vocab_level', v.level))}</span> ` : ''}${esc(note)}</p>${codes.length ? `<p class="small dim codes">${codes.join(' · ')}</p>` : ''}</div>
@@ -195,7 +219,7 @@ route(/^\/term\/((?:lang|rel|eth|gov)\.[a-z0-9_.]+)$/, async (m, main, live) => 
       <label class="fld" id="t-rolef"><span class="k">${t('tm.role')}</span><select id="t-role"></select></label>
       <label class="fld"><span class="k">${t('tm.year')}</span><input type="text" id="t-y" inputmode="numeric" size="7" value="${esc(TF.year)}" placeholder="${t('e.from.ph')}"></label>
       <span class="count" id="t-n"></span></div>
-    <p class="hint-scroll">${t('hint.scroll')}</p><div class="chain packed" id="pk"></div>
+    <div class="chain packed" id="pk"></div>
     <div class="tbl-wrap"><table class="tbl big"><thead><tr><th colspan="2">${t('col.name')}</th>${desc[id].length > 1 ? `<th>${t('tm.term')}</th>` : ''}<th>${t('tm.role')}</th><th class="r">${t('col.years')}</th><th class="r" title="${t('tm.primary.t')}">${t('tm.primary')}</th></tr></thead><tbody id="t-rows"></tbody></table></div>
     <div class="more" id="t-more"></div></div>`;
   const render = () => {
@@ -216,7 +240,7 @@ route(/^\/term\/((?:lang|rel|eth|gov)\.[a-z0-9_.]+)$/, async (m, main, live) => 
     main.querySelector('#t-n').textContent = t('tm.rows', rs.length, pols.length);
     const pk = main.querySelector('#pk'), CHART_MAX = 250;                  // a chart of a thousand lanes says nothing: narrow it first
     if (pols.length && pols.length <= CHART_MAX) packed(pk, pols); else pk.innerHTML = pols.length ? `<p class="dim small">${t('tm.chart.many', CHART_MAX)}</p>` : '';
-    main.querySelector('.hint-scroll').hidden = !pols.length || pols.length > CHART_MAX; pk.hidden = !pols.length;
+    pk.hidden = !pols.length;
     main.querySelector('#t-rows').innerHTML = rs.slice(0, TF.shown).map(({ r, d }) => { const p = S.byId[r[0]], [a, b] = rowYears(r);
       return `<tr><td class="av">${avatar(p, p.flag, 'sm')}</td><td class="nm"><a href="#/polity/${p.id}">${nameHtml(p)}</a></td>
         ${desc[id].length > 1 ? `<td>${d === id ? esc(term(A.voc, d)) : `<a href="#/term/${d}">${esc(term(A.voc, d))}</a>`}</td>` : ''}

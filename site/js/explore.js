@@ -16,11 +16,11 @@ const EV = { q: '', regions: new Set(), kinds: new Set(['pol', 'war', 'ter', 'di
 let evRows = null;
 route(/^\/events$/, async (m, main, live) => {
   await core();
-  main.innerHTML = `<div class="page">${subnav('events')}<p class="loading">${t('loading')}</p></div>`;
+  main.innerHTML = `<div class="page wide xp">${subnav('events')}<p class="loading">${t('loading')}</p></div>`;
   const E = await load('events'); if (!live()) return;
   evRows ??= Object.entries(E).map(([id, e]) => ({ id, e, kind: evKind(e.type), regs: [...new Set((e.polities || []).map(x => S.byId[x.id]?.region).filter(Boolean))],
     txt: (e.name_en + ' ' + (e.name_zh || '')).toLowerCase() })).sort((a, b) => a.e.start - b.e.start || (a.e.month ?? 13) - (b.e.month ?? 13) || (a.e.day ?? 32) - (b.e.day ?? 32));
-  main.innerHTML = `<div class="page">${subnav('events')}
+  main.innerHTML = `<div class="page wide xp">${subnav('events')}
     <div class="ctl"><div class="chipset" role="group" aria-label="${t('col.type')}">${['pol', 'war', 'ter', 'dip', 'soc'].map(k => `<button data-kind="${k}" aria-pressed="${EV.kinds.has(k)}"><i class="mk ek-${k}"></i>${t('ek.' + k)}</button>`).join('')}</div>
       ${regionPicker('e-reg', EV.regions)}
       <label class="fld"><span class="k">${t('e.from')}</span><input type="text" id="e-from" inputmode="numeric" size="7" value="${esc(EV.from)}" placeholder="${t('e.from.ph')}"></label>
@@ -61,7 +61,7 @@ route(/^\/countries$/, async () => {
   const { index } = await core();
   const M = byCountry(index), groups = {};
   for (const [code, ps] of Object.entries(M)) (groups[homeCont(code, ps)] ??= []).push({ code, ps, name: term('countries', code) });
-  return `<div class="page">${subnav('countries')}<p class="lede">${t('c.lede')}</p>
+  return `<div class="page wide xp">${subnav('countries')}
     ${CONTINENTS.map(c => groups[c.id] ? `<section class="cgroup c-${c.id}"><h2><span>${c[S.lang]}</span><span class="n">${groups[c.id].length}</span></h2><div class="cgrid">${groups[c.id].sort((a, b) => a.name.localeCompare(b.name, S.lang === 'zh' ? 'zh-CN' : 'en'))
       .map(g => `<a href="#/country/${g.code}"><b>${esc(g.name)}</b><span class="num">${g.ps.length}</span></a>`).join('')}</div></section>` : '').join('')}</div>`;
 }, 'explore');
@@ -115,16 +115,16 @@ function trim(lo) {
 route(/^\/country\/([A-Z]{2,4})$/, async (m, main, live) => {
   const { index, vocab } = await core();
   const code = m[1], ps = (byCountry(index)[code] || []).sort((a, b) => a.start - b.start || endOf(a.end) - endOf(b.end));
-  if (!ps.length) return `<div class="page">${subnav('countries')}<h1 class="h1">${esc(term('countries', code))}</h1><p class="dim">${t('c.none')}</p></div>`;
+  if (!ps.length) return `<div class="page wide xp">${subnav('countries')}<h1 class="h1">${esc(term('countries', code))}</h1><p class="dim">${t('c.none')}</p></div>`;
   const now = ps.filter(p => p.end === undefined), top = [...ps].sort((a, b) => (b.overall ?? 0) - (a.overall ?? 0))[0];
   const A = await load('administrations'); if (!live()) return;
   const ad = Object.values(A).filter(a => (a.countries || []).includes(code)).sort((a, b) => a.start - b.start);
   document.title = `${term('countries', code)} · Historical Polities`;
-  main.innerHTML = `<div class="page">${subnav('countries')}
-    <header class="xhero"><div><h1>${esc(term('countries', code))}</h1><p class="lede">${t('c.sub')}</p></div>
+  main.innerHTML = `<div class="page wide xp">${subnav('countries')}
+    <header class="xhero"><div><h1>${esc(term('countries', code))}</h1></div>
       <dl class="stats"><div><dt>${t('lin.s.pol')}</dt><dd>${ps.length}</dd></div><div><dt>${t('c.first')}</dt><dd>${fy(ps[0].start)}</dd></div>
         ${now.length ? `<div><dt>${t('c.now')}</dt><dd class="txt">${now.map(p => plink(p.id)).join('<br>')}</dd></div>` : ''}</dl></header>
-    <p class="hint-scroll">${t('hint.scroll')}</p><div class="chain packed" id="pk"></div>
+    <div class="chain packed" id="pk"></div>
     <div class="tbl-wrap"><table class="tbl big"><thead><tr><th colspan="2">${t('col.name')}</th><th class="r">${t('col.years')}</th><th>${t('col.region')}</th><th>${t('c.also')}</th><th class="r">${t('col.overall')}</th></tr></thead><tbody>
       ${ps.map(p => `<tr><td class="av">${avatar(p, p.flag, 'sm')}</td><td class="nm"><a href="#/polity/${p.id}">${nameHtml(p)}</a></td><td class="r">${fr(p.start, p.end)}</td>
         <td><span class="rtag c-${contId(p.region)}">${esc(term('regions', p.region))}</span></td>
@@ -143,14 +143,14 @@ const xrow = ({ x, why }) => `<details class="xrow" data-x="${x.id}"><summary><b
   <div class="xbody"><p>${esc(L(x, 'reason'))}</p><p class="small dim">${esc(en('exclusion_outcome', x.outcome) || '')}${x.related && S.byId[x.related] ? ` · ${t('xc.see')} ${plink(x.related)}` : ''}</p></div></details>`;
 route(/^\/excluded(?:\/(X\d{4}))?$/, async (m, main, live) => {      // S552: #/excluded/X1234 opens one row (old links of removed polities)
   await core();
-  main.innerHTML = `<div class="page">${subnav('excluded')}<p class="loading">${t('loading')}</p></div>`;
+  main.innerHTML = `<div class="page wide xp">${subnav('excluded')}<p class="loading">${t('loading')}</p></div>`;
   const X = await load('exclusions'); if (!live()) return;
   const rows = X.map(x => ({ x, why: XO[x.outcome] || 'dep', txt: [x.name_en, x.name_zh, x.reason_en, x.reason_zh].filter(Boolean).join(' ').toLowerCase() }))   // S455 D3: member lists moved into the reason stay findable
     .sort((a, b) => (a.x.start ?? 9e9) - (b.x.start ?? 9e9) || (L(a.x) || '').localeCompare(L(b.x) || ''));
   const target = m[1] && rows.find(r => r.x.id === m[1]);
   if (target) { XF.q = ''; XF.why = ''; XF.regions.clear(); XF.open.add(target.x.region || ''); }
   const cats = ['dep', 'brief', 'evid', 'small', 'nonp', 'removed'].filter(c => rows.some(r => r.why === c));   // S552: removed polities are listed by the test they fail
-  main.innerHTML = `<div class="page">${subnav('excluded')}<p class="lede">${t('xc.lede')}</p>
+  main.innerHTML = `<div class="page wide xp">${subnav('excluded')}
     <div class="ctl">${regionPicker('x-reg', XF.regions)}
       <label class="fld"><span class="k">${t('xc.why')}</span><select id="x-why"><option value="">${t('f.all')}</option>${cats.map(c => `<option value="${c}"${XF.why === c ? ' selected' : ''}>${t('xc.' + c)}</option>`).join('')}</select></label>
       <label class="fld grow"><input type="search" id="x-q" value="${esc(XF.q)}" placeholder="${t('f.find.ph')}" aria-label="${t('f.find.ph')}"></label><span class="count" id="x-n"></span>

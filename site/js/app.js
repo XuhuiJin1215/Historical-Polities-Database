@@ -1,4 +1,5 @@
-// Historical Polities v2 — app shell: data, language, router, shared helpers (S386; redesigned S387)
+// Historical Polities v2 — app shell: data, language, router, shared helpers (S386; redesigned S387; redesign R2, S555:
+// every view is an entry in the browser's history and Back returns to the scroll position left; the search is a palette, search.js)
 import { T } from './i18n.js';
 
 export const S = {
@@ -76,6 +77,11 @@ export function frRuler(r, incumbent) {
   return fr(r.start, r.end, r.start_precision, r.end_precision);
 }
 export const endOf = e => (e === null || e === undefined) ? PRESENT() : e;
+// the capitals of a year from the year data's `c` rows [start, end, place, rank?] (S557; rank 0 seat, 1 official capital,
+// 2 secondary, 3 centre): the seat first, of two seats the later one. mainCaps: seat and official capital, or all if neither
+export const capsAt = (rows, y) => (rows || []).filter(r => (r[0] ?? -1e9) <= y && y <= (r[1] ?? PRESENT()))
+  .sort((a, b) => (a[3] || 0) - (b[3] || 0) || (b[0] ?? -1e9) - (a[0] ?? -1e9));
+export const mainCaps = xs => { const m = xs.filter(r => (r[3] || 0) <= 1); return m.length ? m : xs; };
 
 // piecewise-linear time scale: segments get widths by weight, so the long ancient millennia do not swamp the modern centuries
 export function timeScale(x0, x1, breaks = [-3500, -1000, 0, 500, 1000, 1500, 1800, 1900, PRESENT()],
@@ -162,6 +168,17 @@ export function wireRegionPicker(root, id, sel, onChange) {
   sync();
 }
 
+// a select is as wide as its chosen value, not as its longest option (the .sel controls of the Overview and Query by Year)
+export function fitSel(el, max = 190) {
+  const s = document.createElement('span'); s.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:' + getComputedStyle(el).font;
+  s.textContent = el.selectedOptions[0]?.textContent || ''; document.body.appendChild(s); el.style.width = Math.min(max, Math.ceil(s.offsetWidth) + 22) + 'px'; s.remove();
+}
+// a small panel under a control (details.rp) closes on a press outside it
+export function closeOutside(el) {
+  const away = ev => { if (!document.body.contains(el)) return document.removeEventListener('pointerdown', away); if (el.open && !el.contains(ev.target)) el.open = false; };
+  document.addEventListener('pointerdown', away);
+}
+
 // ---------- grades and scores ----------
 export const DIMS = ['dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov', 'soc'];
 export const gchip = (g, title) => g ? `<span class="g g-${g}"${title ? ` title="${esc(title)}"` : ''}>${g}</span>` : '<span class="g g-none">–</span>';
@@ -176,11 +193,18 @@ export function gradeTiles(grades) {
   const get = typeof grades === 'string' ? (d, i) => grades[i] : d => grades[d];
   return `<div class="gtiles">${DIMS.map((d, i) => `<div class="gt g-${get(d, i)}"><b>${get(d, i) || '–'}</b><span>${t('dim.' + d)}</span></div>`).join('')}</div>`;
 }
-// sequential ramp for scores (20 = all D … 100 = all S): pale → ochre → madder
-const RAMP_L = [[20, [221, 216, 204]], [40, [196, 184, 146]], [55, [205, 148, 44]], [70, [183, 72, 40]], [90, [122, 22, 30]]];
-const RAMP_D = [[20, [60, 63, 69]], [40, [111, 122, 107]], [55, [207, 161, 74]], [70, [212, 116, 79]], [90, [200, 67, 75]]];
+// sequential ramp for scores (20 = all D … 100 = all S): sand → madder (S555 D6 b). The five stops are tokens in site.css
+// (--r20 … --r90, light and dark; S555), read once per theme, so the palette lives in one place with the grade colours.
+const STOPS = [20, 40, 55, 70, 90], RAMP_FALLBACK = ['#E2DED5', '#CBBBA5', '#B6866C', '#944B40', '#631A22'];
+const hexRgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec((h || '').trim()); return m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)) : null; };
+let rampFor = null, RAMP = null;
+function ramp() {
+  const th = document.documentElement.dataset.theme || 'light';
+  if (rampFor !== th) { const cs = getComputedStyle(document.documentElement); RAMP = STOPS.map((v, i) => [v, hexRgb(cs.getPropertyValue('--r' + v)) || hexRgb(RAMP_FALLBACK[i])]); rampFor = th; }
+  return RAMP;
+}
 function scoreRgb(s) {
-  const R = document.documentElement.dataset.theme === 'dark' ? RAMP_D : RAMP_L;
+  const R = ramp();
   if (s <= R[0][0]) return R[0][1];
   for (let i = 1; i < R.length; i++) if (s <= R[i][0]) {
     const [a, ca] = R[i - 1], [b, cb] = R[i], u = (s - a) / (b - a);
@@ -196,7 +220,7 @@ export function scoreColor(s) {
 // always reaches 4.5:1, which near-black does not on the mid-ramp oranges; S518 accessibility pass)
 const lum = rgb => { const [r, g, b] = rgb.map(c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
 export const textOn = s => {
-  if (s === null || s === undefined) return '#14171F';
+  if (s === null || s === undefined) return '#14181B';
   const L = lum(scoreRgb(s));
   return 1.05 / (L + .05) >= (L + .05) / .05 ? '#fff' : '#000';
 };
@@ -289,13 +313,45 @@ export function polityCard(p, withLink) {
 }
 
 // ---------- router ----------
+// S555 (design rule 6): every view is a history entry with a key of its own; the scroll position is kept per key (also over a
+// reload) and comes back with Back and Forward, and after a redraw in place (language, theme). A new view opens at the top.
 const routes = [];
+// a row of tabs wider than the screen scrolls sideways: the open one is brought into it, the row alone moving (never the page)
+export function intoRow(row, a) {
+  if (row.scrollWidth <= row.clientWidth + 1) return;
+  const pad = parseFloat(getComputedStyle(row).paddingLeft) || 0, R = row.getBoundingClientRect(), A = a.getBoundingClientRect();
+  const l = A.left - R.left + row.scrollLeft - pad, r = A.right - R.left + row.scrollLeft + pad;
+  if (l < row.scrollLeft) row.scrollLeft = l; else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth;
+}
 export function route(re, fn, nav) { routes.push({ re, fn, nav }); }
-let current = null;
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+let pos = {}; try { pos = JSON.parse(sessionStorage.getItem('hp-scroll') || '{}'); } catch (e) {}
+let seq = Date.now(), settling = false, moved = false;
+const hkey = () => { try { return history.state?.k ?? null; } catch (e) { return null; } };
+addEventListener('scroll', () => { const k = hkey(); if (k !== null && !settling) pos[k] = Math.round(scrollY); }, { passive: true });
+addEventListener('pagehide', () => { try { const ks = Object.keys(pos).slice(-60), o = {}; for (const k of ks) o[k] = pos[k]; sessionStorage.setItem('hp-scroll', JSON.stringify(o)); } catch (e) {} });
+for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, { passive: true, capture: true });
+// a page can still be growing when its route returns (pictures, maps): try again for a moment, unless the reader has moved on
+function settle(y, token) {
+  let n = 0; moved = false;
+  const step = () => {
+    if (token !== current) return;
+    window.scrollTo(0, y);
+    if (Math.abs(scrollY - y) > 2 && n++ < 30 && !moved) setTimeout(step, 60); else { settling = false; const k = hkey(); if (k !== null) pos[k] = Math.round(scrollY); }
+  };
+  step();
+}
+export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current = null, shownHash = null;
 async function dispatch() {
   const h = decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
   const main = document.getElementById('main');
+  let back = hkey() !== null;                       // an entry seen before: Back, Forward, a reload or a redraw in place
+  if (!back) { try { history.replaceState({ k: ++seq }, ''); } catch (e) {} }
+  const k = hkey(), target = back ? (pos[k] || 0) : 0;
+  settling = true;
   tip(null); sheet(null);
+  document.dispatchEvent(new CustomEvent('hp-route'));
   for (const r of routes) {
     const m = h.match(r.re);
     if (!m) continue;
@@ -303,22 +359,41 @@ async function dispatch() {
     if (r.nav) document.querySelector(`[data-nav="${r.nav}"]`)?.setAttribute('aria-current', 'page');
     const token = current = Symbol();
     document.title = 'Historical Polities';
-    try {
-      await core();
-      const html = await r.fn(m, main, () => token === current);
-      if (token !== current) return;
-      if (typeof html === 'string') main.innerHTML = html;
-    } catch (e) {
-      console.error(e);
-      main.innerHTML = `<div class="page"><h1>${t('err.title')}</h1><p>${esc(e.message)}</p><p><a href="#/">${t('err.home')}</a></p></div>`;
-    }
-    window.scrollTo(0, 0);
+    const render = async () => {
+      try {
+        await core();
+        const html = await r.fn(m, main, () => token === current);
+        if (token !== current) return;
+        if (typeof html === 'string') main.innerHTML = html;
+      } catch (e) {
+        console.error(e);
+        main.innerHTML = `<div class="page"><h1>${t('err.title')}</h1><p>${esc(e.message)}</p><p><a href="#/">${t('err.home')}</a></p></div>`;
+      }
+      if (token === current) { window.scrollTo(0, target); const cur = main.querySelector('.subnav [aria-current="page"]'); if (cur) intoRow(cur.parentNode, cur); }
+    };
+    // a short cross-fade between views (S553 D4 a), not for a redraw in place and not under reduced motion
+    if (document.startViewTransition && !reducedMotion() && shownHash !== null && shownHash !== h) {
+      const vt = document.startViewTransition(render);
+      for (const pr of [vt.ready, vt.finished, vt.updateCallbackDone]) pr.catch(() => {});
+      try { await vt.updateCallbackDone; } catch (e) {}
+    } else await render();
+    if (token !== current) return;
+    shownHash = h;
+    settle(target, token);
     return;
   }
   main.innerHTML = `<div class="page"><h1>${t('err.nf')}</h1><p><a href="#/">${t('err.home')}</a></p></div>`;
+  settling = false; shownHash = h;
 }
 export const go = h => { if (location.hash !== h) location.hash = h; else dispatch(); };
-export function replaceHash(h) { history.replaceState(null, '', h); }
+// the address follows a control (a year slider): the entry stays the same one
+export function replaceHash(h) { try { history.replaceState(history.state, '', h); } catch (e) {} shownHash = decodeURIComponent(h.replace(/^#/, '')) || '/'; }
+// a step inside a page that Back should undo (a tab): a new entry, nothing redrawn
+export function pushHash(h) {
+  if (location.hash === h) return;
+  try { history.pushState({ k: ++seq }, '', h); pos[seq] = Math.round(scrollY); } catch (e) { location.hash = h; }
+  shownHash = decodeURIComponent(h.replace(/^#/, '')) || '/';
+}
 
 // ---------- chrome ----------
 function applyLang() {
@@ -328,40 +403,14 @@ function applyLang() {
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
   document.querySelectorAll('[data-ta]').forEach(e => e.setAttribute('aria-label', t(e.dataset.ta)));
+  document.getElementById('theme').textContent = t(document.documentElement.dataset.theme === 'dark' ? 'theme.light' : 'theme.dark');
 }
 function colophon() {
   const m = S.data.meta; if (!m) return;
   document.getElementById('colophon').innerHTML =
-    `<span>${t('colo.built')} ${m.built.slice(0, 10)}</span><span>${t('colo.versions', m.standards_version, m.schema_version, m.rubric_version, m.site_version)}</span>
-     <span><a href="https://github.com/XuhuiJin1215/Historical-Polities-Database">GitHub</a></span><span><a href="#/about">${t('nav.about')}</a></span>`;
+    `<div><span>${t('colo.versions', m.standards_version, m.schema_version, m.rubric_version, m.site_version)}</span><span>${t('colo.built')} ${m.built.slice(0, 10)}</span>
+     <a href="https://github.com/XuhuiJin1215/Historical-Polities-Database">GitHub</a></div>`;
 }
-function setupSearch() {
-  const inp = document.getElementById('gsearch'), list = document.getElementById('gsearch-list');
-  let items = [], sel = -1;
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const render = () => {
-    list.innerHTML = items.map((p, i) => `<li role="option" data-id="${p.id}" aria-selected="${i === sel}">${avatar(p, p.flag, 'sm')}<span class="n">${nameHtml(p)}</span><span class="yrs">${fr(p.start, p.end)}</span></li>`).join('');
-    list.hidden = !items.length;
-  };
-  inp.addEventListener('input', async () => {
-    const { index } = await core();
-    const q = norm(inp.value.trim()); sel = -1;
-    if (!q) { items = []; render(); return; }
-    const sc = p => { const a = norm(p.en), b = p.zh; if (a.startsWith(q) || b.startsWith(q)) return 0; if (a.includes(q) || b.includes(q)) return 1; return 9; };
-    items = index.map(p => [sc(p), p]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || (b[1].overall ?? 0) - (a[1].overall ?? 0)).slice(0, 14).map(x => x[1]);
-    render();
-  });
-  inp.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown') { sel = Math.min(items.length - 1, sel + 1); render(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); render(); e.preventDefault(); }
-    else if (e.key === 'Enter' && items.length) { go('#/polity/' + items[Math.max(0, sel)].id); inp.value = ''; items = []; render(); inp.blur(); }
-    else if (e.key === 'Escape') { items = []; render(); }
-  });
-  list.addEventListener('pointerdown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); go('#/polity/' + li.dataset.id); inp.value = ''; items = []; render(); inp.blur(); } });
-  inp.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
-  addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); } });
-}
-
 document.getElementById('lang').addEventListener('click', () => {
   S.lang = S.lang === 'en' ? 'zh' : 'en';
   try { localStorage.setItem('hp-lang', S.lang); } catch (e) {}
@@ -370,13 +419,15 @@ document.getElementById('lang').addEventListener('click', () => {
 document.getElementById('theme').addEventListener('click', () => {
   const d = document.documentElement, nt = d.dataset.theme === 'dark' ? 'light' : 'dark';
   d.dataset.theme = nt; try { localStorage.setItem('hp-theme', nt); } catch (e) {}
-  dispatch();
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', nt === 'dark' ? '#111416' : '#F5F6F4');
+  applyLang(); dispatch();
 });
 document.querySelector('#sheet .sheet-x').addEventListener('click', () => sheet(null));
 
 // pages register their routes on import
-applyLang(); setupSearch();
-Promise.all(['overview', 'polity', 'year', 'lineage', 'explore', 'xhome', 'terms', 'about'].map(m => import(`./${m}.js`))).then(() => {
+applyLang();
+if (document.documentElement.dataset.theme === 'dark') document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#111416');
+Promise.all(['overview', 'polity', 'year', 'lineage', 'explore', 'xhome', 'terms', 'about', 'search'].map(m => import(`./${m}.js`))).then(() => {
   addEventListener('hashchange', dispatch);
   core().then(colophon).catch(() => {});
   dispatch();

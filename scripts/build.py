@@ -16,9 +16,10 @@ Output:
     events.json          every stored event (schema v1.8) with its polity links, for Query by Year and event pages
     lineages.json        every lineage with its members in order (S386, Stage 4)
     years.json           compact per-polity rows for Query by Year: spans, dated names, phases, rulers, government, capital,
-                         overlords, unions (S386); leading religion `l` for the Year map (S527)
-    home.json            S547: summaries for the Explore home (event density, on-this-day events, the land outline and today's
-                         countries, language/religion/people families, government types over time, Not included groups);
+                         overlords, unions (S386); leading religion `l` for the Year map (S527); each phase row ends with its area
+                         (thousand km²) and population (millions) since S556 (redesign R3)
+    home.json            S547: summaries for the Explore home (event density, the polity counts of the language,
+                         religion, people and government families, the Not included groups; S559);
                          written by explore_home.py from the other outputs
     retired.json         retired polity ID -> its replacement, for redirects of old links (S386)
     attributes.json      v1.33 (S540): per attribute (language, religion, ethnic group, government type), each term's polity rows
@@ -40,8 +41,8 @@ import changelog                              # S449: the change log in parts
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fetch_media import media_filename, commons_url      # v1.9: same local names as the fetch script
-SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.35', '1.90', '4.7'
-SITE_VERSION = '2.4'           # S552 (Xuhui #7): the release this build becomes (tag v2.4), shown first in the footer; raised with every release
+SCHEMA_VERSION, STANDARDS_VERSION, RUBRIC_VERSION = '1.35', '1.91', '4.7'
+SITE_VERSION = '3.0'           # S552 (Xuhui #7): the release this build becomes (tag v3.0, S559), shown first in the footer; raised with every release
 FACTS_CHECKED_TO = '2026-06'   # S533: present-day facts checked to this month (YYYY-MM); set by each present-day update (U)
 ADMIN_COUNTED = {'colony', 'protectorate', 'mandate', 'trust_territory', 'leased_territory', 'condominium'}   # standards §7b
 METHOD_ZH = {'census': '普查', 'published': '文献', 'gis': '地图测算', 'derived': '推算', 'estimate': '估计'}
@@ -50,6 +51,7 @@ WEIGHT = dict(dur=1, area=2, pop=2, econ=3, mil=3, cult=3, tech=3, gov=2, soc=1)
 GV = {'S': 5, 'A': 4, 'B': 3, 'C': 2, 'D': 1}
 VG = {v: k for k, v in GV.items()}
 ATTRS = ('ethnic_group', 'language', 'religion', 'ideology', 'capital', 'government_type')
+CAP_RANK = {'seat': 0, 'official': 1, 'secondary': 2, 'centre': 3}      # as maps.CAP_ROLE_ORDER (S557)
 ROLE_ORDER = ['party_leader', 'effective_ruler', 'monarch', 'head_of_state', 'head_of_government', 'regent',
               'governor_general', 'rival_claimant']
 
@@ -559,12 +561,17 @@ def main():
             g = rat.get(ph['phase_id'])
             gg = {d: g[d] for d in DIMS} if g and all(g[d] for d in DIMS) else None
             sc = score(gg) if gg else num(ph['legacy_score'])
-            phs.append([int(ph['start']), yr(ph['end']), sc, gstr(gg) if gg else '', ph['name_en'], ph['name_zh']])
+            mm = meas.get(ph['phase_id']) or {}        # S556 (redesign R3): the phase's area (thousand km²) and population (millions)
+            phs.append([int(ph['start']), yr(ph['end']), sc, gstr(gg) if gg else '', ph['name_en'], ph['name_zh'],
+                        num(mm.get('area_kkm2')), num(mm.get('population_m'))])
         rows['p'] = phs
         rows['r'] = [[yr(r['start']), yr(r['end']), ROLE_CODE.get(r['role'], 9), r['title_id'], r['name_en'], r['name_zh']]
                      + ([1] if r['is_acting'] == 'true' else []) for r in ruler_order(rulers[q])]
         rows['g'] = [[yr(r['start']), yr(r['end']), r['value_id']] for r in attrs[q] if r['attribute'] == 'government_type']
-        rows['c'] = [[yr(r['start']), yr(r['end']), r['value_id']] for r in attrs[q] if r['attribute'] == 'capital']
+        # S557: a capital row that is not the seat ends with its rank (1 official, 2 secondary, 3 centre, 4 other), so the Year map
+        # pins the seat (Qing after 1644: Beijing, not the secondary capital Mukden) and the lists name seat and official capital
+        rows['c'] = [[yr(r['start']), yr(r['end']), r['value_id']] + ([CAP_RANK.get(r['role'], 4)] if CAP_RANK.get(r['role'], 4) else [])
+                     for r in attrs[q] if r['attribute'] == 'capital']
         # S527 (5e): the leading religion for the Year map's "Colour by religion"; rank 0 official … 4 ruling (minor/small left out)
         rows['l'] = [[yr(r['start']), yr(r['end']), r['value_id'], REL_RANK[r['role']]] for r in attrs[q]
                      if r['attribute'] == 'religion' and r['role'] in REL_RANK and r['scope'] != 'empire']
@@ -575,6 +582,39 @@ def main():
     dump('retired.json', {r['id']: r['replaced_by'] for r in D['retired_ids'] if r['id'].startswith('P') and r['replaced_by']})
     dump('years.json', {'roles': ROLE_ORDER, 'dims': list(DIMS), 'polities': years})
     dump('index.json', index)
+    # ---------- search.json, search_rulers.json (S555, redesign R2): the search palette's index ----------
+    # search.json: every other name of a polity (both languages) and the classification terms in use; loaded when the palette
+    # or the Overview table's name filter is first used. search_rulers.json: every ruler row, loaded when the palette first opens.
+    pos = {p_['id']: i for i, p_ in enumerate(index)}
+    other_names = {}
+    for p_ in index:
+        seen, alt = {p_['en'], p_['zh'], ''}, []
+        for r in names[p_['id']]:
+            for k in ('name_en', 'name_zh'):
+                if r[k] not in seen:
+                    seen.add(r[k]); alt.append(r[k])
+        if alt:
+            other_names[p_['id']] = alt
+    TERM_VOCAB = {'language': 'languages', 'religion': 'religions', 'ethnic_group': 'ethnic_groups', 'government_type': 'government_types'}
+    term_polities = collections.defaultdict(set)
+    for r in D['polity_attributes']:
+        if r['attribute'] in TERM_VOCAB and r['polity_id'] in pol and r['scope'] != 'empire':
+            term_polities[(r['attribute'], r['value_id'])].add(r['polity_id'])
+    terms_out = [[tid, vocab[TERM_VOCAB[a_]][tid]['en'], vocab[TERM_VOCAB[a_]][tid].get('zh', ''), a_, len(ps)]
+                 for (a_, tid), ps in sorted(term_polities.items()) if tid in vocab[TERM_VOCAB[a_]]]
+    dump('search.json', {'names': other_names, 'terms': terms_out})
+    title_pos, ruler_rows = {}, []
+    for p_ in index:
+        for r in ruler_order(rulers[p_['id']]):
+            if not r['name_en']:
+                continue
+            row = [r['name_en'], r['name_zh'], pos[p_['id']], yr(r['start']), yr(r['end']), title_pos.setdefault(r['title_id'], len(title_pos))]
+            alt = ' / '.join(x for x in (r['alt_name_en'], r['alt_name_zh']) if x)
+            ruler_rows.append(row + ([alt] if alt else []))
+    dump('search_rulers.json', {'n': len(index),
+                                'titles': [[(vocab['titles'].get(k) or {}).get('en', ''), (vocab['titles'].get(k) or {}).get('zh', '')]
+                                           for k in sorted(title_pos, key=title_pos.get)],
+                                'rulers': ruler_rows})
     dump('vocab.json', vocab)
     dump('unions.json', unions_out)
     admins = {a_['admin_id']: slim({'name_en': a_['name_en'], 'name_zh': a_['name_zh'], 'type': a_['type'], 'start': int(a_['start']),
@@ -615,7 +655,7 @@ def main():
         mj = R_maps.json()
         dump('maps.json', mj)
         n_maps = sum(1 for p in mj['polities'].values() if any(s[2] in 'fn' for s in p['s']))
-    import explore_home                         # S547: home.json, the Explore home's shelf pictures and Discover strip
+    import explore_home                         # S547: home.json, the figures behind the Explore home's pictures
     explore_home.write(out, os.path.dirname(HERE), present)
     meta = {'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'present_year': present,
             'site_version': SITE_VERSION, 'schema_version': SCHEMA_VERSION, 'standards_version': STANDARDS_VERSION, 'rubric_version': RUBRIC_VERSION,

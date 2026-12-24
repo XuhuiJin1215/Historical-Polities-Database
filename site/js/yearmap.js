@@ -6,7 +6,7 @@
 // Stage 5g (S529): the hatched layer (maps.json `h`: colonies, dependencies and occupied land, in the ruling state's colour,
 // pieces cut by present-day borders in geo/pieces/eNN.json), vassal links between capitals, event pins, and "Who ruled
 // here?" (geo/here/X_Y.json: the shapes holding each half-degree cell, turned into polities and years with maps.json).
-import { S, t, load, term, en, esc, fy, fr, scoreColor, PRESENT, contId, tip, sheet, TOUCH, go, nameHtml, gstrip, scoreBlock, CONTINENTS, fmtArea, pname, timeScale, linScale, endOf } from './app.js';
+import { S, t, load, term, en, esc, fy, fr, scoreColor, PRESENT, contId, tip, sheet, TOUCH, go, nameHtml, gstrip, scoreBlock, CONTINENTS, fmtArea, pname, timeScale, linScale, endOf, fitSel, closeOutside, capsAt } from './app.js';
 import { geoEqualEarth, geoPath, geoCircle, geoArea, geoCentroid, geoContains, geoDistance, geoGraticule10, feature } from './vendor/geo-lib.js';
 
 const GEO = 'geo/';
@@ -16,6 +16,8 @@ try {
   for (const k of ['colour', 'names', 'caps', 'show', 'hatch', 'vass', 'evs']) if (k in s) M[k] = s[k];
 } catch (e) {}
 const save = () => { try { localStorage.setItem('hp-map', JSON.stringify(M)); } catch (e) {} };
+// what Back returns to (design rule 6, S556): the map's zoom and centre, and the point asked about, kept while the site is open
+const KEEP = { view: null, who: null };
 
 // ---------- geometry ----------
 const eraCache = {};
@@ -76,10 +78,25 @@ function circle(km2, lon, lat) {                // equal-area circle: radius fro
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const dark = () => document.documentElement.dataset.theme === 'dark';
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-// a stable muted colour per lineage (or per polity without one): the same state keeps its colour across the years (S523 D8 a)
+// a stable colour per lineage (or per polity without one): the same state keeps its colour across the years (S523 D8 a).
+// S557: set in OKLCH, so every hue has the same lightness and the same low chroma (HSL made the greens and pinks louder than the
+// blues); quieter than before, to sit with the paper and the rating colours of the new design.
+function oklch(L, C, h) {
+  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+  const lin = [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s];
+  return 'rgb(' + lin.map(v => Math.round(255 * Math.max(0, Math.min(1, v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055)))).join(',') + ')';
+}
 function stateColour(id) {
-  const h = hash(id), hue = (h % 3600) / 10, l = dark() ? 34 + (h >>> 12) % 9 : 66 + (h >>> 12) % 11, s = dark() ? 24 + (h >>> 20) % 10 : 30 + (h >>> 20) % 14;
-  return `hsl(${hue.toFixed(1)} ${s}% ${l}%)`;
+  const h = hash(id), hue = (h % 3600) / 10, u = ((h >>> 12) % 9) / 8, v = ((h >>> 20) % 8) / 7;
+  return dark() ? oklch(.44 + .08 * u, .038 + .018 * v, hue) : oklch(.79 + .07 * u, .042 + .022 * v, hue);
+}
+// the category colours (government, religion): the same hues with three quarters of their chroma (S557)
+function mute(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  const L = .2104542553 * l + .793617785 * m - .0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s;
+  return oklch(L, Math.hypot(A, B) * .75, Math.atan2(B, A) * 180 / Math.PI);
 }
 const GOV = [['gov.mon', '#C98F6E', '#9A5F43'], ['gov.confed.tribal', '#D3B266', '#9C7E35'], ['gov.rep', '#86A9CB', '#4F7496'], ['gov.party', '#CF7C7C', '#9A4646'],
   ['gov.auth', '#A496C1', '#6C5F8E'], ['gov.theocracy', '#86B89E', '#4E826A'], ['gov.provisional', '#C3BBAC', '#6F685D']];
@@ -101,7 +118,8 @@ function relGroup(id) {
   for (let x = id; x; x = R[x]?.parent) if (REL.some(g => g[0] === x)) return x;
   return 'other';
 }
-const pal = (list, k) => { const e = list.find(g => g[0] === k) || list.at(-1); return dark() ? e[2] : e[1]; };
+const palCache = {};
+const pal = (list, k) => { const e = list.find(g => g[0] === k) || list.at(-1), hex = dark() ? e[2] : e[1]; return palCache[hex] || (palCache[hex] = mute(hex)); };
 const lastAt = (rows, y) => (rows || []).filter(r => (r[0] ?? -1e9) <= y && y <= (r[1] ?? PRESENT())).at(-1);
 
 const COLOURS = ['state', 'score', 'gov', 'rel', 'region', ...['dur', 'area', 'pop', 'econ', 'mil', 'cult', 'tech', 'gov_', 'soc'].map(d => 'd.' + d)];
@@ -163,22 +181,19 @@ export { loadBase, shapes, circle, stateColour, rgb, css, dark, usePieces, hatch
 
 // ---------- the map ----------
 export function yearMap(host, { onTap } = {}) {
+  const LAYERS = [['names', 'm.names'], ['caps', 'm.caps'], ['hatch', 'm.hatch'], ['vass', 'm.vass'], ['evs', 'm.evs']];
   host.innerHTML = `<div class="ym-bar">
-      <button type="button" class="btn ghost ym-show" aria-expanded="${M.show}" aria-controls="ym-body"><span aria-hidden="true">▾</span> ${t('m.map')}</button>
-      <label class="fld"><span class="k">${t('m.colour')}</span><select id="ym-col">${COLOURS.map(c => `<option value="${c}"${c === M.colour ? ' selected' : ''}>${c.startsWith('d.') ? t('m.c.dim', t('dim.' + dimOf(c))) : t('m.c.' + c)}</option>`).join('')}</select></label>
-      <label class="chk"><input type="checkbox" id="ym-names"${M.names ? ' checked' : ''}> ${t('m.names')}</label>
-      <label class="chk"><input type="checkbox" id="ym-caps"${M.caps ? ' checked' : ''}> ${t('m.caps')}</label>
-      <label class="chk"><input type="checkbox" id="ym-hatch"${M.hatch ? ' checked' : ''}> ${t('m.hatch')}</label>
-      <label class="chk"><input type="checkbox" id="ym-vass"${M.vass ? ' checked' : ''}> ${t('m.vass')}</label>
-      <label class="chk"><input type="checkbox" id="ym-evs"${M.evs ? ' checked' : ''}> ${t('m.evs')}</label>
-      <button type="button" class="btn ghost ym-here" aria-pressed="false" title="${t('m.here.t')}">${t('m.here')}</button>
+      <button type="button" class="ym-show" aria-expanded="${M.show}" aria-controls="ym-body">${t('m.map')}</button>
+      <label class="sel"><span class="k">${t('m.colour')}</span><select id="ym-col">${COLOURS.map(c => `<option value="${c}"${c === M.colour ? ' selected' : ''}>${c.startsWith('d.') ? t('m.c.dim', t('dim.' + dimOf(c))) : t('m.c.' + c)}</option>`).join('')}</select></label>
+      <details class="rp ym-ly"><summary><span>${t('m.layers')}</span></summary><div class="rp-panel">${LAYERS.map(([k, lab]) => `<label><input type="checkbox" id="ym-${k}"${M[k] ? ' checked' : ''}><span>${t(lab)}</span></label>`).join('')}</div></details>
+      <span class="tog"><button type="button" class="ym-here" aria-pressed="false" title="${t('m.here.t')}">${t('m.here')}</button></span>
     </div>
     <div id="ym-body" class="ym-body"${M.show ? '' : ' hidden'}>
       <div class="ym-frame"><canvas class="ym-cv" role="img"></canvas>
-        <span class="ym-zoom"><button type="button" data-z="in" aria-label="${t('m.zin')}" title="${t('m.zin')}">+</button><button type="button" data-z="out" aria-label="${t('m.zout')}" title="${t('m.zout')}">−</button><button type="button" data-z="reset" aria-label="${t('m.zreset')}" title="${t('m.zreset')}">⟲</button></span><div class="ym-hint" hidden></div><p class="ym-load faint small" hidden>${t('loading')}</p></div>
+        <span class="ym-zoom"><button type="button" data-z="in" aria-label="${t('m.zin')}" title="${t('m.zin')}">+</button><button type="button" data-z="out" aria-label="${t('m.zout')}" title="${t('m.zout')}">−</button><button type="button" data-z="reset" aria-label="${t('m.zreset')}" title="${t('m.zreset')}">⟲</button></span><div class="ym-hint" hidden></div><p class="ym-load" hidden>${t('loading')}</p></div>
       <div class="ym-legend" aria-live="polite"></div>
       <div class="ym-who" aria-live="polite" hidden></div>
-      <details class="fold ym-how"><summary>${t('m.how')}</summary><div class="ym-how-b"></div></details>
+      <details class="ym-how"><summary>${t('m.how')}</summary><div class="ym-how-b"></div></details>
     </div>`;
   const body = host.querySelector('.ym-body'), frame = host.querySelector('.ym-frame'), cv = host.querySelector('canvas'), ctx = cv.getContext('2d');
   const pick = document.createElement('canvas'), pctx = pick.getContext('2d', { willReadFrequently: true });
@@ -191,8 +206,9 @@ export function yearMap(host, { onTap } = {}) {
 
   const size = () => {
     const w = Math.round(frame.clientWidth); if (!w) return false;
-    // a phone gets a taller frame than the world's shape: the map then opens zoomed to the frame's height (pan sideways)
-    const h = Math.round(w < 600 ? w * 0.72 : Math.min(w / 2.05, innerHeight * 0.68, 640));
+    // S558 (Xuhui): a phone shows the whole world too, across the full width of the screen (the frame was taller than the world's
+    // shape there and opened zoomed to its height, so the Americas and the Pacific were cut off); zoom by pinch or the buttons
+    const h = Math.round(w < 600 ? w / 2.05 : Math.min(w / 2.05, innerHeight * 0.68, 640));
     if (w === W && h === H) return false;
     W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; hl.width = cv.width; hl.height = cv.height;
@@ -202,7 +218,7 @@ export function yearMap(host, { onTap } = {}) {
     box = geoPath(proj).bounds({ type: 'Sphere' });
     kmin = Math.max(1, H / (box[1][1] - box[0][1] + 8));
     for (const it of items) it.lb = null;
-    viewSet = false; home(); return true;
+    viewSet = false; home(); restore(); return true;
   };
   // keep the world in view: centred when it is smaller than the frame, otherwise no empty margin beyond its edge
   const clampT = () => {
@@ -216,7 +232,14 @@ export function yearMap(host, { onTap } = {}) {
     if (k > 1 && items.length) { const xs = items.map(it => it.cap ? proj([it.cap.lon, it.cap.lat])?.[0] : null).filter(x => x !== null && x !== undefined).sort((a, b) => a - b); if (xs.length) cx = xs[xs.length >> 1]; }
     tx = W / 2 - cx * k; ty = 0; clampT(); cv.style.touchAction = k > 1 ? 'none' : 'pan-y'; viewSet = items.length > 0;
   }
-  const zoomAt = (f, mx, my, fast) => { const k2 = Math.max(kmin, Math.min(16 * kmin, k * f)); tx = mx - (mx - tx) * k2 / k; ty = my - (my - ty) * k2 / k; k = k2; clampT(); cv.style.touchAction = k > 1 ? 'none' : 'pan-y'; pickDirty = true; fast ? quick() : (snap = null, frameDraw()); };
+  // the zoom and centre in use are kept, and come back when the page is opened again (Back from a polity's page)
+  const keep = () => { const c = proj.invert([(W / 2 - tx) / k, (H / 2 - ty) / k]); KEEP.view = k > kmin * 1.001 && c && isFinite(c[0]) ? { f: k / kmin, c } : null; };
+  function restore() {
+    const v = KEEP.view; if (!v) return;
+    const p = proj(v.c); if (!p) return;
+    k = Math.max(kmin, Math.min(16 * kmin, kmin * v.f)); tx = W / 2 - p[0] * k; ty = H / 2 - p[1] * k; clampT(); cv.style.touchAction = k > 1 ? 'none' : 'pan-y'; viewSet = true;
+  }
+  const zoomAt = (f, mx, my, fast) => { const k2 = Math.max(kmin, Math.min(16 * kmin, k * f)); tx = mx - (mx - tx) * k2 / k; ty = my - (my - ty) * k2 / k; k = k2; clampT(); cv.style.touchAction = k > 1 ? 'none' : 'pan-y'; pickDirty = true; keep(); fast ? quick() : (snap = null, frameDraw()); };
 
   // ---- items for the year ----
   function resolve() {
@@ -229,7 +252,7 @@ export function yearMap(host, { onTap } = {}) {
       else if (seg[2] === 'n') { it.ks = seg[3]; it.near = seg[4]; }
       else if (seg[2] === 'c') { const [a, lon, lat, pl, o] = seg[3]; Object.assign(it, { km2: a, lon, lat, place: pl, other: o === 'other' }); }
       else if (seg[2] === 'p') { const [lon, lat, pl, o] = seg[3]; Object.assign(it, { lon, lat, place: pl, other: o === 'other' }); }
-      const c = lastAt(r.Y.c, year), pl = it.place || (c && c[2]), P_ = pl && S.data.vocab.places[pl];
+      const c = capsAt(r.Y.c, year)[0], pl = it.place || (c && c[2]), P_ = pl && S.data.vocab.places[pl];
       if (P_ && P_.lat !== undefined) it.cap = { id: pl, lon: P_.lon, lat: P_.lat, prec: P_.coord_precision || '' };
       out.push(it);
     }
@@ -287,8 +310,9 @@ export function yearMap(host, { onTap } = {}) {
     for (const it of items) for (const v of it.r.Y.v || []) if ((v[0] ?? -1e9) <= year && year <= (v[1] ?? PRESENT()) && capOf.has(v[3]) && it.cap) links.push({ a: it, b: capOf.get(v[3]), type: v[2] });
     setEvents(evAll);
     loadEl.hidden = true; pickDirty = true;
-    if (!viewSet) home();
+    if (!viewSet) { home(); restore(); }
     draw(); legend(); how();
+    if (KEEP.who && !herePt) { hereMode = true; hereBtn.setAttribute('aria-pressed', 'true'); whoHere(KEEP.who); }
   }
 
   // the shape's label point is the pole of the largest part; for a realm drawn with land far from its capital (Dutch
@@ -312,7 +336,7 @@ export function yearMap(host, { onTap } = {}) {
     if (!raf) raf = requestAnimationFrame(() => {
       raf = 0; if (!snap) return draw();
       const f = k / snap.k;
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = css('--paper-2'); ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = css('--map-out'); ctx.fillRect(0, 0, cv.width, cv.height);
       ctx.drawImage(snap.c, dpr * (tx - snap.tx * f), dpr * (ty - snap.ty * f), cv.width * f, cv.height * f);
     });
     clearTimeout(settle); settle = setTimeout(() => { if (!drag && !pinch) rest(); }, 140);
@@ -321,14 +345,14 @@ export function yearMap(host, { onTap } = {}) {
   function draw() {
     if (!B || !W) return;
     snap = null;
-    const C = { paper: css('--paper'), land: css('--card'), sea: css('--paper-2'), ink: css('--ink'), ink3: css('--ink-3'), rule: css('--rule'), blue: css('--blue') };
+    const C = { paper: css('--paper'), land: css('--map-land'), sea: css('--map-sea'), coast: css('--map-coast'), ink: css('--ink'), ink3: css('--ink-3'), rule: css('--rule'), blue: css('--blue') };
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * tx, dpr * ty);
     const lw = px => px / k;
     ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = C.sea; ctx.fill();
     ctx.beginPath(); path(grat); ctx.strokeStyle = C.rule; ctx.globalAlpha = .55; ctx.lineWidth = lw(.5); ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.beginPath(); path(B.land); ctx.fillStyle = C.land; ctx.fill();
+    ctx.beginPath(); path(B.land); ctx.fillStyle = C.land; ctx.fill(); ctx.strokeStyle = C.coast; ctx.lineWidth = lw(.7); ctx.stroke();      // S557: a coast line, so land reads on dark paper too
     ctx.beginPath(); path(B.lakes); ctx.fillStyle = C.sea; ctx.fill();
     ctx.beginPath(); path(B.rivers); ctx.strokeStyle = C.blue; ctx.globalAlpha = .28; ctx.lineWidth = lw(.6); ctx.stroke(); ctx.globalAlpha = 1;
     if (M.hatch && groups.length) drawHatched(C, lw);
@@ -403,9 +427,11 @@ export function yearMap(host, { onTap } = {}) {
   }
   function capMark(c, p, prec, C, hi) {
     c.beginPath();
-    if (prec === 'region') { c.arc(p[0], p[1], 4, 0, 2 * Math.PI); c.setLineDash([2, 2]); c.strokeStyle = C.ink; c.lineWidth = 1.1; c.fillStyle = C.paper; c.globalAlpha = .7; c.fill(); c.globalAlpha = 1; c.stroke(); c.setLineDash([]); }
-    else if (prec === 'approx') { c.arc(p[0], p[1], 2.8, 0, 2 * Math.PI); c.fillStyle = C.paper; c.fill(); c.strokeStyle = C.ink; c.lineWidth = 1.2; c.stroke(); }
-    else { c.arc(p[0], p[1], hi ? 3.4 : 2.4, 0, 2 * Math.PI); c.fillStyle = C.ink; c.fill(); c.strokeStyle = C.paper; c.lineWidth = 1; c.stroke(); }
+    // S558: on a phone the whole world is 390 px wide; at that scale the marks are drawn at 0.6 of their size and grow back as the map is zoomed
+    const f = W < 600 ? Math.min(1, .6 + .2 * (k - 1)) : 1;
+    if (prec === 'region') { c.arc(p[0], p[1], 4 * f, 0, 2 * Math.PI); c.setLineDash([2, 2]); c.strokeStyle = C.ink; c.lineWidth = 1.1; c.fillStyle = C.paper; c.globalAlpha = .7; c.fill(); c.globalAlpha = 1; c.stroke(); c.setLineDash([]); }
+    else if (prec === 'approx') { c.arc(p[0], p[1], 2.8 * f, 0, 2 * Math.PI); c.fillStyle = C.paper; c.fill(); c.strokeStyle = C.ink; c.lineWidth = 1.2 * f; c.stroke(); }
+    else { c.arc(p[0], p[1], (hi ? 3.4 : 2.4) * f, 0, 2 * Math.PI); c.fillStyle = C.ink; c.fill(); c.strokeStyle = C.paper; c.lineWidth = f; c.stroke(); }
   }
   function labels(scr, C) {
     const fam = getComputedStyle(document.body).fontFamily, placed = [];
@@ -421,15 +447,15 @@ export function yearMap(host, { onTap } = {}) {
         if (at) at = [at[0], at[1] - Math.min(hpx / 2 - 6, 9)];
       }
       if (!at || wpx < 18 || hpx < 9) continue;
-      const big = wpx > 140 && hpx > 40, fs = big ? 12.5 : 11;
-      ctx.font = `${big ? 700 : 600} ${fs}px ${fam}`;
+      const big = wpx > 140 && hpx > 40, zh = S.lang === 'zh', fs = big ? 13 : zh ? 12 : 11.5;
+      ctx.font = `${big && !zh ? 600 : 500} ${fs}px ${fam}`;       // S557: the weights of the page (names are 500); Chinese is never bold
       let txt = label(it.r); let tw = ctx.measureText(txt).width;
       if (tw > wpx * 1.35 + 24) continue;
       const box = [at[0] - tw / 2 - 2, at[1] - fs / 2 - 1, at[0] + tw / 2 + 2, at[1] + fs / 2 + 1];
       if (box[0] < 2 || box[2] > W - 2 || box[1] < 2 || box[3] > H - 2) continue;
       if (placed.some(q => q[0] < box[2] && box[0] < q[2] && q[1] < box[3] && box[1] < q[3])) continue;
       placed.push(box);
-      ctx.strokeStyle = C.paper; ctx.lineWidth = 3; ctx.globalAlpha = .85; ctx.strokeText(txt, at[0], at[1]); ctx.globalAlpha = 1;
+      ctx.strokeStyle = C.paper; ctx.lineWidth = 2.6; ctx.globalAlpha = .8; ctx.strokeText(txt, at[0], at[1]); ctx.globalAlpha = 1;
       ctx.fillStyle = C.ink; ctx.fillText(txt, at[0], at[1]);
     }
   }
@@ -470,6 +496,8 @@ export function yearMap(host, { onTap } = {}) {
     return it && it.pid === id && !(vis && !vis.has(it.r.p.id)) ? it : null;
   }
   const plink = (id, y) => `<a href="#/polity/${id}/${y}">${esc(pname(id))}</a>`;
+  // the cards under the pointer (a sheet on a phone): the name, then each fact under its own label (design rule 2)
+  const line = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
   function hatchCard(h, link) {
     const ow = h.owners, sep = S.lang === 'zh' ? '、' : ', ';
     let adm = [];
@@ -478,28 +506,29 @@ export function yearMap(host, { onTap } = {}) {
     const L_ = a => S.lang === 'zh' ? a.name_zh || a.name_en : a.name_en;
     const head = h.kind === 'd' && adm.length === 1 ? esc(L_(adm[0])) : t('m.h.of', ow.map(pname).map(esc).join(sep));
     const how = h.kind === 's' ? t('m.h.s', h.ref ? term('countries', h.ref) : '—') : h.kind === 'c' ? t('m.h.c', MJ.hn?.[h.k] || '') : t('m.h.d');
-    return `<div class="pc ym-card"><div class="pc-h"><div><b>${head}</b><div class="pc-y">${t('m.h.who')} ${ow.map(o => link ? plink(o, year) : esc(pname(o))).join(sep)}</div></div></div>
-      ${adm.length ? `<div class="ym-l"><span class="faint">${t('m.h.adm', adm.length)}</span> ${adm.slice(0, 6).map(a => `${esc(L_(a))} <span class="faint">(${esc(en('admin_type', a.type))})</span>`).join(sep)}${adm.length > 6 ? ' …' : ''}</div>` : ''}
-      <div class="ym-how-l faint small">${how}</div>
-      ${ow.length === 1 ? (link ? `<a class="btn" href="#/polity/${ow[0]}/${year}">${t('y.open', fy(year))}</a>` : `<div class="faint small">${t('m.click')}</div>`) : ''}</div>`;
+    return `<div class="pc ym-card"><div class="pc-h"><b>${head}</b></div>
+      <dl>${line(t('m.h.who'), ow.map(o => link ? plink(o, year) : esc(pname(o))).join(sep))}
+        ${line(t('m.h.adm', adm.length), adm.slice(0, 6).map(a => `${esc(L_(a))}<span class="x">${esc(en('admin_type', a.type))}</span>`).join(sep) + (adm.length > 6 ? ' …' : ''))}
+        ${line(t('m.map'), how)}</dl>
+      ${ow.length === 1 && link ? `<a class="btn" href="#/polity/${ow[0]}/${year}">${t('y.open', fy(year))}</a>` : ''}</div>`;
   }
   function eventCard(e) {
     const E = e.e, sep = S.lang === 'zh' ? '、' : ', ';
-    return `<div class="pc ym-card"><div class="pc-h"><div><b>${esc(S.lang === 'zh' ? E.name_zh || E.name_en : E.name_en)}</b><div class="pc-y">${esc(term('event_types', E.type))} · ${E.end && E.end !== E.start ? fr(E.start, E.end) : fy(E.start)} · ${esc(term('places', e.place))}</div></div></div>
-      ${(E.polities || []).length ? `<div class="ym-l">${E.polities.slice(0, 5).map(x => esc(pname(x.id))).join(sep)}</div>` : ''}</div>`;
+    return `<div class="pc ym-card"><div class="pc-h"><b>${esc(S.lang === 'zh' ? E.name_zh || E.name_en : E.name_en)}</b></div>
+      <dl>${line(t('col.type'), esc(term('event_types', E.type)))}${line(t('col.years'), `<span class="num">${E.end && E.end !== E.start ? fr(E.start, E.end) : fr(E.start, E.start)}</span>`)}
+        ${line(t('m.place'), esc(term('places', e.place)))}${line(t('pal.polities'), (E.polities || []).slice(0, 5).map(x => esc(pname(x.id))).join(sep))}</dl></div>`;
   }
   const anyCard = (x, link) => x.g ? hatchCard(x, link) : x.e && x.id ? eventCard(x) : card(x, link);
   function card(it, link) {
     const { r } = it, ph = r.ph, ldr = r.lead ? r.lead.map(x => S.lang === 'zh' ? x[5] : x[4]).join(S.lang === 'zh' ? '、' : ', ') : '';
     const nm = lastAt(r.Y.n, year), yn = nm ? (S.lang === 'zh' ? nm[3] : nm[2]) : null;
     const how = it.mode === 'f' ? t('m.k.f') : it.mode === 'n' ? t('m.k.n2', fy(it.near)) : it.mode === 'c' ? t('m.k.c2', fmtArea(it.km2 / 1000)) : t('m.k.p');
-    const cap = it.cap ? `${esc(term('places', it.cap.id))}${it.cap.prec ? ` <span class="faint">(${esc(en('coord_precision', it.cap.prec))})</span>` : ''}${it.other ? ` <span class="faint">· ${t('m.other')}</span>` : ''}` : '';
-    return `<div class="pc ym-card"><div class="pc-h"><div><b>${yn && yn !== r.p[S.lang] ? `${esc(yn)}<span class="q">${esc(r.p[S.lang])}</span>` : nameHtml(r.p)}</b><div class="pc-y">${fr(r.p.start, r.p.end)} · ${esc(term('regions', r.p.region))}</div></div>${scoreBlock(r.score)}</div>
-      ${ph ? `<div class="ym-ph">${esc((S.lang === 'zh' ? ph[5] : ph[4]) || '')}</div>${ph[3] ? gstrip(ph[3]) : ''}` : ''}
-      ${ldr ? `<div class="ym-l"><span class="faint">${t('m.ruler', r.lead.length)}</span> ${esc(ldr)}</div>` : ''}
-      ${cap ? `<div class="ym-l"><span class="faint">${t('p.capital')}</span> ${cap}</div>` : ''}
-      <div class="ym-how-l faint small">${how}</div>
-      ${link ? `<a class="btn" href="#/polity/${r.p.id}/${year}">${t('y.open', fy(year))}</a>` : `<div class="faint small">${t('m.click')}</div>`}</div>`;
+    const cap = it.cap ? `${esc(term('places', it.cap.id))}${it.cap.prec ? `<span class="x">${esc(en('coord_precision', it.cap.prec))}</span>` : ''}${it.other ? `<span class="x">${t('m.other')}</span>` : ''}` : '';
+    return `<div class="pc ym-card"><div class="pc-h"><b>${yn && yn !== r.p[S.lang] ? `${esc(yn)}<span class="q">${esc(r.p[S.lang])}</span>` : nameHtml(r.p)}</b>${scoreBlock(r.score)}</div>
+      ${ph && ph[3] ? gstrip(ph[3]) : ''}
+      <dl>${line(t('col.years'), `<span class="num">${fr(r.p.start, r.p.end)}</span>`)}${line(t('col.region'), esc(term('regions', r.p.region)))}${line(t('p.phase'), ph ? esc((S.lang === 'zh' ? ph[5] : ph[4]) || '') : '')}
+        ${line(t('m.ruler', r.lead?.length || 1), esc(ldr))}${line(t('p.capital'), cap)}${line(t('m.map'), how)}</dl>
+      ${link ? `<a class="btn" href="#/polity/${r.p.id}/${year}">${t('y.open', fy(year))}</a>` : ''}</div>`;
   }
 
   // ---- pointer: hover card, click → the polity page at this year; drag to pan, Ctrl/⌘ + wheel or pinch to zoom ----
@@ -517,7 +546,7 @@ export function yearMap(host, { onTap } = {}) {
       zoomAt(pinch.k * d / pinch.d / k, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top, true); moved = true; return;
     }
     if (drag && (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) > 4 || moved)) {
-      moved = true; tx = drag.tx + ev.clientX - drag.x; ty = drag.ty + ev.clientY - drag.y; clampT(); pickDirty = true; tip(null); quick(); return;
+      moved = true; tx = drag.tx + ev.clientX - drag.x; ty = drag.ty + ev.clientY - drag.y; clampT(); pickDirty = true; keep(); tip(null); quick(); return;
     }
     if (TOUCH || ev.pointerType !== 'mouse') return;
     if (hereMode) { cv.style.cursor = 'crosshair'; return; }
@@ -547,7 +576,7 @@ export function yearMap(host, { onTap } = {}) {
     ev.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(Math.exp(-ev.deltaY * 0.0022), ev.clientX - r.left, ev.clientY - r.top, true);
   }, { passive: false });
   host.querySelectorAll('[data-z]').forEach(b => b.onclick = () => {
-    const z = b.dataset.z; if (z === 'reset') { home(); frameDraw(); } else zoomAt(z === 'in' ? 1.6 : 1 / 1.6, W / 2, H / 2);
+    const z = b.dataset.z; if (z === 'reset') { KEEP.view = null; home(); frameDraw(); } else zoomAt(z === 'in' ? 1.6 : 1 / 1.6, W / 2, H / 2);
     pickDirty = true;
   });
 
@@ -556,7 +585,10 @@ export function yearMap(host, { onTap } = {}) {
     M.show = !M.show; save(); body.hidden = !M.show; e.currentTarget.setAttribute('aria-expanded', M.show);
     if (M.show) { size(); if (year !== null) build(); }
   };
-  host.querySelector('#ym-col').onchange = e => { M.colour = e.target.value; save(); for (const it of items) it.key = colourKey(it.r, year); draw(); legend(); };
+  const colSel = host.querySelector('#ym-col');
+  colSel.onchange = e => { M.colour = e.target.value; save(); fitSel(colSel, 230); for (const it of items) it.key = colourKey(it.r, year); draw(); legend(); };
+  fitSel(colSel, 230); document.fonts?.ready.then(() => { if (colSel.isConnected) fitSel(colSel, 230); });
+  closeOutside(host.querySelector('.ym-ly'));
   host.querySelector('#ym-names').onchange = e => { M.names = e.target.checked; save(); draw(); };
   host.querySelector('#ym-caps').onchange = e => { M.caps = e.target.checked; save(); pickDirty = true; draw(); legend(); };
   host.querySelector('#ym-hatch').onchange = e => { M.hatch = e.target.checked; save(); pickDirty = true; draw(); legend(); };
@@ -566,8 +598,8 @@ export function yearMap(host, { onTap } = {}) {
   hereBtn.onclick = () => {
     hereMode = !hereMode; hereBtn.setAttribute('aria-pressed', hereMode);
     cv.style.cursor = hereMode ? 'crosshair' : ''; tip(null); hover = null;
-    if (hereMode) { who.hidden = false; if (!herePt) who.innerHTML = `<p class="faint small">${t('m.here.hint')}</p>`; }
-    else { herePt = null; who.hidden = true; }
+    if (hereMode) { who.hidden = false; if (!herePt) who.innerHTML = `<p class="ym-who-p">${t('m.here.hint')}</p>`; }
+    else { herePt = null; whoOut = null; KEEP.who = null; who.hidden = true; }
     draw();
   };
 
@@ -584,11 +616,11 @@ export function yearMap(host, { onTap } = {}) {
     return X;
   }
   async function whoHere(ll) {
-    herePt = ll; draw();
+    herePt = ll; KEEP.who = ll; draw();
     const H0 = MJ.here; if (!H0) return;
     const n = H0.tile_deg / H0.cell_deg, i = Math.floor((ll[0] + 180) / H0.cell_deg), j = Math.floor((ll[1] + 90) / H0.cell_deg);
     const key = `${Math.floor(i / n)}_${Math.floor(j / n)}`;
-    who.hidden = false; who.innerHTML = `<p class="faint small">${t('loading')}</p>`;
+    who.hidden = false; who.innerHTML = `<p class="ym-who-p">${t('loading')}</p>`;
     let T = tiles[key];
     if (T === undefined) T = tiles[key] = (H0.names || []).includes(key) ? await getJ(`${GEO}here/${key}.json`).catch(() => null) : null;
     kIndex = kIndex || indexShapes();
@@ -669,21 +701,21 @@ export function yearMap(host, { onTap } = {}) {
   }
   const clip = (s, n) => [...s].length > n ? [...s].slice(0, n - 1).join('') + '…' : s;
   function whoTable(out) {
-    return `<div class="tbl-wrap"><table class="tbl wt-tbl"><thead><tr><th>${t('col.years')}</th><th>${t('col.name')}</th><th>${t('m.here.how')}</th></tr></thead><tbody>
+    return `<div class="tb-wrap"><table class="all wt-tbl"><thead><tr><th scope="col">${t('col.years')}</th><th scope="col">${t('col.name')}</th><th scope="col">${t('m.here.how')}</th></tr></thead><tbody>
       ${out.map(r => { const len = endOf(r[2]) - r[1] - (r[1] < 0 && endOf(r[2]) > 0 ? 1 : 0);
-        return `<tr${r[1] <= year && year <= endOf(r[2]) ? ' class="now"' : ''}><td class="yrs"><b>${fr(r[1], r[2])}</b>${len > 0 ? `<span class="len">${t('ru.len', len)}</span>` : ''}</td><td><a href="#/polity/${r[0]}/${r[1]}/map">${esc(pname(r[0]))}</a></td><td class="dim">${esc(t('m.here.' + r[3]))}</td></tr>`; }).join('')}</tbody></table></div>`;
+        return `<tr${r[1] <= year && year <= endOf(r[2]) ? ' class="now"' : ''}><td class="yrs num">${fr(r[1], r[2])}${len > 0 ? `<span class="len">${t('ru.len', len)}</span>` : ''}</td><td class="nm"><a href="#/polity/${r[0]}/${r[1]}/map">${esc(pname(r[0]))}</a></td><td class="how">${esc(t('m.here.' + r[3]))}</td></tr>`; }).join('')}</tbody></table></div>`;
   }
   function whoRender() {
     const out = whoOut, H0 = MJ.here; if (!out) return;
     const key = '<span class="wt-key">' + ['f', 'n', 'h', 'c'].filter(m => out.some(r => r[3] === m)).map(m => `<span><svg width="18" height="10"><rect class="wt-${m}" x="1" y="1" width="16" height="8" rx="2"></rect></svg>${esc(t('m.here.' + m))}</span>`).join('') + '</span>';
-    who.innerHTML = `<div class="ym-who-h"><b>${t('m.here.at', whoLL)}</b><span class="ym-who-c">${out.length ? `<span class="seg" role="group"><button type="button" data-wv="tl" aria-pressed="${whoView === 'tl'}">${t('m.here.tl')}</button><button type="button" data-wv="tb" aria-pressed="${whoView === 'tb'}">${t('m.here.tb')}</button></span>` : ''}
-        <button type="button" class="btn ghost ym-who-x">${t('m.here.close')}</button></span></div>
-      ${out.length ? (whoView === 'tl' ? `<div class="wt-wrap">${whoTimeline(out)}</div>${key}` : whoTable(out)) : `<p class="faint small">${t('m.here.none')}</p>`}
-      <p class="faint small">${t('m.here.note', H0.cell_deg)}</p>`;
-    who.querySelector('.ym-who-x').onclick = () => { herePt = null; whoOut = null; who.hidden = true; hereMode = false; hereBtn.setAttribute('aria-pressed', 'false'); cv.style.cursor = ''; draw(); };
+    who.innerHTML = `<div class="ym-who-h"><b>${t('m.here.at', whoLL)}</b><span class="ym-who-c">${out.length ? `<span class="vsw sm" role="group"><button type="button" data-wv="tl" aria-pressed="${whoView === 'tl'}">${t('m.here.tl')}</button><button type="button" data-wv="tb" aria-pressed="${whoView === 'tb'}">${t('m.here.tb')}</button></span>` : ''}
+        <button type="button" class="plain ym-who-x">${t('m.here.close')}</button></span></div>
+      ${out.length ? (whoView === 'tl' ? `<div class="wt-wrap">${whoTimeline(out)}</div>${key}` : whoTable(out)) : `<p class="ym-who-p">${t('m.here.none')}</p>`}`;
+    who.querySelector('.ym-who-x').onclick = () => { herePt = null; whoOut = null; KEEP.who = null; who.hidden = true; hereMode = false; hereBtn.setAttribute('aria-pressed', 'false'); cv.style.cursor = ''; draw(); };
     who.querySelectorAll('[data-wv]').forEach(b => b.onclick = () => { whoView = b.dataset.wv; try { localStorage.setItem('hp-who', whoView); } catch (e) {} whoRender(); });
   }
   host.__who = whoHere;                              // test hook (Playwright): host.__who([lon, lat])
+  host.__zoom = () => k / kmin;                       // test hook: the zoom in use (1 = the opening view)
   const ro = new ResizeObserver(() => { if (M.show && size()) { pickDirty = true; draw(); } });
   ro.observe(frame);
 
@@ -692,8 +724,8 @@ export function yearMap(host, { onTap } = {}) {
     const L = [], C = { ink: css('--ink') };
     const seen = new Map(); for (const it of items) if (!(vis && !vis.has(it.r.p.id))) seen.set(JSON.stringify(it.key), (seen.get(JSON.stringify(it.key)) || 0) + 1);
     const keys = [...seen.keys()].map(s => JSON.parse(s));
-    if (M.colour === 'score') L.push(`<span class="ym-ramp"><span>20</span><i style="background:linear-gradient(90deg,${[20, 35, 50, 65, 80, 95].map(scoreColor).join(',')})"></i><span>100</span></span><span class="faint">${t('ov.leg')}</span>`);
-    else if (M.colour.startsWith('d.')) L.push(...['S', 'A', 'B', 'C', 'D'].map(g => `<span>${sw(`var(--g-${g})`)}${g}</span>`), `<span class="faint">${t('dim.' + dimOf(M.colour))}</span>`);
+    if (M.colour === 'score') L.push(`<span class="k">${t('ov.leg')}</span><span class="ym-ramp num"><span>20</span><i style="background:linear-gradient(90deg,${[20, 35, 50, 60, 70, 85].map(scoreColor).join(',')})"></i><span>90+</span></span>`);
+    else if (M.colour.startsWith('d.')) L.push(`<span class="k">${t('dim.' + dimOf(M.colour))}</span>`, ...['S', 'A', 'B', 'C', 'D'].map(g => `<span>${sw(`var(--g-${g})`)}${g}</span>`));
     else if (M.colour === 'gov') L.push(...GOV.filter(g => keys.some(k => k[1] === g[0])).map(g => `<span>${sw(pal(GOV, g[0]))}${esc(term('government_types', g[0]))}</span>`));
     else if (M.colour === 'rel') L.push(...REL.filter(g => keys.some(k => k[1] === g[0])).map(g => `<span>${sw(pal(REL, g[0]))}${esc(g[0] === 'other' ? t('m.r.other') : g[0] === 'rel.christianity' ? t('m.r.chr') : g[0] === 'rel.islam' ? t('m.r.isl') : g[0] === 'rel.indian_religions' ? t('m.r.ind') : term('religions', g[0]))}</span>`));
     else if (M.colour === 'region') L.push(...CONTINENTS.filter(c => keys.some(k => c.regions.includes(k[1]))).map(c => `<span>${sw(`var(--c-${c.id})`)}${c[S.lang]}</span>`));
@@ -706,12 +738,12 @@ export function yearMap(host, { onTap } = {}) {
       M.hatch && groups.some(g => g.row) && `<span><i class="sw h"></i>${t('m.k.h')}</span>`, M.hatch && groups.some(g => !g.row) && `<span><i class="sw hx"></i>${t('m.k.hx')}</span>`,
       M.vass && links.some(l => l.type === 'vassal_of') && `<span><i class="ln"></i>${t('m.k.v')}</span>`, M.vass && links.some(l => l.type === 'member_of') && `<span><i class="ln mb"></i>${t('m.k.mb')}</span>`,
       M.evs && evs.length && `<span><i class="ev-d"></i>${t('m.k.e', evs.length)}</span>`].filter(Boolean);
-    host.querySelector('.ym-legend').innerHTML = (L.length ? `<div class="ym-lg">${L.join('')}</div>` : M.colour === 'state' ? `<div class="ym-lg faint">${t('m.state')}</div>` : '') + `<div class="ym-lg ym-modes">${K.join('')}</div>`;
+    host.querySelector('.ym-legend').innerHTML = (L.length ? `<div class="ym-lg">${L.join('')}</div>` : '') + `<div class="ym-lg ym-modes">${K.join('')}</div>`;
     cv.setAttribute('aria-label', t('m.aria', fy(year), items.length));
   }
   function how() {
     const n = m => items.filter(it => it.mode === m).length;
-    host.querySelector('.ym-how-b').innerHTML = `<p>${t('m.how1', fy(year), n('f'), n('n'), n('c') + n('p'), MJ.near_years)}</p><p>${t('m.how3', groups.filter(g => g.row).length, groups.filter(g => !g.row).length)}</p><p>${t('m.how2')}</p><p class="faint small">${esc(S.lang === 'zh' ? MJ.credit_zh : MJ.credit_en)}</p>`;
+    host.querySelector('.ym-how-b').innerHTML = `<p>${t('m.how1', fy(year), n('f'), n('n'), n('c') + n('p'), MJ.near_years)}</p><p>${t('m.how3', groups.filter(g => g.row).length, groups.filter(g => !g.row).length)}</p><p>${t('m.how2')}</p>${MJ.here ? `<p>${t('m.here.note', MJ.here.cell_deg)}</p>` : ''}<p class="cr">${esc(S.lang === 'zh' ? MJ.credit_zh : MJ.credit_en)}</p>`;
   }
 
   return {
